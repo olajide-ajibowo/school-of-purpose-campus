@@ -12,6 +12,7 @@ import {
   Library,
   LineChart,
   Megaphone,
+  Globe,
   Network,
   PenLine,
   UploadCloud,
@@ -26,7 +27,7 @@ export type SectionId =
   | "insights" | "admissions" | "cohorts" | "users" | "enquiries"
   | "curriculum" | "uploads" | "sessions" | "knowledge"
   | "grading" | "exams" | "outcomes" | "blueprints" | "progress"
-  | "moderation" | "tribes" | "announcements" | "referrals" | "school" | "pricing";
+  | "moderation" | "tribes" | "announcements" | "referrals" | "school" | "pricing" | "website";
 
 export type Section = {
   id: SectionId;
@@ -87,6 +88,7 @@ export const SECTION_GROUPS: SectionGroup[] = [
     label: "Settings",
     sections: [
       { id: "pricing", label: "Pricing and access", description: "Fees, coupons, preview lessons and granting access.", icon: Wallet, adminOnly: true },
+      { id: "website", label: "Website content", description: "Change the words and pictures on the home and about pages.", icon: Globe, adminOnly: true },
       { id: "school", label: "School details", description: "Email, WhatsApp, address and RC number shown to the public.", icon: Building2, adminOnly: true },
     ],
   },

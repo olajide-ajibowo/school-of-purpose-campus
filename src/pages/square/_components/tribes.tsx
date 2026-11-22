@@ -114,11 +114,11 @@ export default function Tribes() {
         <p className="font-semibold">Choose a tribe yourself</p>
         <div className="grid gap-2 sm:grid-cols-2">
           <Select value={sphere} onValueChange={(s) => { setSphere(s); setPick(""); }}>
-            <SelectTrigger aria-label="Area of purpose"><SelectValue placeholder="Area of purpose" /></SelectTrigger>
+            <SelectTrigger className="w-full" aria-label="Area of purpose"><SelectValue placeholder="Area of purpose" /></SelectTrigger>
             <SelectContent>{spheres.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent>
           </Select>
           <Select value={pick} onValueChange={setPick} disabled={!sphere}>
-            <SelectTrigger aria-label="Tribe"><SelectValue placeholder="Tribe" /></SelectTrigger>
+            <SelectTrigger className="w-full" aria-label="Tribe"><SelectValue placeholder="Tribe" /></SelectTrigger>
             <SelectContent>{inSphere.map((t) => <SelectItem key={t._id} value={t._id}>{t.name}</SelectItem>)}</SelectContent>
           </Select>
         </div>

@@ -20,53 +20,47 @@ import ThemeToggle from "@/components/theme-toggle.tsx";
 import JourneyAscent from "./_components/journey-ascent.tsx";
 import Testimonials from "./_components/testimonials.tsx";
 import PricingSection from "@/components/pricing-section.tsx";
+import { useSiteContent } from "@/lib/site-content.ts";
 
 type Feature = { icon: LucideIcon; title: string; text: string };
 
-const HERO_IMAGE =
-  "https://images.unsplash.com/photo-1462536943532-57a629f6cc60?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1600";
+const FEATURE_ICONS: LucideIcon[] = [Video, BookOpenText, PenLine, Users, GraduationCap, BadgeCheck];
 
-const FEATURES: Feature[] = [
-  { icon: Video, title: "Live online classes", text: "Learn practically from real lecturers in live online classes. Join on camera or audio-only, from any device." },
-  { icon: BookOpenText, title: "Guided programme", text: "Courses, lessons, readings, assignments and assessments in one place." },
-  { icon: PenLine, title: "Prophetic Studio", text: "A guided workspace where you build your purpose blueprint." },
-  { icon: Users, title: "Campus life", text: "Chapel, hostels, canteen and games that make the school feel alive." },
-  { icon: GraduationCap, title: "Lecturer mentorship", text: "Submit your work, receive feedback and grow with guidance." },
-  { icon: BadgeCheck, title: "Verifiable certificate", text: "Graduate with a certificate that anyone can verify online." },
-];
-
-const LEVELS = [
-  { n: "01", name: "Awaken", tagline: "Look Up", text: "Begin the journey of self-discovery and understand what purpose really is." },
-  { n: "02", name: "Discover", tagline: "Look Within", text: "Explore your strengths, gifts, experiences and possible assignments." },
-  { n: "03", name: "Become", tagline: "Character and Discipline", text: "Develop character, capacity, discipline and the blueprint for purposeful living." },
-  { n: "04", name: "Deploy", tagline: "Look Around You", text: "Turn learning into practical assignments, service and real-world impact." },
-];
-
-function HeroActions() {
+function HeroActions({ primary, secondary }: { primary: string; secondary: string }) {
   return (
     <div className="flex flex-col gap-3 sm:flex-row">
       <Authenticated>
         <Button asChild size="lg">
-          <Link to="/admissions">Begin Your Journey</Link>
+          <Link to="/admissions">{primary}</Link>
         </Button>
       </Authenticated>
       <Unauthenticated>
-        <SignInButton size="lg" signInText="Begin Your Journey" showIcon={false} />
+        <SignInButton size="lg" signInText={primary} showIcon={false} />
       </Unauthenticated>
       <Button asChild size="lg" variant="secondary">
-        <a href="#university">Explore the University</a>
+        <a href="#university">{secondary}</a>
       </Button>
     </div>
   );
 }
 
 export default function Index() {
+  const t = useSiteContent();
+  const features: Feature[] = FEATURE_ICONS.map((icon, i) => ({ icon, title: t(`home.feature${i + 1}Title`), text: t(`home.feature${i + 1}Text`) }));
+  const levels = [1, 2, 3, 4].map((n) => ({ n: `0${n}`, name: t(`home.level${n}Name`), tagline: t(`home.level${n}Tagline`), text: t(`home.level${n}Text`) }));
+  const banner = t("home.banner").trim();
+  const bannerLink = t("home.bannerLink").trim();
   return (
     <div className="min-h-screen">
       <SkipLink />
+      {banner && (
+        <div className="bg-primary px-4 py-2 text-center text-sm font-medium text-primary-foreground">
+          {bannerLink ? <a href={bannerLink} className="underline underline-offset-4">{banner}</a> : banner}
+        </div>
+      )}
       <main id="main-content" tabIndex={-1} className="outline-none">
       <section className="relative isolate overflow-hidden bg-background text-foreground">
-        <img src={HERO_IMAGE} alt="" width={1920} height={1080} className="absolute inset-0 -z-20 size-full object-cover opacity-30" fetchPriority="high" />
+        <img src={t("home.heroImage")} alt="" width={1920} height={1080} className="absolute inset-0 -z-20 size-full object-cover opacity-30" fetchPriority="high" />
         <MotionBackdrop />
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-transparent to-background" />
         <header>
@@ -95,32 +89,29 @@ export default function Index() {
             className="space-y-6"
           >
             <h1 className="font-serif font-bold uppercase leading-[0.95] tracking-tight">
-              <span className="block text-balance text-5xl sm:text-7xl lg:text-8xl">Purpose Discovery</span>
-              <span className="mt-2 block text-4xl sm:text-6xl lg:text-7xl"><motion.span className="inline-block bg-gradient-to-r from-primary via-chart-3 to-chart-2 bg-[length:200%_100%] bg-clip-text text-transparent" animate={{ backgroundPosition: ["0% 0%", "100% 0%", "0% 0%"] }} transition={{ duration: 6, repeat: Infinity, ease: "linear" }}>Starts Here.</motion.span></span>
+              <span className="block text-balance text-5xl sm:text-7xl lg:text-8xl">{t("home.heroTitle1")}</span>
+              <span className="mt-2 block text-4xl sm:text-6xl lg:text-7xl"><motion.span className="inline-block bg-gradient-to-r from-primary via-chart-3 to-chart-2 bg-[length:200%_100%] bg-clip-text text-transparent" animate={{ backgroundPosition: ["0% 0%", "100% 0%", "0% 0%"] }} transition={{ duration: 6, repeat: Infinity, ease: "linear" }}>{t("home.heroTitle2")}</motion.span></span>
             </h1>
             <p className="text-lg font-medium tracking-wide text-muted-foreground sm:text-2xl">
-              World&apos;s First Virtual Purpose University
+              {t("home.heroSubtitle")}
             </p>
-            <HeroActions />
+            <HeroActions primary={t("home.heroButton")} secondary={t("home.heroButton2")} />
           </motion.div>
         </div>
       </section>
 
-      <JourneyAscent stages={LEVELS} />
+      <JourneyAscent stages={levels} />
 
       <section id="university" className="relative isolate scroll-mt-4 overflow-hidden bg-background py-16 sm:py-20">
         <MotionBackdrop dense={false} className="opacity-60" />
         <div className="mx-auto max-w-6xl space-y-10 px-4">
           <div className="max-w-2xl space-y-3">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-primary">The School</p>
-            <h2 className="text-balance text-3xl font-semibold sm:text-4xl">A University for discovering your God-given purpose</h2>
-            <p className="text-muted-foreground">
-              School of Purpose is a virtual campus run by The School of Purpose Global Ltd. Learn, complete
-              assignments, receive lecturer feedback and build your blueprint, all in one place.
-            </p>
+            <h2 className="text-balance text-3xl font-semibold sm:text-4xl">{t("home.schoolHeading")}</h2>
+            <p className="whitespace-pre-line text-muted-foreground">{t("home.schoolBody")}</p>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURES.map(({ icon: Icon, title, text }, i) => (
+            {features.map(({ icon: Icon, title, text }, i) => (
               <motion.div
                 key={title}
                 whileHover={{ y: -6 }}
@@ -147,7 +138,7 @@ export default function Index() {
         <div className="mx-auto max-w-6xl space-y-10 px-4">
           <div className="mx-auto max-w-2xl space-y-3 text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-primary">Pricing</p>
-            <h2 className="text-balance text-3xl font-semibold sm:text-4xl">Start free. Go deeper when you are ready.</h2>
+            <h2 className="text-balance text-3xl font-semibold sm:text-4xl">{t("home.pricingHeading")}</h2>
           </div>
           <PricingSection />
         </div>
@@ -156,8 +147,8 @@ export default function Index() {
       <section className="relative isolate overflow-hidden bg-background py-16">
         <MotionBackdrop className="opacity-70" />
         <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 px-4 text-center">
-          <h2 className="text-balance text-3xl font-semibold sm:text-4xl">Ready to discover your purpose?</h2>
-          <p className="text-muted-foreground">Register today and take your first step into the campus.</p>
+          <h2 className="text-balance text-3xl font-semibold sm:text-4xl">{t("home.ctaHeading")}</h2>
+          <p className="whitespace-pre-line text-muted-foreground">{t("home.ctaBody")}</p>
           <Authenticated>
             <Button asChild size="lg"><Link to="/admissions">Go to admissions</Link></Button>
           </Authenticated>
