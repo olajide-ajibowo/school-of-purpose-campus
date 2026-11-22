@@ -11,7 +11,7 @@ const HOME_FEATURES = [
   ["Live online classes", "Learn practically from real lecturers in live online classes. Join on camera or audio-only, from any device."],
   ["Guided programme", "Courses, lessons, readings, assignments and assessments in one place."],
   ["Prophetic Studio", "A guided workspace where you build your purpose blueprint."],
-  ["Campus life", "Chapel, hostels, canteen and games that make the school feel alive."],
+  ["Campus life", "Chapel, Purpose Square, tribes and games that make the school feel alive."],
   ["Lecturer mentorship", "Submit your work, receive feedback and grow with guidance."],
   ["Verifiable certificate", "Graduate with a certificate that anyone can verify online."],
 ];

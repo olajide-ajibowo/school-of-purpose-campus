@@ -75,23 +75,11 @@ const ROUTE_META: Record<string, Meta> = {
   },
   "/campus": {
     title: "Campus",
-    description: "Explore the School of Purpose virtual campus, from chapel to canteen.",
+    description: "Explore the School of Purpose virtual campus, from the chapel to the game centre.",
   },
   "/campus/chapel": {
     title: "Chapel",
     description: "Join worship, devotion and prayer in the School of Purpose chapel.",
-  },
-  "/campus/hostels": {
-    title: "Hostels",
-    description: "Browse School of Purpose hostels and community living spaces.",
-  },
-  "/campus/accommodation": {
-    title: "Accommodation",
-    description: "Find and request accommodation through School of Purpose.",
-  },
-  "/campus/canteen": {
-    title: "Canteen",
-    description: "Visit the School of Purpose canteen and meet fellow students.",
   },
   "/campus/games": {
     title: "Game Centre",
