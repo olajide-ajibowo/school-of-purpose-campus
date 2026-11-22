@@ -815,6 +815,44 @@ export default defineSchema({
     .index("by_author", ["authorId"])
     .searchIndex("search_body", { searchField: "body", filterFields: ["hidden"] }),
 
+  // Tribes: groups of people with similar purpose, calling and assignment.
+  tribes: defineTable({
+    name: v.string(),
+    sphere: v.string(),
+    description: v.string(),
+    // Words looked for in a member's blueprint when they allow automatic matching.
+    keywords: v.array(v.string()),
+    memberCount: v.number(),
+    archived: v.boolean(),
+    createdAt: v.string(),
+  }).index("by_archived", ["archived"]),
+
+  tribeMembers: defineTable({
+    tribeId: v.id("tribes"),
+    userId: v.id("users"),
+    via: v.union(v.literal("auto"), v.literal("manual")),
+    joinedAt: v.string(),
+  })
+    .index("by_tribe", ["tribeId"])
+    .index("by_user", ["userId"])
+    .index("by_tribe_and_user", ["tribeId", "userId"]),
+
+  tribePosts: defineTable({
+    tribeId: v.id("tribes"),
+    authorId: v.id("users"),
+    body: v.string(),
+    hidden: v.boolean(),
+  })
+    .index("by_tribe_and_hidden", ["tribeId", "hidden"])
+    .index("by_author", ["authorId"]),
+
+  // A member's permission for tribes to be suggested from their blueprint.
+  tribePrefs: defineTable({
+    userId: v.id("users"),
+    autoMatch: v.boolean(),
+    updatedAt: v.string(),
+  }).index("by_user", ["userId"]),
+
   squareComments: defineTable({
     postId: v.id("squarePosts"),
     authorId: v.id("users"),

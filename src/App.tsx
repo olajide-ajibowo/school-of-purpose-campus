@@ -45,6 +45,7 @@ const CanteenPage = lazyPage(() => import("./pages/campus/canteen/page.tsx"));
 const GameCentrePage = lazyPage(() => import("./pages/campus/games/page.tsx"));
 const LibraryPage = lazyPage(loadLibrary);
 const SquarePage = lazyPage(() => import("./pages/square/page.tsx"));
+const TribePage = lazyPage(() => import("./pages/square/tribe/page.tsx"));
 const AccommodationPage = lazyPage(() => import("./pages/campus/accommodation/page.tsx"));
 const SettingsPage = lazyPage(() => import("./pages/settings/page.tsx"));
 const NotificationsPage = lazyPage(() => import("./pages/notifications/page.tsx"));
@@ -106,6 +107,7 @@ export default function App() {
               <Route path="/assessments/:attemptId" element={<AttemptPage />} />
               <Route path="/library" element={<LibraryPage />} />
               <Route path="/square" element={<SquarePage />} />
+              <Route path="/square/tribes/:tribeId" element={<TribePage />} />
               <Route path="/notifications" element={<NotificationsPage />} />
               <Route path="/settings" element={<SettingsPage />} />
               <Route path="/payments" element={<PaymentsPage />} />
