@@ -118,6 +118,15 @@ export default defineSchema({
     rcNumber: v.optional(v.string()),
   }),
 
+  // Website wording and pictures changed by admins. Missing keys use the text built into the page.
+  siteContent: defineTable({
+    key: v.string(),
+    text: v.optional(v.string()),
+    storageId: v.optional(v.id("_storage")),
+    updatedAt: v.string(),
+    updatedBy: v.optional(v.string()),
+  }).index("by_key", ["key"]),
+
   programmes: defineTable({
     title: v.string(),
     description: v.string(),

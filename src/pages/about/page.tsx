@@ -3,23 +3,9 @@ import { motion } from "motion/react";
 import { BookOpenText, Compass, Eye, Rocket, Sprout, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button.tsx";
 import { useProgrammeSummary } from "@/hooks/use-programme-summary.ts";
+import { useSiteContent } from "@/lib/site-content.ts";
 
-const FOUNDER_IMAGE = "/brand/founder.jpg";
-
-const APPROACH = [
-  { name: "Look Up", text: "Build a foundational understanding of purpose and calling." },
-  { name: "Look Within", text: "Explore your strengths, gifts, interests and potential." },
-  { name: "Look Around", text: "See the real problems, needs and opportunities you can serve." },
-  { name: "Build Your Blueprint", text: "Turn discovery into a structured plan." },
-  { name: "Graduate With It", text: "Leave with a practical document and clearer next steps." },
-];
-
-const STAGES: { name: string; tagline: string; text: string; icon: LucideIcon }[] = [
-  { name: "Awaken", tagline: "Look Up", text: "Ask deeper questions about purpose, meaning and direction.", icon: Sprout },
-  { name: "Discover", tagline: "Look Within", text: "Explore strengths, gifts, experiences, values and areas of contribution.", icon: Compass },
-  { name: "Become", tagline: "Character and Discipline", text: "Develop the knowledge, character and capabilities to pursue purpose.", icon: BookOpenText },
-  { name: "Deploy", tagline: "Look Around You", text: "Translate learning into action, service, projects and real-world contribution.", icon: Rocket },
-];
+const STAGE_ICONS: LucideIcon[] = [Sprout, Compass, BookOpenText, Rocket];
 
 const reveal = {
   initial: { opacity: 0, y: 24 },
@@ -34,6 +20,9 @@ function Kicker({ children }: { children: string }) {
 
 export default function AboutPage() {
   const summary = useProgrammeSummary();
+  const t = useSiteContent();
+  const APPROACH = [1, 2, 3, 4, 5].map((n) => ({ name: t(`about.approach${n}Name`), text: t(`about.approach${n}Text`) }));
+  const STAGES = STAGE_ICONS.map((icon, i) => ({ icon, name: t(`about.stage${i + 1}Name`), tagline: t(`about.stage${i + 1}Tagline`), text: t(`about.stage${i + 1}Text`) }));
   return (
     <div>
       {/* Hero */}
@@ -49,7 +38,7 @@ export default function AboutPage() {
             transition={{ duration: 0.6, ease: "easeOut" }}
             className="mt-3 max-w-3xl text-balance font-serif text-4xl font-bold leading-tight sm:text-6xl"
           >
-            Purpose Discovery <span className="text-accent">Starts Here.</span>
+            {t("about.heroTitle1")} <span className="text-accent">{t("about.heroTitle2")}</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -57,7 +46,7 @@ export default function AboutPage() {
             transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
             className="mt-5 max-w-2xl text-lg text-primary-foreground/85"
           >
-            School of Purpose exists to help people discover purpose, develop their potential and be intentional about their contribution.
+            {t("about.heroBody")}
           </motion.p>
         </div>
       </section>
@@ -89,9 +78,7 @@ export default function AboutPage() {
         <motion.section {...reveal} className="rounded-3xl bg-secondary p-6 sm:p-10">
           <Kicker>Where we are headed</Kicker>
           <h2 className="mt-2 text-3xl font-semibold sm:text-4xl">Our vision</h2>
-          <p className="mt-4 max-w-3xl text-lg text-secondary-foreground">
-            To offer purpose education through a guided virtual learning environment, using structured programmes, teaching resources, books, assignments, community discussions and guided exercises.
-          </p>
+          <p className="mt-4 max-w-3xl whitespace-pre-line text-lg text-secondary-foreground">{t("about.vision")}</p>
         </motion.section>
 
         {/* Four stages */}
@@ -123,21 +110,19 @@ export default function AboutPage() {
         <motion.section {...reveal} className="grid items-center gap-8 md:grid-cols-[18rem_1fr] md:gap-12">
           <div className="relative mx-auto w-full max-w-xs">
             <div className="absolute -bottom-3 -right-3 size-full rounded-3xl bg-accent" />
-            <img src={FOUNDER_IMAGE} alt="Olajide Ajibowo, Esq." loading="lazy" width={800} height={1000} className="relative aspect-[4/5] w-full rounded-3xl object-cover object-top shadow-xl" />
+            <img src={t("about.founderImage")} alt={t("about.founderName")} loading="lazy" width={800} height={1000} className="relative aspect-[4/5] w-full rounded-3xl object-cover object-top shadow-xl" />
           </div>
           <div className="space-y-3">
             <Kicker>Founder</Kicker>
-            <h2 className="text-3xl font-semibold sm:text-4xl">Olajide Ajibowo, Esq.</h2>
-            <p className="text-muted-foreground">
-              Olajide Ajibowo is a lawyer, author, teacher, and purpose-development advocate. His work explores purpose, personal development, calling, identity, and the practical process of helping people understand their potential and use it meaningfully. As an author, he has written over ten books spanning purpose and personal development. His teaching and writing reflect a commitment to helping individuals move beyond passive inspiration towards greater understanding, intentional growth, and purposeful action. Through School of Purpose, he seeks to develop a learning environment where people can explore their purpose, engage with structured teachings, develop their ideas, and build a practical blueprint for their lives.
-            </p>
+            <h2 className="text-3xl font-semibold sm:text-4xl">{t("about.founderName")}</h2>
+            <p className="whitespace-pre-line text-muted-foreground">{t("about.founderBio")}</p>
           </div>
         </motion.section>
 
         <motion.section {...reveal} className="relative flex flex-col items-center gap-4 overflow-hidden rounded-3xl bg-primary p-10 text-center text-primary-foreground">
           <div className="pointer-events-none absolute -top-16 left-1/2 size-56 -translate-x-1/2 rounded-full bg-accent/30 blur-3xl" />
-          <h2 className="relative text-3xl font-semibold">Begin the journey</h2>
-          <Button asChild variant="secondary" size="lg" className="relative"><Link to="/admissions">Explore Programmes</Link></Button>
+          <h2 className="relative text-3xl font-semibold">{t("about.ctaHeading")}</h2>
+          <Button asChild variant="secondary" size="lg" className="relative"><Link to="/admissions">{t("about.ctaButton")}</Link></Button>
         </motion.section>
       </div>
     </div>

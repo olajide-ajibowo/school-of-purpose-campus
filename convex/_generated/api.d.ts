@@ -118,6 +118,7 @@ import type * as settings from "../settings.js";
 import type * as square_messages from "../square/messages.js";
 import type * as square_posts from "../square/posts.js";
 import type * as square_tribes from "../square/tribes.js";
+import type * as site_content from "../site/content.js";
 import type * as lib_tribes from "../lib/tribes.js";
 import type * as users from "../users.js";
 
@@ -238,6 +239,7 @@ declare const fullApi: ApiFromModules<{
   "square/messages": typeof square_messages;
   "square/posts": typeof square_posts;
   "square/tribes": typeof square_tribes;
+  "site/content": typeof site_content;
   "lib/tribes": typeof lib_tribes;
   users: typeof users;
 }>;
