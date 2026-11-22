@@ -1,6 +1,7 @@
 import type { FunctionReturnType } from "convex/server";
 import { useConvex, useMutation } from "convex/react";
-import { Archive, ArchiveRestore, Bookmark, BookmarkCheck, BookOpen, EyeOff, Trash2 } from "lucide-react";
+import { Archive, ArchiveRestore, Bookmark, BookmarkCheck, BookOpen, EyeOff, Lock, Trash2 } from "lucide-react";
+import { Link } from "react-router-dom";
 import { toast } from "sonner";
 import { api } from "@/convex/_generated/api.js";
 import { Badge } from "@/components/ui/badge.tsx";
@@ -33,7 +34,12 @@ export default function ResourceCard({ r, isStaff }: { r: Resource; isStaff: boo
 
   return (
     <div className="flex flex-col overflow-hidden rounded-2xl border bg-card shadow-sm">
-      <div className="flex h-40 items-center justify-center bg-gradient-to-br from-primary/90 to-primary/60">
+      <div className="relative flex h-40 items-center justify-center bg-gradient-to-br from-primary/90 to-primary/60">
+        {r.locked && (
+          <div className="absolute inset-0 z-10 flex items-center justify-center bg-black/45">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-background/90 px-3 py-1 text-xs font-medium"><Lock className="size-3.5" /> Campus Pass</span>
+          </div>
+        )}
         {r.coverUrl ? (
           <img src={r.coverUrl} alt={`Cover of ${r.title}`} width={300} height={400} className="size-full object-cover" loading="lazy" />
         ) : (
@@ -48,7 +54,8 @@ export default function ResourceCard({ r, isStaff }: { r: Resource; isStaff: boo
               <Badge variant="secondary">{r.category}</Badge>
               {!r.published && <Badge variant="destructive">Draft</Badge>}
               {r.archived && <Badge variant="destructive">Archived</Badge>}
-              {r.access && r.access !== "members" && <Badge>{r.access === "staff" ? "Staff only" : "Enrolled"}</Badge>}
+              {(r.access ?? "members") === "members" && <Badge className="bg-chart-2 text-white">Free</Badge>}
+              {r.access && r.access !== "members" && <Badge>{r.access === "staff" ? "Staff only" : r.access === "pass" ? "Campus Pass" : "Enrolled"}</Badge>}
             </div>
             <h3 className="text-lg font-semibold leading-tight">{r.title}</h3>
             {r.author && <p className="text-sm text-muted-foreground">by {r.author}</p>}
@@ -58,13 +65,17 @@ export default function ResourceCard({ r, isStaff }: { r: Resource; isStaff: boo
           </Button>
         </div>
         {r.description && <p className="line-clamp-3 text-sm text-muted-foreground">{r.description}</p>}
-        <div className="space-y-1">
+        {!r.locked && <div className="space-y-1">
           <p className="text-xs text-muted-foreground">{r.percent >= 100 ? "Finished" : `Where I stopped: ${r.percent}%`} - move the slider to save your place</p>
           <Slider value={[r.percent]} max={100} step={5} onValueCommit={(val) => setProgress({ resourceId: r._id, percent: val[0] ?? 0 })} aria-label="Reading progress" />
-        </div>
+        </div>}
         <div className="mt-auto flex flex-wrap items-center gap-2">
-          <Button onClick={open}><BookOpen className="size-4" /> {r.percent > 0 && r.percent < 100 ? "Continue" : "Open"}</Button>
-          {r.percent < 100 && (
+          {r.locked ? (
+            <Button asChild><Link to="/payments"><Lock className="size-4" /> Unlock with Campus Pass</Link></Button>
+          ) : (
+            <Button onClick={open}><BookOpen className="size-4" /> {r.percent > 0 && r.percent < 100 ? "Continue" : "Open"}</Button>
+          )}
+          {!r.locked && r.percent < 100 && (
             <Button variant="secondary" onClick={() => setProgress({ resourceId: r._id, percent: 100 })}>Mark finished</Button>
           )}
           {isStaff && (

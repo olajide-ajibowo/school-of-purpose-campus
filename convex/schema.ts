@@ -774,8 +774,9 @@ export default defineSchema({
     category: v.string(),
     author: v.optional(v.string()),
     coverStorageId: v.optional(v.id("_storage")),
-    // members = any signed-in student, enrolled = active enrolment needed, staff = lecturers and admins only
-    access: v.optional(v.union(v.literal("members"), v.literal("enrolled"), v.literal("staff"))),
+    // members = free for any signed-in student, pass = paid members (Campus Pass or paid place),
+    // enrolled = active enrolment needed, staff = lecturers and admins only
+    access: v.optional(v.union(v.literal("members"), v.literal("pass"), v.literal("enrolled"), v.literal("staff"))),
     archived: v.optional(v.boolean()),
     published: v.boolean(),
     // Either an uploaded file or an external link, never both required.

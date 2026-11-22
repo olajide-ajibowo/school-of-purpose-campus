@@ -15,7 +15,8 @@ export function kindLabel(kind: Kind): string {
 }
 
 export const ACCESS = [
-  { value: "members", label: "All signed-in students" },
+  { value: "members", label: "Free (everyone signed in)" },
+  { value: "pass", label: "Campus Pass (paid members)" },
   { value: "enrolled", label: "Enrolled students only" },
   { value: "staff", label: "Staff only" },
 ] as const;
