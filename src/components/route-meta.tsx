@@ -1,0 +1,214 @@
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+
+const SITE_URL = "https://schoolofpurposeglobal.com";
+const SITE_NAME = "School of Purpose";
+
+type Meta = { title: string; description: string };
+
+const DEFAULT_META: Meta = {
+  title: "School of Purpose Virtual Campus",
+  description:
+    "School of Purpose is a virtual campus where you discover your purpose through courses, live classes, and community.",
+};
+
+const ROUTE_META: Record<string, Meta> = {
+  "/": DEFAULT_META,
+  "/about": {
+    title: "About Us",
+    description:
+      "Learn about the mission, vision and story behind School of Purpose and the community we serve.",
+  },
+  "/help": {
+    title: "Help Centre",
+    description:
+      "Answers to common questions about admissions, courses, classes, payments and your School of Purpose account.",
+  },
+  "/contact": {
+    title: "Contact Us",
+    description:
+      "Get in touch with the School of Purpose team for admissions, support and partnership enquiries.",
+  },
+  "/verify": {
+    title: "Verify a Certificate",
+    description:
+      "Confirm the authenticity of a School of Purpose certificate by entering its verification code.",
+  },
+  "/policies": {
+    title: "Policies",
+    description:
+      "Read School of Purpose policies covering privacy, terms, payments, acceptable use, digital resources and donations.",
+  },
+  "/policies/privacy": {
+    title: "Privacy Policy",
+    description:
+      "How School of Purpose collects, uses and protects your personal information.",
+  },
+  "/policies/terms": {
+    title: "Terms of Service",
+    description:
+      "The terms that apply when you use the School of Purpose virtual campus.",
+  },
+  "/policies/payments": {
+    title: "Payments Policy",
+    description:
+      "Details on fees, payments and refunds for School of Purpose programmes and services.",
+  },
+  "/policies/acceptable-use": {
+    title: "Acceptable Use Policy",
+    description:
+      "The standards of conduct expected from everyone using the School of Purpose campus and community.",
+  },
+  "/policies/digital-resources": {
+    title: "Digital Resources Policy",
+    description:
+      "Rules for using, sharing and downloading School of Purpose digital learning resources.",
+  },
+  "/policies/donations": {
+    title: "Donations Policy",
+    description:
+      "How donations to School of Purpose are received, used and acknowledged.",
+  },
+  "/dashboard": {
+    title: "Dashboard",
+    description: "Your School of Purpose dashboard: progress, classes and updates.",
+  },
+  "/campus": {
+    title: "Campus",
+    description: "Explore the School of Purpose virtual campus, from chapel to canteen.",
+  },
+  "/campus/chapel": {
+    title: "Chapel",
+    description: "Join worship, devotion and prayer in the School of Purpose chapel.",
+  },
+  "/campus/hostels": {
+    title: "Hostels",
+    description: "Browse School of Purpose hostels and community living spaces.",
+  },
+  "/campus/accommodation": {
+    title: "Accommodation",
+    description: "Find and request accommodation through School of Purpose.",
+  },
+  "/campus/canteen": {
+    title: "Canteen",
+    description: "Visit the School of Purpose canteen and meet fellow students.",
+  },
+  "/campus/games": {
+    title: "Game Centre",
+    description: "Play games and unwind with other students at the School of Purpose Game Centre.",
+  },
+  "/admissions": {
+    title: "Admissions",
+    description: "Apply to School of Purpose and start your purpose discovery journey.",
+  },
+  "/learn": {
+    title: "Learn",
+    description: "Browse and study School of Purpose courses at your own pace.",
+  },
+  "/classes": {
+    title: "Live Classes",
+    description: "Join scheduled live classes with School of Purpose teachers.",
+  },
+  "/assessments": {
+    title: "Assessments",
+    description: "Take quizzes and exams and track your School of Purpose assessments.",
+  },
+  "/library": {
+    title: "Library",
+    description: "Read books and learning resources in the School of Purpose library.",
+  },
+  "/square": {
+    title: "Community Square",
+    description: "Connect, share and talk with the School of Purpose community.",
+  },
+  "/settings": {
+    title: "Profile and settings",
+    description: "Edit your profile, notifications and account details.",
+  },
+  "/payments": {
+    title: "My payments",
+    description: "Your School of Purpose fees, payment history and receipts.",
+  },
+  "/payments/callback": {
+    title: "Payment status",
+    description: "Checking your School of Purpose payment.",
+  },
+  "/notifications": {
+    title: "Notifications",
+    description: "Your latest School of Purpose notifications and announcements.",
+  },
+  "/messages": {
+    title: "Messages",
+    description: "Your private School of Purpose conversations.",
+  },
+  "/blueprint": {
+    title: "Purpose Blueprint",
+    description: "Build your personal purpose blueprint with guided reflection.",
+  },
+  "/results": {
+    title: "Results",
+    description: "View your School of Purpose grades and results.",
+  },
+  "/progress": {
+    title: "My Progress",
+    description: "Your lessons, class attendance, exam scores and next steps in one view.",
+  },
+  "/welcome": {
+    title: "Welcome",
+    description: "Welcome to School of Purpose. Get started on your journey.",
+  },
+  "/admin": {
+    title: "Admin",
+    description: "School of Purpose administration tools.",
+  },
+};
+
+function resolveMeta(pathname: string): Meta {
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  const exact = ROUTE_META[path];
+  if (exact) return exact;
+  if (path.startsWith("/learn/")) return { title: "Course", description: "Study a School of Purpose course: lessons, materials and progress." };
+  if (path.startsWith("/classes/")) return { title: "Class Details", description: "Details, schedule and materials for a School of Purpose live class." };
+  if (path.startsWith("/assessments/")) return { title: "Assessment Attempt", description: "Complete your School of Purpose assessment." };
+  if (path.startsWith("/verify/")) return ROUTE_META["/verify"];
+  return DEFAULT_META;
+}
+
+function setMetaTag(selector: string, attr: "name" | "property", key: string, content: string) {
+  let el = document.head.querySelector<HTMLMetaElement>(selector);
+  if (!el) {
+    el = document.createElement("meta");
+    el.setAttribute(attr, key);
+    document.head.appendChild(el);
+  }
+  el.setAttribute("content", content);
+}
+
+function setCanonical(href: string) {
+  let el = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (!el) {
+    el = document.createElement("link");
+    el.setAttribute("rel", "canonical");
+    document.head.appendChild(el);
+  }
+  el.setAttribute("href", href);
+}
+
+// Central per-route metadata so each page has a unique title and description.
+export default function RouteMeta() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const meta = resolveMeta(pathname);
+    const title = pathname === "/" ? meta.title : `${meta.title} | ${SITE_NAME}`;
+    const url = `${SITE_URL}${pathname === "/" ? "" : pathname.replace(/\/+$/, "")}`;
+    document.title = title;
+    setMetaTag('meta[name="description"]', "name", "description", meta.description);
+    setMetaTag('meta[property="og:title"]', "property", "og:title", title);
+    setMetaTag('meta[property="og:description"]', "property", "og:description", meta.description);
+    setMetaTag('meta[property="og:url"]', "property", "og:url", url);
+    setCanonical(url);
+  }, [pathname]);
+
+  return null;
+}
