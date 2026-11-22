@@ -11,12 +11,12 @@ import { useViewer } from "@/hooks/use-viewer.ts";
 import { cn } from "@/lib/utils.ts";
 import { levelBlurb, levelName, levelTagline } from "@/lib/levels.ts";
 
-const GOLD = "#f5c542";
+const GOLD = "var(--accent)";
 const PHASE: Record<number, { icon: LucideIcon; color: string }> = {
-  100: { icon: Sprout, color: "#7c3aed" },
-  200: { icon: Compass, color: "#0891b2" },
-  300: { icon: BookOpen, color: "#c026d3" },
-  400: { icon: Rocket, color: "#d97706" },
+  100: { icon: Sprout, color: "var(--chart-1)" },
+  200: { icon: Compass, color: "var(--chart-5)" },
+  300: { icon: BookOpen, color: "var(--chart-3)" },
+  400: { icon: Rocket, color: "var(--chart-2)" },
 };
 
 export default function LearnPage() {
@@ -76,7 +76,7 @@ function Stop({ course, index, state, progress, color, side }: { course: Course;
       <span
         className="relative flex size-11 items-center justify-center rounded-full border-4 font-serif text-sm font-semibold shadow-sm"
         style={
-          state === "done" ? { backgroundColor: GOLD, borderColor: GOLD, color: "#1e1b4b" }
+          state === "done" ? { backgroundColor: GOLD, borderColor: GOLD, color: "var(--accent-foreground)" }
             : state === "here" ? { backgroundColor: color, borderColor: "var(--background)", color: "#fff", boxShadow: `0 0 0 3px ${color}` }
               : { backgroundColor: "var(--background)", borderColor: `color-mix(in oklab, ${color} 45%, transparent)`, color }
         }
@@ -108,7 +108,7 @@ function Journey({ programmeId }: { programmeId: Id<"programmes"> }) {
 
   return (
     <section className="space-y-8">
-      <header className="relative overflow-hidden rounded-3xl bg-[linear-gradient(150deg,#1e1b4b,#312e81_55%,#3b0764)] p-6 text-white shadow-lg sm:p-8">
+      <header className="relative overflow-hidden rounded-3xl bg-[linear-gradient(150deg,var(--sidebar),var(--primary))] p-6 text-white shadow-lg sm:p-8">
         <Flag className="pointer-events-none absolute -right-6 -top-4 size-44 rotate-12 text-white/5" aria-hidden="true" />
         <h1 className="font-serif text-3xl font-semibold leading-tight sm:text-4xl">{data.programme.title}</h1>
         <p className="mt-2 max-w-2xl text-white/80">{data.programme.description}</p>
@@ -126,7 +126,7 @@ function Journey({ programmeId }: { programmeId: Id<"programmes"> }) {
             );
           })}
         </div>
-        <p className="mt-3 text-sm text-amber-300">{totalDone} of {data.courses.length} courses complete</p>
+        <p className="mt-3 text-sm text-accent">{totalDone} of {data.courses.length} courses complete</p>
       </header>
 
       <div className="relative">
@@ -139,7 +139,7 @@ function Journey({ programmeId }: { programmeId: Id<"programmes"> }) {
             <div key={lv} id={`phase-${lv}`} className="relative scroll-mt-24 pb-10">
               <div className="relative z-10 mb-6 flex items-center gap-4 md:justify-center">
                 <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl text-white shadow-lg md:hidden" style={{ backgroundColor: color }}><Icon className="size-5" aria-hidden="true" /></span>
-                <div className="rounded-3xl px-5 py-3 text-white shadow-lg md:text-center" style={{ background: `linear-gradient(135deg, ${color}, color-mix(in oklab, ${color} 55%, #1e1b4b))` }}>
+                <div className="rounded-3xl px-5 py-3 text-white shadow-lg md:text-center" style={{ background: `linear-gradient(135deg, ${color}, color-mix(in oklab, ${color} 55%, var(--sidebar)))` }}>
                   <p className="flex items-center gap-2 font-serif text-2xl font-semibold md:justify-center"><Icon className="hidden size-5 md:block" aria-hidden="true" /> {levelName(lv)}</p>
                   <p className="text-sm text-white/85">{levelTagline(lv)}. {levelBlurb(lv)}</p>
                 </div>
@@ -155,7 +155,7 @@ function Journey({ programmeId }: { programmeId: Id<"programmes"> }) {
           );
         })}
         <div className="relative z-10 flex items-center gap-4 md:justify-center">
-          <span className="flex size-11 items-center justify-center rounded-full shadow-lg" style={{ backgroundColor: GOLD }}><Flag className="size-5 text-[#1e1b4b]" aria-hidden="true" /></span>
+          <span className="flex size-11 items-center justify-center rounded-full shadow-lg" style={{ backgroundColor: GOLD }}><Flag className="size-5 text-accent-foreground" aria-hidden="true" /></span>
           <p className="font-serif text-lg font-semibold">Graduation, with your Prophetic Blueprint</p>
         </div>
       </div>

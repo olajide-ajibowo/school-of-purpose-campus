@@ -50,13 +50,13 @@ function Square() {
               onClick={() => setParams(id === "feed" ? {} : { tab: id }, { replace: true })}
               className={cn(
                 "relative flex cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                active ? "bg-[#1e1b4b] text-white shadow" : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                active ? "bg-primary text-primary-foreground shadow" : "text-muted-foreground hover:bg-muted hover:text-foreground",
               )}
             >
               <Icon className="size-4" aria-hidden="true" />
               {label}
               {id === "messages" && !!unread && (
-                <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-400 px-1.5 text-[11px] font-bold text-[#1e1b4b]" aria-label={`${unread} unread`}>{unread}</span>
+                <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1.5 text-[11px] font-bold text-accent-foreground" aria-label={`${unread} unread`}>{unread}</span>
               )}
             </button>
           );

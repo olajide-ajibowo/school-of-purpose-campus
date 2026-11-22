@@ -49,7 +49,7 @@ function Conversation({ withId, name, onBack }: { withId: Id<"users">; name: str
           <div key={m._id} className={cn("flex", m.mine ? "justify-end" : "justify-start")}>
             <div
               className={cn("max-w-[78%] rounded-2xl px-3.5 py-2 text-[15px] shadow-sm", m.mine ? "rounded-br-sm text-white" : "rounded-bl-sm bg-card")}
-              style={m.mine ? { background: "linear-gradient(145deg,#4338ca,#1e1b4b)" } : { borderLeft: `3px solid ${color}` }}
+              style={m.mine ? { background: "linear-gradient(145deg,var(--primary),var(--sidebar))" } : { borderLeft: `3px solid ${color}` }}
             >
               <p className="whitespace-pre-wrap">{m.body}</p>
               <p className={cn("mt-0.5 text-right text-[10px]", m.mine ? "text-white/60" : "text-muted-foreground")}>{timeAgo(m.at)}</p>
@@ -103,7 +103,7 @@ export default function Messages() {
                   {p.last ? `${p.last.mine ? "You: " : ""}${p.last.body}` : "Say hello"}
                 </span>
               </span>
-              {p.unread > 0 && <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-400 px-1.5 text-[11px] font-bold text-[#1e1b4b]">{p.unread}</span>}
+              {p.unread > 0 && <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1.5 text-[11px] font-bold text-accent-foreground">{p.unread}</span>}
             </button>
           ))}
         </div>
@@ -111,7 +111,7 @@ export default function Messages() {
       {withId && current ? (
         <Conversation key={withId} withId={withId} name={current.name} onBack={() => setWithId(null)} />
       ) : (
-        <div className="hidden h-[32rem] flex-col items-center justify-center gap-3 bg-[linear-gradient(160deg,#1e1b4b,#3b0764)] p-8 text-center text-white md:flex">
+        <div className="hidden h-[32rem] flex-col items-center justify-center gap-3 bg-[linear-gradient(160deg,var(--sidebar),var(--primary))] p-8 text-center text-white md:flex">
           <p className="font-serif text-3xl">Your conversations</p>
           <p className="max-w-xs text-white/75">Choose someone on the left to message them privately. Only the two of you can read it.</p>
         </div>
