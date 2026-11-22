@@ -1,0 +1,56 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency: deploy
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Site images (copied once from the old image server)
+        run: bash scripts/fetch-brand-images.sh || echo "brand images not fetched"
+
+      - name: Backend secrets that the backend makes for itself
+        if: env.CONVEX_DEPLOY_KEY != ''
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          EMAIL_FROM: ${{ vars.EMAIL_FROM }}
+          PAYMENT_RETURN_HOSTS: ${{ vars.PAYMENT_RETURN_HOSTS }}
+        run: node scripts/ensure-secrets.mjs
+
+      - name: Deploy backend and build the site
+        if: env.CONVEX_DEPLOY_KEY != ''
+        run: npx convex deploy --cmd 'pnpm build' -y
+
+      - name: Build the site only (no backend key yet)
+        if: env.CONVEX_DEPLOY_KEY == ''
+        run: pnpm build
+
+      - name: Publish the built site to the "site" branch
+        run: |
+          cp public/.htaccess dist/.htaccess 2>/dev/null || true
+          cd dist
+          git init -q -b site
+          git add -A
+          git -c user.name="deploy" -c user.email="deploy@users.noreply.github.com" commit -qm "Site build ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site
+
+      - name: Tell the web host to update
+        if: vars.HOST_DEPLOY_WEBHOOK != ''
+        run: curl -fsS -X POST "${{ vars.HOST_DEPLOY_WEBHOOK }}" || echo "host webhook failed"
