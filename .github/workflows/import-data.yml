@@ -1,0 +1,40 @@
+name: Import data from the old platform
+
+# Run by hand once the Hercules backup zip is attached to the "data-import" release.
+on:
+  workflow_dispatch:
+    inputs:
+      old_origin:
+        description: "The old backend address that file links point to"
+        default: "https://hearty-okapi-897.convex.cloud"
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Download the backup
+        run: |
+          gh release download data-import -R "${{ github.repository }}" -p "*.zip" -D /tmp/backup
+          ls -la /tmp/backup
+      - name: Load it into the database
+        run: npx convex import --replace -y "$(ls /tmp/backup/*.zip | head -1)"
+      - name: Fix emails and file links
+        run: |
+          npx convex run migration:start "{\"oldOrigin\":\"${{ inputs.old_origin }}\"}"
+          sleep 60
+          npx convex run migration:checkLinks
+      - name: Remove the backup from GitHub (it holds student data)
+        if: always()
+        run: gh release delete data-import -R "${{ github.repository }}" -y --cleanup-tag || true
