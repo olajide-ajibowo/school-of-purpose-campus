@@ -1,10 +1,9 @@
 import { Link } from "react-router-dom";
 import { useQuery } from "convex/react";
 import { motion } from "motion/react";
-import { ArrowRight, Bell, CalendarDays, ClipboardCheck, MessageSquareQuote, PlayCircle, Shield, Sparkles } from "lucide-react";
+import { ArrowRight, CalendarDays, ClipboardCheck, Flag, MessageSquareQuote, PlayCircle, Shield, Sparkles, Video } from "lucide-react";
 import { api } from "@/convex/_generated/api.js";
 import { Button } from "@/components/ui/button.tsx";
-import { Progress } from "@/components/ui/progress.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { useViewer } from "@/hooks/use-viewer.ts";
 import { levelName } from "@/lib/levels.ts";
@@ -13,63 +12,126 @@ import StreakCard from "./_components/streak-card.tsx";
 import JourneyCard from "./_components/journey-cards.tsx";
 import Panel from "./_components/panel.tsx";
 import InterviewCard from "./_components/interview-card.tsx";
+import NoticeBoard from "./_components/notice-board.tsx";
+import { tribeStyle } from "../square/_lib/tribe-style.ts";
 
+const lagosHour = () => (new Date().getUTCHours() + 1) % 24;
 const greeting = () => {
-  const h = new Date().getHours();
+  const h = lagosHour();
   return h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
 };
 
-// The one thing to do next: resume the next lesson, with overall programme progress underneath.
+function Ring({ pct }: { pct: number }) {
+  const r = 52;
+  const c = 2 * Math.PI * r;
+  return (
+    <div className="relative size-36 shrink-0">
+      <svg viewBox="0 0 120 120" className="size-full -rotate-90" aria-hidden="true">
+        <circle cx="60" cy="60" r={r} fill="none" stroke="rgb(255 255 255 / 0.12)" strokeWidth="10" />
+        <circle cx="60" cy="60" r={r} fill="none" stroke="url(#ring)" strokeWidth="10" strokeLinecap="round" strokeDasharray={`${(pct / 100) * c} ${c}`} />
+        <defs><linearGradient id="ring"><stop offset="0" stopColor="#f5c542" /><stop offset="1" stopColor="#fb923c" /></linearGradient></defs>
+      </svg>
+      <div className="absolute inset-0 flex flex-col items-center justify-center">
+        <span className="font-serif text-3xl font-semibold">{pct}%</span>
+        <span className="text-xs text-white/70">of the journey</span>
+      </div>
+    </div>
+  );
+}
+
+// One clear next step: a live class first, then unfinished work, then the next lesson.
 function Hero({ name }: { name?: string }) {
   const next = useQuery(api.dashboard.continueLearning, {});
   const pace = useQuery(api.journey.pace.pace, {});
+  const schedule = useQuery(api.live.sessions.mySchedule, {});
+  const pending = useQuery(api.dashboard.pendingWork, {});
   const pct = pace && pace.total ? Math.round((pace.done / pace.total) * 100) : 0;
+  const now = Date.now();
+  const live = schedule?.find((c) => { const t = new Date(c.startsAt).getTime(); return now >= t - 15 * 60_000 && now <= t + c.durationMin * 60_000; });
+  const todo = pending?.[0];
+  const step = live
+    ? { kicker: "Happening now", title: live.title, sub: `Live class with ${live.lecturerName}`, cta: "Join class", to: `/classes/${live._id}`, icon: Video }
+    : todo
+      ? { kicker: "Waiting for you", title: todo.title, sub: todo.courseTitle, cta: "Finish it", to: `/learn/${todo.courseId}`, icon: ClipboardCheck }
+      : next
+        ? { kicker: "Your next step", title: next.lessonTitle, sub: `${levelName(next.level)}, ${next.courseTitle}`, cta: "Continue learning", to: `/learn/${next.courseId}`, icon: PlayCircle }
+        : null;
+  const loading = next === undefined || schedule === undefined || pending === undefined;
   return (
     <motion.section
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, ease: "easeOut" }}
-      className="relative overflow-hidden rounded-3xl bg-sidebar p-6 text-sidebar-foreground shadow-lg sm:p-8"
+      className="relative overflow-hidden rounded-3xl bg-[linear-gradient(140deg,#1e1b4b,#3b0764_70%,#581c87)] p-6 text-white shadow-lg sm:p-8"
     >
-      <div className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-sidebar-primary/25 blur-3xl" />
-      <div className="relative grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
-        <div className="space-y-4">
-          <div>
-            <p className="text-sm text-sidebar-foreground/70">{greeting()}</p>
-            <h1 className="text-3xl font-semibold text-balance sm:text-4xl">{name ? name.split(" ")[0] : "Welcome"}</h1>
-          </div>
-          {next === undefined ? (
-            <Skeleton className="h-16 w-full max-w-md bg-sidebar-accent" />
-          ) : next ? (
-            <div className="space-y-1">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-sidebar-primary">Up next</p>
-              <p className="font-serif text-xl font-semibold">{next.lessonTitle}</p>
-              <p className="text-sm text-sidebar-foreground/70">{levelName(next.level)} · {next.courseTitle}</p>
+      <div className="pointer-events-none absolute -right-10 -top-16 size-64 rounded-full bg-amber-400/15 blur-3xl" />
+      <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center">
+        <div className="min-w-0 flex-1 space-y-4">
+          <p className="text-white/70">{greeting()}, <span className="font-serif text-2xl font-semibold text-white sm:text-3xl">{name ? name.split(" ")[0] : "friend"}</span></p>
+          {loading ? <Skeleton className="h-20 w-full max-w-md bg-white/10" /> : step ? (
+            <div className="space-y-3">
+              <div>
+                <p className="text-sm text-amber-300">{step.kicker}</p>
+                <p className="font-serif text-2xl font-semibold leading-snug sm:text-3xl">{step.title}</p>
+                <p className="text-sm text-white/70">{step.sub}</p>
+              </div>
+              <Button asChild size="lg" className="rounded-full bg-amber-400 text-[#1e1b4b] hover:bg-amber-300">
+                <Link to={step.to}><step.icon className="size-5" /> {step.cta}</Link>
+              </Button>
             </div>
           ) : (
-            <p className="max-w-md text-sm text-sidebar-foreground/80">Nothing to resume yet. Join a cohort to begin your programme.</p>
-          )}
-          {pace && (
-            <div className="max-w-md space-y-1.5">
-              <div className="flex justify-between text-xs text-sidebar-foreground/70">
-                <span>{pace.done} of {pace.total} lessons</span>
-                <span>{pct}%</span>
-              </div>
-              <Progress value={pct} className="h-2 bg-sidebar-accent [&>[data-slot=progress-indicator]]:bg-sidebar-primary" />
+            <div className="space-y-3">
+              <p className="max-w-md text-white/80">Your journey starts at the Admissions Gate. Join a cohort to begin.</p>
+              <Button asChild size="lg" className="rounded-full bg-amber-400 text-[#1e1b4b] hover:bg-amber-300"><Link to="/admissions">Go to Admissions</Link></Button>
             </div>
           )}
         </div>
-        {next ? (
-          <Button asChild size="lg" className="bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary/90">
-            <Link to={`/learn/${next.courseId}`}><PlayCircle className="size-5" /> Continue learning</Link>
-          </Button>
-        ) : next === null ? (
-          <Button asChild size="lg" className="bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary/90">
-            <Link to="/admissions">Go to Admissions</Link>
-          </Button>
-        ) : null}
+        {pace && <div className="self-center"><Ring pct={pct} /><p className="mt-1 text-center text-xs text-white/60">{pace.done} of {pace.total} lessons</p></div>}
       </div>
     </motion.section>
+  );
+}
+
+// The student's first tribe: this week's challenge and their circle.
+function TribeWeek() {
+  const overview = useQuery(api.square.tribes.overview, {});
+  const tribe = overview?.tribes.find((t) => t.joined);
+  const week = useQuery(api.square.tribes.week, tribe ? { tribeId: tribe._id } : "skip");
+  const circle = useQuery(api.square.tribes.myCircle, tribe ? { tribeId: tribe._id } : "skip");
+  if (overview === undefined) return <Skeleton className="h-44 rounded-3xl" />;
+  if (!tribe) {
+    return (
+      <Link to="/square?tab=tribes" className="group flex h-full flex-col justify-between gap-3 rounded-3xl bg-[linear-gradient(160deg,#1e1b4b,#3b0764)] p-5 text-white shadow-sm">
+        <Flag className="size-6 text-amber-300" aria-hidden="true" />
+        <div>
+          <p className="font-serif text-xl font-semibold">Find your tribe</p>
+          <p className="text-sm text-white/75">Meet the people who share your calling, and take on a challenge together each week.</p>
+        </div>
+        <span className="flex items-center gap-1 text-sm font-medium text-amber-300">Choose a tribe <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" /></span>
+      </Link>
+    );
+  }
+  const { color, icon: Icon } = tribeStyle(tribe.sphere);
+  const pct = week && week.memberCount ? Math.round((week.doneCount / week.memberCount) * 100) : 0;
+  const checked = circle ? circle.members.filter((m) => m.checkIn).length : 0;
+  return (
+    <Link to={`/square/tribes/${tribe._id}`} className="group block overflow-hidden rounded-3xl border bg-card shadow-sm">
+      <div className="flex items-center gap-3 px-5 py-3 text-white" style={{ background: `linear-gradient(120deg, ${color}, color-mix(in oklab, ${color} 55%, black))` }}>
+        <Icon className="size-5" aria-hidden="true" />
+        <p className="font-serif font-semibold">{tribe.name}</p>
+        <ArrowRight className="ml-auto size-4 transition-transform group-hover:translate-x-0.5" />
+      </div>
+      <div className="space-y-3 p-5">
+        {week ? (
+          <>
+            <p className="text-sm" style={{ color }}>This week's challenge</p>
+            <p className="font-serif text-lg font-semibold leading-snug">{week.challenge.title}</p>
+            <div className="h-2 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full" style={{ width: `${pct}%`, background: `linear-gradient(90deg, ${color}, #f5c542)` }} /></div>
+            <p className="text-xs text-muted-foreground">{week.iDone ? "You've done it. " : ""}{week.doneCount} of {week.memberCount} done{circle ? ` · your circle: ${checked} of ${circle.members.length} checked in` : ""}</p>
+          </>
+        ) : <Skeleton className="h-20" />}
+      </div>
+    </Link>
   );
 }
 
@@ -93,14 +155,13 @@ function StaffStrip() {
   );
 }
 
-type Item = { key: string; icon: typeof Bell; title: string; detail: string; to?: string };
+type Item = { key: string; icon: typeof CalendarDays; title: string; detail: string; to?: string };
 
 // Classes, pending work and announcements merged into one list, so empty sections take no space.
 function ComingUp() {
   const schedule = useQuery(api.live.sessions.mySchedule, {});
   const pending = useQuery(api.dashboard.pendingWork, {});
-  const news = useQuery(api.announcements.list, {});
-  if (schedule === undefined || pending === undefined || news === undefined) return <Skeleton className="h-48 w-full rounded-2xl" />;
+  if (schedule === undefined || pending === undefined) return <Skeleton className="h-48 w-full rounded-2xl" />;
   const items: Item[] = [
     ...schedule.slice(0, 3).map((s) => ({
       key: s._id,
@@ -110,12 +171,11 @@ function ComingUp() {
       to: `/classes/${s._id}`,
     })),
     ...pending.slice(0, 3).map((r) => ({ key: r.assessmentId, icon: ClipboardCheck, title: r.title, detail: `To do · ${r.courseTitle}`, to: `/learn/${r.courseId}` })),
-    ...news.slice(0, 2).map((a) => ({ key: a._id, icon: Bell, title: a.title, detail: a.body })),
   ];
   return (
     <Panel title="Coming up" icon={CalendarDays} action={{ label: "Classes", to: "/classes" }}>
       {items.length === 0 ? (
-        <p className="text-sm text-muted-foreground">No classes, work or announcements right now.</p>
+        <p className="text-sm text-muted-foreground">No classes or work due right now. Enjoy the breather.</p>
       ) : (
         <ul className="divide-y">
           {items.map(({ key, icon: Icon, title, detail, to }) => {
@@ -175,16 +235,20 @@ export default function DashboardPage() {
   const { viewer, isStaff } = useViewer();
   return (
     <div className="mx-auto w-full min-w-0 max-w-5xl space-y-5">
-      <Hero name={viewer?.name ?? viewer?.displayName} />
+      <Hero name={viewer?.displayName ?? viewer?.name} />
       {isStaff && <StaffStrip />}
       <InterviewCard />
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+        <TribeWeek />
+        <StreakCard />
+      </div>
+      <NoticeBoard />
       <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div className="min-w-0 space-y-5">
           <ComingUp />
           <JourneyCard />
         </div>
         <div className="min-w-0 space-y-5">
-          <StreakCard />
           <GradesCard />
           <Feedback />
           <BowoCard />

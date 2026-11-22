@@ -80,7 +80,7 @@ export default function CampusPage() {
     gate: enrolments && enrolments.length === 0 ? { text: "Apply here" } : null,
   };
   const places: Place[] = PLACES.map((p) => ({ ...p, sign: signs[p.id] ?? null }));
-  const first = viewer?.displayName ?? viewer?.name?.split(" ")[0];
+  const first = (viewer?.displayName ?? viewer?.name)?.split(" ")[0];
 
   return (
     <div className="space-y-5">

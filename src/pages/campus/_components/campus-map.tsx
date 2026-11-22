@@ -40,7 +40,7 @@ export const PLACES: Omit<Place, "sign">[] = [
   { id: "lecture", name: "Lecture Hall", to: "/classes", x: 185, y: 370 },
   { id: "graduation", name: "Graduation Square", to: "/results", x: 815, y: 370 },
   { id: "games", name: "Game Centre", to: "/campus/games", x: 735, y: 510 },
-  { id: "gate", name: "Admissions Gate", to: "/admissions", x: 500, y: 560 },
+  { id: "gate", name: "Admissions Gate", to: "/admissions", x: 500, y: 548 },
 ];
 
 const TRIBE_COLORS = ["#7c3aed", "#db2777", "#2563eb", "#d97706", "#dc2626", "#0891b2", "#c026d3", "#16a34a", "#4f46e5", "#ea580c"];
@@ -181,7 +181,7 @@ const ART: Record<string, (lit: boolean, flicker: boolean) => ReactNode> = {
 };
 
 // Label under each building, and a sign above it when something is on.
-const LABEL_Y: Record<string, number> = { square: 82, gate: 52, chapel: 42, graduation: 56, games: 50 };
+const LABEL_Y: Record<string, number> = { square: 82, gate: 44, chapel: 42, graduation: 56, games: 50 };
 const SCALE: Record<string, number> = { chapel: 0.8 };
 const SIGN_Y: Record<string, number> = { chapel: -196, square: -70, gate: -110, graduation: -134, games: -66, library: -116, studio: -110, lecture: -110 };
 
