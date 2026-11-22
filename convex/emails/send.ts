@@ -1,0 +1,75 @@
+"use node";
+
+import escapeHtml from "escape-html";
+import { defaultSender, sendEmail } from "../lib/mail.ts";
+import { v } from "convex/values";
+import { internal } from "../_generated/api";
+import { internalAction } from "../_generated/server";
+
+// Emails an alert for a new message or reply. Needs the RESEND_API_KEY secret; EMAIL_FROM sets the sender.
+// Without it nothing is sent, and the in-app notification still works.
+export const messageAlert = internalAction({
+  args: { userId: v.id("users"), fromName: v.string(), preview: v.string(), path: v.string() },
+  handler: async (ctx, args): Promise<null> => {
+    // Without an email key nothing is sent, and the in-app notification still works.
+    if (!process.env.RESEND_API_KEY) return null;
+    const from = defaultSender();
+    const to = await ctx.runQuery(internal.emails.lookup.recipient, { userId: args.userId });
+    if (!to) return null;
+    const site = process.env.SITE_URL?.replace(/\/$/, "");
+    const link = site ? `${site}${args.path}` : null;
+    const title = `You have a message from ${args.fromName}`;
+    try {
+      await sendEmail({
+        from,
+        to: to.email,
+        subject: title,
+        text: `${to.name ? `Hello ${to.name},\n\n` : ""}${title}.\n\n"${args.preview}"\n\n${link ? `Read and reply here: ${link}\n\n` : "Sign in to the School of Purpose Virtual Campus to read and reply.\n\n"}You can turn message alerts off in your notification settings.`,
+        html: `<div style="font-family:Arial,sans-serif;max-width:520px;margin:auto;color:#2a1740">
+          <h2 style="color:#4b1d7a;margin:0 0 12px">${escapeHtml(title)}</h2>
+          ${to.name ? `<p>Hello ${escapeHtml(to.name)},</p>` : ""}
+          <blockquote style="border-left:4px solid #7ddf9b;margin:12px 0;padding:8px 14px;background:#f6f1fb">${escapeHtml(args.preview)}</blockquote>
+          ${link ? `<p><a href="${escapeHtml(link)}" style="background:#4b1d7a;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none">Read the message</a></p>` : "<p>Sign in to the School of Purpose Virtual Campus to read and reply.</p>"}
+          <p style="font-size:12px;color:#6b5a80">You can turn message alerts off in your notification settings.</p>
+        </div>`,
+      });
+    } catch (e) {
+      console.error("Message alert email failed", e);
+    }
+    return null;
+  },
+});
+
+// "Class starts soon" email. Same EMAIL_FROM rule as message alerts; one email per student.
+export const classReminder = internalAction({
+  args: { userIds: v.array(v.id("users")), title: v.string(), lecturerName: v.string(), minutes: v.number(), path: v.string() },
+  handler: async (ctx, args): Promise<null> => {
+    // Without an email key nothing is sent, and the in-app notification still works.
+    if (!process.env.RESEND_API_KEY) return null;
+    const from = defaultSender();
+    const people = await ctx.runQuery(internal.emails.lookup.recipients, { userIds: args.userIds });
+    const site = process.env.SITE_URL?.replace(/\/$/, "");
+    const link = site ? `${site}${args.path}` : null;
+    const subject = `Class starts in about ${args.minutes} minutes: ${args.title}`;
+    for (const to of people) {
+      try {
+        await sendEmail({
+          from,
+          to: to.email,
+          subject,
+          text: `${to.name ? `Hello ${to.name},\n\n` : ""}"${args.title}" with ${args.lecturerName} starts in about ${args.minutes} minutes.\n\n${link ? `Join here: ${link}\n\n` : "Sign in to the School of Purpose Virtual Campus and open Classes to join.\n\n"}You can turn class reminders off in your notification settings.`,
+          html: `<div style="font-family:Arial,sans-serif;max-width:520px;margin:auto;color:#2a1740">
+            <h2 style="color:#4b1d7a;margin:0 0 12px">Your class starts soon</h2>
+            ${to.name ? `<p>Hello ${escapeHtml(to.name)},</p>` : ""}
+            <p><strong>${escapeHtml(args.title)}</strong> with ${escapeHtml(args.lecturerName)} starts in about ${args.minutes} minutes.</p>
+            ${link ? `<p><a href="${escapeHtml(link)}" style="background:#4b1d7a;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none">Open the class</a></p>` : "<p>Sign in to the School of Purpose Virtual Campus and open Classes to join.</p>"}
+            <p style="font-size:12px;color:#6b5a80">You can turn class reminders off in your notification settings.</p>
+          </div>`,
+        });
+      } catch (e) {
+        console.error("Class reminder email failed", e);
+      }
+    }
+    return null;
+  },
+});

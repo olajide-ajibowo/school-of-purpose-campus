@@ -1,0 +1,177 @@
+// A paragraph, or a bulleted list when given as an array.
+export type PolicyBlock = string | string[];
+export type PolicySection = { heading: string; body: PolicyBlock[] };
+export type Policy = { slug: string; title: string; summary: string; sections: PolicySection[]; effective?: string };
+
+// Date this version of the policies was published in the app. A policy can override it with `effective`.
+export const POLICY_EFFECTIVE_DATE = "15 October 2026";
+export const SUPPORT_NOTE = "Questions about this policy can be sent through the Contact page.";
+
+const NDPC = "Nigeria Data Protection Commission (NDPC), www.ndpc.gov.ng";
+
+export const POLICIES: Policy[] = [
+  {
+    slug: "privacy",
+    title: "Privacy Policy",
+    summary: "What personal data the School collects, why, who it is shared with, and your rights under Nigerian law.",
+    effective: "1 November 2026",
+    sections: [
+      { heading: "Who we are", body: [
+        "The School of Purpose Virtual Campus is run by The School of Purpose Global Ltd (RC 7706045), a company registered in Nigeria. We are the data controller for the personal data described here.",
+        "We follow the Nigeria Data Protection Act 2023 (NDPA) and the rules issued by the Nigeria Data Protection Commission.",
+      ] },
+      { heading: "The data we collect", body: [
+        [
+          "Account details: your name, email address and profile picture from your sign-in method, plus the display name, country, interests and goals you add during welcome.",
+          "Admission form: full name, email, phone number, WhatsApp number, country, occupation, church or fellowship, how you heard about us, and anything else you choose to tell us.",
+          "Learning records: enrolments, lesson progress, quiz, exam and assignment answers, grades, lecturer feedback, Purpose Blueprint drafts, certificates and attendance.",
+          "BOWO AI: the messages, pictures, documents and voice notes you share, the replies, and the items you save to your Discovery Profile.",
+          "Live classes: your name and participation in a class room. Classes may be recorded by the lecturer, and you will see this in the class.",
+          "Community and messages: Campus Square posts, replies, forum posts and messages you send to staff or through the Contact page.",
+          "Device and notifications: if you turn on push notifications, a device token so we can send reminders.",
+          "Payments, when online payment opens: the amount, reference and status of each payment. Card and bank details are entered on Paystack and never reach the School.",
+        ],
+      ] },
+      { heading: "Sensitive data", body: [
+        "Your church or fellowship, and some things you may share in BOWO AI or your Blueprint, can reveal your religious beliefs or other sensitive personal data. We only process this with your explicit consent, which you give on the admission form and before your first BOWO AI conversation. Church details are always optional.",
+      ] },
+      { heading: "Why we use it, and our legal basis", body: [
+        [
+          "To run your account and deliver your programme (contract): enrolment, lessons, assessments, feedback, certificates and live classes.",
+          "To process admission, interviews and admission letters (contract, and consent for optional and sensitive details).",
+          "To provide BOWO AI reflection conversations (consent).",
+          "To contact you about your studies by email, WhatsApp or push notification (contract and legitimate interest; you can turn reminders off).",
+          "To keep the campus safe, prevent cheating and abuse, and fix problems (legitimate interest).",
+          "To keep financial and certificate records the law or verification requires (legal obligation and legitimate interest).",
+        ],
+        "We do not sell your personal data and we do not use it for advertising.",
+      ] },
+      { heading: "BOWO AI and artificial intelligence", body: [
+        "When you talk with BOWO AI, your messages and the files you attach are sent to an AI model through the Hercules AI Gateway so a reply can be written. The model may be provided by companies such as OpenAI. Voice notes are converted to text the same way.",
+        "BOWO AI helps you reflect. It does not make decisions about your admission, grades or certificates. Any AI help with marking is checked by a lecturer, and you can always ask for a person to review a decision.",
+        "Your conversations are private to you. Staff only see what you choose to send them, for example through a referral to a lecturer. You can delete any or all of your conversations at any time.",
+      ] },
+      { heading: "Who we share it with", body: [
+        "School staff (lecturers and administrators) see what they need to teach and support you. Other students see only what you post publicly and your display name on leaderboards.",
+        "We use trusted service providers who process data on our behalf under contract:",
+        [
+          "Hercules (hosting, sign-in, email delivery, file storage and the AI Gateway)",
+          "Convex (the campus database and backend)",
+          "LiveKit (live class video and audio)",
+          "AI model providers reached through the Hercules AI Gateway (BOWO AI and marking help)",
+          "Paystack (payments, once online payment opens)",
+        ],
+        "We may also share data when the law requires it, for example with a court or regulator.",
+      ] },
+      { heading: "Transfers outside Nigeria", body: [
+        "Some of these providers store or process data on servers outside Nigeria, for example in the United States or Europe. Where we transfer personal data abroad we rely on the safeguards allowed by Part VIII of the NDPA, such as contractual protections with the provider, and where needed your consent.",
+      ] },
+      { heading: "How long we keep it", body: [
+        [
+          "Account and learning records: while your account is open, and up to 2 years after your last activity or programme ends.",
+          "Admission forms: for the cohort you applied to, and up to 2 years afterwards. Forms that were not approved are kept for up to 1 year.",
+          "BOWO AI conversations: until you delete them, or until your account is closed.",
+          "Class recordings: for the length of the cohort and up to 1 year afterwards.",
+          "Certificates: kept so that employers and others can still verify them.",
+          "Payment records: for 6 years, as Nigerian tax and accounting law requires.",
+        ],
+      ] },
+      { heading: "How we protect it", body: [
+        "Sign-in is handled by Hercules Auth, so the School never sees your password. Data is sent over encrypted connections, and staff access is limited by role. If a breach is likely to put your rights at risk, we will tell the NDPC within 72 hours and tell you without delay.",
+      ] },
+      { heading: "Your rights", body: [
+        "Under the NDPA you have the right to:",
+        [
+          "be told how your data is used (this policy)",
+          "get a copy of your data",
+          "have wrong or incomplete data corrected",
+          "have your data deleted, unless we must keep it by law",
+          "restrict or object to some uses",
+          "receive your data in a common format to move it elsewhere",
+          "withdraw consent at any time, without affecting what was done before",
+          "not be subject to a decision based only on automated processing",
+        ],
+        "To use any of these rights, write to us through the Contact page or the school email. We will reply within 30 days.",
+      ] },
+      { heading: "Data Protection Officer", body: [
+        "Our Data Protection Officer can be reached through the Contact page or the school email shown on it. Please mark your message \"Data protection\".",
+      ] },
+      { heading: "Complaints", body: [
+        `If you are not happy with how we handle your data, please tell us first so we can put it right. You also have the right to complain to the ${NDPC}.`,
+      ] },
+      { heading: "Under 18s", body: [
+        "The programme is designed for adults. If you are under 18, a parent or guardian must agree to your application and to this policy.",
+      ] },
+      { heading: "Changes to this policy", body: [
+        "If we change this policy we will update the effective date above, and tell you on the campus if the change is significant.",
+      ] },
+    ],
+  },
+  {
+    slug: "terms",
+    title: "Terms of Use",
+    summary: "The rules for using the School of Purpose Virtual Campus.",
+    sections: [
+      { heading: "Using the campus", body: [
+        "By creating an account you agree to these terms and to the other policies listed in the Policy Centre.",
+        "You are responsible for activity on your account. Do not share your sign-in with others.",
+      ] },
+      { heading: "Your work", body: ["You keep ownership of the work you write, including your Purpose Blueprint. You allow the School to store it and show it to the lecturers and administrators who review it."] },
+      { heading: "Programmes and certificates", body: [
+        "Access to programme content depends on your enrolment. Certificates are issued only when a programme's requirements, as set by the School, are met, and can be checked using the public verification page.",
+        "Creating an account does not by itself give you paid or staff access.",
+      ] },
+      { heading: "Changes and suspension", body: ["The School may update these terms or suspend accounts that break them. The effective date at the top of each policy shows when it last changed."] },
+    ],
+  },
+  {
+    slug: "payments",
+    title: "Payments, Fees, Refunds and Cancellations",
+    summary: "How programme fees, refunds and cancellations are handled.",
+    sections: [
+      { heading: "Online payments", body: ["Online payment is not yet available on this campus. Where a programme carries a fee, the School will confirm the amount and how to pay before you are asked to commit."] },
+      { heading: "Fees", body: ["The fee for each programme, and what it includes, is set by the School and must be stated clearly before you pay. Enrolment is confirmed by the School, not automatically on account creation."] },
+      { heading: "Refunds and cancellations", body: [
+        "Refund and cancellation terms are agreed with the School at the time of enrolment and are not set by this page. Contact the School before paying if you need them in writing.",
+        SUPPORT_NOTE,
+      ] },
+    ],
+  },
+  {
+    slug: "acceptable-use",
+    title: "Acceptable Use and Community Guidelines",
+    summary: "How we expect everyone to behave on the campus.",
+    sections: [
+      { heading: "Be respectful", body: ["Treat students, lecturers and staff with respect. No harassment, hate speech, threats or bullying."] },
+      { heading: "Keep it honest and safe", body: [
+        "Do not post spam, scams or content that is unlawful or that you do not have the right to share.",
+        "Do not cheat in quizzes or exams, share exam answers, impersonate others, or try to break or probe the platform.",
+      ] },
+      { heading: "Community spaces", body: ["Campus Square posts and replies are visible to other signed-in members. Staff may remove content that breaks these guidelines."] },
+      { heading: "Consequences", body: ["Breaking these rules can lead to content removal, a warning, or suspension of your account."] },
+    ],
+  },
+  {
+    slug: "digital-resources",
+    title: "Digital Resource and Intellectual Property Policy",
+    summary: "How books, notes and lessons may be used.",
+    sections: [
+      { heading: "School materials", body: ["Lessons, notes, books and other resources in the Library and programmes belong to the School or their authors and are shared with you for personal study."] },
+      { heading: "What you may not do", body: ["Do not copy, resell, republish or share downloaded materials or access links with people who are not entitled to them."] },
+      { heading: "Restricted resources", body: ["Some resources are limited to enrolled students or staff. If you cannot open something, it may be restricted to a programme you are not enrolled in."] },
+      { heading: "Rights concerns", body: ["If you believe something in the Library infringes your rights, tell us on the Contact page and we will review it."] },
+    ],
+  },
+  {
+    slug: "donations",
+    title: "Donations Policy",
+    summary: "How gifts to the School will be handled.",
+    sections: [
+      { heading: "Current status", body: ["Online donations are not yet available on this campus."] },
+      { heading: "When donations open", body: ["Donations will be voluntary. The School will state clearly how gifts are used and whether they can be refunded before you give. Receipts and terms will be provided at the time of the gift."] },
+      { heading: "Questions", body: [SUPPORT_NOTE] },
+    ],
+  },
+];
+
+export const POLICY_LIST = POLICIES.map(({ slug, title, summary }) => ({ slug, title, summary }));
