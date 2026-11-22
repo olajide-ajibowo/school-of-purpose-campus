@@ -78,6 +78,16 @@ export const savePricing = mutation({
       ? { ...p, instalments: p.accessType === "paid" ? p.instalments : p.instalments.slice(0, 1) }
       : { accessType: p.accessType, priceNgn: 0, paymentTiming: p.paymentTiming, paymentDeadlineDays: p.paymentDeadlineDays, instalments: p.instalments.slice(0, 1), durationWeeks: p.durationWeeks };
     await ctx.db.patch("programmes", programme._id, { pricing: clean });
+    // Making a programme free opens it for students already waiting to pay or for a Pass.
+    if (p.accessType === "free") {
+      const cohorts = await ctx.db.query("cohorts").withIndex("by_programme", (q) => q.eq("programmeId", programme._id)).take(100);
+      for (const c of cohorts) {
+        const rows = await ctx.db.query("enrolments").withIndex("by_cohort", (q) => q.eq("cohortId", c._id)).take(2000);
+        for (const e of rows) {
+          if (accessStatusOf(e) === "pendingPayment") await ctx.db.patch("enrolments", e._id, { accessStatus: "active", source: "free" });
+        }
+      }
+    }
     return null;
   },
 });
