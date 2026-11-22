@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useMutation, useQuery } from "convex/react";
-import { AlertTriangle, ArrowLeft, ArrowRight, Check, ClipboardList, Download, Loader2, Lock, Printer, RotateCw } from "lucide-react";
+import { AlertTriangle, ArrowLeft, ArrowRight, Check, ClipboardList, Download, Loader2, Lock, PenLine, Printer, RotateCw } from "lucide-react";
 import { ConvexError } from "convex/values";
 import { toast } from "sonner";
 import { api } from "@/convex/_generated/api.js";
@@ -15,6 +15,7 @@ import ReviewPanel from "./_components/review-panel.tsx";
 import TrackerView from "./_components/tracker-view.tsx";
 import RoutineView from "./_components/routine-view.tsx";
 import CapstoneView from "./_components/capstone-view.tsx";
+import BlueprintDocument from "./_components/blueprint-document.tsx";
 import { BLUEPRINT_ITEMS } from "./_lib/items.ts";
 import { GUIDANCE } from "./_lib/guidance.ts";
 import { downloadBlueprintText, printBlueprint } from "./_lib/print.ts";
@@ -181,22 +182,30 @@ export default function BlueprintPage() {
   const doc = useQuery(api.blueprint.getMine, {});
   const me = useQuery(api.users.myProfile, {});
   const [params, setParams] = useSearchParams();
-  const tab = params.get("tab") ?? "tracker";
+  const tab = params.get("tab") ?? "document";
   const setTab = (t: string) => setParams({ tab: t }, { replace: true });
   const name = me?.displayName ?? me?.name ?? "";
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <div>
-        <h1 className="text-4xl font-semibold tracking-tight">My Blueprint</h1>
-        <p className="text-muted-foreground">Build your Prophetic Blueprint one item at a time, as each course reaches it. Your work saves automatically.</p>
-      </div>
+      <header className="relative overflow-hidden rounded-3xl bg-[linear-gradient(140deg,var(--sidebar),var(--primary))] p-6 text-sidebar-foreground shadow-lg sm:p-8">
+        <PenLine className="pointer-events-none absolute -bottom-6 -right-4 size-40 -rotate-12 text-white/5" aria-hidden="true" />
+        <p className="text-sm text-accent">Blueprint Studio</p>
+        <h1 className="font-serif text-4xl font-semibold tracking-tight">My Prophetic Blueprint</h1>
+        <p className="mt-1 max-w-xl text-sidebar-foreground/80">Build it one item at a time as each course reaches it. Everything saves as you write, and only you and your reviewing lecturers can see it.</p>
+      </header>
       <Tabs value={tab} onValueChange={setTab}>
         <TabsList className="w-full">
+          <TabsTrigger value="document">My Blueprint</TabsTrigger>
           <TabsTrigger value="tracker">Tracker</TabsTrigger>
           <TabsTrigger value="routine">Routine</TabsTrigger>
           <TabsTrigger value="capstone">Capstone</TabsTrigger>
           <TabsTrigger value="studio">Studio</TabsTrigger>
         </TabsList>
+        <TabsContent value="document" className="pt-3">
+          {doc === undefined || me === undefined ? <Skeleton className="h-96 w-full rounded-3xl" /> : (
+            <BlueprintDocument items={doc?.items ?? {}} name={name} status={doc?.status ?? "draft"} reviewerName={doc?.reviewerName} onEdit={() => setTab("tracker")} />
+          )}
+        </TabsContent>
         <TabsContent value="tracker" className="pt-3">
           {me === undefined ? <Skeleton className="h-60 w-full" /> : <TrackerView name={name} />}
         </TabsContent>
