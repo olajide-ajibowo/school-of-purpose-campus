@@ -1,9 +1,9 @@
 import { ConvexError, v } from "convex/values";
-import { mutation, query } from "../_generated/server";
+import { internalMutation, mutation, query } from "../_generated/server";
 import type { QueryCtx } from "../_generated/server";
-import type { Doc } from "../_generated/dataModel";
+import type { Doc, Id } from "../_generated/dataModel";
 import { isStaffRole, requireStaff, requireViewer } from "../lib/auth.ts";
-import { hasAnyOpenPlace } from "../lib/access.ts";
+import { enrolmentsFor, hasActivePass, hasAnyOpenPlace, placeOpens } from "../lib/access.ts";
 
 const kindValidator = v.union(
   v.literal("pdf"),
@@ -14,20 +14,43 @@ const kindValidator = v.union(
   v.literal("audio"),
   v.literal("link"),
 );
-const accessValidator = v.union(v.literal("members"), v.literal("enrolled"), v.literal("staff"));
+const accessValidator = v.union(v.literal("members"), v.literal("pass"), v.literal("enrolled"), v.literal("staff"));
 
-type Card = Doc<"resources"> & { bookmarked: boolean; percent: number; lastOpenedAt: string | null; coverUrl: string | null };
+type Card = Doc<"resources"> & { locked: boolean; bookmarked: boolean; percent: number; lastOpenedAt: string | null; coverUrl: string | null };
 
 export async function hasActiveEnrolment(ctx: QueryCtx, userId: Doc<"users">["_id"]): Promise<boolean> {
   return await hasAnyOpenPlace(ctx, userId);
 }
 
+// A paid member has a Campus Pass, or an open place that was paid for or granted by staff.
+export async function isPaidMember(ctx: QueryCtx, userId: Id<"users">): Promise<boolean> {
+  if (await hasActivePass(ctx, userId)) return true;
+  for (const e of await enrolmentsFor(ctx, userId)) {
+    if (e.source && e.source !== "free" && (await placeOpens(ctx, e))) return true;
+  }
+  return false;
+}
+
+// Whether the item shows in the list at all. Campus Pass items show to everyone, locked for free users.
 export function canSee(r: Doc<"resources">, staff: boolean, enrolled: boolean): boolean {
   if (staff) return true;
   if (!r.published || r.archived) return false;
   const access = r.access ?? "members";
   if (access === "staff") return false;
-  return access === "members" || enrolled;
+  return access === "members" || access === "pass" || enrolled;
+}
+
+// Whether the item can be opened.
+export function canOpen(r: Doc<"resources">, staff: boolean, enrolled: boolean, paid: boolean): boolean {
+  if (!canSee(r, staff, enrolled)) return false;
+  return staff || (r.access ?? "members") !== "pass" || paid;
+}
+
+async function viewerRights(ctx: QueryCtx, user: Doc<"users">) {
+  const staff = isStaffRole(user.role);
+  const enrolled = staff || (await hasActiveEnrolment(ctx, user._id));
+  const paid = staff || (await isPaidMember(ctx, user._id));
+  return { staff, enrolled, paid };
 }
 
 // Library is for signed-in members. Staff also see drafts and archived items.
@@ -40,8 +63,7 @@ export const list = query({
   },
   handler: async (ctx, args): Promise<Card[]> => {
     const user = await requireViewer(ctx);
-    const staff = isStaffRole(user.role);
-    const enrolled = staff || (await hasActiveEnrolment(ctx, user._id));
+    const { staff, enrolled, paid } = await viewerRights(ctx, user);
     const all = await ctx.db.query("resources").order("desc").take(300);
     const term = args.search.trim().toLowerCase();
     const rows = all.filter((r) => {
@@ -59,6 +81,7 @@ export const list = query({
     const cards = await Promise.all(
       rows.map(async (r) => ({
         ...r,
+        locked: !canOpen(r, staff, enrolled, paid),
         bookmarked: markSet.has(r._id),
         percent: pct.get(r._id) ?? 0,
         lastOpenedAt: opened.get(r._id) ?? null,
@@ -88,7 +111,8 @@ export const openUrl = query({
     const staff = isStaffRole(user.role);
     const r = await ctx.db.get("resources", args.resourceId);
     if (!r) return null;
-    if (!canSee(r, staff, staff || (await hasActiveEnrolment(ctx, user._id)))) return null;
+    const rights = await viewerRights(ctx, user);
+    if (!canOpen(r, staff, rights.enrolled, rights.paid)) return null;
     if (r.storageId) return await ctx.storage.getUrl(r.storageId);
     return r.url ?? null;
   },
@@ -118,7 +142,9 @@ export const markOpened = mutation({
     const user = await requireViewer(ctx);
     const staff = isStaffRole(user.role);
     const r = await ctx.db.get("resources", args.resourceId);
-    if (!r || !canSee(r, staff, staff || (await hasActiveEnrolment(ctx, user._id)))) return null;
+    if (!r) return null;
+    const rights = await viewerRights(ctx, user);
+    if (!canOpen(r, staff, rights.enrolled, rights.paid)) return null;
     const existing = await ctx.db
       .query("resourceProgress")
       .withIndex("by_user_and_resource", (q) => q.eq("userId", user._id).eq("resourceId", args.resourceId))
@@ -248,5 +274,35 @@ export const remove = mutation({
     for (const m of marks) if (m.resourceId === r._id) await ctx.db.delete("resourceBookmarks", m._id);
     await ctx.db.delete("resources", r._id);
     return null;
+  },
+});
+
+// Staff: set many items at once to free or Campus Pass.
+export const setAccessMany = mutation({
+  args: { resourceIds: v.array(v.id("resources")), access: accessValidator },
+  handler: async (ctx, args) => {
+    await requireStaff(ctx);
+    for (const id of args.resourceIds.slice(0, 300)) await ctx.db.patch("resources", id, { access: args.access });
+    return null;
+  },
+});
+
+// One-off starting point for the free plan: Prophetic Blueprint and all videos and audio free,
+// other books and PDFs for Campus Pass members. Staff can change any item afterwards.
+export const applyFreePlanDefaults = internalMutation({
+  args: {},
+  handler: async (ctx) => {
+    const all = await ctx.db.query("resources").take(1000);
+    let changed = 0;
+    for (const r of all) {
+      if (r.access === "staff" || r.access === "enrolled") continue;
+      const free = /prophetic\s*blueprint/i.test(r.title) || r.kind === "video" || r.kind === "audio";
+      const access = free ? "members" : r.kind === "ebook" || r.kind === "pdf" ? "pass" : (r.access ?? "members");
+      if (access !== (r.access ?? "members")) {
+        await ctx.db.patch("resources", r._id, { access });
+        changed++;
+      }
+    }
+    return { changed, total: all.length };
   },
 });

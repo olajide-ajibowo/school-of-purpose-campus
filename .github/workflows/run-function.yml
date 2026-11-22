@@ -1,0 +1,26 @@
+name: Run a backend job
+on:
+  workflow_dispatch:
+    inputs:
+      fn:
+        description: "Function to run, e.g. library/resources:applyFreePlanDefaults"
+        required: true
+      args:
+        description: "JSON arguments"
+        required: false
+        default: "{}"
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Run
+        run: npx convex run "${{ inputs.fn }}" '${{ inputs.args }}'
