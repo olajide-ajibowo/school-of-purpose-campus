@@ -1,7 +1,7 @@
 import { useMutation, useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api.js";
 
-type Game = "tictactoe" | "quiz" | "word" | "racer";
+type Game = "tictactoe" | "quiz" | "word" | "racer" | "city";
 
 // Personal best for one game, plus a function to record a finished round.
 export function useBest(game: Game) {

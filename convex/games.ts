@@ -2,7 +2,7 @@ import { ConvexError, v } from "convex/values";
 import { mutation, query } from "./_generated/server";
 import { getViewer, requireViewer } from "./lib/auth.ts";
 
-const gameValidator = v.union(v.literal("tictactoe"), v.literal("quiz"), v.literal("word"), v.literal("memory"), v.literal("racer"));
+const gameValidator = v.union(v.literal("tictactoe"), v.literal("quiz"), v.literal("word"), v.literal("memory"), v.literal("racer"), v.literal("city"));
 
 // Memory counts moves and the racer counts seconds, so lower is better. Everything else counts points or wins.
 const LOWER_IS_BETTER = new Set(["memory", "racer"]);
@@ -21,7 +21,7 @@ export const record = mutation({
   args: { game: gameValidator, score: v.number() },
   handler: async (ctx, args) => {
     const me = await requireViewer(ctx);
-    if (!Number.isInteger(args.score) || args.score < 0 || args.score > (args.game === "racer" ? 100000 : 1000)) {
+    if (!Number.isInteger(args.score) || args.score < 0 || args.score > (args.game === "racer" || args.game === "city" ? 100000 : 1000)) {
       throw new ConvexError({ code: "BAD_REQUEST", message: "Invalid score" });
     }
     const row = await ctx.db.query("gameScores").withIndex("by_user_and_game", (q) => q.eq("userId", me._id).eq("game", args.game)).unique();
@@ -51,6 +51,22 @@ export const racerLeaderboard = query({
         best: r.best,
         name: (await ctx.db.get("users", r.userId))?.name ?? "Student",
       })),
+    );
+  },
+});
+
+// Highest Purpose City scores. Names only, no emails.
+export const cityLeaderboard = query({
+  args: {},
+  handler: async (ctx) => {
+    await requireViewer(ctx);
+    const rows = await ctx.db
+      .query("gameScores")
+      .withIndex("by_game_and_best", (q) => q.eq("game", "city"))
+      .order("desc")
+      .take(10);
+    return await Promise.all(
+      rows.map(async (r) => ({ _id: r._id, best: r.best, name: (await ctx.db.get("users", r.userId))?.name ?? "Student" })),
     );
   },
 });

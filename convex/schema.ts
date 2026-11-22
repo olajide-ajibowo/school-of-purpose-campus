@@ -1049,7 +1049,7 @@ export default defineSchema({
   // Personal bests only. Games are single-player or same-device, so there are no shared rankings.
   gameScores: defineTable({
     userId: v.id("users"),
-    game: v.union(v.literal("tictactoe"), v.literal("quiz"), v.literal("word"), v.literal("memory"), v.literal("racer")),
+    game: v.union(v.literal("tictactoe"), v.literal("quiz"), v.literal("word"), v.literal("memory"), v.literal("racer"), v.literal("city")),
     best: v.number(),
     plays: v.number(),
   }).index("by_user_and_game", ["userId", "game"]).index("by_game_and_best", ["game", "best"]),
