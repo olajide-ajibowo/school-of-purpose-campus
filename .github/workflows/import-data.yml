@@ -29,12 +29,12 @@ jobs:
           gh release download data-import -R "${{ github.repository }}" -p "*.zip" -D /tmp/backup
           ls -la /tmp/backup
       - name: Load it into the database
-        run: npx convex import --replace -y "$(ls /tmp/backup/*.zip | head -1)"
+        run: npx convex import --replace-all -y "$(ls /tmp/backup/*.zip | head -1)"
       - name: Fix emails and file links
         run: |
           npx convex run migration:start "{\"oldOrigin\":\"${{ inputs.old_origin }}\"}"
           sleep 60
           npx convex run migration:checkLinks
       - name: Remove the backup from GitHub (it holds student data)
-        if: always()
+        if: success()
         run: gh release delete data-import -R "${{ github.repository }}" -y --cleanup-tag || true
