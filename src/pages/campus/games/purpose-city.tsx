@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "convex/react";
 import { Bike, Car, Navigation, Pause, Play, RotateCcw, Volume2, VolumeX } from "lucide-react";
@@ -103,18 +103,34 @@ export default function PurposeCity() {
     setResult({ score, time }); setPhase("finished"); save(Math.min(100000, Math.round(score)));
   }, [save, setPhase]);
 
-  const keys = (down: boolean) => (e: React.KeyboardEvent) => {
-    const map: Record<string, Key> = { ArrowUp: "up", w: "up", ArrowDown: "down", s: "down", ArrowLeft: "left", a: "left", ArrowRight: "right", d: "right" };
-    const k = map[e.key];
-    if (k) { e.preventDefault(); controls.set(k, down); }
-    if (down && e.key === "Escape" && (phase === "driving" || phase === "paused")) setPhase(phase === "driving" ? "paused" : "driving");
-  };
+  // Keys are read from the whole window while a drive is on, so the page never scrolls instead of steering.
+  useEffect(() => {
+    if (!started) return;
+    const map: Record<string, Key> = { ArrowUp: "up", w: "up", W: "up", ArrowDown: "down", s: "down", S: "down", ArrowLeft: "left", a: "left", A: "left", ArrowRight: "right", d: "right", D: "right" };
+    const handle = (down: boolean) => (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement | null;
+      if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable)) return;
+      const k = map[e.key];
+      if (k) { e.preventDefault(); controls.set(k, down); }
+      if (down && e.key === "Escape") {
+        const p = phaseRef.current;
+        if (p === "driving" || p === "paused") setPhase(p === "driving" ? "paused" : "driving");
+      }
+    };
+    const onDown = handle(true);
+    const onUp = handle(false);
+    const onBlur = () => controls.reset();
+    window.addEventListener("keydown", onDown);
+    window.addEventListener("keyup", onUp);
+    window.addEventListener("blur", onBlur);
+    return () => { window.removeEventListener("keydown", onDown); window.removeEventListener("keyup", onUp); window.removeEventListener("blur", onBlur); };
+  }, [started, controls, setPhase]);
 
   const mission = hud ? plan.missions[Math.min(hud.mission, plan.missions.length - 1)] : plan.missions[0];
   const arrow = hud && mission ? Math.atan2(mission.target.x - hud.x, mission.target.z - hud.z) - hud.heading : 0;
 
   return (
-    <div className="mx-auto max-w-3xl space-y-3" tabIndex={0} onKeyDown={keys(true)} onKeyUp={keys(false)}>
+    <div className="mx-auto max-w-3xl space-y-3">
       <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl border bg-muted sm:aspect-video">
         {started && (
           <Suspense fallback={<Skeleton className="size-full" />}>
@@ -211,7 +227,7 @@ export default function PurposeCity() {
           </div>
         </div>
       )}
-      <p className="hidden text-center text-xs text-muted-foreground md:block">Arrow keys or WASD to drive. Follow the arrow and the gold beacon. Esc to pause. Click the game first so it receives the keys.</p>
+      <p className="hidden text-center text-xs text-muted-foreground md:block">Arrow keys or WASD to drive. Follow the arrow and the gold beacon. Esc to pause.</p>
       <Leaderboard />
     </div>
   );
