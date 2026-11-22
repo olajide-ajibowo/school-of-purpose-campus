@@ -15,3 +15,19 @@ describe("tribe matching from the blueprint", () => {
     expect(matchTribe({}, tribe("Healers and Carers").keywords).score).toBe(0);
   });
 });
+
+import { defaultChallenge, weekStartOf } from "./tribes.ts";
+
+describe("tribe weeks", () => {
+  it("starts the week on Monday, Lagos time", () => {
+    expect(weekStartOf(Date.parse("2026-11-23T08:00:00Z"))).toBe("2026-11-23"); // Monday
+    expect(weekStartOf(Date.parse("2026-11-29T22:30:00Z"))).toBe("2026-11-23"); // Sunday 23:30 Lagos
+    expect(weekStartOf(Date.parse("2026-11-29T23:30:00Z"))).toBe("2026-11-30"); // Monday 00:30 Lagos
+  });
+  it("rotates a challenge for each area every week", () => {
+    const a = defaultChallenge("Education", "2026-11-23");
+    const b = defaultChallenge("Education", "2026-11-30");
+    expect(a.title).not.toBe(b.title);
+    expect(defaultChallenge("Something new", "2026-11-23").title).toBeTruthy();
+  });
+});

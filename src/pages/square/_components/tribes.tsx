@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
 import { useMutation, useQuery } from "convex/react";
 import { ConvexError } from "convex/values";
-import { ArrowRight, Check, Flame, Sparkles, Users } from "lucide-react";
+import { ArrowRight, Check, Flame, Sparkles, Target, Users } from "lucide-react";
 import { toast } from "sonner";
 import { api } from "@/convex/_generated/api.js";
 import type { Id } from "@/convex/_generated/dataModel.d.ts";
@@ -78,6 +78,7 @@ function Encampment({ tribes, selected, onSelect }: { tribes: Tribe[]; selected:
 
 function TribeBanner({ t, onJoin, onLeave, reason }: { t: Tribe; onJoin: () => void; onLeave: () => void; reason?: string }) {
   const { color, icon: Icon } = tribeStyle(t.sphere);
+  const week = useQuery(api.square.tribes.week, { tribeId: t._id });
   return (
     <div className="overflow-hidden rounded-3xl border bg-card">
       <div className="relative flex items-end gap-4 p-5 text-white" style={{ background: `linear-gradient(120deg, ${color}, color-mix(in oklab, ${color} 55%, black))` }}>
@@ -92,6 +93,12 @@ function TribeBanner({ t, onJoin, onLeave, reason }: { t: Tribe; onJoin: () => v
       </div>
       <div className="space-y-3 p-5">
         <p className="text-muted-foreground">{t.description}</p>
+        {week && (
+          <p className="flex items-start gap-2 text-sm">
+            <Target className="mt-0.5 size-4 shrink-0" style={{ color }} aria-hidden="true" />
+            <span><span className="font-medium">This week:</span> {week.challenge.title} <span className="text-muted-foreground">({week.doneCount} done)</span></span>
+          </p>
+        )}
         {reason && <p className="text-sm"><Sparkles className="mr-1 inline size-4 text-amber-500" aria-hidden="true" />Your blueprint mentions {reason}</p>}
         <div className="flex flex-wrap items-center gap-2">
           <span className="mr-auto text-sm text-muted-foreground"><Users className="mr-1 inline size-4" aria-hidden="true" />{members(t.memberCount)}</span>
