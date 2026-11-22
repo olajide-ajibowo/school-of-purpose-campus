@@ -349,3 +349,23 @@ export const markLessonComplete = mutation({
     return null;
   },
 });
+
+// Lessons done and lessons published per course for the signed-in student, for the Learn path.
+export const myCourseProgress = query({
+  args: { programmeId: v.id("programmes") },
+  handler: async (ctx, args) => {
+    const viewer = await getViewer(ctx);
+    if (!viewer) return {};
+    const courses = (await ctx.db.query("courses").withIndex("by_programme", (q) => q.eq("programmeId", args.programmeId)).take(200))
+      .filter((c) => c.section !== "archive" && courseIsLive(c));
+    const done = await ctx.db.query("lessonProgress").withIndex("by_user", (q) => q.eq("userId", viewer._id)).take(2000);
+    const doneBy = new Map<string, number>();
+    for (const d of done) doneBy.set(d.courseId, (doneBy.get(d.courseId) ?? 0) + 1);
+    const out: Record<string, { done: number; total: number }> = {};
+    for (const c of courses) {
+      const lessons = (await ctx.db.query("lessons").withIndex("by_course", (q) => q.eq("courseId", c._id)).take(100)).filter((l) => lessonIsLive(l));
+      out[c._id] = { done: Math.min(doneBy.get(c._id) ?? 0, lessons.length), total: lessons.length };
+    }
+    return out;
+  },
+});
