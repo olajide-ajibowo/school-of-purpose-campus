@@ -14,7 +14,7 @@ function forProvider(name: string): string {
 
 export const aiModels = {
   chat: () => forProvider(process.env.AI_CHAT_MODEL ?? "openai/gpt-6-luna"),
-  transcribe: () => forProvider(process.env.AI_TRANSCRIBE_MODEL ?? "openai/gpt-4o-transcribe"),
+  transcribe: () => forProvider(process.env.AI_TRANSCRIBE_MODEL ?? "openai/gpt-transcribe"),
   image: () => forProvider(process.env.AI_IMAGE_MODEL ?? "openai/gpt-image-2.5-flare"),
 };
 
