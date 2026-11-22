@@ -1,6 +1,6 @@
 "use node";
 
-import webpush from "web-push";
+import * as webpush from "web-push";
 import { ConvexError, v } from "convex/values";
 import { getAuthUserId } from "@convex-dev/auth/server";
 import { internal } from "../_generated/api";
