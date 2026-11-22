@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQuery } from "convex/react";
-import { Archive, ArchiveRestore, Pencil, Plus } from "lucide-react";
+import { Archive, ArchiveRestore, Crown, Pencil, Plus } from "lucide-react";
+import { Switch } from "@/components/ui/switch.tsx";
 import type { Doc } from "@/convex/_generated/dataModel.d.ts";
 import { api } from "@/convex/_generated/api.js";
 import { SPHERES } from "@/convex/lib/tribes.ts";
@@ -53,6 +54,32 @@ function TribeDialog({ tribe }: { tribe?: Doc<"tribes"> }) {
   );
 }
 
+function EldersDialog({ tribe }: { tribe: Doc<"tribes"> }) {
+  const [open, setOpen] = useState(false);
+  const members = useQuery(api.square.tribes.adminMembers, open ? { tribeId: tribe._id } : "skip");
+  const setElder = useMutation(api.square.tribes.setElder);
+  const [search, setSearch] = useState("");
+  const shown = (members ?? []).filter((m) => m.name.toLowerCase().includes(search.trim().toLowerCase()));
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild><Button size="sm" variant="ghost"><Crown className="size-4" /> Elders</Button></DialogTrigger>
+      <DialogContent>
+        <DialogHeader><DialogTitle>Elders of {tribe.name}</DialogTitle></DialogHeader>
+        <p className="text-sm text-muted-foreground">Elders can set the weekly challenge, pin posts, and show with a gold ring. Choose from the tribe's members.</p>
+        <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Find a member" aria-label="Find a member" />
+        <div className="max-h-80 space-y-1 overflow-y-auto">
+          {members === undefined ? <Skeleton className="h-10" /> : shown.length === 0 ? <p className="text-sm text-muted-foreground">No members yet.</p> : shown.map((m) => (
+            <label key={m.userId} className="flex cursor-pointer items-center justify-between gap-2 rounded-lg p-2 hover:bg-muted">
+              <span className="text-sm">{m.name} {m.circle && <span className="text-xs text-muted-foreground">(circle {m.circle})</span>}</span>
+              <Switch checked={m.elder} onCheckedChange={(on) => void setElder({ tribeId: tribe._id, userId: m.userId, elder: on })} aria-label={`${m.name} is an elder`} />
+            </label>
+          ))}
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 export default function TribesTab() {
   const tribes = useQuery(api.square.tribes.adminList, {});
   const setArchived = useMutation(api.square.tribes.setArchived);
@@ -75,6 +102,7 @@ export default function TribesTab() {
                 <p className="text-xs text-muted-foreground">{t.sphere} · {t.memberCount} {t.memberCount === 1 ? "member" : "members"}</p>
               </div>
               <div className="flex shrink-0">
+                <EldersDialog tribe={t} />
                 <TribeDialog tribe={t} />
                 <Button size="sm" variant="ghost" aria-label={t.archived ? "Show tribe" : "Hide tribe"} onClick={() => void setArchived({ tribeId: t._id, archived: !t.archived })}>
                   {t.archived ? <ArchiveRestore className="size-4" /> : <Archive className="size-4" />}

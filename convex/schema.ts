@@ -841,8 +841,13 @@ export default defineSchema({
     userId: v.id("users"),
     via: v.union(v.literal("auto"), v.literal("manual")),
     joinedAt: v.string(),
+    // Elders shepherd the tribe: set challenges, pin posts, welcome people.
+    role: v.optional(v.literal("elder")),
+    // Accountability circle number inside the tribe (up to 5 people each).
+    circle: v.optional(v.number()),
   })
     .index("by_tribe", ["tribeId"])
+    .index("by_tribe_and_circle", ["tribeId", "circle"])
     .index("by_user", ["userId"])
     .index("by_tribe_and_user", ["tribeId", "userId"]),
 
@@ -851,9 +856,40 @@ export default defineSchema({
     authorId: v.id("users"),
     body: v.string(),
     hidden: v.boolean(),
+    pinned: v.optional(v.boolean()),
   })
     .index("by_tribe_and_hidden", ["tribeId", "hidden"])
     .index("by_author", ["authorId"]),
+
+  // A tribe's challenge for one week (weekStart is the Monday, YYYY-MM-DD). Missing weeks use a built-in one.
+  tribeChallenges: defineTable({
+    tribeId: v.id("tribes"),
+    weekStart: v.string(),
+    title: v.string(),
+    detail: v.string(),
+    setByName: v.string(),
+  }).index("by_tribe_and_week", ["tribeId", "weekStart"]),
+
+  tribeChallengeDone: defineTable({
+    tribeId: v.id("tribes"),
+    weekStart: v.string(),
+    userId: v.id("users"),
+    note: v.optional(v.string()),
+  })
+    .index("by_tribe_and_week", ["tribeId", "weekStart"])
+    .index("by_tribe_week_and_user", ["tribeId", "weekStart", "userId"])
+    .index("by_user", ["userId"]),
+
+  // Weekly check-ins inside an accountability circle. Only the circle sees them.
+  circleCheckins: defineTable({
+    tribeId: v.id("tribes"),
+    circle: v.number(),
+    weekStart: v.string(),
+    userId: v.id("users"),
+    body: v.string(),
+  })
+    .index("by_circle_and_week", ["tribeId", "circle", "weekStart"])
+    .index("by_user_and_week", ["userId", "weekStart"]),
 
   // A member's permission for tribes to be suggested from their blueprint.
   tribePrefs: defineTable({
