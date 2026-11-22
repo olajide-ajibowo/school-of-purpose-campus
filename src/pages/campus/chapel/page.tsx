@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useMutation, useQuery } from "convex/react";
 import { ConvexError } from "convex/values";
-import { ArrowLeft, Check, Church } from "lucide-react";
+import { ArrowLeft, Check, Flame, Lock, Plus, X } from "lucide-react";
 import { toast } from "sonner";
 import type { Id } from "@/convex/_generated/dataModel.d.ts";
 import { api } from "@/convex/_generated/api.js";
@@ -10,117 +10,170 @@ import { Button } from "@/components/ui/button.tsx";
 import { Input } from "@/components/ui/input.tsx";
 import { Textarea } from "@/components/ui/textarea.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
-import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty.tsx";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select.tsx";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs.tsx";
 import { useViewer } from "@/hooks/use-viewer.ts";
+import { cn } from "@/lib/utils.ts";
 
 type Kind = "devotional" | "prayer" | "teaching";
+const KINDS: { value: Kind; label: string }[] = [
+  { value: "devotional", label: "Devotionals" },
+  { value: "prayer", label: "Prayer points" },
+  { value: "teaching", label: "Teachings" },
+];
 
 function errorMessage(e: unknown): string {
   return e instanceof ConvexError ? (e.data as { message: string }).message : "Something went wrong";
 }
 
-function NewDevotion() {
+function NewDevotion({ onDone }: { onDone: () => void }) {
   const create = useMutation(api.campus.chapel.create);
   const [title, setTitle] = useState("");
   const [scripture, setScripture] = useState("");
   const [body, setBody] = useState("");
   const [kind, setKind] = useState<Kind>("devotional");
   const submit = async () => {
-    if (!title.trim() || !scripture.trim() || !body.trim()) return toast.error("Fill in every field");
+    if (!title.trim() || !scripture.trim() || !body.trim()) return toast.error("Fill in the title, scripture and message");
     try {
       await create({ title: title.trim(), scripture: scripture.trim(), body: body.trim(), kind });
       setTitle(""); setScripture(""); setBody("");
-      toast.success("Devotion posted");
+      toast.success("Posted to the Chapel");
+      onDone();
     } catch (e) {
       toast.error(errorMessage(e));
     }
   };
   return (
-    <div className="space-y-2 rounded-2xl border border-foreground/10 bg-card/60 shadow-[0_1px_2px_rgb(0_0_0/0.05),0_8px_24px_-10px_rgb(0_0_0/0.2),0_28px_56px_-28px_rgb(0_0_0/0.25)] backdrop-blur-xl p-5">
-      <h2 className="font-semibold">Post to the Chapel</h2>
+    <div className="space-y-2 rounded-3xl border bg-card p-5 shadow-sm">
+      <div className="flex items-center justify-between">
+        <h2 className="font-serif text-lg font-semibold">Post to the Chapel</h2>
+        <Button size="icon" variant="ghost" aria-label="Close" onClick={onDone}><X className="size-4" /></Button>
+      </div>
       <Select value={kind} onValueChange={(k) => setKind(k as Kind)}>
         <SelectTrigger aria-label="Post type"><SelectValue /></SelectTrigger>
-        <SelectContent>
-          <SelectItem value="devotional">Devotional</SelectItem>
-          <SelectItem value="prayer">Prayer points</SelectItem>
-          <SelectItem value="teaching">Teaching</SelectItem>
-        </SelectContent>
+        <SelectContent>{KINDS.map((k) => <SelectItem key={k.value} value={k.value}>{k.label.replace(/s$/, "")}</SelectItem>)}</SelectContent>
       </Select>
-      <Input placeholder="Title" value={title} onChange={(e) => setTitle(e.target.value)} />
-      <Input placeholder="Scripture, e.g. Psalm 23:1-3" value={scripture} onChange={(e) => setScripture(e.target.value)} />
-      <Textarea placeholder="Devotion message" value={body} onChange={(e) => setBody(e.target.value)} />
+      <Input placeholder="Title" value={title} onChange={(e) => setTitle(e.target.value)} aria-label="Title" />
+      <Input placeholder="Scripture, e.g. Psalm 23:1-3" value={scripture} onChange={(e) => setScripture(e.target.value)} aria-label="Scripture" />
+      <Textarea placeholder="The message" value={body} onChange={(e) => setBody(e.target.value)} className="min-h-32" aria-label="Message" />
       <Button onClick={submit}>Post</Button>
     </div>
   );
 }
 
-function ReflectionNote({ devotionId, initial }: { devotionId: Id<"devotions">; initial: string }) {
+function Journal({ devotionId, initial }: { devotionId: Id<"devotions">; initial: string }) {
   const save = useMutation(api.campus.devotion.saveNote);
   const [note, setNote] = useState(initial);
+  const dirty = note !== initial;
   return (
-    <div className="space-y-2 border-t border-foreground/10 pt-3">
-      <Textarea value={note} onChange={(e) => setNote(e.target.value)} placeholder="My private reflection" maxLength={3000} />
-      <Button size="sm" variant="secondary" onClick={async () => { try { await save({ devotionId, note }); toast.success("Note saved"); } catch (e) { toast.error(errorMessage(e)); } }}>Save note</Button>
+    <div className="rounded-2xl border border-amber-200/70 bg-[#fffdf6] p-5 text-stone-800 shadow-sm dark:border-amber-900/40 dark:bg-stone-900 dark:text-stone-100">
+      <p className="flex items-center gap-1.5 font-serif text-lg font-semibold"><Lock className="size-4 text-amber-600" aria-hidden="true" /> My reflection</p>
+      <p className="text-xs text-stone-500 dark:text-stone-400">Only you can see this.</p>
+      <Textarea
+        value={note}
+        onChange={(e) => setNote(e.target.value)}
+        placeholder="What is God saying to you through this? What will you do about it?"
+        maxLength={3000}
+        aria-label="My private reflection"
+        className="mt-3 min-h-36 resize-y border-0 bg-transparent p-0 font-serif text-[17px] leading-8 shadow-none focus-visible:ring-0"
+        style={{ backgroundImage: "repeating-linear-gradient(to bottom, transparent 0 31px, rgb(217 119 6 / 0.18) 31px 32px)", backgroundAttachment: "local" }}
+      />
+      <Button size="sm" className="mt-2 rounded-full" disabled={!dirty} onClick={() => void save({ devotionId, note }).then(() => toast.success("Reflection saved")).catch((e) => toast.error(errorMessage(e)))}>
+        Save reflection
+      </Button>
     </div>
   );
 }
 
 export default function ChapelPage() {
   const notes = useQuery(api.campus.devotion.myNotes, {});
-  const [tab, setTab] = useState<Kind>("devotional");
   const devotions = useQuery(api.campus.chapel.list, {});
   const markRead = useMutation(api.campus.chapel.markRead);
   const { isAdmin } = useViewer();
+  const [tab, setTab] = useState<Kind>("devotional");
+  const [openId, setOpenId] = useState<Id<"devotions"> | null>(null);
+  const [posting, setPosting] = useState(false);
+
   const shown = devotions?.filter((d) => (d.kind ?? "devotional") === tab) ?? [];
+  const current = shown.find((d) => d._id === openId) ?? shown[0];
+  const others = shown.filter((d) => d._id !== current?._id);
+
   return (
-    <div className="space-y-6">
-      <div>
-        <Link to="/campus" className="mb-2 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-          <ArrowLeft className="size-4" /> Campus
-        </Link>
-        <h1 className="text-3xl font-semibold">Chapel</h1>
-        <p className="text-muted-foreground">Evening devotion to close your day.</p>
+    <div className="mx-auto max-w-4xl space-y-6">
+      <div className="flex flex-wrap items-center gap-3">
+        <Link to="/campus" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="size-4" /> Campus</Link>
+        {isAdmin && !posting && <Button size="sm" variant="secondary" className="ml-auto rounded-full" onClick={() => setPosting(true)}><Plus className="size-4" /> Post to the Chapel</Button>}
       </div>
-      {isAdmin && <NewDevotion />}
-      <Tabs value={tab} onValueChange={(t) => setTab(t as Kind)}>
-        <TabsList>
-          <TabsTrigger value="devotional">Devotionals</TabsTrigger>
-          <TabsTrigger value="prayer">Prayer points</TabsTrigger>
-          <TabsTrigger value="teaching">Teachings</TabsTrigger>
-        </TabsList>
-      </Tabs>
+      {posting && <NewDevotion onDone={() => setPosting(false)} />}
+
+      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Chapel sections">
+        {KINDS.map((k) => (
+          <button
+            key={k.value}
+            type="button"
+            role="tab"
+            aria-selected={tab === k.value}
+            onClick={() => { setTab(k.value); setOpenId(null); }}
+            className={cn("cursor-pointer rounded-full px-4 py-2 text-sm font-medium transition-colors", tab === k.value ? "bg-[#2a1035] text-amber-100" : "text-muted-foreground hover:bg-muted")}
+          >
+            {k.label}
+          </button>
+        ))}
+      </div>
+
       {devotions === undefined ? (
-        <Skeleton className="h-40 w-full" />
-      ) : shown.length === 0 ? (
-        <Empty>
-          <EmptyHeader>
-            <EmptyMedia variant="icon"><Church /></EmptyMedia>
-            <EmptyTitle>No devotions yet</EmptyTitle>
-            <EmptyDescription>Check back this evening.</EmptyDescription>
-          </EmptyHeader>
-        </Empty>
+        <Skeleton className="h-96 w-full rounded-3xl" />
+      ) : !current ? (
+        <section className="rounded-3xl bg-[radial-gradient(ellipse_at_top,rgb(245_158_11/0.25),transparent_60%),linear-gradient(180deg,#2a1035,#160a1f)] px-6 py-16 text-center text-amber-50">
+          <Flame className="mx-auto size-8 text-amber-300" aria-hidden="true" />
+          <p className="mt-4 font-serif text-2xl">The Chapel is quiet</p>
+          <p className="mt-1 text-amber-100/70">A new word will be shared here soon. Come back this evening.</p>
+        </section>
       ) : (
-        <div className="space-y-4">
-          {shown.map((d) => (
-            <article key={d._id} className="space-y-2 rounded-2xl border border-foreground/10 bg-card/60 shadow-[0_1px_2px_rgb(0_0_0/0.05),0_8px_24px_-10px_rgb(0_0_0/0.2),0_28px_56px_-28px_rgb(0_0_0/0.25)] backdrop-blur-xl p-5">
-              <p className="text-xs text-muted-foreground">{new Date(d.publishedAt).toLocaleDateString([], { dateStyle: "full" })}</p>
-              <h2 className="text-xl font-semibold">{d.title}</h2>
-              <p className="text-sm font-medium italic text-primary">{d.scripture}</p>
-              <p className="whitespace-pre-wrap text-sm">{d.body}</p>
-              <Button
-                size="sm"
-                variant={d.isRead ? "secondary" : "default"}
-                disabled={d.isRead}
-                onClick={() => markRead({ devotionId: d._id })}
-              >
-                <Check className="size-4" /> {d.isRead ? "Read" : "Mark as read"}
-              </Button>
-              {notes !== undefined && <ReflectionNote key={`${d._id}-${notes[d._id] ?? ""}`} devotionId={d._id} initial={notes[d._id] ?? ""} />}
-            </article>
-          ))}
-        </div>
+        <>
+          <article className="overflow-hidden rounded-3xl shadow-xl">
+            <header className="relative bg-[radial-gradient(ellipse_at_50%_0%,rgb(245_158_11/0.35),transparent_55%),linear-gradient(180deg,#2a1035,#1a0b24)] px-6 pb-12 pt-10 text-center text-amber-50 sm:px-12">
+              <Flame className="mx-auto size-7 text-amber-300 drop-shadow-[0_0_12px_rgb(252_211_77/0.8)]" aria-hidden="true" />
+              <p className="mt-3 text-sm text-amber-100/70">{new Date(current.publishedAt).toLocaleDateString([], { weekday: "long", day: "numeric", month: "long" })}</p>
+              <h1 className="mx-auto mt-2 max-w-2xl text-balance font-serif text-3xl font-semibold leading-tight sm:text-5xl">{current.title}</h1>
+              <p className="mx-auto mt-5 max-w-xl font-serif text-lg italic text-amber-200 sm:text-xl">{current.scripture}</p>
+            </header>
+            <div className="bg-card px-6 py-8 sm:px-12">
+              <div className="mx-auto max-w-prose whitespace-pre-wrap font-serif text-[17px] leading-8 text-foreground/90">{current.body}</div>
+              <div className="mx-auto mt-8 flex max-w-prose justify-center">
+                {current.isRead ? (
+                  <span className="inline-flex items-center gap-2 rounded-full bg-amber-100 px-4 py-2 text-sm font-medium text-amber-900"><Check className="size-4" /> Amen. You've read this.</span>
+                ) : (
+                  <Button size="lg" className="rounded-full bg-[#2a1035] text-amber-100 hover:bg-[#3b1650]" onClick={() => void markRead({ devotionId: current._id })}>Amen, I've read this</Button>
+                )}
+              </div>
+            </div>
+          </article>
+
+          {notes !== undefined && <Journal key={`${current._id}-${notes[current._id] ?? ""}`} devotionId={current._id} initial={notes[current._id] ?? ""} />}
+
+          {others.length > 0 && (
+            <section aria-labelledby="earlier" className="space-y-2">
+              <h2 id="earlier" className="font-serif text-xl font-semibold">Earlier</h2>
+              <ul className="divide-y rounded-3xl border bg-card">
+                {others.map((d) => (
+                  <li key={d._id}>
+                    <button type="button" onClick={() => { setOpenId(d._id); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="flex w-full cursor-pointer items-center gap-4 px-5 py-4 text-left hover:bg-muted/60">
+                      <span className="w-14 shrink-0 text-center">
+                        <span className="block font-serif text-2xl font-semibold leading-none">{new Date(d.publishedAt).getDate()}</span>
+                        <span className="text-xs text-muted-foreground">{new Date(d.publishedAt).toLocaleDateString([], { month: "short" })}</span>
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate font-medium">{d.title}</span>
+                        <span className="block truncate font-serif text-sm italic text-muted-foreground">{d.scripture}</span>
+                      </span>
+                      {d.isRead ? <Check className="size-4 shrink-0 text-amber-600" aria-label="Read" /> : <span className="size-2 shrink-0 rounded-full bg-amber-500" aria-label="Not read yet" />}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </>
       )}
     </div>
   );
