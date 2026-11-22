@@ -65,9 +65,9 @@ function Journal({ devotionId, initial }: { devotionId: Id<"devotions">; initial
   const [note, setNote] = useState(initial);
   const dirty = note !== initial;
   return (
-    <div className="rounded-2xl border border-amber-200/70 bg-[#fffdf6] p-5 text-stone-800 shadow-sm dark:border-amber-900/40 dark:bg-stone-900 dark:text-stone-100">
-      <p className="flex items-center gap-1.5 font-serif text-lg font-semibold"><Lock className="size-4 text-amber-600" aria-hidden="true" /> My reflection</p>
-      <p className="text-xs text-stone-500 dark:text-stone-400">Only you can see this.</p>
+    <div className="rounded-2xl border border-border bg-card p-5 text-foreground shadow-sm ">
+      <p className="flex items-center gap-1.5 font-serif text-lg font-semibold"><Lock className="size-4 text-primary" aria-hidden="true" /> My reflection</p>
+      <p className="text-xs text-muted-foreground">Only you can see this.</p>
       <Textarea
         value={note}
         onChange={(e) => setNote(e.target.value)}
@@ -75,7 +75,7 @@ function Journal({ devotionId, initial }: { devotionId: Id<"devotions">; initial
         maxLength={3000}
         aria-label="My private reflection"
         className="mt-3 min-h-36 resize-y border-0 bg-transparent p-0 font-serif text-[17px] leading-8 shadow-none focus-visible:ring-0"
-        style={{ backgroundImage: "repeating-linear-gradient(to bottom, transparent 0 31px, rgb(217 119 6 / 0.18) 31px 32px)", backgroundAttachment: "local" }}
+        style={{ backgroundImage: "repeating-linear-gradient(to bottom, transparent 0 31px, color-mix(in oklab, var(--primary) 14%, transparent) 31px 32px)", backgroundAttachment: "local" }}
       />
       <Button size="sm" className="mt-2 rounded-full" disabled={!dirty} onClick={() => void save({ devotionId, note }).then(() => toast.success("Reflection saved")).catch((e) => toast.error(errorMessage(e)))}>
         Save reflection
@@ -113,7 +113,7 @@ export default function ChapelPage() {
             role="tab"
             aria-selected={tab === k.value}
             onClick={() => { setTab(k.value); setOpenId(null); }}
-            className={cn("cursor-pointer rounded-full px-4 py-2 text-sm font-medium transition-colors", tab === k.value ? "bg-[#2a1035] text-amber-100" : "text-muted-foreground hover:bg-muted")}
+            className={cn("cursor-pointer rounded-full px-4 py-2 text-sm font-medium transition-colors", tab === k.value ? "bg-sidebar text-sidebar-foreground" : "text-muted-foreground hover:bg-muted")}
           >
             {k.label}
           </button>
@@ -123,27 +123,27 @@ export default function ChapelPage() {
       {devotions === undefined ? (
         <Skeleton className="h-96 w-full rounded-3xl" />
       ) : !current ? (
-        <section className="rounded-3xl bg-[radial-gradient(ellipse_at_top,rgb(245_158_11/0.25),transparent_60%),linear-gradient(180deg,#2a1035,#160a1f)] px-6 py-16 text-center text-amber-50">
+        <section className="rounded-3xl bg-[radial-gradient(ellipse_at_top,rgb(245_158_11/0.25),transparent_60%),linear-gradient(180deg,var(--sidebar),oklch(0.18 0.07 305))] px-6 py-16 text-center text-sidebar-foreground">
           <Flame className="mx-auto size-8 text-amber-300" aria-hidden="true" />
           <p className="mt-4 font-serif text-2xl">The Chapel is quiet</p>
-          <p className="mt-1 text-amber-100/70">A new word will be shared here soon. Come back this evening.</p>
+          <p className="mt-1 text-sidebar-foreground/70">A new word will be shared here soon. Come back this evening.</p>
         </section>
       ) : (
         <>
           <article className="overflow-hidden rounded-3xl shadow-xl">
-            <header className="relative bg-[radial-gradient(ellipse_at_50%_0%,rgb(245_158_11/0.35),transparent_55%),linear-gradient(180deg,#2a1035,#1a0b24)] px-6 pb-12 pt-10 text-center text-amber-50 sm:px-12">
+            <header className="relative bg-[radial-gradient(ellipse_at_50%_0%,rgb(245_158_11/0.35),transparent_55%),linear-gradient(180deg,var(--sidebar),oklch(0.2 0.08 305))] px-6 pb-12 pt-10 text-center text-sidebar-foreground sm:px-12">
               <Flame className="mx-auto size-7 text-amber-300 drop-shadow-[0_0_12px_rgb(252_211_77/0.8)]" aria-hidden="true" />
-              <p className="mt-3 text-sm text-amber-100/70">{new Date(current.publishedAt).toLocaleDateString([], { weekday: "long", day: "numeric", month: "long" })}</p>
+              <p className="mt-3 text-sm text-sidebar-foreground/70">{new Date(current.publishedAt).toLocaleDateString([], { weekday: "long", day: "numeric", month: "long" })}</p>
               <h1 className="mx-auto mt-2 max-w-2xl text-balance font-serif text-3xl font-semibold leading-tight sm:text-5xl">{current.title}</h1>
-              <p className="mx-auto mt-5 max-w-xl font-serif text-lg italic text-amber-200 sm:text-xl">{current.scripture}</p>
+              <p className="mx-auto mt-5 max-w-xl font-serif text-lg italic text-accent sm:text-xl">{current.scripture}</p>
             </header>
             <div className="bg-card px-6 py-8 sm:px-12">
               <div className="mx-auto max-w-prose whitespace-pre-wrap font-serif text-[17px] leading-8 text-foreground/90">{current.body}</div>
               <div className="mx-auto mt-8 flex max-w-prose justify-center">
                 {current.isRead ? (
-                  <span className="inline-flex items-center gap-2 rounded-full bg-amber-100 px-4 py-2 text-sm font-medium text-amber-900"><Check className="size-4" /> Amen. You've read this.</span>
+                  <span className="inline-flex items-center gap-2 rounded-full bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground"><Check className="size-4" /> Amen. You've read this.</span>
                 ) : (
-                  <Button size="lg" className="rounded-full bg-[#2a1035] text-amber-100 hover:bg-[#3b1650]" onClick={() => void markRead({ devotionId: current._id })}>Amen, I've read this</Button>
+                  <Button size="lg" className="rounded-full bg-sidebar text-sidebar-foreground hover:bg-sidebar/90" onClick={() => void markRead({ devotionId: current._id })}>Amen, I've read this</Button>
                 )}
               </div>
             </div>
@@ -166,7 +166,7 @@ export default function ChapelPage() {
                         <span className="block truncate font-medium">{d.title}</span>
                         <span className="block truncate font-serif text-sm italic text-muted-foreground">{d.scripture}</span>
                       </span>
-                      {d.isRead ? <Check className="size-4 shrink-0 text-amber-600" aria-label="Read" /> : <span className="size-2 shrink-0 rounded-full bg-amber-500" aria-label="Not read yet" />}
+                      {d.isRead ? <Check className="size-4 shrink-0 text-chart-2" aria-label="Read" /> : <span className="size-2 shrink-0 rounded-full bg-accent" aria-label="Not read yet" />}
                     </button>
                   </li>
                 ))}

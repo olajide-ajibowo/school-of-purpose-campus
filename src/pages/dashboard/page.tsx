@@ -29,7 +29,7 @@ function Ring({ pct }: { pct: number }) {
       <svg viewBox="0 0 120 120" className="size-full -rotate-90" aria-hidden="true">
         <circle cx="60" cy="60" r={r} fill="none" stroke="rgb(255 255 255 / 0.12)" strokeWidth="10" />
         <circle cx="60" cy="60" r={r} fill="none" stroke="url(#ring)" strokeWidth="10" strokeLinecap="round" strokeDasharray={`${(pct / 100) * c} ${c}`} />
-        <defs><linearGradient id="ring"><stop offset="0" stopColor="#f5c542" /><stop offset="1" stopColor="#fb923c" /></linearGradient></defs>
+        <defs><linearGradient id="ring"><stop offset="0" stopColor="var(--accent)" /><stop offset="1" stopColor="var(--chart-2)" /></linearGradient></defs>
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span className="font-serif text-3xl font-semibold">{pct}%</span>
@@ -62,27 +62,27 @@ function Hero({ name }: { name?: string }) {
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, ease: "easeOut" }}
-      className="relative overflow-hidden rounded-3xl bg-[linear-gradient(140deg,#1e1b4b,#3b0764_70%,#581c87)] p-6 text-white shadow-lg sm:p-8"
+      className="relative overflow-hidden rounded-3xl bg-[linear-gradient(140deg,var(--sidebar),var(--primary))] p-6 text-white shadow-lg sm:p-8"
     >
-      <div className="pointer-events-none absolute -right-10 -top-16 size-64 rounded-full bg-amber-400/15 blur-3xl" />
+      <div className="pointer-events-none absolute -right-10 -top-16 size-64 rounded-full bg-accent/20 blur-3xl" />
       <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center">
         <div className="min-w-0 flex-1 space-y-4">
           <p className="text-white/70">{greeting()}, <span className="font-serif text-2xl font-semibold text-white sm:text-3xl">{name ? name.split(" ")[0] : "friend"}</span></p>
           {loading ? <Skeleton className="h-20 w-full max-w-md bg-white/10" /> : step ? (
             <div className="space-y-3">
               <div>
-                <p className="text-sm text-amber-300">{step.kicker}</p>
+                <p className="text-sm text-accent">{step.kicker}</p>
                 <p className="font-serif text-2xl font-semibold leading-snug sm:text-3xl">{step.title}</p>
                 <p className="text-sm text-white/70">{step.sub}</p>
               </div>
-              <Button asChild size="lg" className="rounded-full bg-amber-400 text-[#1e1b4b] hover:bg-amber-300">
+              <Button asChild size="lg" className="rounded-full bg-accent text-accent-foreground hover:bg-accent/90">
                 <Link to={step.to}><step.icon className="size-5" /> {step.cta}</Link>
               </Button>
             </div>
           ) : (
             <div className="space-y-3">
               <p className="max-w-md text-white/80">Your journey starts at the Admissions Gate. Join a cohort to begin.</p>
-              <Button asChild size="lg" className="rounded-full bg-amber-400 text-[#1e1b4b] hover:bg-amber-300"><Link to="/admissions">Go to Admissions</Link></Button>
+              <Button asChild size="lg" className="rounded-full bg-accent text-accent-foreground hover:bg-accent/90"><Link to="/admissions">Go to Admissions</Link></Button>
             </div>
           )}
         </div>
@@ -101,13 +101,13 @@ function TribeWeek() {
   if (overview === undefined) return <Skeleton className="h-44 rounded-3xl" />;
   if (!tribe) {
     return (
-      <Link to="/square?tab=tribes" className="group flex h-full flex-col justify-between gap-3 rounded-3xl bg-[linear-gradient(160deg,#1e1b4b,#3b0764)] p-5 text-white shadow-sm">
-        <Flag className="size-6 text-amber-300" aria-hidden="true" />
+      <Link to="/square?tab=tribes" className="group flex h-full flex-col justify-between gap-3 rounded-3xl bg-[linear-gradient(160deg,var(--sidebar),var(--primary))] p-5 text-white shadow-sm">
+        <Flag className="size-6 text-accent" aria-hidden="true" />
         <div>
           <p className="font-serif text-xl font-semibold">Find your tribe</p>
           <p className="text-sm text-white/75">Meet the people who share your calling, and take on a challenge together each week.</p>
         </div>
-        <span className="flex items-center gap-1 text-sm font-medium text-amber-300">Choose a tribe <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" /></span>
+        <span className="flex items-center gap-1 text-sm font-medium text-accent">Choose a tribe <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" /></span>
       </Link>
     );
   }
@@ -126,7 +126,7 @@ function TribeWeek() {
           <>
             <p className="text-sm" style={{ color }}>This week's challenge</p>
             <p className="font-serif text-lg font-semibold leading-snug">{week.challenge.title}</p>
-            <div className="h-2 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full" style={{ width: `${pct}%`, background: `linear-gradient(90deg, ${color}, #f5c542)` }} /></div>
+            <div className="h-2 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full" style={{ width: `${pct}%`, background: `linear-gradient(90deg, ${color}, var(--accent))` }} /></div>
             <p className="text-xs text-muted-foreground">{week.iDone ? "You've done it. " : ""}{week.doneCount} of {week.memberCount} done{circle ? ` · your circle: ${checked} of ${circle.members.length} checked in` : ""}</p>
           </>
         ) : <Skeleton className="h-20" />}
