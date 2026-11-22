@@ -29,9 +29,9 @@ jobs:
       - name: Backend secrets that the backend makes for itself
         if: env.CONVEX_DEPLOY_KEY != ''
         env:
-          SITE_URL: ${{ vars.SITE_URL }}
-          EMAIL_FROM: ${{ vars.EMAIL_FROM }}
-          PAYMENT_RETURN_HOSTS: ${{ vars.PAYMENT_RETURN_HOSTS }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://curated-sienna-toad-60.hostingersite.com' }}
+          EMAIL_FROM: ${{ vars.EMAIL_FROM || 'School of Purpose <hello@schoolofpurposeglobal.com>' }}
+          PAYMENT_RETURN_HOSTS: ${{ vars.PAYMENT_RETURN_HOSTS || 'curated-sienna-toad-60.hostingersite.com' }}
         run: node scripts/ensure-secrets.mjs
 
       - name: Deploy backend and build the site
