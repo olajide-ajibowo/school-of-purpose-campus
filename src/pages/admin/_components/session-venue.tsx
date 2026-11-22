@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useMutation } from "convex/react";
-import { Link2, MonitorPlay } from "lucide-react";
+import { Link2 } from "lucide-react";
 import { api } from "@/convex/_generated/api.js";
 import type { Doc } from "@/convex/_generated/dataModel.d.ts";
 import { meetingProvider } from "@/convex/live/meetingLink.ts";
@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button.tsx";
 import { Input } from "@/components/ui/input.tsx";
 import { useAction } from "@/hooks/use-action.ts";
 
-// Shows where a scheduled class happens and lets staff switch it, e.g. when LiveKit minutes run out.
+// Shows where a scheduled class happens and lets staff switch it, e.g. a new Zoom link.
 export default function SessionVenue({ session }: { session: Doc<"sessions"> }) {
   const save = useMutation(api.live.sessions.setMeetingLink);
   const [editing, setEditing] = useState(false);
@@ -39,12 +39,11 @@ export default function SessionVenue({ session }: { session: Doc<"sessions"> }) 
         <>
           <span className="inline-flex items-center gap-1"><Link2 className="size-3.5 text-primary" /> On {meetingProvider(session.meetingUrl)}</span>
           <Button size="sm" variant="ghost" className="h-7 px-2 text-xs" onClick={() => setEditing(true)}>Change link</Button>
-          <Button size="sm" variant="ghost" className="h-7 px-2 text-xs" disabled={pending} onClick={() => void run("")}>Use in-app classroom</Button>
         </>
       ) : (
         <>
-          <span className="inline-flex items-center gap-1"><MonitorPlay className="size-3.5 text-primary" /> In-app classroom</span>
-          <Button size="sm" variant="ghost" className="h-7 px-2 text-xs" onClick={() => setEditing(true)}>Use a meeting link instead</Button>
+          <span className="inline-flex items-center gap-1"><Link2 className="size-3.5 text-primary" /> No meeting link yet</span>
+          <Button size="sm" variant="ghost" className="h-7 px-2 text-xs" onClick={() => setEditing(true)}>Add meeting link</Button>
         </>
       )}
     </div>
