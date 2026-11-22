@@ -23,6 +23,7 @@ import UploadsTab from "./_components/uploads-tab.tsx";
 import OutcomesTab from "./_components/outcomes-tab.tsx";
 import SchoolTab from "./_components/school-tab.tsx";
 import PricingTab from "./_components/pricing/pricing-tab.tsx";
+import TribesTab from "./_components/tribes-tab.tsx";
 import StaffNav from "./_components/staff-nav.tsx";
 import { findSection, visibleGroups, type SectionId } from "./_lib/sections.ts";
 
@@ -46,6 +47,7 @@ function sectionBody(id: SectionId, isAdmin: boolean): ReactNode {
     case "blueprints": return <BlueprintsTab />;
     case "progress": return <ProgressTab />;
     case "moderation": return <ModerationTab />;
+    case "tribes": return <TribesTab />;
     case "announcements": return <AnnouncementsTab />;
     case "referrals": return <ReferralsTab />;
     case "school": return <SchoolTab />;

@@ -12,6 +12,7 @@ import {
   Library,
   LineChart,
   Megaphone,
+  Network,
   PenLine,
   UploadCloud,
   UserPlus,
@@ -25,7 +26,7 @@ export type SectionId =
   | "insights" | "admissions" | "cohorts" | "users" | "enquiries"
   | "curriculum" | "uploads" | "sessions" | "knowledge"
   | "grading" | "exams" | "outcomes" | "blueprints" | "progress"
-  | "moderation" | "announcements" | "referrals" | "school" | "pricing";
+  | "moderation" | "tribes" | "announcements" | "referrals" | "school" | "pricing";
 
 export type Section = {
   id: SectionId;
@@ -77,6 +78,7 @@ export const SECTION_GROUPS: SectionGroup[] = [
     label: "Community",
     sections: [
       { id: "announcements", label: "Announcements", description: "Post news to every student.", icon: Megaphone, adminOnly: true },
+      { id: "tribes", label: "Tribes", description: "Purpose Square tribes and the words used to match students.", icon: Network },
       { id: "moderation", label: "Moderation", description: "Reports from the Square and messages.", icon: Flag },
       { id: "referrals", label: "BOWO requests", description: "Students who asked BOWO AI to involve a lecturer.", icon: Bot },
     ],
