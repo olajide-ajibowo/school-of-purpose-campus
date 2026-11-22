@@ -48,12 +48,28 @@ export const resolve = mutation({
 
 // ---- Direct messages ----
 
+// Everyone I can message, with my latest message and unread count per person. Conversations first.
 export const people = query({
   args: {},
   handler: async (ctx) => {
     const me = await requireViewer(ctx);
     const users = await ctx.db.query("users").take(200);
-    return users.filter((u) => u._id !== me._id).map((u) => ({ _id: u._id, name: u.name ?? u.email ?? "Student" }));
+    const sent = await ctx.db.query("squareMessages").withIndex("by_from", (q) => q.eq("fromId", me._id)).order("desc").take(300);
+    const unread = await ctx.db.query("squareMessages").withIndex("by_to_and_read", (q) => q.eq("toId", me._id).eq("read", false)).take(300);
+    const read = await ctx.db.query("squareMessages").withIndex("by_to_and_read", (q) => q.eq("toId", me._id).eq("read", true)).order("desc").take(300);
+    const last = new Map<string, { body: string; at: number; mine: boolean }>();
+    const keep = (other: string, body: string, at: number, mine: boolean) => {
+      const cur = last.get(other);
+      if (!cur || cur.at < at) last.set(other, { body, at, mine });
+    };
+    for (const m of sent) keep(m.toId, m.body, m._creationTime, true);
+    for (const m of [...unread, ...read]) keep(m.fromId, m.body, m._creationTime, false);
+    const unreadBy = new Map<string, number>();
+    for (const m of unread) unreadBy.set(m.fromId, (unreadBy.get(m.fromId) ?? 0) + 1);
+    return users
+      .filter((u) => u._id !== me._id)
+      .map((u) => ({ _id: u._id, name: u.displayName ?? u.name ?? u.email?.split("@")[0] ?? "Student", last: last.get(u._id) ?? null, unread: unreadBy.get(u._id) ?? 0 }))
+      .sort((a, b) => (b.last?.at ?? 0) - (a.last?.at ?? 0) || a.name.localeCompare(b.name));
   },
 });
 
