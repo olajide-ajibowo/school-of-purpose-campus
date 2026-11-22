@@ -57,7 +57,6 @@ export const POLICIES: Policy[] = [
         [
           "Hercules (hosting, sign-in, email delivery, file storage and the AI Gateway)",
           "Convex (the campus database and backend)",
-          "LiveKit (live class video and audio)",
           "AI model providers reached through the Hercules AI Gateway (BOWO AI and marking help)",
           "Paystack (payments, once online payment opens)",
         ],

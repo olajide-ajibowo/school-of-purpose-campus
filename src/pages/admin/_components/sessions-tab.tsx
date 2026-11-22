@@ -10,10 +10,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useAction } from "@/hooks/use-action.ts";
 import { useViewer } from "@/hooks/use-viewer.ts";
 import { useFields } from "../_lib/use-fields.ts";
-import ClassroomHealth from "./classroom-health.tsx";
 import SessionVenue from "./session-venue.tsx";
 import VenuePicker from "./venue-picker.tsx";
-import type { Venue } from "@/convex/live/meetingLink.ts";
 
 function Attendance({ sessionId }: { sessionId: Id<"sessions"> }) {
   const rows = useQuery(api.live.sessions.attendanceFor, { sessionId });
@@ -33,9 +31,7 @@ export default function SessionsTab() {
   const create = useMutation(api.live.sessions.createSession);
   const remove = useMutation(api.live.sessions.deleteSession);
   const f = useFields({ title: "", lecturerName: "", startsAt: "", durationMin: "90", notes: "" });
-  const [venue, setVenue] = useState<Venue>("classroom");
   const [link, setLink] = useState("");
-  const useLink = venue === "link";
   const { run, pending } = useAction(
     () =>
       create({
@@ -45,14 +41,13 @@ export default function SessionsTab() {
         startsAt: new Date(f.values.startsAt).toISOString(),
         durationMin: Number(f.values.durationMin),
         notes: f.values.notes || undefined,
-        meetingUrl: useLink ? link : undefined,
+        meetingUrl: link,
       }),
-    useLink ? "Class scheduled. Students will join with the meeting link." : "Class scheduled. It will run in the app's live classroom.",
+    "Class scheduled. Students will join with the meeting link.",
   );
   if (!isAdmin) return <p className="text-muted-foreground">Admin access required to schedule classes.</p>;
   return (
     <div className="space-y-4">
-      <ClassroomHealth />
       <Select value={cohortId} onValueChange={setCohortId}>
         <SelectTrigger className="w-full sm:max-w-sm" aria-label="Cohort"><SelectValue placeholder="Choose a cohort" /></SelectTrigger>
         <SelectContent>
@@ -75,7 +70,7 @@ export default function SessionsTab() {
             <Input required placeholder="Lecturer name" value={f.values.lecturerName} onChange={f.set("lecturerName")} />
             <Input required type="datetime-local" aria-label="Start date and time" value={f.values.startsAt} onChange={f.set("startsAt")} />
             <Input required type="number" min={15} max={480} placeholder="Minutes" value={f.values.durationMin} onChange={f.set("durationMin")} />
-            <VenuePicker className="sm:col-span-2" venue={venue} onVenueChange={setVenue} link={link} onLinkChange={setLink} />
+            <VenuePicker className="sm:col-span-2" link={link} onLinkChange={setLink} />
             <Textarea className="sm:col-span-2" placeholder="Notes for students" value={f.values.notes} onChange={f.set("notes")} />
             <Button type="submit" disabled={pending}>Schedule class</Button>
           </form>
