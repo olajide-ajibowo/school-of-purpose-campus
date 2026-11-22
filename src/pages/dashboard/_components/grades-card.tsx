@@ -21,6 +21,13 @@ export default function GradesCard() {
     );
   }
   const graded = g.courses.filter((c) => c.total !== null).length;
+  if (graded === 0) {
+    return (
+      <Panel title="My grades" icon={GraduationCap} action={action}>
+        <p className="text-sm text-muted-foreground">Your first grade shows here after your first marked exam or assignment.</p>
+      </Panel>
+    );
+  }
   return (
     <Panel title="My grades" icon={GraduationCap} action={action}>
       <div className="flex items-end gap-2">
