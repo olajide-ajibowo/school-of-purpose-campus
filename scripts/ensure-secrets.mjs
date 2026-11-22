@@ -2,7 +2,7 @@
 // Runs in GitHub Actions with CONVEX_DEPLOY_KEY set. Never prints the values.
 import { execFileSync } from "node:child_process";
 import { generateKeyPairSync } from "node:crypto";
-import webpush from "web-push";
+import * as webpush from "web-push";
 
 const env = (args) => execFileSync("npx", ["convex", "env", ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
 const has = (name) => {
