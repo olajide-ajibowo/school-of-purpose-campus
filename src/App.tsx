@@ -40,13 +40,10 @@ const ResultsPage = lazyPage(() => import("./pages/results/page.tsx"));
 const ProgressPage = lazyPage(() => import("./pages/progress/page.tsx"));
 const AdminPage = lazyPage(() => import("./pages/admin/page.tsx"));
 const ChapelPage = lazyPage(() => import("./pages/campus/chapel/page.tsx"));
-const HostelsPage = lazyPage(() => import("./pages/campus/hostels/page.tsx"));
-const CanteenPage = lazyPage(() => import("./pages/campus/canteen/page.tsx"));
 const GameCentrePage = lazyPage(() => import("./pages/campus/games/page.tsx"));
 const LibraryPage = lazyPage(loadLibrary);
 const SquarePage = lazyPage(() => import("./pages/square/page.tsx"));
 const TribePage = lazyPage(() => import("./pages/square/tribe/page.tsx"));
-const AccommodationPage = lazyPage(() => import("./pages/campus/accommodation/page.tsx"));
 const SettingsPage = lazyPage(() => import("./pages/settings/page.tsx"));
 const NotificationsPage = lazyPage(() => import("./pages/notifications/page.tsx"));
 const ContactPage = lazyPage(() => import("./pages/contact/page.tsx"));
@@ -93,9 +90,6 @@ export default function App() {
               <Route path="/dashboard" element={<DashboardPage />} />
               <Route path="/campus" element={<CampusPage />} />
               <Route path="/campus/chapel" element={<ChapelPage />} />
-              <Route path="/campus/hostels" element={<HostelsPage />} />
-              <Route path="/campus/accommodation" element={<AccommodationPage />} />
-              <Route path="/campus/canteen" element={<CanteenPage />} />
               <Route path="/campus/games" element={<GameCentrePage />} />
               <Route path="/admissions" element={<AdmissionsPage />} />
               <Route path="/admissions/apply/:cohortId" element={<ApplyPage />} />

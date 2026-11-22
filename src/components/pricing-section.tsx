@@ -101,7 +101,7 @@ export default function PricingSection({ className }: { className?: string }) {
         <Perks light items={[
           inPass.length > 0 ? `Includes ${inPass.map((o) => o.title).join(", ")}` : "Every programme marked Campus Pass",
           `BOWO AI: ${plans.bowoPassPerDay} messages a day`,
-          "Live classes, hostels and campus life",
+          "Live classes, tribes and campus life",
           plans.foundingPlacesLeft > 0 ? `Founding members keep this price for ${plans.foundingLockMonths} months` : "Cancel auto-renew any time",
         ]} />
         <Button

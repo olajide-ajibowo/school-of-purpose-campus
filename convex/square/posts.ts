@@ -198,3 +198,14 @@ export const report = mutation({
     return null;
   },
 });
+
+// How many posts went up in the Square in the last day, for the campus map sign.
+export const recentCount = query({
+  args: {},
+  handler: async (ctx) => {
+    await requireViewer(ctx);
+    const since = Date.now() - 86_400_000;
+    const rows = await ctx.db.query("squarePosts").withIndex("by_hidden", (q) => q.eq("hidden", false).gt("_creationTime", since)).take(100);
+    return rows.length;
+  },
+});
