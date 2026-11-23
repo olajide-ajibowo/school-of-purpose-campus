@@ -1,3 +1,4 @@
+import { unitTally } from "../lib/lessonCount.ts";
 import { v } from "convex/values";
 import { mutation, query } from "../_generated/server";
 import { requireAdmin, getViewer } from "../lib/auth.ts";
@@ -51,9 +52,9 @@ export const myEnrolments = query({
         let total = 0;
         let done = 0;
         for (const course of courses) {
-          const lessons = await liveLessons(ctx, course._id);
-          total += lessons.length;
-          done += lessons.filter((l) => doneIds.has(l._id)).length;
+          const t = unitTally(await liveLessons(ctx, course._id), doneIds);
+          total += t.total;
+          done += t.done;
         }
         return { enrolment, programme, cohort, totalLessons: total, doneLessons: done };
       }),

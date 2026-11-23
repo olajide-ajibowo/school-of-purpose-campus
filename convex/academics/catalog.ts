@@ -4,6 +4,7 @@ import { getViewer, isStaffRole, requireAdmin } from "../lib/auth.ts";
 import { lessonKindValidator, questionValidator } from "../schema.ts";
 import { recordActivity } from "../lib/push.ts";
 import { lessonHasContent } from "../lib/lessons.ts";
+import { unitTally } from "../lib/lessonCount.ts";
 import { courseIsLive, lessonIsLive } from "../lib/visibility.ts";
 import { refreshUnitFiles } from "../lib/units.ts";
 import { lockedLessonIds } from "../lib/progressCodes.ts";
@@ -358,13 +359,11 @@ export const myCourseProgress = query({
     if (!viewer) return {};
     const courses = (await ctx.db.query("courses").withIndex("by_programme", (q) => q.eq("programmeId", args.programmeId)).take(200))
       .filter((c) => c.section !== "archive" && courseIsLive(c));
-    const done = await ctx.db.query("lessonProgress").withIndex("by_user", (q) => q.eq("userId", viewer._id)).take(2000);
-    const doneBy = new Map<string, number>();
-    for (const d of done) doneBy.set(d.courseId, (doneBy.get(d.courseId) ?? 0) + 1);
+    const doneIds = new Set((await ctx.db.query("lessonProgress").withIndex("by_user", (q) => q.eq("userId", viewer._id)).take(2000)).map((d) => d.lessonId));
     const out: Record<string, { done: number; total: number }> = {};
     for (const c of courses) {
       const lessons = (await ctx.db.query("lessons").withIndex("by_course", (q) => q.eq("courseId", c._id)).take(100)).filter((l) => lessonIsLive(l));
-      out[c._id] = { done: Math.min(doneBy.get(c._id) ?? 0, lessons.length), total: lessons.length };
+      out[c._id] = unitTally(lessons, doneIds);
     }
     return out;
   },

@@ -1,3 +1,4 @@
+import { unitTally } from "./lessonCount.ts";
 import type { QueryCtx } from "../_generated/server";
 import type { Doc, Id } from "../_generated/dataModel";
 import { liveCourses, liveLessons } from "./visibility.ts";
@@ -12,10 +13,9 @@ export async function programmeLessons(ctx: QueryCtx, userId: Id<"users">, progr
   let done = 0;
   let total = 0;
   for (const course of await liveCourses(ctx, programmeId)) {
-    for (const lesson of await liveLessons(ctx, course._id)) {
-      total += 1;
-      if (finished.has(lesson._id)) done += 1;
-    }
+    const t = unitTally(await liveLessons(ctx, course._id), finished);
+    total += t.total;
+    done += t.done;
   }
   // A programme with no lessons can never be finished, so its final exam stays closed.
   return { done, total, complete: total > 0 && done === total };
