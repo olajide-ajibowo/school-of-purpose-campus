@@ -93,6 +93,46 @@ export const setMeetingLink = mutation({
   },
 });
 
+// Staff: add, change or clear the recording link of a class. An empty link clears it.
+export const setRecordingUrl = mutation({
+  args: { sessionId: v.id("sessions"), recordingUrl: v.string() },
+  handler: async (ctx, args) => {
+    await requireStaff(ctx);
+    const session = await ctx.db.get("sessions", args.sessionId);
+    if (!session) throw new ConvexError({ code: "NOT_FOUND", message: "Class not found" });
+    const raw = args.recordingUrl.trim();
+    await ctx.db.patch("sessions", args.sessionId, { recordingUrl: raw ? checkedLink(raw) : undefined });
+    return null;
+  },
+});
+
+// Classes from the last 120 days for the student's cohorts, newest first, with whether a recording exists.
+export const myPast = query({
+  args: {},
+  handler: async (ctx) => {
+    const user = await getViewer(ctx);
+    if (!user) return [];
+    const enrolments = await ctx.db.query("enrolments").withIndex("by_user", (q) => q.eq("userId", user._id)).take(20);
+    const active = enrolments.filter((e) => e.status === "active" || e.status === "completed");
+    const now = Date.now();
+    const from = new Date(now - 120 * 86_400_000).toISOString();
+    const lists = await Promise.all(active.map((e) =>
+      ctx.db.query("sessions").withIndex("by_cohort_and_startsAt", (q) => q.eq("cohortId", e.cohortId).gte("startsAt", from).lte("startsAt", new Date(now).toISOString())).order("desc").take(40),
+    ));
+    const past = lists.flat().filter((s) => new Date(s.startsAt).getTime() + s.durationMin * 60_000 < now);
+    past.sort((a, b) => b.startsAt.localeCompare(a.startsAt));
+    return await Promise.all(past.slice(0, 40).map(async (s) => {
+      const uploads = await ctx.db.query("classRecordings").withIndex("by_session", (q) => q.eq("sessionId", s._id)).take(1);
+      const att = await ctx.db.query("attendance").withIndex("by_user_and_session", (q) => q.eq("userId", user._id).eq("sessionId", s._id)).first();
+      return {
+        _id: s._id, title: s.title, startsAt: s.startsAt, durationMin: s.durationMin, lecturerName: s.lecturerName,
+        hasRecording: !!s.recordingUrl || uploads.length > 0, recordingUrl: s.recordingUrl ?? null,
+        attended: !!att && (att.status ?? "present") !== "absent",
+      };
+    }));
+  },
+});
+
 // Records attendance when a student taps through to an outside meeting link.
 export const recordLinkJoin = mutation({
   args: { sessionId: v.id("sessions") },
