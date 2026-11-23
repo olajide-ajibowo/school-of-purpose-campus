@@ -38,8 +38,9 @@ function footer(pdf: jsPDF, code: string) {
 
 async function header(line1: string, line2: string) {
   const pdf = new jsPDF({ unit: "mm", format: "a4" });
-  const logo = await toDataUrl("/logo.png").catch(() => null);
-  if (logo) pdf.addImage(logo, "PNG", MARGIN, 12, 18, 18);
+  // The logo without its white circle, at its own proportions (149 x 168).
+  const logo = await toDataUrl("/brand/logo-mark.png").catch(() => null);
+  if (logo) pdf.addImage(logo, "PNG", MARGIN, 10, 17, 19.2);
   pdf.setFont("times", "bold").setFontSize(18).setTextColor(...PURPLE);
   pdf.text("The School of Purpose", MARGIN + 22, 20);
   pdf.setFont("helvetica", "normal").setFontSize(9).setTextColor(110);
