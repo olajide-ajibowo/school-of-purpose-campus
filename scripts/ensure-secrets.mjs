@@ -29,7 +29,7 @@ if (!has("VAPID_PUBLIC_KEY") || !has("VAPID_PRIVATE_KEY")) {
   set("VAPID_PUBLIC_KEY", keys.publicKey);
   set("VAPID_PRIVATE_KEY", keys.privateKey);
 }
-for (const name of ["SITE_URL", "EMAIL_FROM", "PAYMENT_RETURN_HOSTS"]) {
+for (const name of ["SITE_URL", "EMAIL_FROM", "PAYMENT_RETURN_HOSTS", "CUSTOM_AUTH_SITE_URL"]) {
   const value = process.env[name];
   if (value) set(name, value);
 }
