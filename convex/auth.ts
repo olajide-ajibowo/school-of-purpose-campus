@@ -1,6 +1,7 @@
 import { convexAuth } from "@convex-dev/auth/server";
 import { Password } from "@convex-dev/auth/providers/Password";
 import { Email } from "@convex-dev/auth/providers/Email";
+import Google from "@auth/core/providers/google";
 import { ConvexError } from "convex/values";
 import type { DataModel, Id } from "./_generated/dataModel";
 import { defaultSender, sendEmail } from "./lib/mail.ts";
@@ -35,7 +36,7 @@ function codeEmail(kind: "verify" | "reset") {
         subject,
         text: `${lead}\n\n${token}\n\nThe code works for 20 minutes. If you did not ask for it, you can ignore this email.\n\nSchool of Purpose`,
         html: `<div style="font-family:Arial,sans-serif;max-width:520px;margin:auto;color:#2a1740">
-          <h2 style="color:#4b1d7a;margin:0 0 12px">School of Purpose</h2>
+          <h2 style="color:#4b1d7a;margin:0 0 12px">${kind === "verify" ? "Confirm your email" : "Reset your password"}</h2>
           <p>${lead}</p>
           <p style="font-size:30px;letter-spacing:6px;font-weight:bold;color:#4b1d7a;margin:18px 0">${token}</p>
           <p style="font-size:12px;color:#6b5a80">The code works for 20 minutes. If you did not ask for it, you can ignore this email.</p>
@@ -63,6 +64,8 @@ export const { auth, signIn, signOut, store, isAuthenticated } = convexAuth({
       verify: codeEmail("verify"),
       reset: codeEmail("reset"),
     }),
+    // "Continue with Google" switches on once AUTH_GOOGLE_ID and AUTH_GOOGLE_SECRET are set.
+    ...(process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET ? [Google] : []),
   ],
   callbacks: {
     async createOrUpdateUser(ctx, args) {
@@ -82,6 +85,17 @@ export const { auth, signIn, signOut, store, isAuthenticated } = convexAuth({
           await ctx.db.patch(userId, { emailVerificationTime: Date.now() });
         }
         return userId;
+      }
+      // Google has already checked the email, so a Google sign-in joins the account that has it.
+      if (args.type === "oauth" && email) {
+        const db = ctx.db as unknown as import("./_generated/server").MutationCtx["db"];
+        const match = await db.query("users").withIndex("email", (q) => q.eq("email", email)).first();
+        if (match) {
+          if (!match.emailVerificationTime) await db.patch(match._id, { emailVerificationTime: Date.now() });
+          return match._id;
+        }
+        const name = typeof args.profile.name === "string" ? args.profile.name : undefined;
+        return await ctx.db.insert("users", { email, emailVerificationTime: Date.now(), ...(name ? { name } : {}) });
       }
       // A brand-new sign-up. The role is set on first entry to the campus (users.updateCurrentUser).
       const name = typeof args.profile.name === "string" ? args.profile.name : undefined;
