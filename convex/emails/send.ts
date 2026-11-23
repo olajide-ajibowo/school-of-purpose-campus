@@ -104,3 +104,18 @@ export const classReminder = internalAction({
     return null;
   },
 });
+
+// Staff check that the school's email works end to end: sends one branded test message.
+export const testDelivery = internalAction({
+  args: { to: v.string() },
+  handler: async (_ctx, args): Promise<null> => {
+    await sendEmail({
+      from: defaultSender(),
+      to: args.to,
+      subject: "Test from the School of Purpose Virtual Campus",
+      text: "This is a test. If you can read it, the school's email is working.",
+      html: `<h2 style="color:#4b1d7a;margin:0 0 12px">Email is working</h2><p>This is a test from the Virtual Campus. If you can read it, the school's email is set up correctly, and replies to school emails will arrive in this inbox.</p>`,
+    });
+    return null;
+  },
+});
