@@ -55,9 +55,10 @@ export const POLICIES: Policy[] = [
         "School staff (lecturers and administrators) see what they need to teach and support you. Other students see only what you post publicly and your display name on leaderboards.",
         "We use trusted service providers who process data on our behalf under contract:",
         [
-          "Hercules (hosting, sign-in, email delivery, file storage and the AI Gateway)",
-          "Convex (the campus database and backend)",
-          "AI model providers reached through the Hercules AI Gateway (BOWO AI and marking help)",
+          "Convex (the campus database, sign-in, file storage and backend)",
+          "Hostinger (website hosting and the school's email inbox)",
+          "Resend (sending school emails such as codes, letters and notifications)",
+          "AI model providers such as OpenAI (BOWO AI and marking help)",
           "Paystack (payments, once online payment opens)",
         ],
         "We may also share data when the law requires it, for example with a court or regulator.",

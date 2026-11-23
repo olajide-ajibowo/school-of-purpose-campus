@@ -4,7 +4,7 @@ import { requireAdmin } from "./lib/auth.ts";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // Used until an admin saves the school's own details.
-const FALLBACK_EMAIL = "schoolofpurposegpc@gmail.com";
+const FALLBACK_EMAIL = "hello@schoolofpurposeglobal.com";
 
 const contactFields = {
   email: v.string(),

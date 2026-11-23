@@ -58,7 +58,7 @@ export function buildReceipt(d: ReceiptData): ArrayBuffer {
 
   pdf.setFillColor(...PURPLE).rect(0, 0, w, 6, "F");
   pdf.setFillColor(...GREEN).rect(0, 6, w, 1.5, "F");
-  if (d.logo) pdf.addImage(d.logo, imageFormat(d.logo), MARGIN, 14, 20, 20);
+  if (d.logo) pdf.addImage(d.logo, imageFormat(d.logo), MARGIN, 12, 19.5, 22);
   pdf.setFont("times", "bold").setFontSize(18).setTextColor(...PURPLE);
   pdf.text("The School of Purpose Global Ltd", MARGIN + 25, 22);
   pdf.setFont("helvetica", "normal").setFontSize(9).setTextColor(110);

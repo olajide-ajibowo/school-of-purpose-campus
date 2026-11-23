@@ -39,8 +39,8 @@ export const issue = internalAction({
     if (stored?.ok) {
       pdfBytes = await stored.arrayBuffer();
     } else {
-      const [logo, signature, stamp] = await Promise.all([toDataUrl(`${SITE}/logo.png`), toDataUrl(l.signatureUrl), toDataUrl(l.stampUrl)]);
-      pdfBytes = buildAdmissionLetter({ ...l, logo, signature, stamp, verifyUrl: `${SITE}/verify/${l.code}` });
+      const [logo, signature, stamp] = await Promise.all([toDataUrl(`${SITE}/brand/logo-mark.png`), toDataUrl(l.signatureUrl), toDataUrl(l.stampUrl)]);
+      pdfBytes = buildAdmissionLetter({ ...l, logo, signature, stamp, schoolEmail: REPLY_TO, verifyUrl: `${SITE}/verify/${l.code}` });
       pdfId = await ctx.storage.store(new Blob([pdfBytes], { type: "application/pdf" }));
     }
 

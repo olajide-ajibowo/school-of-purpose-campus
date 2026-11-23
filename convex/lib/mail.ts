@@ -51,7 +51,7 @@ export function brandShell(inner: string): string {
   <div style="max-width:560px;margin:auto;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e6dcf2">
     <div style="background:#4b1d7a;padding:18px 24px">
       <table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr>
-        <td style="padding-right:12px;vertical-align:middle"><img src="${site}/brand/logo-mark.png" width="40" height="45" alt="School of Purpose" style="display:block;border:0" /></td>
+        <td style="padding-right:12px;vertical-align:middle"><img src="${site}/brand/logo-badge.png" width="52" height="52" alt="School of Purpose" style="display:block;border:0;border-radius:11px" /></td>
         <td style="vertical-align:middle;color:#ffffff;font-family:Georgia,serif;font-size:20px;font-weight:bold">School of Purpose</td>
       </tr></table>
     </div>

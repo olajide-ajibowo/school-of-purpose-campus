@@ -14,7 +14,7 @@ const FROM = defaultSender();
 
 async function logoDataUrl(): Promise<string | null> {
   try {
-    const res = await fetch(`${SITE}/logo.png`);
+    const res = await fetch(`${SITE}/brand/logo-mark.png`);
     if (!res.ok) return null;
     return `data:${res.headers.get("content-type") ?? "image/png"};base64,${Buffer.from(await res.arrayBuffer()).toString("base64")}`;
   } catch {
