@@ -96,6 +96,8 @@ export default defineSchema({
     onboardedAt: v.optional(v.string()),
     // When the student finished or skipped the welcome tour.
     tourSeenAt: v.optional(v.string()),
+    // When the student finished or skipped the "you're admitted" tour (Learn, Lecture Hall, Blueprint).
+    admittedTourSeenAt: v.optional(v.string()),
     // Active learning days the student aims for each week (1-7). Defaults to 5 when unset.
     weeklyGoal: v.optional(v.number()),
     bio: v.optional(v.string()),
@@ -411,6 +413,9 @@ export default defineSchema({
     otherInfo: v.optional(v.string()),
     // Each agreement must be ticked; the time it was accepted is kept as a record.
     agreedAt: v.string(),
+    // Under-18 applicants (NDPA s.31): the parent or guardian who consented. Unset on older forms.
+    isAdult: v.optional(v.boolean()),
+    guardian: v.optional(v.object({ name: v.string(), phone: v.string(), email: v.optional(v.string()), consentAt: v.string() })),
     // submitted = waiting for an admin; approved = provisional admission (enrolled, provisional letter, interview pending);
     // admitted = final admission after the interview, final letter issued.
     // withdrawn = the school took back a provisional or final admission.

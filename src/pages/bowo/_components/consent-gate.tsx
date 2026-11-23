@@ -12,7 +12,7 @@ import { useAction } from "@/hooks/use-action.ts";
 import BowoOrb from "./bowo-orb.tsx";
 
 const POINTS = [
-  "What you type, attach or say is sent to an AI model, through the Hercules AI Gateway, so BOWO AI can reply. The provider may be outside Nigeria.",
+  "What you type, attach or say is sent to an AI model provider (currently OpenAI) so BOWO AI can reply. The provider may be outside Nigeria.",
   "Your conversations are private to you. Staff only see what you choose to send them.",
   "What you share may touch on your faith and personal life. You decide what to say, and you can delete conversations at any time.",
 ];

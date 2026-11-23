@@ -31,7 +31,7 @@ import MotionBackdrop from "@/components/motion-backdrop.tsx";
 import GlobalSearch from "@/components/global-search.tsx";
 import { cn } from "@/lib/utils.ts";
 import SkipLink from "@/components/skip-link.tsx";
-import WelcomeTour from "@/components/welcome-tour.tsx";
+import WelcomeTour, { ADMITTED_STEPS } from "@/components/welcome-tour.tsx";
 import PageFallback from "@/components/page-fallback.tsx";
 import ThemeToggle from "@/components/theme-toggle.tsx";
 
@@ -210,7 +210,17 @@ function TourGate() {
       setParams(params, { replace: true });
     }
   };
-  return <WelcomeTour open={replay || firstTime} onClose={close} />;
+  // Once admitted (an active place), students get a short tour of Learn, the Lecture Hall and the Blueprint.
+  const enrolments = useQuery(api.academics.enrolment.myEnrolments, viewer && !viewer.admittedTourSeenAt ? {} : "skip");
+  const [admittedClosed, setAdmittedClosed] = useState(false);
+  const admitted = !!enrolments && enrolments.some((e) => e.enrolment.status === "active");
+  const showAdmitted = !replay && !firstTime && admitted && !viewer?.admittedTourSeenAt && !["lecturer", "admin", "owner"].includes(viewer?.role ?? "") && pathname !== "/welcome" && !admittedClosed;
+  return (
+    <>
+      <WelcomeTour open={replay || firstTime} onClose={close} />
+      <WelcomeTour kind="admitted" steps={ADMITTED_STEPS} open={showAdmitted} onClose={() => setAdmittedClosed(true)} />
+    </>
+  );
 }
 
 // Pages inside the campus shell that visitors and search engines can read before signing in.

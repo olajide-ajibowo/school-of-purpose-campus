@@ -20,7 +20,7 @@ export default function AccountCard({ profile }: { profile: Account }) {
           </div>
         ))}
       </dl>
-      <p className="text-xs text-muted-foreground">Your email and sign-in are managed by Hercules Auth. Use Sign Out at the top of any page to leave.</p>
+      <p className="text-xs text-muted-foreground">To change your sign-in email, write to hello@schoolofpurposeglobal.com. Use Sign Out at the top of any page to leave.</p>
     </section>
   );
 }

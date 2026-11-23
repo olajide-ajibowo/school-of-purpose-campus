@@ -27,6 +27,9 @@ export const pricingValidator = v.object({
   // ISO timestamp; the early-bird price applies until then.
   earlyBirdEndsAt: v.optional(v.string()),
   durationWeeks: v.number(),
+  // A student who did not pass and repeats the classes: false (default) repeats free once they
+  // have paid; true means they pay the fee again for the new intake.
+  repeatPays: v.optional(v.boolean()),
 });
 export type Pricing = Infer<typeof pricingValidator>;
 

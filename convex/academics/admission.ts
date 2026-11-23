@@ -163,6 +163,11 @@ export const submit = mutation({
     howHeard: v.optional(v.string()),
     otherInfo: v.optional(v.string()),
     agreements: v.array(v.string()),
+    isAdult: v.optional(v.boolean()),
+    guardianName: v.optional(v.string()),
+    guardianPhone: v.optional(v.string()),
+    guardianEmail: v.optional(v.string()),
+    guardianConsent: v.optional(v.boolean()),
   },
   handler: async (ctx, args) => {
     const user = await requireViewer(ctx);
@@ -180,6 +185,17 @@ export const submit = mutation({
     if (!whatsapp || !isPhone(whatsapp)) throw bad("Please enter a valid WhatsApp number");
     if (!country) throw bad("Please enter your country");
     if (!hasAllAgreements(args.agreements)) throw bad("Please tick every agreement to continue");
+    let guardian: Doc<"admissionApplications">["guardian"];
+    if (args.isAdult === false) {
+      const name = clip(args.guardianName, 80);
+      const gPhone = clip(args.guardianPhone, 24);
+      const gEmail = clip(args.guardianEmail, 120);
+      if (!name) throw bad("Please enter your parent or guardian's full name");
+      if (!gPhone || !isPhone(gPhone)) throw bad("Please enter a valid phone number for your parent or guardian");
+      if (gEmail && !isEmail(gEmail)) throw bad("Please enter a valid email for your parent or guardian");
+      if (!args.guardianConsent) throw bad("Your parent or guardian must tick their consent to continue");
+      guardian = { name, phone: gPhone, email: gEmail, consentAt: new Date().toISOString() };
+    }
 
     const fields = {
       fullName,
@@ -192,6 +208,8 @@ export const submit = mutation({
       howHeard: clip(args.howHeard, 60),
       otherInfo: clip(args.otherInfo, 2000),
       agreedAt: new Date().toISOString(),
+      isAdult: args.isAdult,
+      guardian,
     };
     const existing = await ctx.db
       .query("admissionApplications")
@@ -219,6 +237,11 @@ export const submit = mutation({
     } else {
       await ctx.db.insert("admissionApplications", { ...fields, userId: user._id, cohortId: cohort._id, programmeId: cohort.programmeId, status: "submitted" });
       await notifyAdmins(ctx, "New admission form", `${fullName} applied for ${cohort.name}. Open Admissions to approve.`);
+    }
+
+    // Tell the guardian, so a consent given without them knowing comes to light (NDPA s.31(2)).
+    if (guardian?.email) {
+      await ctx.scheduler.runAfter(0, internal.emails.send.guardianNotice, { to: guardian.email, guardianName: guardian.name, applicantName: fullName, cohortName: cohort.name });
     }
 
     // Remember contact details for next time; sign-in name and email are left as they are.

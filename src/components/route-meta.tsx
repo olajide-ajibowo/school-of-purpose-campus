@@ -9,7 +9,7 @@ type Meta = { title: string; description: string };
 const DEFAULT_META: Meta = {
   title: "School of Purpose Virtual Campus",
   description:
-    "School of Purpose is a virtual campus where you discover your purpose through courses, live classes, and community.",
+    "Discover your God-given purpose and Prophetic Blueprint at the School of Purpose: free online courses, live classes and a community of believers. Apply now.",
 };
 
 const ROUTE_META: Record<string, Meta> = {

@@ -8,22 +8,24 @@ export const POLICY_EFFECTIVE_DATE = "15 October 2026";
 export const SUPPORT_NOTE = "Questions about this policy can be sent through the Contact page.";
 
 const NDPC = "Nigeria Data Protection Commission (NDPC), www.ndpc.gov.ng";
+const SCHOOL_EMAIL = "hello@schoolofpurposeglobal.com";
 
 export const POLICIES: Policy[] = [
   {
     slug: "privacy",
     title: "Privacy Policy",
     summary: "What personal data the School collects, why, who it is shared with, and your rights under Nigerian law.",
-    effective: "1 November 2026",
+    effective: "23 November 2026",
     sections: [
       { heading: "Who we are", body: [
         "The School of Purpose Virtual Campus is run by The School of Purpose Global Ltd (RC 7706045), a company registered in Nigeria. We are the data controller for the personal data described here.",
-        "We follow the Nigeria Data Protection Act 2023 (NDPA) and the rules issued by the Nigeria Data Protection Commission.",
+        "We follow the Nigeria Data Protection Act 2023 (NDPA) and the General Application and Implementation Directive 2025 (GAID) issued by the Nigeria Data Protection Commission.",
+        `You can reach us at ${SCHOOL_EMAIL} or through the Contact page.`,
       ] },
       { heading: "The data we collect", body: [
         [
-          "Account details: your name, email address and profile picture from your sign-in method, plus the display name, country, interests and goals you add during welcome.",
-          "Admission form: full name, email, phone number, WhatsApp number, country, occupation, church or fellowship, how you heard about us, and anything else you choose to tell us.",
+          "Account details: your name and email address, a securely scrambled (hashed) copy of your password if you use one, your name, email and profile picture from Google if you sign in with Google, and the display name, country, interests and goals you add during welcome.",
+          "Admission form: full name, email, phone number, WhatsApp number, country, occupation, church or fellowship, how you heard about us, whether you are 18 or older, and anything else you choose to tell us. For applicants under 18, the name, phone number and email of the parent or guardian who consents.",
           "Learning records: enrolments, lesson progress, quiz, exam and assignment answers, grades, lecturer feedback, Purpose Blueprint drafts, certificates and attendance.",
           "BOWO AI: the messages, pictures, documents and voice notes you share, the replies, and the items you save to your Discovery Profile.",
           "Live classes: your name and participation in a class room. Classes may be recorded by the lecturer, and you will see this in the class.",
@@ -33,7 +35,7 @@ export const POLICIES: Policy[] = [
         ],
       ] },
       { heading: "Sensitive data", body: [
-        "Your church or fellowship, and some things you may share in BOWO AI or your Blueprint, can reveal your religious beliefs or other sensitive personal data. We only process this with your explicit consent, which you give on the admission form and before your first BOWO AI conversation. Church details are always optional.",
+        "Your church or fellowship, and some things you may share in BOWO AI, your Purpose Blueprint, prayer requests or chapel activities, can reveal your religious beliefs or other sensitive personal data under section 30 of the NDPA. We only process this with your explicit consent, which you give on the admission form and before your first BOWO AI conversation. Church details are always optional, and you can withdraw consent at any time.",
       ] },
       { heading: "Why we use it, and our legal basis", body: [
         [
@@ -47,7 +49,7 @@ export const POLICIES: Policy[] = [
         "We do not sell your personal data and we do not use it for advertising.",
       ] },
       { heading: "BOWO AI and artificial intelligence", body: [
-        "When you talk with BOWO AI, your messages and the files you attach are sent to an AI model through the Hercules AI Gateway so a reply can be written. The model may be provided by companies such as OpenAI. Voice notes are converted to text the same way.",
+        "When you talk with BOWO AI, your messages and the files you attach are sent to an AI model provider, currently OpenAI, so a reply can be written. Voice notes are converted to text the same way. The provider processes this for us and does not use it to train its models.",
         "BOWO AI helps you reflect. It does not make decisions about your admission, grades or certificates. Any AI help with marking is checked by a lecturer, and you can always ask for a person to review a decision.",
         "Your conversations are private to you. Staff only see what you choose to send them, for example through a referral to a lecturer. You can delete any or all of your conversations at any time.",
       ] },
@@ -56,6 +58,7 @@ export const POLICIES: Policy[] = [
         "We use trusted service providers who process data on our behalf under contract:",
         [
           "Convex (the campus database, sign-in, file storage and backend)",
+          "Google (only if you choose to sign in with Google)",
           "Hostinger (website hosting and the school's email inbox)",
           "Resend (sending school emails such as codes, letters and notifications)",
           "AI model providers such as OpenAI (BOWO AI and marking help)",
@@ -69,7 +72,8 @@ export const POLICIES: Policy[] = [
       { heading: "How long we keep it", body: [
         [
           "Account and learning records: while your account is open, and up to 2 years after your last activity or programme ends.",
-          "Admission forms: for the cohort you applied to, and up to 2 years afterwards. Forms that were not approved are kept for up to 1 year.",
+          "Admission forms: for the cohort you applied to, and up to 2 years afterwards. Forms that were not approved, or admissions that were withdrawn, are kept for up to 1 year.",
+          "Attendance records for live classes: with your learning records.",
           "BOWO AI conversations: until you delete them, or until your account is closed.",
           "Class recordings: for the length of the cohort and up to 1 year afterwards.",
           "Certificates: kept so that employers and others can still verify them.",
@@ -77,7 +81,10 @@ export const POLICIES: Policy[] = [
         ],
       ] },
       { heading: "How we protect it", body: [
-        "Sign-in is handled by Hercules Auth, so the School never sees your password. Data is sent over encrypted connections, and staff access is limited by role. If a breach is likely to put your rights at risk, we will tell the NDPC within 72 hours and tell you without delay.",
+        "Passwords are stored only as a one-way scrambled (hashed) value, so no one at the School can read them. New accounts confirm their email with a one-time code. Data is sent over encrypted connections, and staff access is limited by role: lecturers and class reps only see what they need for their own classes. If a breach is likely to put your rights at risk, we will tell the NDPC within 72 hours and tell you without delay.",
+      ] },
+      { heading: "Cookies and device storage", body: [
+        "The campus keeps your sign-in session, and a few settings such as recent searches and notification choices, in your browser's storage so you stay signed in and the site works. These are needed for the service. We do not use advertising or tracking cookies.",
       ] },
       { heading: "Your rights", body: [
         "Under the NDPA you have the right to:",
@@ -91,16 +98,18 @@ export const POLICIES: Policy[] = [
           "withdraw consent at any time, without affecting what was done before",
           "not be subject to a decision based only on automated processing",
         ],
-        "To use any of these rights, write to us through the Contact page or the school email. We will reply within 30 days.",
+        `To use any of these rights, write to ${SCHOOL_EMAIL} or use the Contact page. We will reply within 30 days. You can delete your BOWO AI conversations yourself at any time.`,
       ] },
       { heading: "Data Protection Officer", body: [
-        "Our Data Protection Officer can be reached through the Contact page or the school email shown on it. Please mark your message \"Data protection\".",
+        `Our Data Protection Officer can be reached at ${SCHOOL_EMAIL}. Please put "Data protection" in the subject line.`,
       ] },
       { heading: "Complaints", body: [
         `If you are not happy with how we handle your data, please tell us first so we can put it right. You also have the right to complain to the ${NDPC}.`,
       ] },
       { heading: "Under 18s", body: [
-        "The programme is designed for adults. If you are under 18, a parent or guardian must agree to your application and to this policy.",
+        "The programme is designed for adults. Under section 31 of the NDPA, anyone under 18 can only apply with the consent of a parent or legal guardian.",
+        "The admission form asks every applicant whether they are 18 or older. An applicant under 18 must give their parent or guardian's name and phone number, and the parent or guardian must tick their consent. If an email is given we write to the parent or guardian to confirm, and staff contact them before final admission.",
+        "A parent or guardian can ask to see, correct or delete their child's data, or withdraw consent, by writing to the school email. If we learn that someone under 18 applied without consent, we will stop processing and delete their form.",
       ] },
       { heading: "Changes to this policy", body: [
         "If we change this policy we will update the effective date above, and tell you on the campus if the change is significant.",

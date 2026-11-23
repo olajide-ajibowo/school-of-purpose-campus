@@ -170,6 +170,19 @@ export default function ApplicationCard({ item, showCohort }: { item: Applicatio
           <Detail label="Heard about us" value={app.howHeard} />
           <Detail label="WhatsApp" value={app.whatsapp} />
         </div>
+        {app.isAdult === false && (
+          <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-100">
+            <p className="font-semibold">Under 18: applying with a parent or guardian's consent</p>
+            {app.guardian && (
+              <p>
+                {app.guardian.name} · <a className="underline" href={`tel:${app.guardian.phone}`}>{app.guardian.phone}</a>
+                {app.guardian.email && <> · <a className="underline" href={`mailto:${app.guardian.email}`}>{app.guardian.email}</a></>}
+                {" "}· consented {fmtDateTime(app.guardian.consentAt)}
+              </p>
+            )}
+            <p className="mt-1 text-xs">Call the parent or guardian to confirm their consent before giving final admission.</p>
+          </div>
+        )}
         <Detail label="Other information" value={app.otherInfo} />
         <div>
           <p className="text-xs text-muted-foreground">Agreed on {fmtDateTime(app.agreedAt)}</p>

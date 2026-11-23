@@ -32,6 +32,7 @@ function draftOf(p: Pricing) {
     earlyBird: major(p.earlyBirdPriceNgn),
     earlyBirdEnds: p.earlyBirdEndsAt?.slice(0, 10) ?? "",
     weeks: String(p.durationWeeks),
+    repeatPays: p.repeatPays === true,
   };
 }
 type Draft = ReturnType<typeof draftOf>;
@@ -62,6 +63,7 @@ function toPricing(d: Draft): Pricing | string {
     // The early-bird price ends at the close of the chosen day in Nigeria (UTC+1).
     earlyBirdEndsAt: earlyBird !== undefined ? new Date(`${d.earlyBirdEnds}T23:59:59+01:00`).toISOString() : undefined,
     durationWeeks: int(d.weeks),
+    repeatPays: d.repeatPays || undefined,
   };
 }
 
@@ -187,6 +189,13 @@ export default function ProgrammePricingCard({ row }: { row: Row }) {
                   checked={d.parts.length > 1}
                   onCheckedChange={(on) => set("parts", on ? [d.parts[0], { due: "37", grace: "3" }] : d.parts.slice(0, 1))}
                 />
+              </label>
+              <label className="flex cursor-pointer items-center justify-between gap-3 border-t pt-3 text-sm">
+                <span>
+                  <span className="font-medium">Students who repeat the classes pay again</span>
+                  <span className="block text-xs text-muted-foreground">Off: a student who did not pass and already paid repeats with a later intake for free. On: they pay the fee again.</span>
+                </span>
+                <Switch checked={d.repeatPays} onCheckedChange={(on) => set("repeatPays", on)} aria-label="Students who repeat pay again" />
               </label>
               {d.parts.length > 1 && (
                 <div className="space-y-2">

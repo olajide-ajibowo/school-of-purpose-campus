@@ -117,3 +117,44 @@ describe("repeating the classes", () => {
     expect(attemptId).toBeTruthy();
   });
 });
+
+describe("repeating a paid programme", () => {
+  async function paidSetup(repeatPays: boolean) {
+    const s = await setup();
+    await s.t.run(async (ctx) => {
+      await ctx.db.patch("programmes", s.programmeId, {
+        pricing: { accessType: "paid", priceNgn: 5_000_000, paymentTiming: "afterApproval", paymentDeadlineDays: 7, instalments: [{ dueAfterDays: 7, graceDays: 3 }], durationWeeks: 8, ...(repeatPays ? { repeatPays: true } : {}) },
+      });
+    });
+    await s.a.mutation(api.academics.admission.submit, { cohortId: s.cohortId, ...form });
+    const [item] = await s.admin.query(api.academics.admission.listByStatus, { status: "submitted" });
+    await s.admin.mutation(api.academics.admission.approve, { applicationId: item!.app._id });
+    // The first intake was paid for.
+    await s.t.run(async (ctx) => {
+      const e = (await ctx.db.query("enrolments").collect())[0]!;
+      await ctx.db.patch("enrolments", e._id, { accessStatus: "active", source: "paid", paymentDueAt: undefined });
+      const courseId = await ctx.db.insert("courses", { programmeId: s.programmeId, level: 100, order: 1, title: "Awaken", description: "", outcome: "", source: "" });
+      const examId = await ctx.db.insert("exams", { courseId, title: "Final", instructions: "", durationMin: 0, passMark: 80, maxAttempts: 1, shuffleQuestions: false, shuffleOptions: false, published: true, questionIds: [] });
+      await ctx.db.insert("examAttempts", { examId, userId: s.student, startedAt: "2027-01-01T00:00:00Z", seed: 1, answers: {}, status: "graded", marks: {}, score: 40, passed: false });
+    });
+    const [opt] = await s.a.query(api.academics.repeat.myOptions, {});
+    await s.a.mutation(api.academics.repeat.apply, { enrolmentId: opt!.enrolmentId, cohortId: s.nextId });
+    const [req] = await s.admin.query(api.academics.admission.listByStatus, { status: "submitted" });
+    await s.admin.mutation(api.academics.admission.approve, { applicationId: req!.app._id });
+    return { ...s, opt: opt! };
+  }
+
+  it("repeats free by default when the first intake was paid", async () => {
+    const { t, nextId, opt } = await paidSetup(false);
+    expect(opt.repeatFee).toBe("free");
+    const fresh = await t.run(async (ctx) => (await ctx.db.query("enrolments").collect()).find((e) => e.cohortId === nextId));
+    expect(fresh).toMatchObject({ status: "active", accessStatus: "active", source: "paid" });
+  });
+
+  it("asks for the fee again when the programme says repeaters pay", async () => {
+    const { t, nextId, opt } = await paidSetup(true);
+    expect(opt.repeatFee).toBe("pay");
+    const fresh = await t.run(async (ctx) => (await ctx.db.query("enrolments").collect()).find((e) => e.cohortId === nextId));
+    expect(fresh?.accessStatus).toBe("pendingPayment");
+  });
+});

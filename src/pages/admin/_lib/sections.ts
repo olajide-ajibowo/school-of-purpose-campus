@@ -1,6 +1,7 @@
 import {
   BarChart3,
   BookOpen,
+  CircleHelp,
   Bot,
   Building2,
   CalendarDays,
@@ -28,7 +29,7 @@ export type SectionId =
   | "insights" | "admissions" | "cohorts" | "users" | "enquiries"
   | "programmes" | "curriculum" | "uploads" | "sessions" | "knowledge"
   | "grading" | "exams" | "outcomes" | "blueprints" | "progress"
-  | "moderation" | "tribes" | "announcements" | "referrals" | "school" | "pricing" | "website";
+  | "moderation" | "tribes" | "announcements" | "referrals" | "school" | "pricing" | "website" | "guide";
 
 export type Section = {
   id: SectionId;
@@ -46,6 +47,7 @@ export const SECTION_GROUPS: SectionGroup[] = [
     label: "Overview",
     sections: [
       { id: "insights", label: "Insights", description: "Sign-ups, activity and exam pass rates at a glance.", icon: BarChart3, adminOnly: true },
+      { id: "guide", label: "Staff guide", description: "Step-by-step help for the jobs staff do most.", icon: CircleHelp },
     ],
   },
   {

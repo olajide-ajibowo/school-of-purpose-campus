@@ -4,7 +4,7 @@ import { useForm, useWatch, type UseFormReturn } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Authenticated, AuthLoading, Unauthenticated, useMutation, useQuery } from "convex/react";
 import { motion } from "motion/react";
-import { ArrowLeft, CheckCircle2, ClipboardCheck, FileText, Hourglass, MessageCircle, Sparkles, UserRound, XCircle } from "lucide-react";
+import { ArrowLeft, CheckCircle2, ClipboardCheck, FileText, Hourglass, MessageCircle, ShieldCheck, Sparkles, UserRound, XCircle } from "lucide-react";
 import FileLink from "@/components/file-viewer/file-link.tsx";
 import { toast } from "sonner";
 import type { FunctionReturnType } from "convex/server";
@@ -21,13 +21,13 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form.tsx";
 import { errorMessage } from "@/hooks/use-action.ts";
 import { cn } from "@/lib/utils.ts";
-import { AGREEMENTS, EMPTY_ADMISSION, HOW_HEARD, admissionSchema, type AdmissionValues } from "../_lib/admission-form.ts";
+import { AGREEMENTS, EMPTY_ADMISSION, GUARDIAN_CONSENT_TEXT, HOW_HEARD, admissionSchema, type AdmissionValues } from "../_lib/admission-form.ts";
 import InterviewPicker from "./_components/interview-picker.tsx";
 
 const CARD = "rounded-2xl border border-foreground/10 bg-card/80 p-5 shadow-[0_8px_24px_-12px_rgb(0_0_0/0.22)] backdrop-blur-xl sm:p-6";
 
 type Known = Pick<AdmissionValues, "fullName" | "email" | "phone" | "whatsapp" | "country">;
-type TextField = keyof Omit<AdmissionValues, "agreements" | "howHeard">;
+type TextField = keyof Omit<AdmissionValues, "agreements" | "howHeard" | "age" | "guardianConsent">;
 
 function Section({ icon: Icon, title, children, aside }: { icon: typeof UserRound; title: string; children: React.ReactNode; aside?: React.ReactNode }) {
   return (
@@ -65,6 +65,7 @@ function AdmissionForm({ cohortId, known, onDone }: { cohortId: Id<"cohorts">; k
   const form = useForm<AdmissionValues>({ resolver: zodResolver(admissionSchema), defaultValues: EMPTY_ADMISSION });
   const hasKnown = Object.values(known).some(Boolean);
   const phone = useWatch({ control: form.control, name: "phone" });
+  const age = useWatch({ control: form.control, name: "age" });
 
   // Only fills empty boxes, so anything the student already typed is kept.
   const fillSaved = () => {
@@ -80,9 +81,13 @@ function AdmissionForm({ cohortId, known, onDone }: { cohortId: Id<"cohorts">; k
 
   const onSubmit = async (values: AdmissionValues) => {
     try {
+      const { age: ageGroup, guardianName, guardianPhone, guardianEmail, guardianConsent, ...rest } = values;
+      const minor = ageGroup === "minor";
       await submit({
         cohortId,
-        ...values,
+        ...rest,
+        isAdult: !minor,
+        ...(minor ? { guardianName, guardianPhone, guardianEmail: guardianEmail || undefined, guardianConsent } : {}),
         occupation: values.occupation || undefined,
         church: values.church || undefined,
         howHeard: values.howHeard || undefined,
@@ -161,6 +166,59 @@ function AdmissionForm({ cohortId, known, onDone }: { cohortId: Id<"cohorts">; k
               </FormItem>
             )}
           />
+        </Section>
+
+        <Section icon={ShieldCheck} title="Your age">
+          <FormField
+            control={form.control}
+            name="age"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Are you 18 or older?</FormLabel>
+                <div role="radiogroup" aria-label="Are you 18 or older?" className="grid gap-2 sm:grid-cols-2">
+                  {([["adult", "Yes, I am 18 or older"], ["minor", "No, I am under 18"]] as const).map(([value, label]) => (
+                    <button
+                      key={value}
+                      type="button"
+                      role="radio"
+                      aria-checked={field.value === value}
+                      onClick={() => field.onChange(value)}
+                      className={cn("cursor-pointer rounded-xl border p-3 text-left text-sm font-medium transition-colors hover:bg-muted/60", field.value === value && "border-primary/50 bg-primary/5")}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          {age === "minor" && (
+            <div className="space-y-4 rounded-xl border border-dashed p-4">
+              <p className="text-sm text-muted-foreground">Please fill this in with your parent or legal guardian. We may call them to confirm before your interview.</p>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <TextInput form={form} name="guardianName" label="Parent or guardian's full name" placeholder="Mrs Ada Okafor" />
+                <TextInput form={form} name="guardianPhone" label="Their phone number" placeholder="+234 801 234 5678" type="tel" />
+                <TextInput form={form} name="guardianEmail" label="Their email" placeholder="ada@example.com" type="email" optional />
+              </div>
+              <FormField
+                control={form.control}
+                name="guardianConsent"
+                render={({ field }) => (
+                  <FormItem>
+                    <label className={cn("flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors hover:bg-muted/60", field.value && "border-primary/50 bg-primary/5")}>
+                      <Checkbox className="mt-0.5" checked={field.value} onCheckedChange={(c) => field.onChange(c === true)} />
+                      <span className="space-y-0.5">
+                        <span className="block text-sm font-semibold">Parent or guardian's consent</span>
+                        <span className="block text-sm text-muted-foreground">{GUARDIAN_CONSENT_TEXT}</span>
+                      </span>
+                    </label>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+          )}
         </Section>
 
         <Section icon={ClipboardCheck} title="Agreements">

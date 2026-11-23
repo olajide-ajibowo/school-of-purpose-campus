@@ -22,6 +22,10 @@ export const AGREEMENTS = [
   },
 ] as const;
 
+// NDPA 2023 s.31: an applicant under 18 needs a parent or legal guardian's consent.
+export const GUARDIAN_CONSENT_TEXT =
+  "I am the applicant's parent or legal guardian. I agree to their application and consent to the School using their details, and mine, as set out in the Privacy Policy.";
+
 export type AgreementKey = (typeof AGREEMENTS)[number]["key"];
 
 export const HOW_HEARD = ["Friend or family", "Church", "Social media", "Event or conference", "Search engine", "Other"] as const;
