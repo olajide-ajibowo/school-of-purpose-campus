@@ -88,3 +88,15 @@ describe("admission form", () => {
     await expect(b.query(api.academics.admission.listForCohort, { cohortId })).rejects.toThrow();
   });
 });
+
+describe("under-18 applicants", () => {
+  it("needs a parent or guardian's details and consent", async () => {
+    const { t, cohortId, a } = await setup();
+    await expect(a.mutation(api.academics.admission.submit, { cohortId, ...form, isAdult: false })).rejects.toThrow(/guardian/);
+    await expect(a.mutation(api.academics.admission.submit, { cohortId, ...form, isAdult: false, guardianName: "Ada Okafor", guardianPhone: "+234 802 000 0000" })).rejects.toThrow(/consent/);
+    await a.mutation(api.academics.admission.submit, { cohortId, ...form, isAdult: false, guardianName: "Ada Okafor", guardianPhone: "+234 802 000 0000", guardianConsent: true });
+    const app = await t.run(async (ctx) => (await ctx.db.query("admissionApplications").collect())[0]);
+    expect(app?.isAdult).toBe(false);
+    expect(app?.guardian).toMatchObject({ name: "Ada Okafor", phone: "+234 802 000 0000" });
+  });
+});

@@ -123,6 +123,16 @@ export const completeOnboarding = mutation({
   },
 });
 
+// Remembers that the "you're admitted" tour was finished or skipped.
+export const markAdmittedTourSeen = mutation({
+  args: {},
+  handler: async (ctx) => {
+    const user = await requireViewer(ctx);
+    if (!user.admittedTourSeenAt) await ctx.db.patch("users", user._id, { admittedTourSeenAt: new Date().toISOString() });
+    return null;
+  },
+});
+
 // Remembers that the welcome tour was finished or skipped, so it only shows once.
 export const markTourSeen = mutation({
   args: {},

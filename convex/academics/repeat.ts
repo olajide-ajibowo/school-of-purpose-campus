@@ -3,6 +3,7 @@ import { mutation, query, type MutationCtx, type QueryCtx } from "../_generated/
 import type { Doc, Id } from "../_generated/dataModel";
 import { getViewer, isAdminRole, requireViewer } from "../lib/auth.ts";
 import { notify } from "../lib/notify.ts";
+import { accessPaid, pricingOf } from "../lib/access.ts";
 
 // A student who did not pass can ask to repeat the classes with a later intake of the same
 // programme, instead of only retaking the exam. Staff approve it in Admissions like any form.
@@ -53,7 +54,12 @@ export const myOptions = query({
       const apps = await ctx.db.query("admissionApplications").withIndex("by_user_and_cohort", (q) => q.eq("userId", user._id)).take(50);
       const request = apps.find((a) => a.repeatOf === e._id && (a.status === "submitted" || a.status === "declined"));
       const requestCohort = request ? await ctx.db.get("cohorts", request.cohortId) : null;
+      const pricing = pricingOf(programme);
+      const chargeable = pricing.accessType === "paid" || pricing.accessType === "payWhatYouCan";
+      const paidBefore = accessPaid(e, new Date().toISOString());
       out.push({
+        // What repeating costs: nothing, or the fee again (or the fee still owed for the first intake).
+        repeatFee: !chargeable ? "none" : pricing.repeatPays || !paidBefore ? "pay" : "free",
         enrolmentId: e._id,
         programmeTitle: programme?.title ?? "your programme",
         cohortName: cohort?.name ?? "",
@@ -123,6 +129,17 @@ export async function admitRepeat(ctx: MutationCtx, app: Doc<"admissionApplicati
   if (old && old.cohortId !== cohort._id && old.status !== "withdrawn") {
     await ctx.db.patch("enrolments", old._id, { status: "withdrawn", closedReason: `Repeating with ${cohort.name}` });
   }
+  // Paid programmes: unless the programme says repeaters pay again, a student who paid for the
+  // first intake repeats free. Someone who never finished paying still has the fee to pay.
+  const programme = await ctx.db.get("programmes", app.programmeId);
+  const pricing = pricingOf(programme);
+  const fresh = await ctx.db.query("enrolments").withIndex("by_user_and_cohort", (q) => q.eq("userId", app.userId).eq("cohortId", cohort._id)).unique();
+  const paidBefore = !!old && accessPaid(old, new Date().toISOString());
+  const repeatFree = !pricing.repeatPays && paidBefore;
+  if (fresh && repeatFree && fresh.accessStatus && fresh.accessStatus !== "active") {
+    await ctx.db.patch("enrolments", fresh._id, { accessStatus: "active", source: old?.source ?? "paid", paymentDueAt: undefined, graceUntil: undefined, nextPartDueAt: undefined });
+  }
+  const needsPayment = !!fresh && (fresh.accessStatus === "pendingPayment" || fresh.accessStatus === "partiallyPaid") && !repeatFree;
   // A fresh set of attempts on every exam in the programme the student has already tried.
   const courses = await ctx.db.query("courses").withIndex("by_programme", (q) => q.eq("programmeId", app.programmeId)).take(100);
   for (const c of courses) {
@@ -141,7 +158,7 @@ export async function admitRepeat(ctx: MutationCtx, app: Doc<"admissionApplicati
   await ctx.db.patch("admissionApplications", app._id, { status: "admitted", decidedAt: now, decidedByName: byName, admittedAt: now, admittedByName: byName });
   await notify(
     ctx, app.userId, "reviews", `You're in: repeating the classes with ${cohort.name}`,
-    `Your request to repeat the classes has been approved. You now have a place in ${cohort.name} (${cohort.startDate} to ${cohort.endDate}). Your earlier lessons stay marked as done, and your exams start again with a full set of attempts. Your new class timetable is in the Lecture Hall.`,
-    "/classes", undefined, { email: "always", to: app.email },
+    `Your request to repeat the classes has been approved. You now have a place in ${cohort.name} (${cohort.startDate} to ${cohort.endDate}). Your earlier lessons stay marked as done, and your exams start again with a full set of attempts. ${needsPayment ? "Please pay the programme fee for this intake to open your lessons; the Pay button is on your Admissions page." : "Your new class timetable is in the Lecture Hall."}`,
+    needsPayment ? `/admissions/apply/${cohort._id}` : "/classes", undefined, { email: "always", to: app.email },
   );
 }

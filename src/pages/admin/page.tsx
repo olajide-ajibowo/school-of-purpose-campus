@@ -26,13 +26,14 @@ import SchoolTab from "./_components/school-tab.tsx";
 import PricingTab from "./_components/pricing/pricing-tab.tsx";
 import TribesTab from "./_components/tribes-tab.tsx";
 import WebsiteTab from "./_components/website-tab.tsx";
+import GuideTab from "./_components/guide-tab.tsx";
 import StaffNav from "./_components/staff-nav.tsx";
 import { findSection, visibleGroups, type SectionId } from "./_lib/sections.ts";
 
 // Charts are heavy and only staff on the Insights tab need them.
 const InsightsTab = lazyPage(() => import("./_components/insights/insights-tab.tsx"));
 
-function sectionBody(id: SectionId, isAdmin: boolean): ReactNode {
+function sectionBody(id: SectionId, isAdmin: boolean, open: (id: SectionId) => void): ReactNode {
   switch (id) {
     case "insights": return <Suspense fallback={<Skeleton className="h-72 w-full" />}><InsightsTab /></Suspense>;
     case "admissions": return <AdmissionsTab />;
@@ -56,6 +57,7 @@ function sectionBody(id: SectionId, isAdmin: boolean): ReactNode {
     case "school": return <SchoolTab />;
     case "pricing": return <PricingTab />;
     case "website": return <WebsiteTab />;
+    case "guide": return <GuideTab isAdmin={isAdmin} onOpen={open} />;
   }
 }
 
@@ -105,7 +107,7 @@ export default function AdminPage() {
               <p className="text-sm text-muted-foreground">{section.description}</p>
             </div>
           </div>
-          {sectionBody(section.id, isAdmin)}
+          {sectionBody(section.id, isAdmin, open)}
         </section>
       </div>
     </div>

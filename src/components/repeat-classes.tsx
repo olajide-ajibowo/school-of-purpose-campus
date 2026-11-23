@@ -48,6 +48,8 @@ export default function RepeatClasses({ className }: { className?: string }) {
                   You haven't passed {o.failed.map((f) => `${f.title} (best ${f.best}%, pass mark ${f.passMark}%)`).join(", ")} in {o.programmeTitle}.
                   Instead of only retaking the exam, you can join a later intake and sit the classes again. Your lessons stay marked as done, and your exams start again with a full set of attempts.
                 </p>
+                {o.repeatFee === "free" && <p className="text-sm font-medium">Repeating is free: you have already paid for this programme.</p>}
+                {o.repeatFee === "pay" && <p className="text-sm font-medium">This programme has a fee for each intake, so you will be asked to pay once your request is approved.</p>}
               </div>
             </div>
 

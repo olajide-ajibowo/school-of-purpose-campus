@@ -76,7 +76,7 @@ export const savePricing = mutation({
     const chargeable = p.accessType === "paid" || p.accessType === "payWhatYouCan";
     const clean = chargeable
       ? { ...p, instalments: p.accessType === "paid" ? p.instalments : p.instalments.slice(0, 1) }
-      : { accessType: p.accessType, priceNgn: 0, paymentTiming: p.paymentTiming, paymentDeadlineDays: p.paymentDeadlineDays, instalments: p.instalments.slice(0, 1), durationWeeks: p.durationWeeks };
+      : { accessType: p.accessType, repeatPays: p.repeatPays, priceNgn: 0, paymentTiming: p.paymentTiming, paymentDeadlineDays: p.paymentDeadlineDays, instalments: p.instalments.slice(0, 1), durationWeeks: p.durationWeeks };
     await ctx.db.patch("programmes", programme._id, { pricing: clean });
     // Making a programme free opens it for students already waiting to pay or for a Pass.
     if (p.accessType === "free") {

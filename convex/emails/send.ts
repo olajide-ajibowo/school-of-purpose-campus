@@ -1,7 +1,7 @@
 "use node";
 
 import escapeHtml from "escape-html";
-import { defaultSender, sendEmail } from "../lib/mail.ts";
+import { defaultReplyTo, defaultSender, sendEmail } from "../lib/mail.ts";
 import { v } from "convex/values";
 import { internal } from "../_generated/api";
 import { internalAction } from "../_generated/server";
@@ -41,6 +41,32 @@ export const messageAlert = internalAction({
 });
 
 // A copy of an in-app notification: title, message and a button to open it on the campus.
+// Sent to the parent or guardian named on an under-18 applicant's form.
+export const guardianNotice = internalAction({
+  args: { to: v.string(), guardianName: v.string(), applicantName: v.string(), cohortName: v.string() },
+  handler: async (_ctx, args): Promise<null> => {
+    if (!process.env.RESEND_API_KEY) return null;
+    const reply = defaultReplyTo();
+    const body = [
+      `${args.applicantName} has applied to the School of Purpose for ${args.cohortName}, and named you as their parent or guardian.`,
+      "Because they are under 18, the form says that you agree to their application and consent to the School using their details, and yours, to process the admission and keep in touch about their studies.",
+      `If you did not give this consent, or you want to withdraw it, reply to this email or write to ${reply}. We will stop processing the application.`,
+    ];
+    try {
+      await sendEmail({
+        from: defaultSender(),
+        to: args.to,
+        subject: `${args.applicantName}'s application to the School of Purpose`,
+        text: `Hello ${args.guardianName},\n\n${body.join("\n\n")}\n\nThe School of Purpose`,
+        html: `<p>Hello ${escapeHtml(args.guardianName)},</p>${body.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}<p>The School of Purpose</p>`,
+      });
+    } catch (e) {
+      console.error("Guardian email failed", e);
+    }
+    return null;
+  },
+});
+
 export const notice = internalAction({
   args: { userId: v.id("users"), title: v.string(), body: v.string(), path: v.string(), to: v.optional(v.string()) },
   handler: async (ctx, args): Promise<null> => {

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { useMutation } from "convex/react";
-import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, ClipboardCheck, GraduationCap, Sparkles, Sun, type LucideIcon } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, ClipboardCheck, Compass, GraduationCap, PartyPopper, Sparkles, Sun, type LucideIcon } from "lucide-react";
 import { api } from "@/convex/_generated/api.js";
 import { Button } from "@/components/ui/button.tsx";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog.tsx";
@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils.ts";
 
 type Step = { icon: LucideIcon; eyebrow: string; title: string; body: string; points: string[]; to?: string; cta?: string };
 
-const STEPS: Step[] = [
+const WELCOME_STEPS: Step[] = [
   {
     icon: Sun,
     eyebrow: "Welcome",
@@ -30,9 +30,9 @@ const STEPS: Step[] = [
   {
     icon: CalendarDays,
     eyebrow: "Classes",
-    title: "Join live classes in the app",
-    body: "See your timetable and step into the live classroom. No outside links to find.",
-    points: ["Opens 15 minutes before start", "Raise your hand and ask questions", "Watch recordings afterwards"],
+    title: "Join live classes on Zoom",
+    body: "Your timetable is in the Lecture Hall. Tap Join on a class and it opens in Zoom.",
+    points: ["Join opens 15 minutes before", "Add classes to your calendar", "Watch recordings afterwards"],
     to: "/classes",
     cta: "See timetable",
   },
@@ -65,8 +65,49 @@ const STEPS: Step[] = [
   },
 ];
 
-export default function WelcomeTour({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const markSeen = useMutation(api.users.markTourSeen);
+// Shown once a student is admitted: the three places they will use every week.
+export const ADMITTED_STEPS: Step[] = [
+  {
+    icon: PartyPopper,
+    eyebrow: "You're in",
+    title: "Welcome to the School of Purpose",
+    body: "Your admission is through. Three places will carry your journey from here; this takes under a minute.",
+    points: ["Learn", "Lecture Hall", "Blueprint"],
+  },
+  {
+    icon: BookOpen,
+    eyebrow: "Learn",
+    title: "Your lessons, one step at a time",
+    body: "Each course is a set of short lessons: watch or read, then do the worksheet. Learn always shows the course you're on, marked Continue here.",
+    points: ["Study any time", "Tick off lessons as you go", "Class work is inside each course"],
+    to: "/learn",
+    cta: "Open Learn",
+  },
+  {
+    icon: CalendarDays,
+    eyebrow: "Lecture Hall",
+    title: "Where live classes happen",
+    body: "Your next class sits at the top with a countdown. Tap Join on Zoom when it turns green, 15 minutes before the start. Joining also marks you present.",
+    points: ["Add classes to your calendar", "Missed one? Watch the recording", "Your class rep can help"],
+    to: "/classes",
+    cta: "Open Lecture Hall",
+  },
+  {
+    icon: Compass,
+    eyebrow: "Blueprint",
+    title: "Build your Prophetic Blueprint",
+    body: "As you learn, you write down your purpose, calling and assignments. Your Blueprint also matches you to your tribe in the Square.",
+    points: ["Weekly tracker and routine", "Download it as a PDF", "Your capstone at the end"],
+    to: "/blueprint",
+    cta: "Open Blueprint",
+  },
+];
+
+export default function WelcomeTour({ open, onClose, steps = WELCOME_STEPS, kind = "welcome" }: { open: boolean; onClose: () => void; steps?: Step[]; kind?: "welcome" | "admitted" }) {
+  const markWelcome = useMutation(api.users.markTourSeen);
+  const markAdmitted = useMutation(api.users.markAdmittedTourSeen);
+  const markSeen = kind === "admitted" ? markAdmitted : markWelcome;
+  const STEPS = steps;
   const navigate = useNavigate();
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState(1);
@@ -137,7 +178,7 @@ export default function WelcomeTour({ open, onClose }: { open: boolean; onClose:
               <Button variant="secondary" onClick={() => finish(step.to)}>{step.cta}</Button>
             )}
             {last ? (
-              <Button onClick={() => finish()}>Start learning</Button>
+              <Button onClick={() => finish(kind === "admitted" ? "/learn" : undefined)}>Start learning</Button>
             ) : (
               <Button onClick={() => go(1)}>{index === 0 ? "Show me" : "Next"} <ArrowRight className="size-4" /></Button>
             )}
