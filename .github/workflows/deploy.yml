@@ -42,6 +42,8 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL || 'https://schoolofpurposeglobal.com' }}
           EMAIL_FROM: ${{ vars.EMAIL_FROM || 'School of Purpose <hello@schoolofpurposeglobal.com>' }}
           PAYMENT_RETURN_HOSTS: ${{ vars.PAYMENT_RETURN_HOSTS || 'schoolofpurposeglobal.com,www.schoolofpurposeglobal.com' }}
+          # Google sign-in goes through the school's own address (public/auth-proxy.php relays it).
+          CUSTOM_AUTH_SITE_URL: ${{ vars.CUSTOM_AUTH_SITE_URL || 'https://schoolofpurposeglobal.com' }}
         run: node scripts/ensure-secrets.mjs
 
       - name: Deploy backend and build the site
