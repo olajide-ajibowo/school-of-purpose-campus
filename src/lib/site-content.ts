@@ -8,7 +8,7 @@ export type SiteField = { key: string; page: string; section: string; label: str
 const f = (page: string, section: string, key: string, label: string, kind: FieldKind, def: string): SiteField => ({ key, page, section, label, kind, default: def });
 
 const HOME_FEATURES = [
-  ["Live online classes", "Learn practically from real lecturers in live online classes. Join on camera or audio-only, from any device."],
+  ["Live online classes", "Learn practically from real lecturers in live classes on Zoom, from any device."],
   ["Guided programme", "Courses, lessons, readings, assignments and assessments in one place."],
   ["Prophetic Studio", "A guided workspace where you build your purpose blueprint."],
   ["Campus life", "Chapel, Purpose Square, tribes and games that make the school feel alive."],
