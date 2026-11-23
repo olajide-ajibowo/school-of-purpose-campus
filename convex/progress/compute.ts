@@ -9,7 +9,8 @@ const MAX_LESSONS = 100;
 const MAX_SESSIONS = 100;
 const MAX_EXAMS = 20;
 
-type CourseInfo = { _id: Id<"courses">; title: string; level: number; order: number; lessonIds: Id<"lessons">[] };
+// units: the course's lessons as students see them, each a group of parts (video, notes, worksheet).
+type CourseInfo = { _id: Id<"courses">; title: string; level: number; order: number; lessonIds: Id<"lessons">[]; units: Id<"lessons">[][] };
 
 // Everything about a cohort that is the same for every student, loaded once.
 export type CohortContext = {
@@ -31,7 +32,9 @@ export async function loadCohortContext(ctx: QueryCtx, cohort: Doc<"cohorts">, s
   const courses = await Promise.all(
     courseRows.map(async (c) => {
       const lessons = await liveLessons(ctx, c._id, MAX_LESSONS);
-      return { _id: c._id, title: c.title, level: c.level, order: c.order, lessonIds: lessons.map((l) => l._id) };
+      const groups = new Map<string, Id<"lessons">[]>();
+      for (const l of lessons) groups.set(l.unitId ?? l._id, [...(groups.get(l.unitId ?? l._id) ?? []), l._id]);
+      return { _id: c._id, title: c.title, level: c.level, order: c.order, lessonIds: lessons.map((l) => l._id), units: [...groups.values()] };
     }),
   );
   const pastSessions = await ctx.db
@@ -50,7 +53,7 @@ export async function loadCohortContext(ctx: QueryCtx, cohort: Doc<"cohorts">, s
     cohort,
     programmeTitle: programme?.title ?? "Programme",
     courses,
-    totalLessons: courses.reduce((n, c) => n + c.lessonIds.length, 0),
+    totalLessons: courses.reduce((n, c) => n + c.units.length, 0),
     pastSessions,
     nextSession,
     exams: examLists.flat().filter((e) => e.published),
@@ -88,12 +91,12 @@ export function summarize(cc: CohortContext, r: StudentRecords) {
   let doneLessons = 0;
   let coursesDone = 0;
   const courseRows = cc.courses.map((c) => {
-    const done = c.lessonIds.filter((id) => r.doneLessons.has(id)).length;
+    const done = c.units.filter((u) => u.every((id) => r.doneLessons.has(id))).length;
     doneLessons += done;
-    const complete = c.lessonIds.length > 0 && done === c.lessonIds.length;
+    const complete = c.units.length > 0 && done === c.units.length;
     if (complete) coursesDone += 1;
     const nextLesson = c.lessonIds.findIndex((id) => !r.doneLessons.has(id));
-    return { courseId: c._id, title: c.title, level: c.level, done, total: c.lessonIds.length, complete, hasNext: nextLesson >= 0 };
+    return { courseId: c._id, title: c.title, level: c.level, done, total: c.units.length, complete, hasNext: nextLesson >= 0 };
   });
 
   // Attendance: excused classes are left out; late counts half.
