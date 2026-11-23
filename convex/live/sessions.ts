@@ -5,6 +5,7 @@ import { scheduleClassReminder } from "../lib/push.ts";
 import { deleteClassData } from "./classroom.ts";
 import { normaliseMeetingLink } from "./meetingLink.ts";
 import { placeOpens } from "../lib/access.ts";
+import { effectiveStatus, joinCounts } from "../lib/attendanceRules.ts";
 
 export const mySchedule = query({
   args: {},
@@ -127,7 +128,7 @@ export const myPast = query({
       return {
         _id: s._id, title: s.title, startsAt: s.startsAt, durationMin: s.durationMin, lecturerName: s.lecturerName,
         hasRecording: !!s.recordingUrl || uploads.length > 0, recordingUrl: s.recordingUrl ?? null,
-        attended: !!att && (att.status ?? "present") !== "absent",
+        attended: effectiveStatus(att, s) !== "absent",
       };
     }));
   },
@@ -155,8 +156,9 @@ export const recordLinkJoin = mutation({
       .query("attendance")
       .withIndex("by_user_and_session", (q) => q.eq("userId", user._id).eq("sessionId", args.sessionId))
       .first();
-    if (!existing) {
-      await ctx.db.insert("attendance", { sessionId: args.sessionId, userId: user._id, joinedAt: new Date().toISOString() });
+    // Only taps while the class is open count; earlier or later ones just open the link.
+    if (!existing && !isStaff && joinCounts(session, Date.now())) {
+      await ctx.db.insert("attendance", { sessionId: args.sessionId, userId: user._id, joinedAt: new Date().toISOString(), joinedVia: "link" });
     }
     return session.meetingUrl;
   },
@@ -233,64 +235,5 @@ export const attendanceFor = query({
         user: await ctx.db.get("users", row.userId),
       })),
     );
-  },
-});
-
-// Everyone enrolled in the class's cohort, with any register entry already marked.
-export const register = query({
-  args: { sessionId: v.id("sessions") },
-  handler: async (ctx, args) => {
-    await requireStaff(ctx);
-    const session = await ctx.db.get("sessions", args.sessionId);
-    if (!session) return [];
-    const enrolments = await ctx.db
-      .query("enrolments")
-      .withIndex("by_cohort", (q) => q.eq("cohortId", session.cohortId))
-      .take(300);
-    const rows = await Promise.all(
-      enrolments
-        .filter((e) => e.status === "active")
-        .map(async (e) => {
-          const user = await ctx.db.get("users", e.userId);
-          const entry = await ctx.db
-            .query("attendance")
-            .withIndex("by_user_and_session", (q) => q.eq("userId", e.userId).eq("sessionId", args.sessionId))
-            .first();
-          return {
-            userId: e.userId,
-            name: user?.name ?? user?.email ?? "Student",
-            status: entry ? (entry.status ?? "present") : null,
-            participation: entry?.participation ?? null,
-            joined: entry !== null,
-          };
-        }),
-    );
-    return rows.sort((a, b) => a.name.localeCompare(b.name));
-  },
-});
-
-export const markAttendance = mutation({
-  args: {
-    sessionId: v.id("sessions"),
-    userId: v.id("users"),
-    status: v.union(v.literal("present"), v.literal("late"), v.literal("absent"), v.literal("excused")),
-    participation: v.optional(v.number()),
-  },
-  handler: async (ctx, args) => {
-    const staff = await requireStaff(ctx);
-    if (args.participation !== undefined && !(args.participation >= 0 && args.participation <= 100)) {
-      throw new ConvexError({ code: "BAD_REQUEST", message: "Participation must be 0 to 100" });
-    }
-    const existing = await ctx.db
-      .query("attendance")
-      .withIndex("by_user_and_session", (q) => q.eq("userId", args.userId).eq("sessionId", args.sessionId))
-      .first();
-    const patch = { status: args.status, participation: args.participation, markedBy: staff._id };
-    if (existing) {
-      await ctx.db.patch("attendance", existing._id, patch);
-    } else {
-      await ctx.db.insert("attendance", { sessionId: args.sessionId, userId: args.userId, joinedAt: new Date().toISOString(), ...patch });
-    }
-    return null;
   },
 });

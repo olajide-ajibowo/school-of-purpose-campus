@@ -486,6 +486,8 @@ export default defineSchema({
     sessionId: v.id("sessions"),
     userId: v.id("users"),
     joinedAt: v.string(),
+    // "link": the student tapped Join; "marked": the row was created by whoever took the register.
+    joinedVia: v.optional(v.union(v.literal("link"), v.literal("marked"))),
     mode: v.optional(v.union(
       v.literal("camera"),
       v.literal("avatar"),
@@ -499,6 +501,16 @@ export default defineSchema({
   })
     .index("by_session", ["sessionId"])
     .index("by_user_and_session", ["userId", "sessionId"]),
+
+  // Students appointed by staff to take the register for their cohort's classes.
+  classReps: defineTable({
+    cohortId: v.id("cohorts"),
+    userId: v.id("users"),
+    addedBy: v.id("users"),
+  })
+    .index("by_cohort", ["cohortId"])
+    .index("by_user", ["userId"])
+    .index("by_user_and_cohort", ["userId", "cohortId"]),
 
   // Questions students ask during a live class, kept so the lecturer can answer them in order.
   classQuestions: defineTable({
