@@ -61,7 +61,7 @@ export const SITE_FIELDS: SiteField[] = [
     f("Home page", "The School", `home.feature${i + 1}Title`, `Feature ${i + 1} title`, "text", t),
     f("Home page", "The School", `home.feature${i + 1}Text`, `Feature ${i + 1} text`, "long", x),
   ]),
-  f("Home page", "Pricing", "home.pricingHeading", "Heading", "text", "Start free. Go deeper when you are ready."),
+  f("Home page", "Pricing", "home.pricingHeading", "Heading", "text", "Everything you need to begin, free."),
   f("Home page", "Closing call", "home.ctaHeading", "Heading", "text", "Ready to discover your purpose?"),
   f("Home page", "Closing call", "home.ctaBody", "Text", "long", "Register today and take your first step into the campus."),
 
