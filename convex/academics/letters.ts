@@ -34,3 +34,8 @@ export const saveResult = internalMutation({
     return null;
   },
 });
+
+export const allIds = internalQuery({
+  args: {},
+  handler: async (ctx) => (await ctx.db.query("admissionLetters").take(500)).map((l) => l._id),
+});

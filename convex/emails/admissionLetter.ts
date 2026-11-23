@@ -79,3 +79,23 @@ export const issue = internalAction({
     return null;
   },
 });
+
+// Rebuilds every stored letter PDF with the current letterhead (logo, school email). Nobody is emailed;
+// students and staff simply see the updated PDF the next time they open it.
+export const rebuildAll = internalAction({
+  args: {},
+  handler: async (ctx): Promise<number> => {
+    const ids = await ctx.runQuery(internal.academics.letters.allIds, {});
+    let done = 0;
+    for (const letterId of ids) {
+      const l = await ctx.runQuery(internal.academics.letters.forSending, { letterId });
+      if (!l) continue;
+      const [logo, signature, stamp] = await Promise.all([toDataUrl(`${SITE}/brand/logo-mark.png`), toDataUrl(l.signatureUrl), toDataUrl(l.stampUrl)]);
+      const bytes = buildAdmissionLetter({ ...l, logo, signature, stamp, schoolEmail: REPLY_TO, verifyUrl: `${SITE}/verify/${l.code}` });
+      const pdfId = await ctx.storage.store(new Blob([bytes], { type: "application/pdf" }));
+      await ctx.runMutation(internal.academics.letters.saveResult, { letterId, pdfId, emailError: l.emailError });
+      done += 1;
+    }
+    return done;
+  },
+});
