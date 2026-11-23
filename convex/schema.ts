@@ -478,6 +478,8 @@ export default defineSchema({
     durationMin: v.number(),
     notes: v.optional(v.string()),
     meetingUrl: v.optional(v.string()),
+    // Link to the recording of the class (Zoom cloud recording, YouTube and so on), added afterwards.
+    recordingUrl: v.optional(v.string()),
   }).index("by_cohort_and_startsAt", ["cohortId", "startsAt"]),
 
   attendance: defineTable({
