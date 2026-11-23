@@ -13,6 +13,8 @@ export type LetterData = {
   signerName: string;
   // Images as data URLs (PNG or JPEG), already fetched by the caller.
   logo: string | null;
+  // The school email printed in the letterhead.
+  schoolEmail?: string;
   signature: string | null;
   stamp: string | null;
   verifyUrl: string;
@@ -37,11 +39,11 @@ export function buildAdmissionLetter(d: LetterData): ArrayBuffer {
   // Letterhead
   pdf.setFillColor(...PURPLE).rect(0, 0, w, 6, "F");
   pdf.setFillColor(...GREEN).rect(0, 6, w, 1.5, "F");
-  if (d.logo) pdf.addImage(d.logo, imageFormat(d.logo), MARGIN, 14, 20, 20);
+  if (d.logo) pdf.addImage(d.logo, imageFormat(d.logo), MARGIN, 12, 19.5, 22);
   pdf.setFont("times", "bold").setFontSize(20).setTextColor(...PURPLE);
   pdf.text("The School of Purpose", MARGIN + 25, 23);
   pdf.setFont("helvetica", "normal").setFontSize(9).setTextColor(110);
-  pdf.text("VIRTUAL CAMPUS  |  schoolofpurposeglobal.com  |  schoolofpurposegpc@gmail.com", MARGIN + 25, 29);
+  pdf.text(`VIRTUAL CAMPUS  |  schoolofpurposeglobal.com  |  ${d.schoolEmail ?? "hello@schoolofpurposeglobal.com"}`, MARGIN + 25, 29);
   pdf.setDrawColor(...PURPLE).setLineWidth(0.4).line(MARGIN, 40, w - MARGIN, 40);
 
   let y = 52;

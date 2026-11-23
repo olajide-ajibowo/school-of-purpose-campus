@@ -134,7 +134,7 @@ export const forReceipt = internalQuery({
       email: user?.email ?? null,
       programmeTitle: programme?.title ?? "Programme",
       cohortName: cohort?.name ?? null,
-      schoolEmail: school?.email || "schoolofpurposegpc@gmail.com",
+      schoolEmail: school?.email || "hello@schoolofpurposeglobal.com",
       schoolAddress: school?.address ?? "",
       rcNumber: school?.rcNumber ?? "",
       alreadyEmailed: !!p.receiptEmailedAt,

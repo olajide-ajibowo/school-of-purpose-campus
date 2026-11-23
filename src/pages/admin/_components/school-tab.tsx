@@ -11,7 +11,7 @@ import { useFields } from "../_lib/use-fields.ts";
 type Contact = { email: string; phone: string; whatsapp: string; address: string; rcNumber: string };
 
 const FIELDS: { key: keyof Contact; label: string; placeholder: string; type?: string }[] = [
-  { key: "email", label: "School email", placeholder: "admissions@schoolofpurposeglobal.com", type: "email" },
+  { key: "email", label: "School email", placeholder: "hello@schoolofpurposeglobal.com", type: "email" },
   { key: "whatsapp", label: "WhatsApp number", placeholder: "+234 801 234 5678" },
   { key: "phone", label: "Phone number", placeholder: "+234 801 234 5678" },
   { key: "rcNumber", label: "RC number", placeholder: "1234567" },
