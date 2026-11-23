@@ -1,7 +1,7 @@
 "use node";
 
 import escapeHtml from "escape-html";
-import { defaultSender, sendEmail } from "../lib/mail.ts";
+import { defaultReplyTo, defaultSender, sendEmail } from "../lib/mail.ts";
 import { v } from "convex/values";
 import { internal } from "../_generated/api";
 import { internalAction } from "../_generated/server";
@@ -11,7 +11,7 @@ import { buildAdmissionLetter } from "../lib/admissionLetterPdf.ts";
 const SITE = (process.env.SITE_URL ?? "https://schoolofpurposeglobal.com").replace(/\/$/, "");
 // The school's own address. Set the EMAIL_FROM secret to send from a different verified sender.
 const FROM = defaultSender();
-const REPLY_TO = "schoolofpurposegpc@gmail.com";
+const REPLY_TO = defaultReplyTo();
 
 async function toDataUrl(url: string | null): Promise<string | null> {
   if (!url) return null;
