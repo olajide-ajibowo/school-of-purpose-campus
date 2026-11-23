@@ -7,13 +7,14 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs.tsx";
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty.tsx";
 import ApplicationCard from "./application-card.tsx";
 
-type Status = "submitted" | "approved" | "admitted" | "declined";
+type Status = "submitted" | "approved" | "admitted" | "declined" | "withdrawn";
 
 const EMPTY: Record<Status, string> = {
   submitted: "New admission forms appear here as soon as someone applies.",
   approved: "Students with provisional admission appear here until their interview is done.",
   admitted: "Students given final admission after their interview appear here.",
-  declined: "Forms you decline appear here.",
+  declined: "Forms and provisional admissions you decline appear here. The applicant can reapply.",
+  withdrawn: "Admissions you withdraw appear here. You can admit a student again from here.",
 };
 
 export default function AdmissionsTab() {
@@ -25,6 +26,7 @@ export default function AdmissionsTab() {
         <h2 className="text-xl font-semibold">Admission forms</h2>
         <p className="text-sm text-muted-foreground">
           Step 1: giving provisional admission enrols the student and emails a signed provisional letter. Step 2: after the interview, give final admission and the final letter is emailed.
+          To take a place back, open a provisional or final student and choose Withdraw admission. Every decision is emailed to the applicant.
         </p>
       </div>
       <Tabs value={status} onValueChange={(v) => setStatus(v as Status)}>
@@ -33,6 +35,7 @@ export default function AdmissionsTab() {
           <TabsTrigger value="approved">Provisional</TabsTrigger>
           <TabsTrigger value="admitted">Final</TabsTrigger>
           <TabsTrigger value="declined">Declined</TabsTrigger>
+          <TabsTrigger value="withdrawn">Withdrawn</TabsTrigger>
         </TabsList>
       </Tabs>
       {apps === undefined ? (

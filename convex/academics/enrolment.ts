@@ -35,10 +35,11 @@ export const myEnrolments = query({
   handler: async (ctx) => {
     const user = await getViewer(ctx);
     if (!user) return [];
-    const enrolments = await ctx.db
+    // A withdrawn place (declined, withdrawn, or left to repeat with a later intake) is no longer the student's programme.
+    const enrolments = (await ctx.db
       .query("enrolments")
       .withIndex("by_user", (q) => q.eq("userId", user._id))
-      .take(20);
+      .take(20)).filter((e) => e.status !== "withdrawn");
     const progress = await ctx.db
       .query("lessonProgress")
       .withIndex("by_user", (q) => q.eq("userId", user._id))

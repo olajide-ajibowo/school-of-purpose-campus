@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button.tsx";
 import Ribbon from "@/components/ribbon.tsx";
 import PayButton from "@/components/payments/pay-button.tsx";
 
-export type FormStatus = "submitted" | "approved" | "admitted" | "declined" | undefined;
+export type FormStatus = "submitted" | "approved" | "admitted" | "declined" | "withdrawn" | undefined;
 type Offering = FunctionReturnType<typeof api.academics.pricing.publicOfferings>[number];
 
 function EnrolButton({ cohortId, joined, full, status, due, payWithApplication }: { cohortId: Id<"cohorts">; joined: boolean; full: boolean; status: FormStatus; due: boolean; payWithApplication: boolean }) {
@@ -33,6 +33,15 @@ function EnrolButton({ cohortId, joined, full, status, due, payWithApplication }
       <Button asChild variant="secondary" className="w-full"><Link to={formLink}><Hourglass className="size-4" /> Awaiting approval</Link></Button>
     );
   }
+  // Declined or withdrawn: show what happened and let them reapply.
+  if (status === "declined" || status === "withdrawn") {
+    return (
+      <div className="flex flex-col gap-2 sm:flex-row">
+        <Button asChild className="flex-1"><Link to={`${formLink}?reapply=1`}>Reapply <ArrowRight className="size-4" /></Link></Button>
+        <Button asChild variant="secondary" className="flex-1"><Link to={formLink}>See admission update</Link></Button>
+      </div>
+    );
+  }
   if (status === "approved" || status === "admitted" || joined) {
     return (
       <div className="flex flex-col gap-2 sm:flex-row">
@@ -43,7 +52,6 @@ function EnrolButton({ cohortId, joined, full, status, due, payWithApplication }
       </div>
     );
   }
-  if (status === "declined") return <Button asChild variant="secondary" className="w-full"><Link to={formLink}>See admission update</Link></Button>;
   if (full) return <Button disabled className="w-full">Cohort full</Button>;
   return (
     <Button asChild size="lg" className="w-full">

@@ -40,6 +40,37 @@ export const messageAlert = internalAction({
   },
 });
 
+// A copy of an in-app notification: title, message and a button to open it on the campus.
+export const notice = internalAction({
+  args: { userId: v.id("users"), title: v.string(), body: v.string(), path: v.string(), to: v.optional(v.string()) },
+  handler: async (ctx, args): Promise<null> => {
+    if (!process.env.RESEND_API_KEY) return null;
+    const person = await ctx.runQuery(internal.emails.lookup.recipient, { userId: args.userId });
+    const email = args.to ?? person?.email;
+    if (!email) return null;
+    const site = process.env.SITE_URL?.replace(/\/$/, "");
+    const link = site ? `${site}${args.path}` : null;
+    const name = person?.name ?? "";
+    const paras = args.body.split(/\n+/).map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+    try {
+      await sendEmail({
+        from: defaultSender(),
+        to: email,
+        subject: args.title,
+        text: `${name ? `Hello ${name},\n\n` : ""}${args.body}\n\n${link ? `Open it on the Virtual Campus: ${link}\n\n` : ""}You can choose which emails you get in your notification settings.`,
+        html: `<h2 style="color:#4b1d7a;margin:0 0 12px">${escapeHtml(args.title)}</h2>
+          ${name ? `<p>Hello ${escapeHtml(name)},</p>` : ""}
+          ${paras}
+          ${link ? `<p style="margin-top:18px"><a href="${escapeHtml(link)}" style="background:#4b1d7a;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none">Open on the Virtual Campus</a></p>` : ""}
+          <p style="font-size:12px;color:#6b5a80">You can choose which emails you get in your notification settings.</p>`,
+      });
+    } catch (e) {
+      console.error("Notification email failed", e);
+    }
+    return null;
+  },
+});
+
 // "Class starts soon" email. Same EMAIL_FROM rule as message alerts; one email per student.
 export const classReminder = internalAction({
   args: { userIds: v.array(v.id("users")), title: v.string(), lecturerName: v.string(), minutes: v.number(), path: v.string() },

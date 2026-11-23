@@ -1,7 +1,7 @@
 import { useState } from "react";
 import FileLink from "@/components/file-viewer/file-link.tsx";
 import { useMutation } from "convex/react";
-import { BadgeCheck, CalendarClock, Check, ChevronDown, Download, Mail, MessageCircle, Phone, RotateCw, X } from "lucide-react";
+import { BadgeCheck, CalendarClock, Check, ChevronDown, Download, Mail, MessageCircle, Phone, Repeat, RotateCw, UserX, X } from "lucide-react";
 import { api } from "@/convex/_generated/api.js";
 import type { FunctionReturnType } from "convex/server";
 import { Badge } from "@/components/ui/badge.tsx";
@@ -24,6 +24,7 @@ const STATUS: Record<ApplicationItem["app"]["status"], { label: string; variant:
   approved: { label: "Provisional", variant: "secondary" },
   admitted: { label: "Final admission", variant: "secondary" },
   declined: { label: "Declined", variant: "destructive" },
+  withdrawn: { label: "Withdrawn", variant: "destructive" },
 };
 
 function Detail({ label, value }: { label: string; value?: string }) {
@@ -78,19 +79,46 @@ function FinalDialog({ open, onOpenChange, onConfirm, pending, name }: { open: b
   );
 }
 
-function DeclineDialog({ open, onOpenChange, onConfirm, pending }: { open: boolean; onOpenChange: (o: boolean) => void; onConfirm: (reason: string) => void; pending: boolean }) {
+type ReasonDialogProps = { open: boolean; onOpenChange: (o: boolean) => void; onConfirm: (reason: string) => void; pending: boolean };
+
+function DeclineDialog({ open, onOpenChange, onConfirm, pending, provisional }: ReasonDialogProps & { provisional: boolean }) {
   const [reason, setReason] = useState("");
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Decline this form?</DialogTitle>
-          <DialogDescription>The applicant is told in the app. A short reason helps them.</DialogDescription>
+          <DialogTitle>{provisional ? "Decline this provisional admission?" : "Decline this form?"}</DialogTitle>
+          <DialogDescription>
+            {provisional ? "The student loses their place in the cohort and their provisional letter stops verifying. " : ""}
+            They are told by email and in the app, with an option to reapply. A short reason helps them.
+          </DialogDescription>
         </DialogHeader>
         <Textarea rows={3} value={reason} onChange={(e) => setReason(e.target.value)} placeholder="For example: this cohort is for church leaders. Please apply for the next foundation cohort." />
         <DialogFooter>
           <Button variant="ghost" onClick={() => onOpenChange(false)}>Cancel</Button>
-          <Button variant="destructive" disabled={pending} onClick={() => onConfirm(reason)}>Decline</Button>
+          <Button variant="destructive" disabled={pending} onClick={() => onConfirm(reason)}>Decline and email them</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function WithdrawDialog({ open, onOpenChange, onConfirm, pending, name }: ReasonDialogProps & { name: string }) {
+  const [reason, setReason] = useState("");
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Withdraw {name}'s admission?</DialogTitle>
+          <DialogDescription>
+            Their place in the cohort ends straight away, and their admission letters stop verifying. They are told by email and in the app, with the reason below, and can reapply later.
+            Their work so far is kept. You can admit them again from the Withdrawn tab.
+          </DialogDescription>
+        </DialogHeader>
+        <Textarea rows={3} value={reason} onChange={(e) => setReason(e.target.value)} placeholder="The reason the student will see, for example: we did not receive your confirmation after several reminders." />
+        <DialogFooter>
+          <Button variant="ghost" onClick={() => onOpenChange(false)}>Cancel</Button>
+          <Button variant="destructive" disabled={pending || !reason.trim()} onClick={() => onConfirm(reason)}><UserX className="size-4" /> Withdraw admission</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -102,13 +130,16 @@ export default function ApplicationCard({ item, showCohort }: { item: Applicatio
   const [open, setOpen] = useState(false);
   const [declining, setDeclining] = useState(false);
   const [finalising, setFinalising] = useState(false);
+  const [withdrawing, setWithdrawing] = useState(false);
+  const withdraw = useMutation(api.academics.admission.withdraw);
+  const withdrawAction = useAction((reason: string) => withdraw({ applicationId: app._id, reason }), "Admission withdrawn. The student has been emailed.");
   const approve = useMutation(api.academics.admission.approve);
   const admitFinal = useMutation(api.academics.admission.admitFinal);
   const decline = useMutation(api.academics.admission.decline);
   const resend = useMutation(api.academics.admission.resendLetter);
   const approving = useAction(() => approve({ applicationId: app._id }), "Provisional admission given. The provisional letter is being emailed.");
   const finalAction = useAction(() => admitFinal({ applicationId: app._id }), "Final admission given. The final letter is being emailed.");
-  const declineAction = useAction((reason: string) => decline({ applicationId: app._id, reason: reason || undefined }), "Form declined");
+  const declineAction = useAction((reason: string) => decline({ applicationId: app._id, reason: reason || undefined }), "Declined. The applicant has been emailed.");
   const resending = useAction((kind: "provisional" | "final") => resend({ applicationId: app._id, kind }), "Sending the letter again");
   const s = STATUS[app.status];
 
@@ -121,6 +152,8 @@ export default function ApplicationCard({ item, showCohort }: { item: Applicatio
             {showCohort && cohortName ? `${cohortName} · ` : ""}{app.email} · {fmtDate(app._creationTime)}
           </span>
         </span>
+        {app.repeatOf && <Badge variant="outline"><Repeat className="size-3" /> Repeating</Badge>}
+        {(app.reapplications ?? 0) > 0 && app.status === "submitted" && <Badge variant="outline">Reapplied</Badge>}
         <Badge variant={s.variant}>{s.label}</Badge>
         <ChevronDown className={cn("size-4 shrink-0 transition-transform", open && "rotate-180")} />
       </CollapsibleTrigger>
@@ -152,6 +185,17 @@ export default function ApplicationCard({ item, showCohort }: { item: Applicatio
             {app.declineReason ? `: "${app.declineReason}"` : ""}
           </p>
         )}
+        {app.repeatOf && (
+          <p className="rounded-lg bg-secondary/60 px-3 py-2 text-sm">
+            This student did not pass and has asked to repeat the classes with this intake. Approving gives them a place straight away, closes their old place and gives them a fresh set of exam attempts. No letter or interview is needed.
+          </p>
+        )}
+        {(app.reapplications ?? 0) > 0 && app.reappliedAt && (
+          <p className="text-xs text-muted-foreground">Reapplied on {fmtDateTime(app.reappliedAt)}{(app.reapplications ?? 0) > 1 ? ` (${app.reapplications} times)` : ""}</p>
+        )}
+        {app.withdrawnAt && (
+          <p className="text-xs text-muted-foreground">Admission withdrawn by {app.withdrawnByName ?? "an admin"} on {fmtDateTime(app.withdrawnAt)}{app.withdrawReason ? `: "${app.withdrawReason}"` : ""}</p>
+        )}
         {app.admittedAt && (
           <p className="text-xs text-muted-foreground">Final admission given by {app.admittedByName ?? "an admin"} on {fmtDateTime(app.admittedAt)}</p>
         )}
@@ -163,9 +207,9 @@ export default function ApplicationCard({ item, showCohort }: { item: Applicatio
           </div>
         )}
         <div className="flex flex-wrap gap-2">
-          {(app.status === "submitted" || app.status === "declined") && (
+          {(app.status === "submitted" || app.status === "declined" || app.status === "withdrawn") && (
             <Button size="sm" disabled={approving.pending} onClick={() => void approving.run()}>
-              <Check className="size-4" /> Give provisional admission
+              <Check className="size-4" /> {app.repeatOf ? "Approve: repeat the classes" : app.status === "withdrawn" ? "Admit again (provisional)" : "Give provisional admission"}
             </Button>
           )}
           {app.status === "approved" && (
@@ -173,14 +217,29 @@ export default function ApplicationCard({ item, showCohort }: { item: Applicatio
               <BadgeCheck className="size-4" /> Interview done: give final admission
             </Button>
           )}
-          {app.status === "submitted" && (
+          {(app.status === "submitted" || app.status === "approved") && (
             <Button size="sm" variant="ghost" onClick={() => setDeclining(true)}>
-              <X className="size-4" /> Decline
+              <X className="size-4" /> {app.status === "approved" ? "Decline after interview" : "Decline"}
+            </Button>
+          )}
+          {(app.status === "approved" || app.status === "admitted") && (
+            <Button size="sm" variant="ghost" className="text-destructive hover:text-destructive" onClick={() => setWithdrawing(true)}>
+              <UserX className="size-4" /> Withdraw admission
             </Button>
           )}
         </div>
       </CollapsibleContent>
+      <WithdrawDialog
+        open={withdrawing}
+        onOpenChange={setWithdrawing}
+        name={app.fullName}
+        pending={withdrawAction.pending}
+        onConfirm={async (reason) => {
+          if (await withdrawAction.run(reason)) setWithdrawing(false);
+        }}
+      />
       <DeclineDialog
+        provisional={app.status === "approved"}
         open={declining}
         onOpenChange={setDeclining}
         pending={declineAction.pending}

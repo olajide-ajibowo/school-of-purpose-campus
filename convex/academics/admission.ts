@@ -7,6 +7,7 @@ import { hasAllAgreements, isEmail, isPhone } from "../lib/admission.ts";
 import { notify } from "../lib/notify.ts";
 import { pricingOf, startingAccess } from "../lib/access.ts";
 import { applyEarlierPayments } from "../lib/paymentFlow.ts";
+import { admitRepeat } from "./repeat.ts";
 
 const bad = (message: string) => new ConvexError({ code: "BAD_REQUEST", message });
 
@@ -38,7 +39,13 @@ export async function enrolInCohort(ctx: MutationCtx, user: Doc<"users">, cohort
     .query("enrolments")
     .withIndex("by_user_and_cohort", (q) => q.eq("userId", user._id).eq("cohortId", cohort._id))
     .unique();
-  if (already) return already._id;
+  if (already && already.status !== "withdrawn") return already._id;
+  if ((await seatsTaken(ctx, cohort)) >= cohort.capacity) throw new ConvexError({ code: "CONFLICT", message: "This cohort is full" });
+  // Admitted again after a decline or withdrawal: the old place comes back.
+  if (already) {
+    await ctx.db.patch("enrolments", already._id, { status: "active", closedReason: undefined });
+    return already._id;
+  }
   if ((await seatsTaken(ctx, cohort)) >= cohort.capacity) throw new ConvexError({ code: "CONFLICT", message: "This cohort is full" });
   const programme = await ctx.db.get("programmes", cohort.programmeId);
   const enrolmentId = await ctx.db.insert("enrolments", {
@@ -112,6 +119,8 @@ export const prefill = query({
       submitted: existing !== null,
       status: existing?.status ?? null,
       declineReason: existing?.declineReason ?? null,
+      withdrawReason: existing?.withdrawReason ?? null,
+      repeat: !!existing?.repeatOf,
       letters: existing ? await letterFor(ctx, existing._id) : { provisional: null, final: null },
       enrolled: enrolled !== null,
     };
@@ -134,7 +143,7 @@ export const myStatuses = query({
   },
 });
 
-async function notifyAdmins(ctx: MutationCtx, title: string, body: string) {
+export async function notifyAdmins(ctx: MutationCtx, title: string, body: string) {
   const people = await ctx.db.query("users").take(300);
   for (const a of people.filter((u) => isAdminRole(u.role))) {
     await notify(ctx, a._id, "messages", title, body, "/admin?tab=admissions");
@@ -197,10 +206,16 @@ export const submit = mutation({
       throw new ConvexError({ code: "CONFLICT", message: "This cohort is full" });
     }
     if (existing) {
-      // Updating details keeps an approval; a declined form goes back to the admins.
-      const status = existing.status === "declined" ? "submitted" : existing.status;
-      await ctx.db.patch("admissionApplications", existing._id, { ...fields, status });
-      if (status === "submitted") await notifyAdmins(ctx, "Admission form updated", `${fullName} updated their admission form for ${cohort.name}.`);
+      // Updating details keeps an approval; a declined or withdrawn form goes back to the admins as a reapplication.
+      const reapplying = existing.status === "declined" || existing.status === "withdrawn";
+      const status = reapplying ? "submitted" : existing.status;
+      await ctx.db.patch("admissionApplications", existing._id, {
+        ...fields,
+        status,
+        ...(reapplying ? { reapplications: (existing.reapplications ?? 0) + 1, reappliedAt: new Date().toISOString() } : {}),
+      });
+      if (reapplying) await notifyAdmins(ctx, "Reapplication", `${fullName} has reapplied for ${cohort.name}. Open Admissions to review the form.`);
+      else if (status === "submitted") await notifyAdmins(ctx, "Admission form updated", `${fullName} updated their admission form for ${cohort.name}.`);
     } else {
       await ctx.db.insert("admissionApplications", { ...fields, userId: user._id, cohortId: cohort._id, programmeId: cohort.programmeId, status: "submitted" });
       await notifyAdmins(ctx, "New admission form", `${fullName} applied for ${cohort.name}. Open Admissions to approve.`);
@@ -244,7 +259,7 @@ export const listForCohort = query({
 });
 
 export const listByStatus = query({
-  args: { status: v.union(v.literal("submitted"), v.literal("approved"), v.literal("admitted"), v.literal("declined")) },
+  args: { status: v.union(v.literal("submitted"), v.literal("approved"), v.literal("admitted"), v.literal("declined"), v.literal("withdrawn")) },
   handler: async (ctx, args) => {
     await requireAdmin(ctx);
     const apps = await ctx.db
@@ -312,6 +327,12 @@ export const approve = mutation({
     const admin = await requireAdmin(ctx);
     const { app, student, cohort } = await loadForm(ctx, args.applicationId);
     if (app.status === "admitted") throw bad("This student already has final admission.");
+    // A student repeating the classes is already known to the school: no letter or interview.
+    if (app.repeatOf) {
+      await enrolInCohort(ctx, student, cohort);
+      await admitRepeat(ctx, app, cohort, adminName(admin));
+      return null;
+    }
     await enrolInCohort(ctx, student, cohort);
     await ctx.db.patch("admissionApplications", app._id, {
       status: "approved",
@@ -319,8 +340,10 @@ export const approve = mutation({
       decidedByName: adminName(admin),
       declineReason: undefined,
     });
+    await reinstateLetters(ctx, app._id);
     await issueLetter(ctx, admin, app, cohort, "provisional");
-    await notify(ctx, app.userId, "reviews", "Provisional admission", `Congratulations! You have been given provisional admission to ${cohort.name}. Your provisional letter is on its way to ${app.email}. Please book your admission interview.`, `/admissions/apply/${cohort._id}`);
+    // The letter email carries the news, so the notification stays in the app.
+    await notify(ctx, app.userId, "reviews", "Provisional admission", `Congratulations! You have been given provisional admission to ${cohort.name}. Your provisional letter is on its way to ${app.email}. Please book your admission interview.`, `/admissions/apply/${cohort._id}`, undefined, { email: "none" });
     return null;
   },
 });
@@ -335,26 +358,98 @@ export const admitFinal = mutation({
     await enrolInCohort(ctx, student, cohort);
     await ctx.db.patch("admissionApplications", app._id, { status: "admitted", admittedAt: new Date().toISOString(), admittedByName: adminName(admin) });
     await issueLetter(ctx, admin, app, cohort, "final");
-    await notify(ctx, app.userId, "reviews", "Final admission confirmed", `Congratulations! Following your interview, your admission to ${cohort.name} is now final. Your final admission letter is on its way to ${app.email}.`, `/admissions/apply/${cohort._id}`);
+    await notify(ctx, app.userId, "reviews", "Final admission confirmed", `Congratulations! Following your interview, your admission to ${cohort.name} is now final. Your final admission letter is on its way to ${app.email}.`, `/admissions/apply/${cohort._id}`, undefined, { email: "none" });
     return null;
   },
 });
 
+async function programmeTitleOf(ctx: QueryCtx, app: Doc<"admissionApplications">) {
+  return (await ctx.db.get("programmes", app.programmeId))?.title ?? "the School of Purpose programme";
+}
+
+// Letters of a declined or withdrawn admission stop verifying; admitting again makes them valid again.
+async function revokeLetters(ctx: MutationCtx, applicationId: Id<"admissionApplications">) {
+  const now = new Date().toISOString();
+  for (const l of await lettersOf(ctx, applicationId)) if (!l.revokedAt) await ctx.db.patch("admissionLetters", l._id, { revokedAt: now });
+}
+async function reinstateLetters(ctx: MutationCtx, applicationId: Id<"admissionApplications">) {
+  for (const l of await lettersOf(ctx, applicationId)) if (l.revokedAt) await ctx.db.patch("admissionLetters", l._id, { revokedAt: undefined });
+}
+
+// Ends the student's place in the cohort, keeping the record of what they did.
+async function closePlace(ctx: MutationCtx, app: Doc<"admissionApplications">, reason: string) {
+  const e = await ctx.db
+    .query("enrolments")
+    .withIndex("by_user_and_cohort", (q) => q.eq("userId", app.userId).eq("cohortId", app.cohortId))
+    .unique();
+  if (e && e.status !== "withdrawn") await ctx.db.patch("enrolments", e._id, { status: "withdrawn", closedReason: reason });
+}
+
+const reapplyNote = "You are welcome to reapply. Open your admission page, update your form and send it again, or choose another intake on the Admissions page.";
+
+// Decline a new form, or a provisional admission (for example after the interview).
+// Final admissions are withdrawn instead, so the record says what happened.
 export const decline = mutation({
   args: { applicationId: v.id("admissionApplications"), reason: v.optional(v.string()) },
   handler: async (ctx, args) => {
     const admin = await requireAdmin(ctx);
     const app = await ctx.db.get("admissionApplications", args.applicationId);
     if (!app) throw new ConvexError({ code: "NOT_FOUND", message: "Form not found" });
-    if (app.status === "approved" || app.status === "admitted") throw bad("This student is already admitted. Withdraw them from the cohort roster instead.");
+    if (app.status === "admitted") throw bad("This student has final admission. Use Withdraw admission instead.");
+    if (app.status === "declined" || app.status === "withdrawn") throw bad("This form has already been closed.");
+    const wasProvisional = app.status === "approved";
     const reason = clip(args.reason, 500);
+    if (wasProvisional) {
+      await closePlace(ctx, app, "Provisional admission declined");
+      await revokeLetters(ctx, app._id);
+    }
     await ctx.db.patch("admissionApplications", app._id, {
       status: "declined",
       decidedAt: new Date().toISOString(),
-      decidedByName: admin.name ?? admin.displayName ?? "Admin",
+      decidedByName: adminName(admin),
       declineReason: reason,
     });
-    await notify(ctx, app.userId, "reviews", "Admission update", reason ?? "Your admission form was not approved this time. Please contact the school for more information.", `/admissions/apply/${app.cohortId}`);
+    const cohort = await ctx.db.get("cohorts", app.cohortId);
+    const what = `${await programmeTitleOf(ctx, app)}${cohort ? ` (${cohort.name})` : ""}`;
+    const lead = wasProvisional
+      ? `We are sorry to tell you that your provisional admission to ${what} has not been confirmed.`
+      : `Thank you for applying. We are sorry to tell you that your admission form for ${what} was not approved this time.`;
+    await notify(
+      ctx, app.userId, "reviews",
+      wasProvisional ? "Your provisional admission was not confirmed" : "Update on your admission form",
+      `${lead}${reason ? `\n\nReason: ${reason}` : ""}\n\n${reapplyNote}`,
+      `/admissions/apply/${app.cohortId}`, undefined, { email: "always", to: app.email },
+    );
+    return null;
+  },
+});
+
+// Staff: take back a provisional or final admission. The place ends, the letters stop verifying,
+// and the student is told by email and in the app. They can reapply later.
+export const withdraw = mutation({
+  args: { applicationId: v.id("admissionApplications"), reason: v.string() },
+  handler: async (ctx, args) => {
+    const admin = await requireAdmin(ctx);
+    const app = await ctx.db.get("admissionApplications", args.applicationId);
+    if (!app) throw new ConvexError({ code: "NOT_FOUND", message: "Form not found" });
+    if (app.status !== "approved" && app.status !== "admitted") throw bad("Only a provisional or final admission can be withdrawn.");
+    const reason = clip(args.reason, 500);
+    if (!reason) throw bad("Give a short reason. The student will see it.");
+    await closePlace(ctx, app, "Admission withdrawn");
+    await revokeLetters(ctx, app._id);
+    await ctx.db.patch("admissionApplications", app._id, {
+      status: "withdrawn",
+      withdrawnAt: new Date().toISOString(),
+      withdrawnByName: adminName(admin),
+      withdrawReason: reason,
+    });
+    const cohort = await ctx.db.get("cohorts", app.cohortId);
+    const what = `${await programmeTitleOf(ctx, app)}${cohort ? ` (${cohort.name})` : ""}`;
+    await notify(
+      ctx, app.userId, "reviews", "Your admission has been withdrawn",
+      `The school has withdrawn your admission to ${what}.\n\nReason: ${reason}\n\nYour access to the classes for this intake has ended. If you believe this is a mistake, please reply to this email or contact the school. ${reapplyNote}`,
+      `/admissions/apply/${app.cohortId}`, undefined, { email: "always", to: app.email },
+    );
     return null;
   },
 });
@@ -376,6 +471,6 @@ export const verifyLetter = query({
   handler: async (ctx, args) => {
     const l = await ctx.db.query("admissionLetters").withIndex("by_code", (q) => q.eq("code", args.code.trim().toUpperCase())).unique();
     if (!l) return null;
-    return { code: l.code, kind: kindOf(l), fullName: l.fullName, programmeTitle: l.programmeTitle, cohortName: l.cohortName, issuedAt: l.issuedAt };
+    return { code: l.code, kind: kindOf(l), fullName: l.fullName, programmeTitle: l.programmeTitle, cohortName: l.cohortName, issuedAt: l.issuedAt, revoked: !!l.revokedAt };
   },
 });

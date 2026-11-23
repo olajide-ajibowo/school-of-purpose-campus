@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useForm, useWatch, type UseFormReturn } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Authenticated, AuthLoading, Unauthenticated, useMutation, useQuery } from "convex/react";
@@ -213,11 +213,14 @@ function Done({ data, title, onEdit, cohortId }: { data: Prefill; title: string;
       : status === "approved"
         ? { icon: <CheckCircle2 className="mx-auto size-12 text-chart-2" />, heading: "Provisional admission", body: `Congratulations! You have been given provisional admission to ${title}. Your provisional letter has been emailed to you. Please book your admission interview below. After the interview, the school will issue your final admission letter.` }
         : status === "declined"
-          ? { icon: <XCircle className="mx-auto size-12 text-destructive" />, heading: "Not approved this time", body: data.declineReason ?? "Your admission form was not approved. You can update your form and send it again, or contact the school." }
+          ? { icon: <XCircle className="mx-auto size-12 text-destructive" />, heading: "Not approved this time", body: data.declineReason ? `Reason: ${data.declineReason}` : "Your admission form was not approved this time." }
+          : status === "withdrawn"
+            ? { icon: <XCircle className="mx-auto size-12 text-destructive" />, heading: "Your admission was withdrawn", body: data.withdrawReason ? `Reason: ${data.withdrawReason}` : "The school has withdrawn your admission to this intake." }
           : status === "submitted"
-            ? { icon: <Hourglass className="mx-auto size-12 text-primary" />, heading: "Form received", body: `Thank you. Your admission form for ${title} is with the admissions team. Once it is approved you will receive a provisional admission letter by email.` }
+            ? { icon: <Hourglass className="mx-auto size-12 text-primary" />, heading: data.repeat ? "Request to repeat received" : "Form received", body: data.repeat ? `Your request to repeat the classes with ${data.cohort.name} is with the admissions team. We will email you as soon as it is approved.` : `Thank you. Your admission form for ${title} is with the admissions team. Once it is approved you will receive a provisional admission letter by email.` }
             : { icon: <CheckCircle2 className="mx-auto size-12 text-chart-2" />, heading: "You are enrolled", body: `You are already enrolled in ${title}. Please fill in the admission form so the school has your contact details.` };
   const admittedAny = status === "approved" || status === "admitted";
+  const closed = status === "declined" || status === "withdrawn";
   const canLearn = data.enrolled || admittedAny;
   const shown = [letters.final, letters.provisional].filter((l) => l?.pdfUrl);
   const preparing = admittedAny && [letters.provisional, letters.final].some((l) => l && !l.pdfUrl);
@@ -236,14 +239,21 @@ function Done({ data, title, onEdit, cohortId }: { data: Prefill; title: string;
             </FileLink>
           </Button>
         ))}
-        {canLearn && <Button asChild variant={shown.length ? "secondary" : "default"}><Link to="/learn">Start learning</Link></Button>}
+        {closed && data.cohort.isOpen && <Button onClick={onEdit}>Reapply for this intake</Button>}
+        {canLearn && !closed && <Button asChild variant={shown.length ? "secondary" : "default"}><Link to="/learn">Start learning</Link></Button>}
         <Button asChild variant="secondary"><Link to="/admissions">Back to admissions</Link></Button>
-        {data.cohort.isOpen && (
-          <Button variant={status ? "ghost" : "default"} onClick={onEdit}>{status === "declined" ? "Update and resend" : status ? "Update my details" : "Fill in the form"}</Button>
+        {data.cohort.isOpen && !closed && !data.repeat && (
+          <Button variant={status ? "ghost" : "default"} onClick={onEdit}>{status ? "Update my details" : "Fill in the form"}</Button>
         )}
       </div>
+      {closed && (
+        <p className="mx-auto max-w-prose text-sm text-muted-foreground">
+          You are welcome to reapply. {data.cohort.isOpen ? "Reapplying sends your updated form back to the admissions team for this intake. " : "This intake is closed now. "}
+          You can also choose another intake on the <Link to="/admissions" className="text-primary underline">Admissions page</Link>, or contact the school if you have questions.
+        </p>
+      )}
       {preparing && <p className="text-xs text-muted-foreground">Your letter is being prepared. It will appear here in a moment.</p>}
-      {status && status !== "declined" && status !== "admitted" && <InterviewPicker cohortId={cohortId} />}
+      {status && !closed && status !== "admitted" && !data.repeat && <InterviewPicker cohortId={cohortId} />}
     </motion.div>
   );
 }
@@ -251,7 +261,8 @@ function Done({ data, title, onEdit, cohortId }: { data: Prefill; title: string;
 function ApplyInner({ cohortId }: { cohortId: Id<"cohorts"> }) {
   const data = useQuery(api.academics.admission.prefill, { cohortId });
   const navigate = useNavigate();
-  const [editing, setEditing] = useState(false);
+  const [params] = useSearchParams();
+  const [editing, setEditing] = useState(params.get("reapply") === "1");
   if (data === undefined) return <div className="space-y-4">{Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-48 rounded-2xl" />)}</div>;
   if (data === null) {
     return (
