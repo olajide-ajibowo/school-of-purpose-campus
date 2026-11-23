@@ -1,4 +1,5 @@
 import { ConvexError, v } from "convex/values";
+import { attemptsAllowed } from "../lib/examAllowance.ts";
 import { internalMutation, mutation, query } from "../_generated/server";
 import type { MutationCtx, QueryCtx } from "../_generated/server";
 import type { Doc, Id } from "../_generated/dataModel";
@@ -80,7 +81,7 @@ export const available = query({
         instructions: e.instructions,
         durationMin: e.durationMin,
         passMark: e.passMark,
-        maxAttempts: e.maxAttempts,
+        maxAttempts: await attemptsAllowed(ctx, user._id, e),
         questionCount: e.questionIds.length,
         attempts: attempts.map((a) => ({ _id: a._id, status: a.status, score: a.score ?? null, passed: a.passed ?? null })),
       });
@@ -106,7 +107,7 @@ export const start = mutation({
     const attempts = await ctx.db.query("examAttempts").withIndex("by_user_and_exam", (q) => q.eq("userId", user._id).eq("examId", exam._id)).take(20);
     const open = attempts.find((a) => a.status === "in_progress");
     if (open) return open._id;
-    if (attempts.length >= exam.maxAttempts) throw new ConvexError({ code: "CONFLICT", message: "You have used all your attempts" });
+    if (attempts.length >= (await attemptsAllowed(ctx, user._id, exam))) throw new ConvexError({ code: "CONFLICT", message: "You have used all your attempts" });
     const now = Date.now();
     const deadline = exam.durationMin > 0 ? new Date(now + exam.durationMin * 60000).toISOString() : undefined;
     const id = await ctx.db.insert("examAttempts", {

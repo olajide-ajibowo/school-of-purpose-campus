@@ -11,6 +11,7 @@ import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty.tsx";
 import { cn } from "@/lib/utils.ts";
 import ExamCard from "./_components/exam-card.tsx";
+import RepeatClasses from "@/components/repeat-classes.tsx";
 import { LEVELS, examState, levelOf } from "./_lib/exam-status.ts";
 import { EXAM_KINDS, EXAM_KIND_LIST, KIND_UI, type ExamKind } from "@/lib/exam-kinds.ts";
 
@@ -56,6 +57,8 @@ export default function AssessmentsPage() {
           </div>
         </div>
       </motion.div>
+
+      <RepeatClasses />
 
       <div className="flex flex-wrap gap-2">
         {[{ n: 0, name: "All" }, ...LEVELS].map((l) => (

@@ -11,7 +11,14 @@ export default function NotificationPrefs({ className }: { className?: string })
   if (!prefs) return <Skeleton className="h-20" />;
   return (
     <div className={cn("space-y-3", className)}>
-      <h2 className="font-semibold">In-app notifications</h2>
+      <h2 className="font-semibold">Notifications</h2>
+      <div className="flex items-start gap-2 rounded-lg bg-secondary/60 p-3">
+        <Switch id="n-email" checked={prefs.email} onCheckedChange={(email) => setPrefs({ ...prefs, email })} />
+        <Label htmlFor="n-email" className="block leading-snug">
+          Also send them to my email
+          <span className="block text-xs font-normal text-muted-foreground">Admission decisions are always emailed, whatever you choose here.</span>
+        </Label>
+      </div>
       <div className="flex items-center gap-2">
         <Switch id="n-reviews" checked={prefs.reviews} onCheckedChange={(reviews) => setPrefs({ ...prefs, reviews })} />
         <Label htmlFor="n-reviews">Reviews and approvals</Label>

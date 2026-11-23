@@ -1,4 +1,5 @@
 import { useMutation, useQuery } from "convex/react";
+import RepeatClasses from "@/components/repeat-classes.tsx";
 import type { FunctionReturnType } from "convex/server";
 import { Award, Lock, Printer } from "lucide-react";
 import { api } from "@/convex/_generated/api.js";
@@ -45,6 +46,7 @@ export default function ResultsPage() {
   return (
     <div className="space-y-8">
       <h1 className="text-3xl font-semibold">Graduation Square</h1>
+      <RepeatClasses />
 
       <section className="space-y-3">
         <h2 className="text-xl font-semibold">Certificates</h2>

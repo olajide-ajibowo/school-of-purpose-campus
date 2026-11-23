@@ -21,6 +21,16 @@ function Result({ code }: { code: string }) {
   if (isLetter) {
     if (letter === undefined) return <Skeleton className="h-32 w-full" />;
     if (letter === null) return <p className="text-center font-semibold">No admission letter found for {code}</p>;
+    if (letter.revoked) {
+      return (
+        <div className="space-y-2 rounded-2xl border-2 border-destructive bg-card p-8 text-center">
+          <p className="text-sm uppercase tracking-widest text-destructive">No longer valid</p>
+          <p className="font-serif text-2xl font-semibold">{letter.fullName}</p>
+          <p>This {letter.kind === "final" ? "final" : "provisional"} admission letter for {letter.programmeTitle} ({letter.cohortName}) was issued on {fmtDate(letter.issuedAt)}, but the admission has since been declined or withdrawn.</p>
+          <p className="text-sm text-muted-foreground">{letter.code}</p>
+        </div>
+      );
+    }
     return (
       <div className="space-y-2 rounded-2xl border-2 border-accent bg-card p-8 text-center">
         <BadgeCheck className="mx-auto size-10 text-primary" />

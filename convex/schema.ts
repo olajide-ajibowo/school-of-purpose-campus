@@ -281,6 +281,8 @@ export default defineSchema({
     partsPaid: v.optional(v.number()),
     firstPaidAt: v.optional(v.string()),
     nextPartDueAt: v.optional(v.string()),
+    // Why the place ended, e.g. "Admission withdrawn" or "Repeating with Cohort 2".
+    closedReason: v.optional(v.string()),
   })
     .index("by_user", ["userId"])
     .index("by_cohort", ["cohortId"])
@@ -411,12 +413,21 @@ export default defineSchema({
     agreedAt: v.string(),
     // submitted = waiting for an admin; approved = provisional admission (enrolled, provisional letter, interview pending);
     // admitted = final admission after the interview, final letter issued.
-    status: v.union(v.literal("submitted"), v.literal("approved"), v.literal("admitted"), v.literal("declined")),
+    // withdrawn = the school took back a provisional or final admission.
+    status: v.union(v.literal("submitted"), v.literal("approved"), v.literal("admitted"), v.literal("declined"), v.literal("withdrawn")),
     decidedAt: v.optional(v.string()),
     decidedByName: v.optional(v.string()),
     admittedAt: v.optional(v.string()),
     admittedByName: v.optional(v.string()),
     declineReason: v.optional(v.string()),
+    withdrawnAt: v.optional(v.string()),
+    withdrawnByName: v.optional(v.string()),
+    withdrawReason: v.optional(v.string()),
+    // How many times the person sent the form again after a decline or withdrawal.
+    reapplications: v.optional(v.number()),
+    reappliedAt: v.optional(v.string()),
+    // Set when a student who did not pass asks to repeat the classes with this cohort.
+    repeatOf: v.optional(v.id("enrolments")),
   })
     .index("by_user_and_cohort", ["userId", "cohortId"])
     .index("by_cohort", ["cohortId"])
@@ -443,6 +454,8 @@ export default defineSchema({
     pdfId: v.optional(v.id("_storage")),
     emailedAt: v.optional(v.string()),
     emailError: v.optional(v.string()),
+    // Set when the admission is declined or withdrawn; the verify page then shows the letter as no longer valid.
+    revokedAt: v.optional(v.string()),
   })
     .index("by_application", ["applicationId"])
     .index("by_code", ["code"]),
@@ -501,6 +514,13 @@ export default defineSchema({
   })
     .index("by_session", ["sessionId"])
     .index("by_user_and_session", ["userId", "sessionId"]),
+
+  // Extra exam attempts for a student who is repeating the classes, so the new cohort starts afresh.
+  examAllowances: defineTable({
+    userId: v.id("users"),
+    examId: v.id("exams"),
+    extra: v.number(),
+  }).index("by_user_and_exam", ["userId", "examId"]),
 
   // Students appointed by staff to take the register for their cohort's classes.
   classReps: defineTable({
@@ -997,6 +1017,8 @@ export default defineSchema({
     messages: v.boolean(),
     // In-app and email class reminders. Missing means on.
     classes: v.optional(v.boolean()),
+    // Email a copy of each notification. Missing means on.
+    email: v.optional(v.boolean()),
     // Push reminder types. Missing means on; push itself is opt-in per device.
     pushClasses: v.optional(v.boolean()),
     pushAnnouncements: v.optional(v.boolean()),
