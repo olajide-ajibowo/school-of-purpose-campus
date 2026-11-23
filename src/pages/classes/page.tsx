@@ -128,13 +128,13 @@ export default function ClassesPage() {
           <ul className="divide-y overflow-hidden rounded-3xl border bg-card">
             {past.map((s) => (
               <li key={s._id} className="flex flex-wrap items-center gap-3 p-4">
-                <span className="min-w-0 flex-1">
+                <Link to={`/classes/${s._id}`} className="min-w-0 flex-1 hover:underline hover:decoration-1 hover:underline-offset-4">
                   <span className="block truncate font-medium">{s.title}</span>
                   <span className="block text-sm text-muted-foreground">
                     {fmtDate(s.startsAt)} · {s.lecturerName}
                     {s.attended && <span className="ml-2 inline-flex items-center gap-1 text-chart-2"><Check className="size-3.5" aria-hidden="true" /> You attended</span>}
                   </span>
-                </span>
+                </Link>
                 {s.recordingUrl ? (
                   <Button asChild size="sm" className="rounded-full"><a href={s.recordingUrl} target="_blank" rel="noreferrer"><Video className="size-4" /> Watch recording</a></Button>
                 ) : s.hasRecording ? (
