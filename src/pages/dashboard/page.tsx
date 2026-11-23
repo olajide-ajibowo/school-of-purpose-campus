@@ -105,7 +105,7 @@ function TribeWeek() {
         <Flag className="size-6 text-accent" aria-hidden="true" />
         <div>
           <p className="font-serif text-xl font-semibold">Find your tribe</p>
-          <p className="text-sm text-white/75">Meet the people who share your calling, and take on a challenge together each week.</p>
+          <p className="text-sm text-white/75">Meet the people who share your Prophetic Blueprint, and take on a challenge together each week.</p>
         </div>
         <span className="flex items-center gap-1 text-sm font-medium text-accent">Choose a tribe <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" /></span>
       </Link>
