@@ -8,6 +8,7 @@
  * @module
  */
 
+import type * as authOptions from "../authOptions.js";
 import type * as auth from "../auth.js";
 import type * as migration from "../migration.js";
 import type * as lib_ai from "../lib/ai.js";
@@ -128,6 +129,7 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  authOptions: typeof authOptions;
   "auth": typeof auth;
   "migration": typeof migration;
   "lib/ai": typeof lib_ai;
