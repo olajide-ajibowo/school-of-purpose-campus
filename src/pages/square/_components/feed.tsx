@@ -98,7 +98,7 @@ function SideBar() {
       <div className="overflow-hidden rounded-3xl bg-[linear-gradient(160deg,var(--sidebar),var(--primary))] p-5 text-white">
         <h2 className="font-serif text-xl font-semibold">Your tribes</h2>
         {mine.length === 0 ? (
-          <p className="mt-1 text-sm text-white/75">You haven't joined a tribe yet. Find the people who share your calling.</p>
+          <p className="mt-1 text-sm text-white/75">You haven't joined a tribe yet. Find the people who share your Prophetic Blueprint.</p>
         ) : (
           <ul className="mt-3 space-y-2">
             {mine.map((t) => {

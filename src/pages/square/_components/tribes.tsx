@@ -131,7 +131,7 @@ export default function Tribes() {
         <EmptyHeader>
           <EmptyMedia variant="icon"><Users /></EmptyMedia>
           <EmptyTitle>Tribes are being set up</EmptyTitle>
-          <EmptyDescription>Check back soon to find the people who share your calling.</EmptyDescription>
+          <EmptyDescription>Check back soon to find the people who share your Prophetic Blueprint.</EmptyDescription>
         </EmptyHeader>
       </Empty>
     );
@@ -149,7 +149,7 @@ export default function Tribes() {
       <section className="overflow-hidden rounded-3xl bg-[linear-gradient(180deg,#1e1b4b,#312e81_60%,#3b0764)] p-5 text-white sm:p-7">
         <div className="grid items-center gap-6 md:grid-cols-[1fr_1.15fr]">
           <div className="space-y-3">
-            <h2 className="font-serif text-3xl font-semibold leading-tight sm:text-4xl">Find the people who share your calling</h2>
+            <h2 className="font-serif text-3xl font-semibold leading-tight sm:text-4xl">Find the people who share your Prophetic Blueprint</h2>
             <p className="text-white/75">Long ago, every tribe camped under its own standard, all around one centre. Choose a standard to meet the people building in the same field as you.</p>
             {mine.length > 0 && (
               <div className="space-y-2 pt-2">
@@ -178,7 +178,7 @@ export default function Tribes() {
         <div className="flex items-start justify-between gap-4">
           <div>
             <label htmlFor="auto-match" className="font-serif text-xl font-semibold">Let your blueprint find your tribe</label>
-            <p className="mt-1 max-w-prose text-sm text-muted-foreground">We read your purpose, calling and assignments and suggest the tribes that fit. Only you see why you were matched, and you can switch this off at any time.</p>
+            <p className="mt-1 max-w-prose text-sm text-muted-foreground">We read your Prophetic Blueprint and suggest the tribes that fit. Only you see why you were matched, and you can switch this off at any time.</p>
           </div>
           <Switch id="auto-match" checked={data.autoMatch} onCheckedChange={(on) => void setAutoMatch({ autoMatch: on }).catch(fail)} />
         </div>
@@ -186,7 +186,7 @@ export default function Tribes() {
           <p className="mt-3 text-sm">Your matches appear once you have filled in your <Link to="/blueprint" className="font-medium text-primary underline">Prophetic Blueprint</Link>.</p>
         )}
         {data.autoMatch && data.hasBlueprint && data.matches.length === 0 && (
-          <p className="mt-3 text-sm text-muted-foreground">No clear match yet. Add more detail to your purpose, calling and assignments, or choose a standard above.</p>
+          <p className="mt-3 text-sm text-muted-foreground">No clear match yet. Add more detail to your Prophetic Blueprint, or choose a standard above.</p>
         )}
         {data.matches.length > 0 && (
           <div className="mt-4 space-y-3">
