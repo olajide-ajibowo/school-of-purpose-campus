@@ -14,6 +14,7 @@ import type * as migration from "../migration.js";
 import type * as lib_ai from "../lib/ai.js";
 import type * as lib_mail from "../lib/mail.js";
 import type * as academics_admission from "../academics/admission.js";
+import type * as academics_programmes from "../academics/programmes.js";
 import type * as academics_repeat from "../academics/repeat.js";
 import type * as academics_catalog from "../academics/catalog.js";
 import type * as academics_enrolment from "../academics/enrolment.js";
@@ -137,6 +138,7 @@ declare const fullApi: ApiFromModules<{
   "lib/ai": typeof lib_ai;
   "lib/mail": typeof lib_mail;
   "academics/admission": typeof academics_admission;
+  "academics/programmes": typeof academics_programmes;
   "academics/repeat": typeof academics_repeat;
   "academics/catalog": typeof academics_catalog;
   "academics/enrolment": typeof academics_enrolment;

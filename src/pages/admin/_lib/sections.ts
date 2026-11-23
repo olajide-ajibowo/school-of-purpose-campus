@@ -7,6 +7,7 @@ import {
   ClipboardCheck,
   FileCheck2,
   FileQuestion,
+  GraduationCap,
   Flag,
   Inbox,
   Library,
@@ -25,7 +26,7 @@ import {
 
 export type SectionId =
   | "insights" | "admissions" | "cohorts" | "users" | "enquiries"
-  | "curriculum" | "uploads" | "sessions" | "knowledge"
+  | "programmes" | "curriculum" | "uploads" | "sessions" | "knowledge"
   | "grading" | "exams" | "outcomes" | "blueprints" | "progress"
   | "moderation" | "tribes" | "announcements" | "referrals" | "school" | "pricing" | "website";
 
@@ -59,6 +60,7 @@ export const SECTION_GROUPS: SectionGroup[] = [
   {
     label: "Teaching",
     sections: [
+      { id: "programmes", label: "Programmes", description: "Create programmes, set them free or paid, and publish them.", icon: GraduationCap, adminOnly: true },
       { id: "curriculum", label: "Curriculum", description: "Phases, courses and lessons students see.", icon: BookOpen, adminOnly: true },
       { id: "uploads", label: "Curriculum Uploads", description: "Bulk-upload lesson videos, notes and PDFs.", icon: UploadCloud, adminOnly: true },
       { id: "sessions", label: "Live classes", description: "Schedule live classes and link them to lessons.", icon: CalendarDays, adminOnly: true },

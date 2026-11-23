@@ -133,7 +133,7 @@ function SetupPanel({ hasProgrammes }: { hasProgrammes: boolean }) {
           if (await progAction.run()) pf.reset();
         }}
       >
-        <p className="text-sm font-semibold">New programme</p>
+        <p className="text-sm font-semibold">New programme <span className="font-normal text-muted-foreground">(set fees and publishing in Programmes)</span></p>
         <Input required placeholder="Programme title" value={pf.values.title} onChange={pf.set("title")} />
         <Textarea required placeholder="Description" value={pf.values.description} onChange={pf.set("description")} />
         <Button type="submit" variant="secondary" className="justify-self-start" disabled={progAction.pending}>Create programme</Button>
@@ -145,9 +145,10 @@ function SetupPanel({ hasProgrammes }: { hasProgrammes: boolean }) {
 export default function CurriculumTab() {
   const programmes = useQuery(api.academics.catalog.listProgrammes, {});
   const setPublished = useMutation(api.academics.catalog.setProgrammePublished);
-  const [chosenProgramme, setChosenProgramme] = useState<string>("");
   // The open course lives in the URL so the browser back button returns to the list.
   const [searchParams, setSearchParams] = useSearchParams();
+  // Programmes can open Curriculum on themselves with ?programme=<id>.
+  const [chosenProgramme, setChosenProgramme] = useState<string>(() => searchParams.get("programme") ?? "");
   const courseId = searchParams.get("course") as Id<"courses"> | null;
   const view = searchParams.get("view") === "structure" ? "structure" : "current";
   const setView = (v: string) => {

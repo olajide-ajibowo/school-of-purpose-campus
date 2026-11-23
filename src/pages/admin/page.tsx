@@ -6,6 +6,7 @@ import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { Badge } from "@/components/ui/badge.tsx";
 import { lazyPage } from "@/lib/lazy-page.ts";
 import CurriculumTab from "./_components/curriculum-tab.tsx";
+import ProgrammesTab from "./_components/programmes-tab.tsx";
 import CohortsTab from "./_components/cohorts-tab.tsx";
 import SessionsTab from "./_components/sessions-tab.tsx";
 import GradingTab from "./_components/grading-tab.tsx";
@@ -38,6 +39,7 @@ function sectionBody(id: SectionId, isAdmin: boolean): ReactNode {
     case "cohorts": return <CohortsTab />;
     case "users": return <UsersTab />;
     case "enquiries": return <EnquiriesTab />;
+    case "programmes": return <ProgrammesTab />;
     case "curriculum": return <CurriculumTab />;
     case "uploads": return <UploadsTab />;
     case "sessions": return <SessionsTab />;
