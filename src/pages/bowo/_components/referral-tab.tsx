@@ -14,6 +14,7 @@ import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { Textarea } from "@/components/ui/textarea.tsx";
 import { STATUS_TEXT } from "../_lib/referral-status.ts";
 import { sectionLabel } from "../_lib/sections.ts";
+import { fmtDate } from "@/lib/dates.ts";
 
 function ReferralCard({ r }: { r: Doc<"bowoReferrals"> }) {
   const withdraw = useMutation(api.bowo.referrals.withdraw);
@@ -21,7 +22,7 @@ function ReferralCard({ r }: { r: Doc<"bowoReferrals"> }) {
     <li className="space-y-2 rounded-2xl border bg-card p-4 text-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Badge variant={r.status === "feedback_received" ? "default" : "secondary"}>{STATUS_TEXT[r.status]}</Badge>
-        <span className="text-xs text-muted-foreground">{new Date(r.createdAt).toLocaleDateString()}</span>
+        <span className="text-xs text-muted-foreground">{fmtDate(r.createdAt)}</span>
       </div>
       <p className="font-medium">{r.question}</p>
       <p className="text-xs text-muted-foreground">Shared {r.shared.length} {r.shared.length === 1 ? "entry" : "entries"} from your profile.</p>

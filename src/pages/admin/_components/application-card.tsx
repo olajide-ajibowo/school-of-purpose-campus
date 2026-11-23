@@ -12,6 +12,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { useAction } from "@/hooks/use-action.ts";
 import { AGREEMENTS } from "@/convex/lib/admission.ts";
 import { cn } from "@/lib/utils.ts";
+import { fmtDate, fmtDateTime } from "@/lib/dates.ts";
 
 export type ApplicationItem = FunctionReturnType<typeof api.academics.admission.listByStatus>[number];
 
@@ -41,7 +42,7 @@ const LETTER_NAME: Record<Letter["kind"], string> = { provisional: "Provisional 
 function LetterRow({ letter, onResend, resending }: { letter: Letter; onResend: () => void; resending: boolean }) {
   const name = LETTER_NAME[letter.kind];
   const text = letter.emailedAt
-    ? `${name} ${letter.code} emailed ${new Date(letter.emailedAt).toLocaleString()}`
+    ? `${name} ${letter.code} emailed ${fmtDateTime(letter.emailedAt)}`
     : letter.emailError
       ? `${name} ${letter.code} created, but the email could not be sent.`
       : `${name} ${letter.code} is being prepared and emailed...`;
@@ -117,7 +118,7 @@ export default function ApplicationCard({ item, showCohort }: { item: Applicatio
         <span className="min-w-0 flex-1">
           <span className="block truncate text-sm font-medium">{app.fullName}</span>
           <span className="block truncate text-xs text-muted-foreground">
-            {showCohort && cohortName ? `${cohortName} · ` : ""}{app.email} · {new Date(app._creationTime).toLocaleDateString()}
+            {showCohort && cohortName ? `${cohortName} · ` : ""}{app.email} · {fmtDate(app._creationTime)}
           </span>
         </span>
         <Badge variant={s.variant}>{s.label}</Badge>
@@ -138,21 +139,21 @@ export default function ApplicationCard({ item, showCohort }: { item: Applicatio
         </div>
         <Detail label="Other information" value={app.otherInfo} />
         <div>
-          <p className="text-xs text-muted-foreground">Agreed on {new Date(app.agreedAt).toLocaleString()}</p>
+          <p className="text-xs text-muted-foreground">Agreed on {fmtDateTime(app.agreedAt)}</p>
           <p className="text-sm">{AGREEMENTS.map((a) => a.title).join(" · ")}</p>
         </div>
         <p className="flex items-center gap-1.5 text-sm">
           <CalendarClock className="size-4 shrink-0 text-muted-foreground" />
-          {interview ? `Interview booked for ${new Date(interview.startsAt).toLocaleString()} (${interview.durationMinutes} min)` : "No interview booked yet"}
+          {interview ? `Interview booked for ${fmtDateTime(interview.startsAt)} (${interview.durationMinutes} min)` : "No interview booked yet"}
         </p>
         {app.decidedAt && (
           <p className="text-xs text-muted-foreground">
-            {app.status === "declined" ? "Declined" : "Provisional admission given"} by {app.decidedByName ?? "an admin"} on {new Date(app.decidedAt).toLocaleString()}
+            {app.status === "declined" ? "Declined" : "Provisional admission given"} by {app.decidedByName ?? "an admin"} on {fmtDateTime(app.decidedAt)}
             {app.declineReason ? `: "${app.declineReason}"` : ""}
           </p>
         )}
         {app.admittedAt && (
-          <p className="text-xs text-muted-foreground">Final admission given by {app.admittedByName ?? "an admin"} on {new Date(app.admittedAt).toLocaleString()}</p>
+          <p className="text-xs text-muted-foreground">Final admission given by {app.admittedByName ?? "an admin"} on {fmtDateTime(app.admittedAt)}</p>
         )}
         {(letters.provisional || letters.final) && (
           <div className="space-y-2">

@@ -5,6 +5,7 @@ import { Download, Send } from "lucide-react";
 import { toast } from "sonner";
 import { api } from "@/convex/_generated/api.js";
 import { Button } from "@/components/ui/button.tsx";
+import { fmtDate } from "@/lib/dates.ts";
 
 const STATUS_LABEL: Record<string, string> = {
   draft: "Draft",
@@ -87,7 +88,7 @@ export default function ReviewPanel({ status, feedback, filled }: { status: stri
           <ul className="mt-2 space-y-1">
             {versions.map((v) => (
               <li key={v._id} className="text-muted-foreground">
-                v{v.version} · {new Date(v.submittedAt).toLocaleDateString()} · {v.outcome === "pending" ? "Awaiting review" : STATUS_LABEL[v.outcome]}
+                v{v.version} · {fmtDate(v.submittedAt)} · {v.outcome === "pending" ? "Awaiting review" : STATUS_LABEL[v.outcome]}
                 {v.reviewerName ? ` by ${v.reviewerName}` : ""}
               </li>
             ))}

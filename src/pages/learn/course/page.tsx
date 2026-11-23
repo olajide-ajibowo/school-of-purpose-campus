@@ -99,7 +99,7 @@ export default function CoursePage() {
           </div>
         )}
         <div className="space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-widest text-primary">{levelName(course.level)} · Level {course.level}</p>
+          <p className="text-xs font-semibold uppercase tracking-widest text-primary">{levelName(course.level)}</p>
           <h1 className="text-balance text-2xl font-semibold leading-tight sm:text-3xl">{course.title}</h1>
           {course.outcome && <p className="max-w-2xl leading-relaxed text-muted-foreground">{course.outcome}</p>}
         </div>
@@ -170,7 +170,7 @@ export default function CoursePage() {
               Finish the earlier lessons first to open this one.
             </div>
           ) : active ? (
-            <LessonView key={active._id} lesson={active} done={done.has(active._id)} compact={Boolean(activeUnit)} />
+            <LessonView key={active._id} lesson={active} done={done.has(active._id)} compact={Boolean(activeUnit)} onNext={next ? () => select(next._id) : undefined} nextLabel={next ? stepLabel(next, active, groups) : undefined} />
           ) : (
             <p className="text-muted-foreground">No lessons yet.</p>
           )}

@@ -11,6 +11,8 @@ import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/
 export default function ClassesPage() {
   const navigate = useNavigate();
   const schedule = useQuery(api.live.sessions.mySchedule, {});
+  const enrolments = useQuery(api.academics.enrolment.myEnrolments, {});
+  const enrolled = (enrolments?.length ?? 0) > 0;
   // Captured once so the list does not re-render every second.
   const [now] = useState(() => Date.now());
   return (
@@ -25,10 +27,11 @@ export default function ClassesPage() {
         <Empty>
           <EmptyHeader>
             <EmptyMedia variant="icon"><CalendarDays /></EmptyMedia>
-            <EmptyTitle>No upcoming classes</EmptyTitle>
+            <EmptyTitle>No class is scheduled yet</EmptyTitle>
             <EmptyDescription>
-              Classes appear here once you are enrolled and your lecturers schedule them.{" "}
-              <Link to="/admissions" className="text-primary underline">Admissions</Link>
+              {enrolled
+                ? "When your lecturers schedule the next class, it will appear here with its Zoom link."
+                : <>Join a cohort to get a class timetable. <Link to="/admissions" className="text-primary underline">Go to Admissions</Link></>}
             </EmptyDescription>
           </EmptyHeader>
         </Empty>

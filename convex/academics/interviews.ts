@@ -9,7 +9,8 @@ const DURATIONS = [15, 20, 30, 45, 60];
 
 const bad = (message: string) => new ConvexError({ code: "BAD_REQUEST", message });
 
-const describe = (startsAt: string) => new Date(startsAt).toUTCString().replace(":00 GMT", " UTC");
+const describe = (startsAt: string) =>
+  new Date(startsAt).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Africa/Lagos" }) + " (Lagos time)";
 
 async function notifyAdmins(ctx: MutationCtx, title: string, body: string) {
   const people = await ctx.db.query("users").take(300);

@@ -13,6 +13,7 @@ import { useViewer } from "@/hooks/use-viewer.ts";
 import { cn } from "@/lib/utils.ts";
 import ThreadView from "./_components/thread-view.tsx";
 import NewConversation from "./_components/new-conversation.tsx";
+import { fmtDateTime } from "@/lib/dates.ts";
 
 type Status = "open" | "escalated" | "resolved";
 type Row = { _id: Id<"conversations">; subject: string; lastPreview: string; lastMessageAt: string; unread: number; who?: string; status: Status };
@@ -40,7 +41,7 @@ function List({ rows, selected, onPick }: { rows: Row[]; selected: string | null
             </span>
             {r.who && <span className="text-xs text-muted-foreground">{r.who}</span>}
             <span className="truncate text-sm text-muted-foreground">{r.lastPreview}</span>
-            <span className="text-xs text-muted-foreground">{new Date(r.lastMessageAt).toLocaleString()}</span>
+            <span className="text-xs text-muted-foreground">{fmtDateTime(r.lastMessageAt)}</span>
           </button>
         </li>
       ))}
@@ -88,7 +89,7 @@ export default function MessagesPage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 className="text-3xl font-semibold">{isStaff ? "Student messages" : "Chat with a lecturer"}</h1>
+          <h1 className="text-3xl font-semibold">{isStaff ? "Student questions" : "Ask a lecturer"}</h1>
           <p className="text-muted-foreground">{isStaff ? "Answer student questions and resolve or escalate them." : "Ask a question about your studies. A lecturer will reply here."}</p>
         </div>
         {!isStaff && availability?.hasLecturer && <Button onClick={() => { setParams({}); setComposing(true); }}><MessageSquarePlus className="size-4" /> New message</Button>}
