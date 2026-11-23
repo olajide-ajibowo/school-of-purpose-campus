@@ -22,9 +22,9 @@ import Testimonials from "./_components/testimonials.tsx";
 import PricingSection from "@/components/pricing-section.tsx";
 import { useSiteContent } from "@/lib/site-content.ts";
 
-type Feature = { icon: LucideIcon; title: string; text: string };
 
 const FEATURE_ICONS: LucideIcon[] = [Video, BookOpenText, PenLine, Users, GraduationCap, BadgeCheck];
+const FEATURE_LINKS = ["/classes", "/learn", "/blueprint", "/campus", "/admissions", "/verify"];
 
 function HeroActions({ primary, secondary }: { primary: string; secondary: string }) {
   return (
@@ -46,7 +46,7 @@ function HeroActions({ primary, secondary }: { primary: string; secondary: strin
 
 export default function Index() {
   const t = useSiteContent();
-  const features: Feature[] = FEATURE_ICONS.map((icon, i) => ({ icon, title: t(`home.feature${i + 1}Title`), text: t(`home.feature${i + 1}Text`) }));
+  const features = FEATURE_ICONS.map((icon, i) => ({ icon, to: FEATURE_LINKS[i], title: t(`home.feature${i + 1}Title`), text: t(`home.feature${i + 1}Text`) }));
   const levels = [1, 2, 3, 4].map((n) => ({ n: `0${n}`, name: t(`home.level${n}Name`), tagline: t(`home.level${n}Tagline`), text: t(`home.level${n}Text`) }));
   const banner = t("home.banner").trim();
   const bannerLink = t("home.bannerLink").trim();
@@ -111,15 +111,15 @@ export default function Index() {
             <p className="whitespace-pre-line text-muted-foreground">{t("home.schoolBody")}</p>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {features.map(({ icon: Icon, title, text }, i) => (
+            {features.map(({ icon: Icon, title, text, to }, i) => (
+              <Link key={title} to={to} className="block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
               <motion.div
-                key={title}
                 whileHover={{ y: -6 }}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.06, duration: 0.5, ease: "easeOut" }}
-                className="rounded-2xl border border-foreground/10 bg-card/60 p-6 shadow-[0_1px_2px_rgb(0_0_0/0.05),0_8px_24px_-10px_rgb(0_0_0/0.2)] backdrop-blur-xl"
+                className="h-full rounded-2xl border border-foreground/10 bg-card/60 p-6 shadow-[0_1px_2px_rgb(0_0_0/0.05),0_8px_24px_-10px_rgb(0_0_0/0.2)] backdrop-blur-xl"
               >
                 <div className="mb-4 flex size-11 items-center justify-center rounded-xl bg-secondary text-primary">
                   <Icon className="size-5" />
@@ -127,6 +127,7 @@ export default function Index() {
                 <h3 className="mb-1 text-lg font-semibold">{title}</h3>
                 <p className="text-sm text-muted-foreground">{text}</p>
               </motion.div>
+              </Link>
             ))}
           </div>
         </div>
