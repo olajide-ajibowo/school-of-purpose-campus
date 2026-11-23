@@ -25,7 +25,8 @@ export async function sendEmail(mail: Mail): Promise<void> {
       subject: mail.subject,
       ...(mail.text ? { text: mail.text } : {}),
       ...(mail.html ? { html: brandShell(mail.html) } : {}),
-      ...(mail.reply_to ? { reply_to: mail.reply_to } : {}),
+      // Replies go to the school's inbox unless a sender sets its own.
+      reply_to: mail.reply_to ?? defaultReplyTo(),
       ...(mail.attachments?.length ? { attachments: mail.attachments } : {}),
     }),
   });
@@ -36,6 +37,9 @@ export async function sendEmail(mail: Mail): Promise<void> {
 }
 
 // The address the school sends from, e.g. "School of Purpose <hello@schoolofpurposeglobal.com>".
+// Where replies to school emails land. EMAIL_REPLY_TO overrides it.
+export const defaultReplyTo = () => process.env.EMAIL_REPLY_TO ?? "hello@schoolofpurposeglobal.com";
+
 export const defaultSender = () => process.env.EMAIL_FROM ?? "School of Purpose <hello@schoolofpurposeglobal.com>";
 
 const siteUrl = () => (process.env.SITE_URL ?? "https://schoolofpurposeglobal.com").replace(/\/$/, "");
