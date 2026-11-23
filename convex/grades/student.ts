@@ -1,4 +1,5 @@
 import { query } from "../_generated/server";
+import { effectiveStatus } from "../lib/attendanceRules.ts";
 import type { QueryCtx } from "../_generated/server";
 import type { Doc } from "../_generated/dataModel";
 import { getViewer } from "../lib/auth.ts";
@@ -65,7 +66,7 @@ async function registerPercents(
       .query("attendance")
       .withIndex("by_user_and_session", (q) => q.eq("userId", userId).eq("sessionId", s._id))
       .first();
-    const status = row ? (row.status ?? "present") : "absent";
+    const status = effectiveStatus(row, s);
     if (status === "excused") continue;
     attendance.push(status === "present" ? 100 : status === "late" ? 50 : 0);
     if (row?.participation !== undefined) participation.push(row.participation);

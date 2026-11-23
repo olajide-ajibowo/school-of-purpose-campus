@@ -1,4 +1,5 @@
 import type { QueryCtx } from "../_generated/server";
+import { effectiveStatus } from "../lib/attendanceRules.ts";
 import type { Doc, Id } from "../_generated/dataModel";
 import { PASS_MARK } from "../grades/scale.ts";
 import { assessStanding, expectedPace, percent } from "./standing.ts";
@@ -105,7 +106,7 @@ export function summarize(cc: CohortContext, r: StudentRecords) {
   let points = 0;
   for (const s of cc.pastSessions) {
     const row = r.attendance.get(s._id);
-    const status = row ? (row.status ?? "present") : "absent";
+    const status = effectiveStatus(row, s);
     if (status === "excused") continue;
     counted += 1;
     if (status !== "absent") attended += 1;

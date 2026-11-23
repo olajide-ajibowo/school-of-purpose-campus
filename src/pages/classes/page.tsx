@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "convex/react";
-import { BookOpen, CalendarDays, Check, ChevronRight, PlayCircle, Radio, Video } from "lucide-react";
+import { BookOpen, CalendarDays, Check, ChevronRight, ClipboardCheck, PlayCircle, Radio, Video } from "lucide-react";
 import { api } from "@/convex/_generated/api.js";
 import { meetingProvider } from "@/convex/live/meetingLink.ts";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
@@ -51,6 +51,7 @@ export default function ClassesPage() {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => { const id = window.setInterval(() => setNow(Date.now()), 30_000); return () => window.clearInterval(id); }, []);
 
+  const repCohorts = useQuery(api.live.register.myRepCohorts) ?? [];
   const upcoming = (schedule ?? []).filter((s) => classState(s, now) !== "ended");
   const next = upcoming[0];
   const later = upcoming.slice(1);
@@ -84,6 +85,11 @@ export default function ClassesPage() {
               <CalendarButton title={next.title} startsAt={next.startsAt} durationMin={next.durationMin} meetingUrl={next.meetingUrl} className="rounded-full" />
               <Button asChild variant="ghost" className="rounded-full text-sidebar-foreground hover:bg-white/10 hover:text-sidebar-foreground"><Link to={`/classes/${next._id}`}>Class details <ChevronRight className="size-4" /></Link></Button>
             </div>
+            {repCohorts.includes(next.cohortId) && (
+              <Link to={`/classes/${next._id}#register`} className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-sm font-medium hover:bg-white/20">
+                <ClipboardCheck className="size-4" aria-hidden="true" /> You're the class rep: take the register
+              </Link>
+            )}
             {next.meetingUrl && state !== "open" && <p className="text-xs text-sidebar-foreground/70">The class runs on {meetingProvider(next.meetingUrl)}. The Join button lights up 15 minutes before the start.</p>}
           </div>
         </section>

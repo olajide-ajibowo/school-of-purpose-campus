@@ -16,7 +16,7 @@ async function setup() {
     await ctx.db.insert("enrolments", { userId: inId, cohortId: id, programmeId, status: "active" });
     return id;
   });
-  const base = { cohortId, title: "Purpose 101", lecturerName: "Dr Ola", startsAt: "2027-01-05T10:00:00.000Z", durationMin: 60 };
+  const base = { cohortId, title: "Purpose 101", lecturerName: "Dr Ola", startsAt: new Date(Date.now() - 5 * 60_000).toISOString(), durationMin: 60 };
   return {
     t,
     base,
