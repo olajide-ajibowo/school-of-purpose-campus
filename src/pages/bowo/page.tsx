@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useMutation, useQuery } from "convex/react";
 import { ConvexError } from "convex/values";
 import { Link } from "react-router-dom";
-import { Library, MessageSquareText, ShieldOff, UserRound, Trash2, WifiOff } from "lucide-react";
+import { ArrowRight, Library, MessageSquareText, ShieldOff, UserRound, Trash2, WifiOff } from "lucide-react";
 import { toast } from "sonner";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog.tsx";
 import { api } from "@/convex/_generated/api.js";
@@ -14,7 +14,7 @@ import BowoHome from "./_components/bowo-home.tsx";
 import BowoConsentGate from "./_components/consent-gate.tsx";
 import type { OutgoingAttachment } from "./_components/composer.tsx";
 import Conversation from "./_components/conversation.tsx";
-import { fmtDateTime } from "@/lib/dates.ts";
+import { timeAgo } from "../square/_lib/people.tsx";
 
 function Bowo() {
   const online = useOnlineStatus();
@@ -51,25 +51,33 @@ function Bowo() {
         <p className="flex items-center gap-2 rounded-2xl border bg-muted p-3 text-sm"><WifiOff className="size-4" /> You are offline. BOWO AI needs a connection to reply.</p>
       )}
       <BowoHome busy={busy || !online} onStart={begin} />
-      <div className="flex flex-wrap gap-2">
-        <Button asChild variant="secondary"><Link to="/bowo/profile"><UserRound className="size-4" /> My Discovery Profile</Link></Button>
-        <Button asChild variant="secondary"><Link to="/bowo/teachings"><Library className="size-4" /> Explore the Teachings</Link></Button>
+      <div className="grid gap-3 sm:grid-cols-2">
+        {[
+          { to: "/bowo/profile", icon: UserRound, title: "My Discovery Profile", text: "What BOWO has helped you notice about yourself, saved in one place." },
+          { to: "/bowo/teachings", icon: Library, title: "Explore the Teachings", text: "The books and teachings BOWO draws from, to read for yourself." },
+        ].map(({ to, icon: Icon, title, text }) => (
+          <Link key={to} to={to} className="group flex items-start gap-4 rounded-3xl border bg-card p-5 shadow-sm transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-secondary text-secondary-foreground"><Icon className="size-5" aria-hidden="true" /></span>
+            <span className="min-w-0 flex-1">
+              <span className="flex items-center gap-1 font-serif text-lg font-semibold">{title} <ArrowRight className="size-4 opacity-0 transition-opacity group-hover:opacity-70" aria-hidden="true" /></span>
+              <span className="block text-sm text-muted-foreground">{text}</span>
+            </span>
+          </Link>
+        ))}
       </div>
       {list && list.length > 0 && (
         <section className="space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-xl font-semibold">Your conversations</h2>
+            <h2 className="font-serif text-2xl font-semibold">Your conversations</h2>
             <Button variant="ghost" size="sm" onClick={clearAll}><Trash2 className="size-4" /> Delete all</Button>
           </div>
-          <ul className="space-y-2">
+          <ul className="divide-y overflow-hidden rounded-3xl border bg-card">
             {list.map((c) => (
               <li key={c._id}>
-                <button type="button" onClick={() => setActiveId(c._id)} className="flex w-full cursor-pointer items-center gap-3 rounded-2xl border bg-card p-3 text-left hover:bg-muted">
-                  <MessageSquareText className="size-5 shrink-0 text-primary" />
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-medium">{c.title}</span>
-                    <span className="text-xs text-muted-foreground">{fmtDateTime(c.updatedAt)}</span>
-                  </span>
+                <button type="button" onClick={() => setActiveId(c._id)} className="flex w-full cursor-pointer items-center gap-3 p-4 text-left transition-colors hover:bg-muted/60">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"><MessageSquareText className="size-4" aria-hidden="true" /></span>
+                  <span className="min-w-0 flex-1 truncate font-medium">{c.title}</span>
+                  <span className="shrink-0 text-xs text-muted-foreground">{timeAgo(new Date(c.updatedAt).getTime())}</span>
                 </button>
               </li>
             ))}
