@@ -9,6 +9,7 @@ import SkipLink from "@/components/skip-link.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { Input } from "@/components/ui/input.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
+import { fmtDate } from "@/lib/dates.ts";
 
 function Result({ code }: { code: string }) {
   const upper = code.toUpperCase();
@@ -26,7 +27,7 @@ function Result({ code }: { code: string }) {
         <p className="text-sm uppercase tracking-widest text-muted-foreground">Valid {letter.kind === "final" ? "final" : "provisional"} admission letter</p>
         <p className="font-serif text-2xl font-semibold">{letter.fullName}</p>
         <p>{letter.programmeTitle} &middot; {letter.cohortName}</p>
-        <p className="text-sm text-muted-foreground">Issued {new Date(letter.issuedAt).toLocaleDateString()} &middot; {letter.code}</p>
+        <p className="text-sm text-muted-foreground">Issued {fmtDate(letter.issuedAt)} &middot; {letter.code}</p>
       </div>
     );
   }
@@ -39,7 +40,7 @@ function Result({ code }: { code: string }) {
         <p className="text-sm uppercase tracking-widest text-muted-foreground">Valid Prophetic Blueprint</p>
         <p className="font-serif text-2xl font-semibold">{doc.studentName}</p>
         <p>Approved by {doc.lecturerName} (version {doc.version})</p>
-        <p className="text-sm text-muted-foreground">{new Date(doc.approvedAt).toLocaleDateString()} &middot; {doc.code}</p>
+        <p className="text-sm text-muted-foreground">{fmtDate(doc.approvedAt)} &middot; {doc.code}</p>
       </div>
     );
   }
@@ -60,7 +61,7 @@ function Result({ code }: { code: string }) {
       <p className="font-serif text-2xl font-semibold">{cert.studentName}</p>
       <p>{cert.programmeTitle}</p>
       <p className="text-sm text-muted-foreground">
-        Issued {new Date(cert.issuedAt).toLocaleDateString()} &middot; {cert.code}
+        Issued {fmtDate(cert.issuedAt)} &middot; {cert.code}
       </p>
     </div>
   );

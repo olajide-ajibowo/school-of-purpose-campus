@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { useViewer } from "@/hooks/use-viewer.ts";
 import { cn } from "@/lib/utils.ts";
+import { fmtDateTime } from "@/lib/dates.ts";
 
 export default function ThreadView({ conversationId }: { conversationId: Id<"conversations"> }) {
   const data = useQuery(api.chat.threads.thread, { conversationId });
@@ -73,7 +74,7 @@ export default function ThreadView({ conversationId }: { conversationId: Id<"con
             <div key={m._id} className={cn("flex", mine ? "justify-end" : "justify-start")}>
               <div className={cn("max-w-[85%] rounded-2xl px-3 py-2 text-sm", mine ? "bg-primary text-primary-foreground" : "bg-muted")}>
                 <p className="whitespace-pre-wrap break-words">{m.body}</p>
-                <p className="mt-1 text-[11px] opacity-80">{new Date(m.sentAt).toLocaleString()}</p>
+                <p className="mt-1 text-[11px] opacity-80">{fmtDateTime(m.sentAt)}</p>
               </div>
             </div>
           );

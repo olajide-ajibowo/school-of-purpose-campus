@@ -18,6 +18,7 @@ import { OUTCOME_TASKS, type OutcomeTask } from "@/convex/lib/journey.ts";
 import { uploadFile } from "@/lib/upload-file.ts";
 import { BLUEPRINT_ITEMS } from "@/pages/blueprint/_lib/items.ts";
 import FileLink from "@/components/file-viewer/file-link.tsx";
+import { fmtDateTime } from "@/lib/dates.ts";
 
 type Submission = NonNullable<FunctionReturnType<typeof api.journey.outcomes.mine>>;
 type SubmissionTask = Extract<OutcomeTask, { kind: "submission" }>;
@@ -121,7 +122,7 @@ function SubmissionForm({ code, task, existing }: { code: string; task: Submissi
         </p>
       )}
       {existing?.submittedAt && (
-        <p className="flex items-center gap-1 text-xs text-muted-foreground"><CheckCircle2 className="size-3.5 text-chart-2" /> Submitted {new Date(existing.submittedAt).toLocaleString()}</p>
+        <p className="flex items-center gap-1 text-xs text-muted-foreground"><CheckCircle2 className="size-3.5 text-chart-2" /> Submitted {fmtDateTime(existing.submittedAt)}</p>
       )}
       {existing?.feedback && (
         <p className="rounded-xl bg-secondary p-3 text-sm text-secondary-foreground"><span className="font-semibold">{existing.reviewerName ?? "Lecturer"}: </span>{existing.feedback}</p>

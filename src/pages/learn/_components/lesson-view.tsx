@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useMutation } from "convex/react";
-import { BookOpen, CheckCircle2, ChevronRight, Clock, FileText } from "lucide-react";
+import { ArrowRight, BookOpen, CheckCircle2, ChevronRight, Clock, FileText } from "lucide-react";
 import { api } from "@/convex/_generated/api.js";
 import type { Doc } from "@/convex/_generated/dataModel.d.ts";
 import { lessonHasContent } from "@/convex/lib/lessons.ts";
@@ -78,7 +78,7 @@ function Media({ lesson }: { lesson: Doc<"lessons"> }) {
 }
 
 // `compact` hides the title when the page already shows the lesson heading above.
-export default function LessonView({ lesson, done, compact = false }: { lesson: Doc<"lessons">; done: boolean; compact?: boolean }) {
+export default function LessonView({ lesson, done, compact = false, onNext, nextLabel }: { lesson: Doc<"lessons">; done: boolean; compact?: boolean; onNext?: () => void; nextLabel?: string }) {
   const mark = useMutation(api.academics.catalog.markLessonComplete);
   const { run, pending } = useAction(() => mark({ lessonId: lesson._id }), "Lesson completed");
   const info = kindInfo(lesson.kind);
@@ -112,11 +112,15 @@ export default function LessonView({ lesson, done, compact = false }: { lesson: 
           <Media lesson={lesson} />
           {hasText && <p className="max-w-prose whitespace-pre-wrap break-words text-base leading-7">{lesson.body}</p>}
           {lesson.kind === "flowchart" && lesson.steps && lesson.steps.length > 0 && <Flowchart steps={lesson.steps} />}
-          {!done && (
+          {!done ? (
             <Button onClick={() => run()} disabled={pending}>
               Mark as complete
             </Button>
-          )}
+          ) : onNext ? (
+            <Button onClick={onNext} className="bg-accent text-accent-foreground hover:bg-accent/90">
+              Continue: {nextLabel ?? "next part"} <ArrowRight className="size-4" />
+            </Button>
+          ) : null}
         </>
       )}
     </article>

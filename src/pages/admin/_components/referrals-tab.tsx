@@ -13,6 +13,7 @@ import { sectionLabel } from "@/pages/bowo/_lib/sections.ts";
 import { STATUS_TEXT } from "@/pages/bowo/_lib/referral-status.ts";
 import { Bot } from "lucide-react";
 import StaffEmpty from "./staff-empty.tsx";
+import { fmtDateTime } from "@/lib/dates.ts";
 
 function Referral({ r }: { r: Doc<"bowoReferrals"> }) {
   const start = useMutation(api.bowo.referrals.startReview);
@@ -33,7 +34,7 @@ function Referral({ r }: { r: Doc<"bowoReferrals"> }) {
     <details className="space-y-3 rounded-2xl border bg-card p-4" onToggle={(e) => { if (e.currentTarget.open) void start({ referralId: r._id }); }}>
       <summary className="flex cursor-pointer flex-wrap items-center gap-2 font-semibold">
         {r.studentName} <Badge variant={r.status === "feedback_received" ? "default" : "secondary"}>{STATUS_TEXT[r.status]}</Badge>
-        <span className="text-xs font-normal text-muted-foreground">{new Date(r.createdAt).toLocaleString()}</span>
+        <span className="text-xs font-normal text-muted-foreground">{fmtDateTime(r.createdAt)}</span>
       </summary>
       <div className="mt-3 space-y-3 text-sm">
         <div><p className="text-xs font-semibold uppercase tracking-widest text-primary">Question</p><p className="whitespace-pre-wrap">{r.question}</p></div>

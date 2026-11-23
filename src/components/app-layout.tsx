@@ -35,23 +35,25 @@ import WelcomeTour from "@/components/welcome-tour.tsx";
 import PageFallback from "@/components/page-fallback.tsx";
 import ThemeToggle from "@/components/theme-toggle.tsx";
 
-type NavItem = { to: string; label: string; icon: LucideIcon };
+type Group = "Campus life" | "My studies" | "Help and support";
+type NavItem = { to: string; label: string; icon: LucideIcon; group: Group };
 
 const NAV: NavItem[] = [
-  { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { to: "/campus", label: "Campus", icon: Landmark },
-  { to: "/learn", label: "Learn", icon: BookOpen },
-  { to: "/assessments", label: "Exams", icon: ClipboardCheck },
-  { to: "/classes", label: "Classes", icon: CalendarDays },
-  { to: "/square", label: "Square", icon: MessagesSquare },
-  { to: "/library", label: "Library", icon: Library },
-  { to: "/messages", label: "Messages", icon: MessageCircle },
-  { to: "/bowo", label: "BOWO AI", icon: Sparkles },
-  { to: "/blueprint", label: "Blueprint", icon: PenLine },
-  { to: "/results", label: "Results", icon: GraduationCap },
-  { to: "/progress", label: "Progress", icon: TrendingUp },
-  { to: "/help", label: "Help", icon: CircleHelp },
+  { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard, group: "Campus life" },
+  { to: "/campus", label: "Campus", icon: Landmark, group: "Campus life" },
+  { to: "/learn", label: "Learn", icon: BookOpen, group: "My studies" },
+  { to: "/assessments", label: "Exams", icon: ClipboardCheck, group: "My studies" },
+  { to: "/classes", label: "Classes", icon: CalendarDays, group: "My studies" },
+  { to: "/square", label: "Square", icon: MessagesSquare, group: "Campus life" },
+  { to: "/library", label: "Library", icon: Library, group: "My studies" },
+  { to: "/messages", label: "Ask a lecturer", icon: MessageCircle, group: "Help and support" },
+  { to: "/bowo", label: "BOWO AI", icon: Sparkles, group: "Campus life" },
+  { to: "/blueprint", label: "Blueprint", icon: PenLine, group: "My studies" },
+  { to: "/results", label: "Results", icon: GraduationCap, group: "My studies" },
+  { to: "/progress", label: "Progress", icon: TrendingUp, group: "My studies" },
+  { to: "/help", label: "Help", icon: CircleHelp, group: "Help and support" },
 ];
+const GROUPS: Group[] = ["My studies", "Campus life", "Help and support"];
 
 function BellLink() {
   const count = useQuery(api.notifications.unreadCount, {});
@@ -73,7 +75,9 @@ function SettingsLink() {
 
 function useNavItems(): NavItem[] {
   const { isStaff } = useViewer();
-  return isStaff ? [...NAV, { to: "/admin", label: "Staff", icon: ShieldCheck }] : NAV;
+  // Staff answer the questions students send, so the same page reads as their inbox.
+  const items = NAV.map((i) => (i.to === "/messages" && isStaff ? { ...i, label: "Student questions" } : i));
+  return isStaff ? [...items, { to: "/admin", label: "Staff portal", icon: ShieldCheck, group: "Help and support" }] : items;
 }
 
 function DesktopNav() {
@@ -151,20 +155,31 @@ function MobileNav() {
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent side="bottom" className="rounded-t-3xl pb-[calc(1rem+env(safe-area-inset-bottom))]">
           <SheetHeader><SheetTitle>More of the campus</SheetTitle></SheetHeader>
-          <div className="grid grid-cols-3 gap-2 px-4 pb-2">
-            {more.map(({ to, label, icon: Icon }) => (
-              <NavLink
-                key={to}
-                to={to}
-                onClick={() => setOpen(false)}
-                className={({ isActive }) =>
-                  cn("flex cursor-pointer flex-col items-center gap-1.5 rounded-2xl border p-3 text-xs font-medium outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring", isActive ? "border-primary bg-primary/10 text-primary" : "text-foreground")
-                }
-              >
-                <Icon className="size-5" />
-                {label}
-              </NavLink>
-            ))}
+          <div className="space-y-4 px-4 pb-2">
+            {GROUPS.map((g) => {
+              const inGroup = more.filter((i) => i.group === g);
+              if (inGroup.length === 0) return null;
+              return (
+                <section key={g} aria-label={g}>
+                  <p className="mb-2 text-sm font-semibold text-muted-foreground">{g}</p>
+                  <div className="grid grid-cols-3 gap-2">
+                    {inGroup.map(({ to, label, icon: Icon }) => (
+                      <NavLink
+                        key={to}
+                        to={to}
+                        onClick={() => setOpen(false)}
+                        className={({ isActive }) =>
+                          cn("flex cursor-pointer flex-col items-center gap-1.5 rounded-2xl border p-3 text-center text-xs font-medium outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring", isActive ? "border-primary bg-primary/10 text-primary" : "text-foreground")
+                        }
+                      >
+                        <Icon className="size-5" />
+                        {label}
+                      </NavLink>
+                    ))}
+                  </div>
+                </section>
+              );
+            })}
           </div>
         </SheetContent>
       </Sheet>

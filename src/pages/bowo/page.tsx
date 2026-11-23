@@ -14,6 +14,7 @@ import BowoHome from "./_components/bowo-home.tsx";
 import BowoConsentGate from "./_components/consent-gate.tsx";
 import type { OutgoingAttachment } from "./_components/composer.tsx";
 import Conversation from "./_components/conversation.tsx";
+import { fmtDateTime } from "@/lib/dates.ts";
 
 function Bowo() {
   const online = useOnlineStatus();
@@ -67,7 +68,7 @@ function Bowo() {
                   <MessageSquareText className="size-5 shrink-0 text-primary" />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-medium">{c.title}</span>
-                    <span className="text-xs text-muted-foreground">{new Date(c.updatedAt).toLocaleString()}</span>
+                    <span className="text-xs text-muted-foreground">{fmtDateTime(c.updatedAt)}</span>
                   </span>
                 </button>
               </li>

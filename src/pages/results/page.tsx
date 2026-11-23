@@ -9,6 +9,7 @@ import { Progress } from "@/components/ui/progress.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { useAction } from "@/hooks/use-action.ts";
 import GradeBreakdown from "./_components/grade-breakdown.tsx";
+import { fmtDate } from "@/lib/dates.ts";
 
 type Enrolments = FunctionReturnType<typeof api.academics.enrolment.myEnrolments>;
 type ProgrammeRow = { programmeId: Id<"programmes">; title: string; doneLessons: number; totalLessons: number };
@@ -58,7 +59,7 @@ export default function ResultsPage() {
                 <p className="font-serif text-3xl font-semibold">{c.studentName}</p>
                 <p>{c.kind === "commissioned" ? "has defended their Prophetic Blueprint and is Commissioned" : `has completed ${c.programmeTitle}`}</p>
                 <p className="text-sm text-muted-foreground">
-                  Issued {new Date(c.issuedAt).toLocaleDateString()} &middot; Verify at /verify/{c.code}
+                  Issued {fmtDate(c.issuedAt)} &middot; Verify at /verify/{c.code}
                 </p>
                 <Button variant="secondary" size="sm" className="print:hidden" onClick={() => window.print()}>
                   <Printer className="size-4" /> Print
