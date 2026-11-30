@@ -32,7 +32,7 @@ export default function AdmissionsHero({ weeks }: { weeks: number | undefined })
         </p>
         <h1 className="text-balance text-3xl font-semibold leading-tight sm:text-4xl">Your purpose journey starts here.</h1>
         <p className="text-base opacity-90">
-          Pick a cohort, fill a short form, and step into {weeks ? `${weeks} weeks` : "a season"} of discovering your calling.
+          Pick a cohort, fill a short form, and step into {weeks ? `${weeks} weeks` : "a season"} of discovering your purpose.
         </p>
         <ul className="flex flex-wrap gap-2 pt-1">
           {FACTS.map(({ icon: Icon, label }) => (

@@ -21,6 +21,7 @@ import JourneyAscent from "./_components/journey-ascent.tsx";
 import Testimonials from "./_components/testimonials.tsx";
 import PricingSection from "@/components/pricing-section.tsx";
 import { useSiteContent } from "@/lib/site-content.ts";
+import AdmissionPopup from "@/components/admission-popup.tsx";
 
 
 const FEATURE_ICONS: LucideIcon[] = [Video, BookOpenText, PenLine, Users, GraduationCap, BadgeCheck];
@@ -53,6 +54,7 @@ export default function Index() {
   return (
     <div className="min-h-screen">
       <SkipLink />
+      <AdmissionPopup />
       {banner && (
         <div className="bg-primary px-4 py-2 text-center text-sm font-medium text-primary-foreground">
           {bannerLink ? <a href={bannerLink} className="underline underline-offset-4">{banner}</a> : banner}
