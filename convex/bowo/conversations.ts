@@ -1,3 +1,4 @@
+import { bowoReady } from "./availability.ts";
 import { ConvexError, v } from "convex/values";
 import { internalMutation, internalQuery, mutation, query } from "../_generated/server";
 import type { MutationCtx } from "../_generated/server";
@@ -83,6 +84,7 @@ export const get = query({
 export const start = mutation({
   args: { text: v.string(), attachments: v.optional(v.array(attachmentInput)) },
   handler: async (ctx, args): Promise<Id<"bowoConversations">> => {
+    if (!bowoReady()) throw new ConvexError({ code: "UNAVAILABLE", message: "BOWO AI is coming soon." });
     const me = await requireViewer(ctx);
     const { text, attachments } = await readInput(ctx, me, args.text, args.attachments);
     await spendAllowance(ctx, me._id);
@@ -103,6 +105,7 @@ export const start = mutation({
 export const send = mutation({
   args: { conversationId: v.id("bowoConversations"), text: v.string(), attachments: v.optional(v.array(attachmentInput)) },
   handler: async (ctx, args) => {
+    if (!bowoReady()) throw new ConvexError({ code: "UNAVAILABLE", message: "BOWO AI is coming soon." });
     const me = await requireViewer(ctx);
     const convo = await ownConversation(ctx, args.conversationId, me);
     const { text, attachments } = await readInput(ctx, me, args.text, args.attachments);
@@ -125,6 +128,7 @@ export const send = mutation({
 export const retry = mutation({
   args: { conversationId: v.id("bowoConversations") },
   handler: async (ctx, args) => {
+    if (!bowoReady()) throw new ConvexError({ code: "UNAVAILABLE", message: "BOWO AI is coming soon." });
     const me = await requireViewer(ctx);
     const convo = await ownConversation(ctx, args.conversationId, me);
     // A reply stuck for over two minutes (for example after a failed deploy) may be retried.

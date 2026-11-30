@@ -11,6 +11,7 @@ import RequireAuth from "@/components/require-auth.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { useOnlineStatus } from "@/hooks/use-online-status.ts";
 import BowoHome from "./_components/bowo-home.tsx";
+import BowoComingSoon from "./_components/coming-soon.tsx";
 import BowoConsentGate from "./_components/consent-gate.tsx";
 import type { OutgoingAttachment } from "./_components/composer.tsx";
 import Conversation from "./_components/conversation.tsx";
@@ -113,6 +114,13 @@ function WithdrawConsent() {
   );
 }
 
+function BowoGate() {
+  const status = useQuery(api.bowo.availability.status, {});
+  if (status === undefined) return null;
+  if (!status.ready) return <BowoComingSoon />;
+  return <BowoConsentGate><Bowo /></BowoConsentGate>;
+}
+
 export default function BowoPage() {
-  return <RequireAuth><BowoConsentGate><Bowo /></BowoConsentGate></RequireAuth>;
+  return <RequireAuth><BowoGate /></RequireAuth>;
 }

@@ -1,5 +1,8 @@
 import { convexTest } from "convex-test";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+// BOWO AI only takes messages once the AI key is set.
+beforeEach(() => { vi.stubEnv("AI_API_KEY", "test-key"); });
 import schema from "../schema.ts";
 import { api } from "../_generated/api.js";
 import { modules } from "../test.setup.ts";
@@ -19,5 +22,13 @@ describe("BOWO AI consent", () => {
 
     await a.mutation(api.bowo.consent.withdraw, { confirm: true });
     await expect(a.mutation(api.bowo.conversations.start, { text: "again" })).rejects.toThrow(/agree/);
+  });
+});
+
+describe("BOWO AI before the AI key is set", () => {
+  it("does not take messages", async () => {
+    vi.stubEnv("AI_API_KEY", "");
+    const t = convexTest(schema, modules);
+    expect(await t.query(api.bowo.availability.status, {})).toEqual({ ready: false });
   });
 });

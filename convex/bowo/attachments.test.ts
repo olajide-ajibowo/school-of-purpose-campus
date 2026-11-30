@@ -1,5 +1,8 @@
 import { convexTest } from "convex-test";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+// BOWO AI only takes messages once the AI key is set.
+beforeEach(() => { vi.stubEnv("AI_API_KEY", "test-key"); });
 import schema from "../schema.ts";
 import { api } from "../_generated/api.js";
 import { modules } from "../test.setup.ts";
