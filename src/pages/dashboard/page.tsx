@@ -219,11 +219,12 @@ function Feedback() {
 }
 
 function BowoCard() {
+  const bowo = useQuery(api.bowo.availability.status, {});
   return (
     <Link to="/bowo" className="group flex items-center gap-4 rounded-2xl border bg-gradient-to-r from-secondary to-card p-5 shadow-sm hover:border-primary/40">
       <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground"><Sparkles className="size-5" /></span>
       <span className="min-w-0 flex-1">
-        <span className="block text-sm font-semibold">Talk with BOWO AI</span>
+        <span className="flex items-center gap-2 text-sm font-semibold">Talk with BOWO AI{bowo && !bowo.ready && <span className="rounded-full bg-accent/30 px-2 py-0.5 text-[11px] font-semibold text-accent-foreground">Coming soon</span>}</span>
         <span className="block text-xs text-muted-foreground">A companion that asks questions to help you explore your purpose.</span>
       </span>
       <ArrowRight className="size-4 shrink-0 text-primary transition-transform group-hover:translate-x-0.5" />

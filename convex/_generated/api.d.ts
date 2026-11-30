@@ -33,6 +33,7 @@ import type * as blueprintExperience_experience from "../blueprintExperience/exp
 import type * as blueprintExperience_prompt from "../blueprintExperience/prompt.js";
 import type * as blueprintExperience_questions from "../blueprintExperience/questions.js";
 import type * as bowo_attachments from "../bowo/attachments.js";
+import type * as bowo_availability from "../bowo/availability.js";
 import type * as bowo_consent from "../bowo/consent.js";
 import type * as bowo_conversations from "../bowo/conversations.js";
 import type * as bowo_knowledge from "../bowo/knowledge.js";
@@ -158,6 +159,7 @@ declare const fullApi: ApiFromModules<{
   "blueprintExperience/prompt": typeof blueprintExperience_prompt;
   "blueprintExperience/questions": typeof blueprintExperience_questions;
   "bowo/attachments": typeof bowo_attachments;
+  "bowo/availability": typeof bowo_availability;
   "bowo/consent": typeof bowo_consent;
   "bowo/conversations": typeof bowo_conversations;
   "bowo/knowledge": typeof bowo_knowledge;
