@@ -22,8 +22,9 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
-      - working-directory: content/videos
-        run: npm i --no-save puppeteer-core lucide-static >/dev/null
+      - run: |
+          mkdir /tmp/vdeps && cd /tmp/vdeps && npm init -y >/dev/null && npm i puppeteer-core lucide-static >/dev/null
+          ln -s /tmp/vdeps/node_modules $GITHUB_WORKSPACE/content/videos/node_modules
       - env:
           CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
         run: node content/videos/pipeline.mjs content/videos/${{ inputs.folder }} ${{ inputs.attach }}
