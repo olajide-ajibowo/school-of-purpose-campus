@@ -9,6 +9,7 @@ import AdmissionSteps from "./_components/admission-steps.tsx";
 import AdmissionFaq from "./_components/admission-faq.tsx";
 import CohortCard from "./_components/cohort-card.tsx";
 import PricingSection from "@/components/pricing-section.tsx";
+import HandbookCard from "@/components/handbook-card.tsx";
 
 export default function AdmissionsPage() {
   const open = useQuery(api.academics.enrolment.openCohorts, {});
@@ -24,6 +25,7 @@ export default function AdmissionsPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-10">
       <AdmissionsHero weeks={offerings?.[0]?.counts.weeks} />
+      <HandbookCard />
 
       <section className="space-y-3">
         <h2 className="text-xl font-semibold">Open cohorts</h2>

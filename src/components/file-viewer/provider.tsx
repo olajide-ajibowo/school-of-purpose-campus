@@ -47,6 +47,15 @@ function Body({ file, kind, zoom, onPdfError }: { file: ViewerFile; kind: Viewer
       return <TextFile url={file.url} />;
     case "web":
       return <iframe src={file.url} title={file.name} className="mx-auto size-full max-w-6xl rounded-lg border bg-white" />;
+    case "pdfNative":
+      // Backup when the built-in PDF reader cannot load: the browser's own PDF viewer.
+      return (
+        <div className="mx-auto flex size-full max-w-6xl flex-col gap-2">
+          <object data={file.url} type="application/pdf" aria-label={file.name} className="min-h-[70vh] w-full flex-1 rounded-lg border bg-white">
+            <Fallback file={file} />
+          </object>
+        </div>
+      );
     case "other":
       return <Fallback file={file} />;
   }
@@ -70,7 +79,7 @@ export default function FileViewerProvider({ children }: { children: ReactNode }
   }, []);
   const close = useCallback(() => { pending.current?.abort(); setFile(null); }, []);
   const api = useMemo(() => ({ open }), [open]);
-  const onPdfError = useCallback(() => setKind("other"), []);
+  const onPdfError = useCallback(() => setKind("pdfNative"), []);
   const zoomIndex = ZOOMS.indexOf(zoom);
   const zoomable = kind === "pdf" || kind === "image";
 

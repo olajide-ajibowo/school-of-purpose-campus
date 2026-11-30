@@ -1,4 +1,11 @@
+import { useState } from "react";
 import { useQuery, useMutation } from "convex/react";
+import { BookMarked, Trash2, Upload } from "lucide-react";
+import { toast } from "sonner";
+import { Switch } from "@/components/ui/switch.tsx";
+import FileLink from "@/components/file-viewer/file-link.tsx";
+import { uploadFile } from "@/lib/upload-file.ts";
+import { errorMessage } from "@/hooks/use-action.ts";
 import { api } from "@/convex/_generated/api.js";
 import { Button } from "@/components/ui/button.tsx";
 import { Input } from "@/components/ui/input.tsx";
@@ -50,8 +57,64 @@ function Form({ initial }: { initial: Contact }) {
   );
 }
 
+function HandbookSettings() {
+  const h = useQuery(api.handbook.mine, {});
+  const getUrl = useMutation(api.handbook.generateUploadUrl);
+  const save = useMutation(api.handbook.save);
+  const remove = useMutation(api.handbook.remove);
+  const [tell, setTell] = useState(true);
+  const [busy, setBusy] = useState(false);
+
+  const upload = async (file: File) => {
+    if (file.type && file.type !== "application/pdf") { toast.error("Please choose a PDF file."); return; }
+    setBusy(true);
+    try {
+      const storageId = await uploadFile(() => getUrl(), file);
+      await save({ storageId, fileName: file.name, tellStudents: tell });
+      toast.success(tell ? "Handbook uploaded, and admitted students have been told" : "Handbook uploaded");
+    } catch (e) {
+      toast.error(e instanceof Error && !("data" in e) ? e.message : errorMessage(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <section className="space-y-4 rounded-2xl border bg-card p-5 shadow-sm">
+      <div className="flex items-start gap-3">
+        <BookMarked className="mt-1 size-5 shrink-0 text-primary" aria-hidden="true" />
+        <div>
+          <h3 className="text-lg font-semibold">Student handbook</h3>
+          <p className="text-sm text-muted-foreground">A PDF that students can read and download once they have final admission. It appears on their Admissions page and in the Library.</p>
+        </div>
+      </div>
+      {h === undefined ? <Skeleton className="h-10 w-full" /> : h?.status === "ready" ? (
+        <div className="flex flex-wrap items-center gap-2 rounded-xl bg-muted/60 p-3 text-sm">
+          <FileLink url={h.url} name="Student handbook" fileName={h.fileName} kind="pdf" className="min-w-0 flex-1 truncate font-medium underline-offset-4 hover:underline">{h.fileName}</FileLink>
+          <Button size="sm" variant="ghost" disabled={busy} onClick={() => void remove({}).then(() => toast.success("Handbook removed"), (e) => toast.error(errorMessage(e)))}><Trash2 className="size-4" /> Remove</Button>
+        </div>
+      ) : <p className="text-sm text-muted-foreground">No handbook uploaded yet.</p>}
+      <label className="flex items-center justify-between gap-3 text-sm">
+        <span>Tell students who already have final admission</span>
+        <Switch checked={tell} onCheckedChange={setTell} aria-label="Tell admitted students" />
+      </label>
+      <Button asChild disabled={busy}>
+        <label className="cursor-pointer">
+          <Upload className="size-4" /> {busy ? "Uploading…" : h?.status === "ready" ? "Replace with a new PDF" : "Upload the handbook (PDF)"}
+          <input type="file" accept="application/pdf" hidden disabled={busy} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void upload(f); }} />
+        </label>
+      </Button>
+    </section>
+  );
+}
+
 export default function SchoolTab() {
   const contact = useQuery(api.settings.contact, {});
   if (!contact) return <Skeleton className="h-72 w-full" />;
-  return <Form initial={contact} />;
+  return (
+    <div className="space-y-6">
+      <Form initial={contact} />
+      <HandbookSettings />
+    </div>
+  );
 }

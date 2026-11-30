@@ -12,6 +12,7 @@ export const forSending = internalQuery({
       signatureUrl: l.signatureId ? await ctx.storage.getUrl(l.signatureId) : null,
       stampUrl: l.stampId ? await ctx.storage.getUrl(l.stampId) : null,
       existingPdfUrl: l.pdfId ? await ctx.storage.getUrl(l.pdfId) : null,
+      hasHandbook: !!(await ctx.db.query("schoolSettings").first())?.handbookStorageId,
     };
   },
 });

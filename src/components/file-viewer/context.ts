@@ -1,6 +1,6 @@
 import { createContext, useContext } from "react";
 
-export type ViewerKind = "pdf" | "image" | "video" | "audio" | "text" | "web" | "other";
+export type ViewerKind = "pdf" | "image" | "video" | "audio" | "text" | "web" | "pdfNative" | "other";
 
 export type ViewerFile = {
   url: string;

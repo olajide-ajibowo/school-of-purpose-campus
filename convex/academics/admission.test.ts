@@ -100,3 +100,19 @@ describe("under-18 applicants", () => {
     expect(app?.guardian).toMatchObject({ name: "Ada Okafor", phone: "+234 802 000 0000" });
   });
 });
+
+describe("student handbook", () => {
+  it("opens only after final admission", async () => {
+    const { t, a, admin, cohortId } = await setup();
+    const storageId = await t.run(async (ctx) => ctx.storage.store(new Blob(["%PDF-1.4"], { type: "application/pdf" })));
+    await admin.mutation(api.handbook.save, { storageId, fileName: "Handbook.pdf", tellStudents: true });
+    expect((await a.query(api.handbook.mine, {}))?.status).toBe("locked");
+    await a.mutation(api.academics.admission.submit, { cohortId, ...form });
+    await t.run(async (ctx) => {
+      const app = (await ctx.db.query("admissionApplications").collect())[0]!;
+      await ctx.db.patch("admissionApplications", app._id, { status: "admitted" });
+    });
+    expect((await a.query(api.handbook.mine, {}))?.status).toBe("ready");
+    expect((await admin.query(api.handbook.mine, {}))?.status).toBe("ready");
+  });
+});

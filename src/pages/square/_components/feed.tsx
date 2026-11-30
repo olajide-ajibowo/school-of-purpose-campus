@@ -79,7 +79,7 @@ function Composer() {
             aria-pressed={starter === i}
             onClick={() => setStarter(starter === i ? null : i)}
             className={cn("cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition-colors", starter === i ? "text-white" : "hover:bg-muted")}
-            style={starter === i ? { backgroundColor: x.color, borderColor: x.color } : { borderColor: `color-mix(in oklab, ${x.color} 40%, transparent)`, color: x.color }}
+            style={starter === i ? { backgroundColor: x.color, borderColor: x.color } : { borderColor: `color-mix(in oklab, ${x.color} 40%, transparent)`, color: `color-mix(in oklab, ${x.color} 55%, var(--foreground))` }}
           >
             {x.label}
           </button>

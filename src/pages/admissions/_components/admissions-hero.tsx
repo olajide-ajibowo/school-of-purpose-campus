@@ -2,7 +2,7 @@ import { motion } from "motion/react";
 import { CalendarDays, DoorOpen, Sparkles, UserCheck } from "lucide-react";
 
 const FACTS = [
-  { icon: UserCheck, label: "Adults 18+" },
+  { icon: UserCheck, label: "Under 18s with a parent's consent" },
   { icon: CalendarDays, label: "Cohort based" },
   { icon: Sparkles, label: "No entry exam" },
 ];

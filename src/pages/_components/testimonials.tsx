@@ -153,7 +153,7 @@ function QuoteRiver() {
           >
             <Sparkles className="size-3.5 text-accent" aria-hidden="true" />
             {t.highlight}
-            <span className="text-primary-foreground/50">{`· ${t.name.split(" ")[0]}`}</span>
+            <span className="text-primary-foreground/75">{`· ${t.name.split(" ")[0]}`}</span>
           </span>
         ))}
       </motion.div>

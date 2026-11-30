@@ -4,7 +4,8 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 type Faq = { q: string; a: string };
 
 const faqs = (summary: string): Faq[] => [
-  { q: "Who can apply?", a: "Any adult aged 18 or over. No previous qualification is needed, only a willingness to learn and grow." },
+  { q: "Who can apply?", a: "Anyone who wants to discover their purpose. No previous qualification is needed, only a willingness to learn and grow." },
+  { q: "Can I apply if I am under 18?", a: "Yes, with your parent or guardian's consent and supervision. The form asks for their name and phone number, and they tick their consent on it. We contact them before your final admission." },
   { q: "What is the programme like?", a: `${summary} The phases are Awaken, Discover, Become and Deploy.` },
   { q: "What is on the form?", a: "Your email, phone and WhatsApp number, plus a few short agreements. If you applied before, one click fills it in." },
   { q: "What happens after I apply?", a: "The admissions team reviews your form. Once approved, your admission letter is emailed to you and you can start learning." },

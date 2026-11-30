@@ -117,6 +117,7 @@ import type * as push_devices from "../push/devices.js";
 import type * as push_reminders from "../push/reminders.js";
 import type * as search_global from "../search/global.js";
 import type * as seed from "../seed.js";
+import type * as handbook from "../handbook.js";
 import type * as settings from "../settings.js";
 import type * as square_messages from "../square/messages.js";
 import type * as square_posts from "../square/posts.js";
@@ -241,6 +242,7 @@ declare const fullApi: ApiFromModules<{
   "push/reminders": typeof push_reminders;
   "search/global": typeof search_global;
   seed: typeof seed;
+  handbook: typeof handbook;
   settings: typeof settings;
   "square/messages": typeof square_messages;
   "square/posts": typeof square_posts;
