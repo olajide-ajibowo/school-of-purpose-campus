@@ -138,3 +138,13 @@ export const closeAll = internalMutation({
     return { closed: exams.length };
   },
 });
+
+// Marks every exam made before the 2026 set as replaced, so students do not see them as "coming".
+export const markRetired = internalMutation({
+  args: { before: v.number() },
+  handler: async (ctx, args) => {
+    const old = (await ctx.db.query("exams").take(1000)).filter((e) => e._creationTime < args.before && !e.published);
+    for (const e of old) await ctx.db.patch("exams", e._id, { retired: true });
+    return { retired: old.length };
+  },
+});

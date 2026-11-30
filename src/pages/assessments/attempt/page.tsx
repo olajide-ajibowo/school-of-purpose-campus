@@ -3,12 +3,11 @@ import { Link, useParams } from "react-router-dom";
 import { useMutation, useQuery } from "convex/react";
 import { ConvexError } from "convex/values";
 import type { FunctionReturnType } from "convex/server";
-import { ArrowLeft, CheckCircle2, Hourglass, Timer, Users, XCircle } from "lucide-react";
+import { ArrowLeft, Check, CheckCircle2, ChevronLeft, ChevronRight, Hourglass, Timer, Users, XCircle } from "lucide-react";
 import { toast } from "sonner";
 import { api } from "@/convex/_generated/api.js";
 import type { Id } from "@/convex/_generated/dataModel.d.ts";
 import { Button } from "@/components/ui/button.tsx";
-import { Checkbox } from "@/components/ui/checkbox.tsx";
 import { Input } from "@/components/ui/input.tsx";
 import { Textarea } from "@/components/ui/textarea.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
@@ -22,7 +21,7 @@ import { useDebouncedCallback } from "@/hooks/use-debounce.ts";
 import { cn } from "@/lib/utils.ts";
 import { EXAM_KINDS } from "@/lib/exam-kinds.ts";
 
-const GLASS = "rounded-2xl border border-foreground/10 bg-card/70 p-5 shadow-[0_8px_24px_-10px_rgb(0_0_0/0.2)] backdrop-blur-xl";
+const GLASS = "rounded-2xl border bg-card p-5";
 
 const errorText = (e: unknown, fallback: string) => (e instanceof ConvexError ? (e.data as { message: string }).message : fallback);
 
@@ -62,6 +61,8 @@ export default function AttemptPage() {
   const [confirming, setConfirming] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [typing, setTyping] = useState(false);
+  const [current, setCurrent] = useState(0);
+  const [reviewing, setReviewing] = useState(false);
   const pending = useRef(new Map<Id<"questionBank">, string[]>());
 
   const flush = async () => {
@@ -130,84 +131,83 @@ export default function AttemptPage() {
   const askFinish = () => (unanswered > 0 ? setConfirming(true) : void finish());
   const kindLabel = EXAM_KINDS[data.exam.kind].label;
 
+  const total = data.questions.length;
+  const idx = Math.min(current, Math.max(total - 1, 0));
+  const q = data.questions[idx];
+  const go = (n: number) => {
+    setReviewing(false);
+    setCurrent(Math.max(0, Math.min(total - 1, n)));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
-    <div className="mx-auto max-w-3xl space-y-4 pb-10">
+    <div className="mx-auto max-w-3xl space-y-4 pb-24">
       <Link to="/assessments" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="size-4" /> All assessments</Link>
 
-      <div className="sticky top-16 z-20 space-y-2 rounded-2xl border border-foreground/10 bg-card/85 p-3 backdrop-blur-xl">
+      <div className="sticky top-16 z-20 space-y-2 rounded-2xl border bg-card/95 p-3 shadow-sm backdrop-blur">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="text-xs text-muted-foreground">{kindLabel}</p>
             <p className="truncate font-semibold">{data.exam.title}</p>
           </div>
           <div className="flex shrink-0 items-center gap-3 text-sm">
-            {live && <span className="hidden text-muted-foreground sm:inline">{dirty ? "Saving..." : "All answers saved"}</span>}
+            {live && <span className="hidden text-xs text-muted-foreground sm:inline">{dirty ? "Saving..." : "Answers saved"}</span>}
             {live && data.attempt.deadline && <Countdown deadline={data.attempt.deadline} onEnd={() => void finish()} />}
           </div>
         </div>
         {live && (
           <div className="flex items-center gap-3">
-            <Progress value={data.questions.length ? (answered / data.questions.length) * 100 : 0} className="h-1.5 flex-1" />
-            <span className="text-xs text-muted-foreground">{answered}/{data.questions.length} answered</span>
+            <Progress value={total ? (answered / total) * 100 : 0} className="h-2 flex-1" />
+            <span className="text-xs font-medium text-muted-foreground">{answered} of {total} answered</span>
           </div>
         )}
       </div>
 
       {data.attempt.status !== "in_progress" && <ResultPanel data={data} />}
 
-      {live && (data.exam.instructions || data.exam.groupWork) && (
-        <div className={cn(GLASS, "space-y-2 text-sm")}>
+      {live && (data.exam.instructions || data.exam.groupWork) && idx === 0 && !reviewing && (
+        <div className="space-y-2 rounded-2xl border bg-muted/40 p-4 text-sm">
           {data.exam.groupWork && <p className="flex items-center gap-2 font-semibold text-primary"><Users className="size-4" /> Group assignment: work on this with your group, then each member submits the group's answer.</p>}
           {data.exam.instructions && <p className="whitespace-pre-wrap">{data.exam.instructions}</p>}
         </div>
       )}
 
-      {data.questions.map((q, i) => {
-        const v = value(q._id);
-        const full = q.awarded !== null && q.awarded >= q.marks;
-        return (
-          <div key={q._id} className={cn(GLASS, "space-y-3", q.awarded !== null && (full ? "border-chart-2/50" : "border-destructive/40"))}>
-            <p className="break-words font-medium">
-              {i + 1}. {q.prompt}{" "}
-              <span className="text-xs font-normal text-muted-foreground">({q.marks} mark{q.marks === 1 ? "" : "s"}{q.type === "multi" ? ", choose all that apply" : ""})</span>
-            </p>
-            {(q.type === "single" || q.type === "truefalse") && (
-              <div className="grid gap-2">
-                {q.options.map((o) => (
-                  <label key={o.idx} className={cn("flex items-center gap-3 rounded-xl border px-3 py-2.5 text-sm transition-colors", live && "cursor-pointer hover:bg-muted", v[0] === o.idx && "border-primary bg-primary/5")}>
-                    <input type="radio" name={q._id} className="size-4 accent-primary" disabled={!live} checked={v[0] === o.idx} onChange={() => change(q._id, [o.idx])} />
-                    {o.text}
-                  </label>
-                ))}
-              </div>
+      {live && q && !reviewing && (
+        <>
+          <QuestionCard q={q} n={idx + 1} total={total} value={value(q._id)} live onChange={(v, typed) => change(q._id, v, typed)} />
+          <div className="flex items-center justify-between gap-2">
+            <Button variant="secondary" size="lg" disabled={idx === 0} onClick={() => go(idx - 1)}><ChevronLeft /> Previous</Button>
+            {idx < total - 1 ? (
+              <Button size="lg" onClick={() => go(idx + 1)}>Next <ChevronRight /></Button>
+            ) : (
+              <Button size="lg" onClick={() => setReviewing(true)}>Review and submit <ChevronRight /></Button>
             )}
-            {q.type === "multi" && (
-              <div className="grid gap-2">
-                {q.options.map((o) => (
-                  <label key={o.idx} className={cn("flex items-center gap-3 rounded-xl border px-3 py-2.5 text-sm transition-colors", live && "cursor-pointer hover:bg-muted", v.includes(o.idx) && "border-primary bg-primary/5")}>
-                    <Checkbox disabled={!live} checked={v.includes(o.idx)} onCheckedChange={(c) => change(q._id, c ? [...v, o.idx] : v.filter((x) => x !== o.idx))} />
-                    {o.text}
-                  </label>
-                ))}
-              </div>
-            )}
-            {q.type === "short" && <Input disabled={!live} value={v[0] ?? ""} onChange={(e) => change(q._id, [e.target.value], true)} placeholder="Your answer" />}
-            {q.type === "essay" && (
-              <div className="space-y-1">
-                <Textarea rows={8} disabled={!live} value={v[0] ?? ""} onChange={(e) => change(q._id, [e.target.value], true)} placeholder="Write your answer" />
-                <p className="text-right text-xs text-muted-foreground">{(v[0] ?? "").trim().split(/\s+/).filter(Boolean).length} words</p>
-              </div>
-            )}
-            {q.awarded !== null && <p className={cn("text-xs font-medium", full ? "text-chart-2" : "text-muted-foreground")}>Marks: {q.awarded} / {q.marks}</p>}
           </div>
-        );
-      })}
-
-      {data.attempt.status === "in_progress" && (
-        <Button size="lg" className="w-full sm:w-auto" disabled={submitting} onClick={askFinish}>
-          {submitting ? <><Spinner /> Submitting...</> : data.exam.kind === "assignment" ? "Submit assignment" : "Submit"}
-        </Button>
+          <Navigator questions={data.questions} current={idx} isDone={(id) => isAnswered(value(id))} onPick={go} />
+        </>
       )}
+
+      {live && reviewing && (
+        <div className="space-y-4 rounded-2xl border bg-card p-5">
+          <div>
+            <p className="font-serif text-2xl font-semibold">Ready to submit?</p>
+            <p className="text-sm text-muted-foreground">
+              {unanswered === 0 ? "You have answered every question." : `${unanswered} question${unanswered === 1 ? " is" : "s are"} not answered yet. Tap a number to go back to it.`}
+            </p>
+          </div>
+          <Navigator questions={data.questions} current={-1} isDone={(id) => isAnswered(value(id))} onPick={go} bare />
+          <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-between">
+            <Button variant="secondary" size="lg" onClick={() => go(total - 1)}><ChevronLeft /> Back to the questions</Button>
+            <Button size="lg" disabled={submitting} onClick={askFinish}>
+              {submitting ? <><Spinner /> Submitting...</> : data.exam.kind === "assignment" ? "Submit assignment" : "Submit my answers"}
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {!live && data.questions.map((qq, i) => (
+        <QuestionCard key={qq._id} q={qq} n={i + 1} total={total} value={value(qq._id)} live={false} onChange={() => {}} />
+      ))}
 
       <AlertDialog open={confirming} onOpenChange={setConfirming}>
         <AlertDialogContent>
@@ -221,6 +221,86 @@ export default function AttemptPage() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+    </div>
+  );
+}
+
+type Question = AttemptData["questions"][number];
+const LETTERS = "ABCDEFGH";
+
+function QuestionCard({ q, n, total, value: v, live, onChange }: { q: Question; n: number; total: number; value: string[]; live: boolean; onChange: (v: string[], typed?: boolean) => void }) {
+  const full = q.awarded !== null && q.awarded >= q.marks;
+  const hint = q.type === "multi" ? "Choose all that apply" : q.type === "single" ? "Choose one answer" : q.type === "truefalse" ? "True or false" : q.type === "short" ? "Type a short answer" : "Write your answer";
+  return (
+    <div className={cn("space-y-4 rounded-2xl border bg-card p-5 sm:p-6", q.awarded !== null && (full ? "border-chart-2/60" : "border-destructive/40"))}>
+      <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+        <span className="font-semibold uppercase tracking-wide text-primary">Question {n} of {total}</span>
+        <span>{q.marks} mark{q.marks === 1 ? "" : "s"}</span>
+      </div>
+      <p className="whitespace-pre-wrap break-words text-lg font-medium leading-relaxed">{q.prompt}</p>
+      <p className="text-sm text-muted-foreground">{hint}</p>
+
+      {q.type === "truefalse" && (
+        <div className="grid grid-cols-2 gap-3">
+          {q.options.map((o) => {
+            const on = v[0] === o.idx;
+            return (
+              <button key={o.idx} type="button" disabled={!live} aria-pressed={on} onClick={() => onChange([o.idx])}
+                className={cn("rounded-xl border-2 px-4 py-4 text-base font-semibold transition-colors", live && "cursor-pointer hover:border-primary/50", on ? "border-primary bg-primary/10 text-primary" : "border-border")}>
+                {o.text}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {(q.type === "single" || q.type === "multi") && (
+        <div className="grid gap-2.5" role={q.type === "single" ? "radiogroup" : "group"}>
+          {q.options.map((o, i) => {
+            const on = q.type === "single" ? v[0] === o.idx : v.includes(o.idx);
+            const pick = () => onChange(q.type === "single" ? [o.idx] : on ? v.filter((x) => x !== o.idx) : [...v, o.idx]);
+            return (
+              <button key={o.idx} type="button" disabled={!live} role={q.type === "single" ? "radio" : "checkbox"} aria-checked={on} onClick={pick}
+                className={cn("flex w-full items-start gap-3 rounded-xl border-2 p-3.5 text-left text-base transition-colors", live && "cursor-pointer hover:border-primary/50", on ? "border-primary bg-primary/10" : "border-border")}>
+                <span className={cn("flex size-7 shrink-0 items-center justify-center text-sm font-semibold", q.type === "single" ? "rounded-full" : "rounded-md", on ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground")}>
+                  {on && q.type === "multi" ? <Check className="size-4" /> : LETTERS[i]}
+                </span>
+                <span className="pt-0.5">{o.text}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {q.type === "short" && <Input className="h-12 text-base" disabled={!live} value={v[0] ?? ""} onChange={(e) => onChange([e.target.value], true)} placeholder="Your answer" />}
+      {q.type === "essay" && (
+        <div className="space-y-1">
+          <Textarea rows={10} className="text-base leading-relaxed" disabled={!live} value={v[0] ?? ""} onChange={(e) => onChange([e.target.value], true)} placeholder="Write your answer here" />
+          <p className="text-right text-xs text-muted-foreground">{(v[0] ?? "").trim().split(/\s+/).filter(Boolean).length} words</p>
+        </div>
+      )}
+      {q.awarded !== null && <p className={cn("text-sm font-medium", full ? "text-chart-2" : "text-muted-foreground")}>Marks: {q.awarded} of {q.marks}</p>}
+    </div>
+  );
+}
+
+function Navigator({ questions, current, isDone, onPick, bare }: { questions: Question[]; current: number; isDone: (id: Id<"questionBank">) => boolean; onPick: (i: number) => void; bare?: boolean }) {
+  return (
+    <div className={cn(!bare && "rounded-2xl border bg-card p-4")}>
+      {!bare && <p className="mb-3 text-sm font-medium">All questions <span className="font-normal text-muted-foreground">(filled = answered)</span></p>}
+      <div className="flex flex-wrap gap-2">
+        {questions.map((qq, i) => {
+          const done = isDone(qq._id);
+          return (
+            <button key={qq._id} type="button" onClick={() => onPick(i)} aria-label={`Question ${i + 1}${done ? ", answered" : ", not answered"}`}
+              className={cn("size-10 cursor-pointer rounded-lg border-2 text-sm font-semibold transition-colors",
+                done ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card hover:border-primary/50",
+                i === current && "ring-2 ring-accent ring-offset-2 ring-offset-background")}>
+              {i + 1}
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }
