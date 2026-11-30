@@ -1,5 +1,6 @@
 import { ConvexError, v } from "convex/values";
-import { mutation, query, type QueryCtx } from "./_generated/server";
+import { internalMutation, mutation, query, type MutationCtx, type QueryCtx } from "./_generated/server";
+import type { Id } from "./_generated/dataModel";
 import type { Doc } from "./_generated/dataModel";
 import { getViewer, isStaffRole, requireAdmin } from "./lib/auth.ts";
 import { notify } from "./lib/notify.ts";
@@ -38,37 +39,55 @@ export const generateUploadUrl = mutation({
   },
 });
 
+async function attach(ctx: MutationCtx, storageId: Id<"_storage">, fileName: string, tellStudents: boolean) {
+  const meta = await ctx.db.system.get("_storage", storageId);
+  if (!meta) throw new ConvexError({ code: "BAD_REQUEST", message: "The upload did not finish. Please try again." });
+  if (meta.contentType && meta.contentType !== "application/pdf") {
+    await ctx.storage.delete(storageId);
+    throw new ConvexError({ code: "BAD_REQUEST", message: "Please upload the handbook as a PDF." });
+  }
+  const row = await ctx.db.query("schoolSettings").first();
+  const fields = {
+    handbookStorageId: storageId,
+    handbookFileName: fileName.trim().slice(0, 120) || "Student handbook.pdf",
+    handbookUpdatedAt: new Date().toISOString(),
+  };
+  if (row) {
+    if (row.handbookStorageId && row.handbookStorageId !== storageId) await ctx.storage.delete(row.handbookStorageId);
+    await ctx.db.patch("schoolSettings", row._id, fields);
+  } else {
+    await ctx.db.insert("schoolSettings", fields);
+  }
+  if (tellStudents) {
+    const admitted = await ctx.db.query("admissionApplications").withIndex("by_status", (q) => q.eq("status", "admitted")).collect();
+    const told = new Set<string>();
+    for (const a of admitted) {
+      if (told.has(a.userId)) continue;
+      told.add(a.userId);
+      await notify(ctx, a.userId, "reviews", "Student handbook", "The School of Purpose student handbook is ready. Open it from your Admissions page to read the school's rules, rhythms and what to expect.", "/admissions");
+    }
+  }
+}
+
 export const save = mutation({
   args: { storageId: v.id("_storage"), fileName: v.string(), tellStudents: v.boolean() },
   handler: async (ctx, args) => {
     await requireAdmin(ctx);
-    const meta = await ctx.db.system.get("_storage", args.storageId);
-    if (!meta) throw new ConvexError({ code: "BAD_REQUEST", message: "The upload did not finish. Please try again." });
-    if (meta.contentType && meta.contentType !== "application/pdf") {
-      await ctx.storage.delete(args.storageId);
-      throw new ConvexError({ code: "BAD_REQUEST", message: "Please upload the handbook as a PDF." });
-    }
-    const row = await ctx.db.query("schoolSettings").first();
-    const fields = {
-      handbookStorageId: args.storageId,
-      handbookFileName: args.fileName.trim().slice(0, 120) || "Student handbook.pdf",
-      handbookUpdatedAt: new Date().toISOString(),
-    };
-    if (row) {
-      if (row.handbookStorageId && row.handbookStorageId !== args.storageId) await ctx.storage.delete(row.handbookStorageId);
-      await ctx.db.patch("schoolSettings", row._id, fields);
-    } else {
-      await ctx.db.insert("schoolSettings", fields);
-    }
-    if (args.tellStudents) {
-      const admitted = await ctx.db.query("admissionApplications").withIndex("by_status", (q) => q.eq("status", "admitted")).collect();
-      const told = new Set<string>();
-      for (const a of admitted) {
-        if (told.has(a.userId)) continue;
-        told.add(a.userId);
-        await notify(ctx, a.userId, "reviews", "Student handbook", "The School of Purpose student handbook is ready. Open it from your Admissions page to read the school's rules, rhythms and what to expect.", "/admissions");
-      }
-    }
+    await attach(ctx, args.storageId, args.fileName, args.tellStudents);
+    return null;
+  },
+});
+
+// For the "Upload the student handbook" GitHub job, which sends the PDF from the repository.
+export const internalUploadUrl = internalMutation({
+  args: {},
+  handler: async (ctx) => await ctx.storage.generateUploadUrl(),
+});
+
+export const internalAttach = internalMutation({
+  args: { storageId: v.id("_storage"), fileName: v.string(), tellStudents: v.boolean() },
+  handler: async (ctx, args) => {
+    await attach(ctx, args.storageId, args.fileName, args.tellStudents);
     return null;
   },
 });
