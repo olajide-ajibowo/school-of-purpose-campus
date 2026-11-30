@@ -6,30 +6,30 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f7fbf8",
+  "background_color": "#ffffff",
   "theme_color": "#4a1a6b",
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "https://hercules-cdn.com/file_Kh2U0Fix2mkesngvliqf2eG5",
+      "src": "/icon/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://hercules-cdn.com/file_Kh2U0Fix2mkesngvliqf2eG5",
+      "src": "/icon/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://hercules-cdn.com/file_Kh2U0Fix2mkesngvliqf2eG5",
+      "src": "/icon/icon-maskable-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "https://hercules-cdn.com/file_Kh2U0Fix2mkesngvliqf2eG5",
+      "src": "/icon/icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
