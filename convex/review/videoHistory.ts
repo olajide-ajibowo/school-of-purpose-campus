@@ -14,3 +14,17 @@ export const run = internalQuery({
     };
   },
 });
+
+export const sampleUrls = internalQuery({
+  args: {},
+  handler: async (ctx): Promise<string[]> => {
+    const units = (await ctx.db.query("units").take(2000)).filter((u) => ["1.2.1", "1.4.1", "1.1.1"].includes(u.code));
+    const out: string[] = [];
+    for (const u of units) {
+      const ls = await ctx.db.query("lessons").withIndex("by_course", (q) => q.eq("courseId", u.courseId)).take(100);
+      const vid = ls.find((l) => l.unitId === u._id && l.kind === "video" && l.mediaUrl);
+      if (vid) out.push(`${u.code} ${vid.mediaUrl}`);
+    }
+    return out;
+  },
+});

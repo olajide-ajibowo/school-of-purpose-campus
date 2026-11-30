@@ -1,0 +1,26 @@
+name: Sample lesson videos
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - env:
+          CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
+        run: |
+          mkdir /tmp/out
+          npx convex run review/videoHistory:sampleUrls '{}' | grep -o '"[0-9.]* https[^"]*"' | tr -d '"' > /tmp/urls.txt
+          cat /tmp/urls.txt | sed 's/?.*//' | cut -c1-80
+          while read code url; do curl -sL "$url" -o "/tmp/out/$code.mp4"; done < /tmp/urls.txt
+          ls -la /tmp/out
+          cd /tmp/out && git init -q && git checkout -q -b video-samples && git add -A
+          git -c user.name=audit -c user.email=audit@local commit -qm samples
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" video-samples
