@@ -5,14 +5,14 @@ import { aiAuthHeader, aiBaseUrl } from "../lib/ai.ts";
 
 // Speaks one passage with the school's AI key and returns a download link.
 export const speak = internalAction({
-  args: { text: v.string() },
+  args: { text: v.string(), voice: v.optional(v.string()) },
   handler: async (ctx, args): Promise<string> => {
     const res = await fetch(`${aiBaseUrl()}/audio/speech`, {
       method: "POST",
       headers: { ...aiAuthHeader(), "Content-Type": "application/json" },
       body: JSON.stringify({
         model: process.env.AI_TTS_MODEL ?? "gpt-4o-mini-tts",
-        voice: process.env.AI_TTS_VOICE ?? "coral",
+        voice: args.voice ?? process.env.AI_TTS_VOICE ?? "coral",
         input: args.text,
         instructions: "A warm, clear and encouraging Christian teacher speaking to students. Unhurried, natural pace, with gentle emphasis on key phrases.",
         response_format: "mp3",

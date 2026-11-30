@@ -26,6 +26,13 @@ function chunks(text) {
   const out = [];
   for (const s of sentences) {
     if (s.length <= 95) { out.push(s); continue; }
+    const clauses = s.split(/(?<=[,;:])\s+/);
+    if (clauses.length > 1 && clauses.every((c) => c.length <= 95)) {
+      let cur = "";
+      for (const c of clauses) { if ((cur + " " + c).trim().length > 95 && cur) { out.push(cur.trim()); cur = c; } else cur += " " + c; }
+      out.push(cur.trim());
+      continue;
+    }
     const words = s.split(" ");
     let cur = "";
     for (const w of words) {
@@ -151,7 +158,7 @@ await browser.close();
 list.push(list[list.length - 1].split("\n")[0]);
 writeFileSync(join(work, "images.txt"), list.join("\n"));
 writeFileSync(join(work, "audio.txt"), audio.join("\n"));
-execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", join(work, "audio.txt"), join(work, "audio.wav")]);
+execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", join(work, "audio.txt"), "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", join(work, "audio.wav")]);
 execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", join(work, "images.txt"), "-i", join(work, "audio.wav"),
   "-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", outPath]);
 console.log(`${L.code}: ${outPath} (${n} frames, ${dur(outPath).toFixed(1)}s)`);

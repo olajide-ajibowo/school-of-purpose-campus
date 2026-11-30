@@ -12,7 +12,7 @@ for (const f of readdirSync(dir).filter((x) => x.endsWith(".json")).sort()) {
   const audio = `/tmp/audio-${L.code}`;
   mkdirSync(audio, { recursive: true });
   for (const [i, s] of L.scenes.entries()) {
-    const url = JSON.parse(run("review/lessonVideos:speak", { text: s.narration }));
+    const url = JSON.parse(run("review/lessonVideos:speak", { text: s.narration, voice: process.env.VOICE || undefined }));
     execFileSync("curl", ["-sSfL", url, "-o", join(audio, `s${i}.mp3`)]);
   }
   const out = `/tmp/out/${L.code}.mp4`;
