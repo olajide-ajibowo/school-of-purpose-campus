@@ -62,7 +62,7 @@ function Hero({ name }: { name?: string }) {
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, ease: "easeOut" }}
-      className="relative overflow-hidden rounded-3xl bg-[linear-gradient(140deg,var(--sidebar),var(--primary))] p-6 text-white shadow-lg sm:p-8"
+      className="brand-surface relative overflow-hidden rounded-3xl bg-[linear-gradient(140deg,var(--sidebar),var(--primary))] p-6 text-white shadow-lg sm:p-8"
     >
       <div className="pointer-events-none absolute -right-10 -top-16 size-64 rounded-full bg-accent/20 blur-3xl" />
       <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center">
@@ -101,7 +101,7 @@ function TribeWeek() {
   if (overview === undefined) return <Skeleton className="h-44 rounded-3xl" />;
   if (!tribe) {
     return (
-      <Link to="/square?tab=tribes" className="group flex h-full flex-col justify-between gap-3 rounded-3xl bg-[linear-gradient(160deg,var(--sidebar),var(--primary))] p-5 text-white shadow-sm">
+      <Link to="/square?tab=tribes" className="brand-surface group flex h-full flex-col justify-between gap-3 rounded-3xl bg-[linear-gradient(160deg,var(--sidebar),var(--primary))] p-5 text-white shadow-sm">
         <Flag className="size-6 text-accent" aria-hidden="true" />
         <div>
           <p className="font-serif text-xl font-semibold">Find your tribe</p>

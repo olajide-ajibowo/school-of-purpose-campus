@@ -140,7 +140,7 @@ export default function PurposeRacer() {
         )}
 
         {phase === "menu" && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-gradient-to-b from-primary/90 to-primary p-6 text-center text-primary-foreground">
+          <div className="brand-surface absolute inset-0 flex flex-col items-center justify-center gap-4 bg-gradient-to-b from-primary/90 to-primary p-6 text-center text-primary-foreground">
             <h2 className="font-serif text-3xl font-semibold">Purpose Racer</h2>
             <p className="max-w-sm text-sm opacity-90">Four laps, one for each stage: Awaken, Discover, Become, Deploy. Steer through the purple or green side of each question gate to give your answer. Collect tokens, dodge cones and slow buses, and avoid puddles.</p>
             <ToggleGroup type="single" aria-label="Graphics quality" value={low ? "low" : "high"} onValueChange={(v) => v && setLow(v === "low")}>

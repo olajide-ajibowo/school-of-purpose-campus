@@ -167,7 +167,7 @@ export default function PurposeCity() {
         )}
 
         {phase === "menu" && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 overflow-y-auto bg-gradient-to-b from-primary/90 to-primary p-6 text-center text-primary-foreground">
+          <div className="brand-surface absolute inset-0 flex flex-col items-center justify-center gap-4 overflow-y-auto bg-gradient-to-b from-primary/90 to-primary p-6 text-center text-primary-foreground">
             <h2 className="font-serif text-3xl font-semibold">Purpose City</h2>
             <p className="max-w-md text-sm opacity-90">
               Drive or ride through an open city. Your missions come from your Prophetic Blueprint: go to your calling, carry out your assignments, meet your destiny helper, serve your people and reach Purpose Tower. Collect gold sparks and stay out of the red destiny-warning zones.

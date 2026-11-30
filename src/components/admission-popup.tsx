@@ -105,7 +105,7 @@ export default function AdmissionPopup() {
               />
             ))}
 
-            <div className="relative overflow-hidden rounded-[2rem] bg-[linear-gradient(160deg,var(--sidebar),var(--primary)_60%,oklch(0.32_0.14_330))] px-6 pb-6 pt-8 text-center text-sidebar-foreground shadow-2xl ring-1 ring-white/15">
+            <div className="brand-surface relative overflow-hidden rounded-[2rem] bg-[linear-gradient(160deg,var(--sidebar),var(--primary)_60%,oklch(0.32_0.14_330))] px-6 pb-6 pt-8 text-center text-sidebar-foreground shadow-2xl ring-1 ring-white/15">
               {!reduce && (
                 <>
                   <motion.div aria-hidden className="absolute -left-16 -top-16 size-48 rounded-full bg-accent/25 blur-2xl" animate={{ scale: [1, 1.3, 1] }} transition={{ duration: 5, repeat: Infinity }} />

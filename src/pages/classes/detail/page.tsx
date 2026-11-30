@@ -82,7 +82,7 @@ export default function ClassDetailPage() {
     <div className="mx-auto max-w-3xl space-y-5">
       <Link to="/classes" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="size-4" /> Lecture Hall</Link>
 
-      <header className="relative overflow-hidden rounded-3xl bg-[linear-gradient(140deg,var(--sidebar),var(--primary))] p-6 text-sidebar-foreground shadow-lg sm:p-8">
+      <header className="brand-surface relative overflow-hidden rounded-3xl bg-[linear-gradient(140deg,var(--sidebar),var(--primary))] p-6 text-sidebar-foreground shadow-lg sm:p-8">
         <p className="text-sm">
           {state === "open"
             ? <span className="inline-flex items-center gap-1.5 rounded-full bg-red-600 px-2.5 py-1 text-xs font-semibold text-white"><span className="size-1.5 animate-pulse rounded-full bg-white" /> Live now</span>
