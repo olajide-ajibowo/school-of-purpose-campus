@@ -83,7 +83,7 @@ export default function Index() {
             </div>
           </div>
         </header>
-        <div className="mx-auto flex min-h-[78vh] max-w-6xl flex-col justify-center gap-8 px-4 py-16">
+        <div className="mx-auto flex min-h-[62vh] max-w-6xl flex-col justify-center gap-8 px-4 py-12 sm:min-h-[78vh] sm:py-16">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}

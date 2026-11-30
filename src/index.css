@@ -158,6 +158,7 @@
   --primary: oklch(0.36 0.14 305);
   --primary-foreground: oklch(0.98 0.01 150);
 }
-.dark .brand-surface .text-accent {
+.dark .brand-surface .text-accent,
+.dark .brand-surface .text-primary {
   color: var(--accent);
 }

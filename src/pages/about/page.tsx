@@ -58,8 +58,9 @@ export default function AboutPage() {
             <Kicker>How it works</Kicker>
             <h2 className="text-3xl font-semibold sm:text-4xl">Our approach</h2>
           </motion.div>
+          <div className="relative">
+          <span aria-hidden="true" className="absolute bottom-4 left-5 top-4 w-0.5 rounded-full bg-gradient-to-b from-primary via-chart-3 to-accent sm:left-7" />
           <ol className="relative space-y-5 pl-12 sm:pl-16">
-            <span className="absolute bottom-4 left-5 top-4 w-0.5 rounded-full bg-gradient-to-b from-primary via-chart-3 to-accent sm:left-7" />
             {APPROACH.map((a, i) => (
               <motion.li key={a.name} {...reveal} transition={{ ...reveal.transition, delay: i * 0.05 }} className="relative">
                 <span className="absolute -left-12 top-3 flex size-10 items-center justify-center rounded-full bg-primary font-serif text-lg font-semibold text-primary-foreground shadow-lg shadow-primary/30 sm:-left-16 sm:size-14 sm:text-2xl">
@@ -72,6 +73,7 @@ export default function AboutPage() {
               </motion.li>
             ))}
           </ol>
+          </div>
         </section>
 
         {/* Vision */}
