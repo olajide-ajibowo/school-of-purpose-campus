@@ -119,6 +119,7 @@ import type * as push_reminders from "../push/reminders.js";
 import type * as search_global from "../search/global.js";
 import type * as seed from "../seed.js";
 import type * as handbook from "../handbook.js";
+import type * as review_curriculumExport from "../review/curriculumExport.js";
 import type * as settings from "../settings.js";
 import type * as square_messages from "../square/messages.js";
 import type * as square_posts from "../square/posts.js";
@@ -245,6 +246,7 @@ declare const fullApi: ApiFromModules<{
   "search/global": typeof search_global;
   seed: typeof seed;
   handbook: typeof handbook;
+  "review/curriculumExport": typeof review_curriculumExport;
   settings: typeof settings;
   "square/messages": typeof square_messages;
   "square/posts": typeof square_posts;
