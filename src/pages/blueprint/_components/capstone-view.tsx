@@ -58,7 +58,7 @@ export default function CapstoneView({ onOpenTracker }: { onOpenTracker: () => v
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-sidebar p-4 text-sidebar-foreground">
         <div>
-          <p className="text-xs uppercase tracking-widest opacity-80">Course 4.4 Capstone</p>
+          <p className="text-xs uppercase tracking-widest opacity-80">Course 4.4 · Blueprint Defence</p>
           <p className="font-serif text-2xl font-semibold">Blueprint Defence</p>
         </div>
         <Badge variant="secondary">{CAPSTONE_STATUS[status]}</Badge>
@@ -115,7 +115,7 @@ export default function CapstoneView({ onOpenTracker }: { onOpenTracker: () => v
           <ul className="space-y-2">
             <Check ok={list.itemsFilled === list.itemsTotal}>
               All 13 blueprint items ({list.itemsFilled}/{list.itemsTotal}).{" "}
-              <button type="button" className="text-primary underline" onClick={onOpenTracker}>Open the tracker</button>
+              <button type="button" className="text-primary underline" onClick={onOpenTracker}>Open the Studio</button>
             </Check>
             <Check ok={list.hasCleanSheet}>Completed Clean Sheet {c?.cleanSheetName && c.cleanSheetUrl && <FileLink url={c.cleanSheetUrl} name={c.cleanSheetName} fileName={c.cleanSheetName} className="cursor-pointer text-primary underline">({c.cleanSheetName})</FileLink>}</Check>
             <Check ok={list.hasLaunchPlan}>12-month launch plan, submitted in course 4.3</Check>

@@ -65,8 +65,8 @@ export const SITE_FIELDS: SiteField[] = [
   f("Home page", "Closing call", "home.ctaHeading", "Heading", "text", "Ready to discover your purpose?"),
   f("Home page", "Closing call", "home.ctaBody", "Text", "long", "Register today and take your first step into the campus."),
 
-  f("About page", "Top of page", "about.heroTitle1", "Heading, first part", "text", "Purpose Discovery"),
-  f("About page", "Top of page", "about.heroTitle2", "Heading, highlighted part", "text", "Starts Here."),
+  f("About page", "Top of page", "about.heroTitle1", "Heading, first part", "text", "Everybody Is Born"),
+  f("About page", "Top of page", "about.heroTitle2", "Heading, highlighted part", "text", "Pregnant."),
   f("About page", "Top of page", "about.heroBody", "Intro", "long", "School of Purpose exists to help people discover purpose, develop their potential and be intentional about their contribution."),
   ...ABOUT_APPROACH.flatMap(([n, x], i) => [
     f("About page", "Our approach", `about.approach${i + 1}Name`, `Step ${i + 1} name`, "text", n),

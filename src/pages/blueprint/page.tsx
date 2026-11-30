@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils.ts";
 import { useSearchParams } from "react-router-dom";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs.tsx";
 import ReviewPanel from "./_components/review-panel.tsx";
-import TrackerView from "./_components/tracker-view.tsx";
+import { CoursePrompts } from "./_components/tracker-view.tsx";
 import RoutineView from "./_components/routine-view.tsx";
 import CapstoneView from "./_components/capstone-view.tsx";
 import { BLUEPRINT_ITEMS } from "./_lib/items.ts";
@@ -191,7 +191,10 @@ export default function BlueprintPage() {
   const doc = useQuery(api.blueprint.getMine, {});
   const me = useQuery(api.users.myProfile, {});
   const [params, setParams] = useSearchParams();
-  const tab = params.get("tab") ?? "tracker";
+  // The Tracker and the Studio edited the same blueprint, so the Studio is now the one place to write it.
+  const raw = params.get("tab") ?? "studio";
+  const tab = raw === "tracker" ? "studio" : raw === "capstone" ? "defence" : raw;
+  const tracker = useQuery(api.journey.tracker.mineTracker, {});
   const setTab = (t: string) => setParams({ tab: t }, { replace: true });
   const name = me?.displayName ?? me?.name ?? "";
   return (
@@ -204,17 +207,14 @@ export default function BlueprintPage() {
       </header>
       <Tabs value={tab} onValueChange={setTab}>
         <TabsList className="w-full">
-          <TabsTrigger value="tracker">Tracker</TabsTrigger>
-          <TabsTrigger value="routine">Routine</TabsTrigger>
-          <TabsTrigger value="capstone">Capstone</TabsTrigger>
           <TabsTrigger value="studio">Studio</TabsTrigger>
+          <TabsTrigger value="routine">Routine</TabsTrigger>
+          <TabsTrigger value="defence">Defence</TabsTrigger>
         </TabsList>
-        <TabsContent value="tracker" className="pt-3">
-          {me === undefined ? <Skeleton className="h-60 w-full" /> : <TrackerView name={name} />}
-        </TabsContent>
         <TabsContent value="routine" className="pt-3"><RoutineView /></TabsContent>
-        <TabsContent value="capstone" className="pt-3"><CapstoneView onOpenTracker={() => setTab("tracker")} /></TabsContent>
-        <TabsContent value="studio" className="pt-3">
+        <TabsContent value="defence" className="pt-3"><CapstoneView onOpenTracker={() => setTab("studio")} /></TabsContent>
+        <TabsContent value="studio" className="space-y-3 pt-3">
+          {tracker && <CoursePrompts prompts={tracker.prompts} />}
           {doc === undefined || me === undefined ? (
             <Skeleton className="h-60 w-full" />
           ) : (

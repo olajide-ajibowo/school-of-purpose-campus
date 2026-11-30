@@ -9,7 +9,7 @@ export default function OutcomesTab({ isAdmin }: { isAdmin: boolean }) {
     <Tabs defaultValue="submissions" className="space-y-2">
       <TabsList>
         <TabsTrigger value="submissions">Course tasks</TabsTrigger>
-        <TabsTrigger value="capstone">Capstone</TabsTrigger>
+        <TabsTrigger value="capstone">Defence</TabsTrigger>
         {isAdmin && <TabsTrigger value="routine">Routine prompts</TabsTrigger>}
       </TabsList>
       <TabsContent value="submissions"><SubmissionsPanel /></TabsContent>

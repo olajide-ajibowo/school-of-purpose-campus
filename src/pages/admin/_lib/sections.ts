@@ -74,7 +74,7 @@ export const SECTION_GROUPS: SectionGroup[] = [
     sections: [
       { id: "grading", label: "Grading", description: "Written assignments waiting for a score and feedback.", icon: ClipboardCheck },
       { id: "exams", label: "Exams", description: "Build exams and review attempts.", icon: FileQuestion },
-      { id: "outcomes", label: "Outcomes", description: "Course outcome submissions, routine prompts and capstones.", icon: FileCheck2 },
+      { id: "outcomes", label: "Outcomes", description: "Course outcome submissions, routine prompts and Blueprint Defences.", icon: FileCheck2 },
       { id: "blueprints", label: "Blueprints", description: "Prophetic Blueprints waiting for review.", icon: PenLine },
       { id: "progress", label: "Progress", description: "How far each student has got.", icon: LineChart },
     ],

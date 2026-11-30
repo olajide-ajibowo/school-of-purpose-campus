@@ -135,7 +135,7 @@ Outcome: dated timelines and a 12-month launch plan.
 4.3.2 Plan, Plan, Plan
 4.3.3 Your 12-Month Launch Plan [WORKSHEET]
 
-4.4 Capstone: Blueprint Defence
+4.4 Blueprint Defence
 Outcome: final portfolio presented and signed off.
 4.4.1 Writing Your Prophetic Blueprint
 4.4.2 Preparing Your Defence

@@ -35,3 +35,12 @@ export const hideCourse = internalMutation({
     return hits.map((c) => c.title);
   },
 });
+
+export const renameCourse = internalMutation({
+  args: { from: v.string(), to: v.string() },
+  handler: async (ctx, args) => {
+    const hits = (await ctx.db.query("courses").take(500)).filter((c) => c.title === args.from);
+    for (const c of hits) await ctx.db.patch("courses", c._id, { title: args.to });
+    return hits.length;
+  },
+});
