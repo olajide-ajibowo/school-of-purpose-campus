@@ -24,7 +24,7 @@ export default function BowoHome({ busy, onStart }: Props) {
         <BowoOrb size="lg" />
         <div className="space-y-2">
           <h1 className="text-balance font-serif text-4xl font-semibold tracking-tight sm:text-5xl">Meet BOWO</h1>
-          <p className="text-balance text-lg text-sidebar-foreground/85">A companion that asks good questions, so you can see your purpose more clearly.</p>
+          <p className="text-balance text-lg text-sidebar-foreground/85">Big questions about your life? BOWO is awake at 2am too. It listens, digs deeper and helps you see what you were born to do.</p>
         </div>
 
         <div className="w-full rounded-3xl bg-white/10 p-1.5 shadow-lg ring-1 ring-white/15 backdrop-blur">
