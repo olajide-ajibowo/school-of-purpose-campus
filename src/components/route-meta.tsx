@@ -7,9 +7,9 @@ const SITE_NAME = "School of Purpose";
 type Meta = { title: string; description: string };
 
 const DEFAULT_META: Meta = {
-  title: "School of Purpose Virtual Campus",
+  title: "School of Purpose | Discover why you were born",
   description:
-    "Discover your God-given purpose and Prophetic Blueprint at the School of Purpose: free online courses, live classes and a community of believers. Apply now.",
+    "You were born for a reason. Discover it at the School of Purpose: free online classes, real mentors and your own Prophetic Blueprint. Join the next cohort.",
 };
 
 const ROUTE_META: Record<string, Meta> = {
@@ -17,7 +17,7 @@ const ROUTE_META: Record<string, Meta> = {
   "/about": {
     title: "About Us",
     description:
-      "Learn about the mission, vision and story behind School of Purpose and the community we serve.",
+      "Purpose discovery starts here. Meet the School of Purpose: our vision, our four-phase journey from Awaken to Deploy, and the founder behind it.",
   },
   "/help": {
     title: "Help Centre",
