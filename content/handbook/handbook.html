@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>School of Purpose Student Handbook</title>
+<style>
+@font-face { font-family: "Fraunces"; src: url("fraunces.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Figtree"; src: url("figtree.woff2") format("woff2"); font-weight: 300 900; }
+@page { size: A4; margin: 22mm 20mm 24mm 20mm; }
+@page :first { margin: 0; }
+:root { --purple: #4a1f7c; --deep: #2a0f47; --green: #3fae66; --mint: #e9f7ee; --ink: #2b2236; --muted: #6b6178; --line: #e3dcea; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: "Figtree", sans-serif; color: var(--ink); font-size: 10.5pt; line-height: 1.6; }
+h1, h2, h3 { font-family: "Fraunces", serif; color: var(--deep); line-height: 1.15; margin: 0; }
+h2 { font-size: 22pt; font-weight: 650; margin-bottom: 4mm; }
+h3 { font-size: 12.5pt; font-weight: 650; margin: 6mm 0 1.5mm; color: var(--purple); }
+p { margin: 0 0 3mm; }
+ul, ol { margin: 0 0 3mm; padding-left: 5.5mm; }
+li { margin-bottom: 1.2mm; }
+li::marker { color: var(--green); }
+strong { color: var(--deep); }
+a { color: var(--purple); text-decoration: none; }
+
+/* Cover */
+.cover { height: 297mm; width: 210mm; background: var(--deep); color: #fff; position: relative; overflow: hidden; page-break-after: always; padding: 30mm 22mm; display: flex; flex-direction: column; }
+.cover .glow { position: absolute; right: -40mm; top: 60mm; width: 170mm; height: 170mm; border-radius: 50%; background: radial-gradient(circle, rgba(111,211,141,.35), transparent 65%); }
+.cover .glow2 { position: absolute; left: -50mm; bottom: -50mm; width: 160mm; height: 160mm; border-radius: 50%; background: radial-gradient(circle, rgba(167,110,230,.45), transparent 65%); }
+.cover .badge { width: 30mm; height: 34mm; background: #fff; border-radius: 6mm; display: flex; align-items: center; justify-content: center; position: relative; }
+.cover .badge img { width: 22mm; }
+.cover .school { margin-top: 8mm; font-size: 11pt; letter-spacing: .5px; opacity: .85; position: relative; }
+.cover h1 { color: #fff; font-size: 54pt; font-weight: 700; line-height: 1.02; margin-top: auto; position: relative; }
+.cover h1 span { color: #7fdd9c; }
+.cover .lead { font-size: 13pt; max-width: 125mm; margin-top: 7mm; opacity: .9; position: relative; }
+.cover .foot { margin-top: 18mm; display: flex; justify-content: space-between; font-size: 9.5pt; opacity: .8; position: relative; border-top: 1px solid rgba(255,255,255,.25); padding-top: 5mm; }
+
+/* Sections */
+section { page-break-before: always; }
+section.flow { page-break-before: auto; margin-top: 12mm; }
+.kicker { font-size: 8.5pt; font-weight: 700; color: var(--green); letter-spacing: 1.5px; margin-bottom: 2mm; }
+.intro { font-size: 12pt; color: var(--muted); margin-bottom: 6mm; max-width: 150mm; }
+.note { background: var(--mint); border-left: 3px solid var(--green); padding: 3.5mm 4.5mm; border-radius: 0 3mm 3mm 0; margin: 4mm 0; break-inside: avoid; }
+.note p:last-child { margin: 0; }
+.letter { font-family: "Fraunces", serif; font-size: 12pt; line-height: 1.7; }
+.sign { margin-top: 8mm; }
+.sign .name { font-family: "Fraunces", serif; font-size: 14pt; color: var(--deep); font-weight: 650; }
+
+.contents ol { list-style: none; padding: 0; counter-reset: c; }
+.contents li { counter-increment: c; display: flex; gap: 5mm; padding: 2.6mm 0; border-bottom: 1px solid var(--line); font-size: 11.5pt; margin: 0; }
+.contents li::before { content: counter(c, decimal-leading-zero); color: var(--green); font-weight: 700; width: 9mm; }
+
+.phases { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin: 4mm 0 5mm; }
+.phase { border: 1px solid var(--line); border-radius: 4mm; padding: 4mm 5mm; break-inside: avoid; }
+.phase .n { font-size: 8.5pt; font-weight: 700; color: var(--green); letter-spacing: 1px; }
+.phase h3 { margin: 1mm 0 .5mm; font-size: 13pt; }
+.phase .tag { font-size: 9.5pt; color: var(--muted); font-weight: 600; margin-bottom: 2mm; }
+.phase p { margin: 0; font-size: 10pt; }
+
+table { width: 100%; border-collapse: collapse; margin: 3mm 0 5mm; font-size: 10pt; break-inside: avoid; }
+th { text-align: left; font-weight: 700; color: var(--deep); border-bottom: 2px solid var(--purple); padding: 2mm 2.5mm; }
+td { border-bottom: 1px solid var(--line); padding: 2mm 2.5mm; vertical-align: top; }
+td.num { font-weight: 700; color: var(--purple); white-space: nowrap; }
+
+.places { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 6mm; }
+.place { break-inside: avoid; }
+.place h3 { margin-top: 2mm; }
+
+.steps { counter-reset: s; list-style: none; padding: 0; }
+.steps li { counter-increment: s; position: relative; padding-left: 10mm; margin-bottom: 2.5mm; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: .3mm; width: 6.5mm; height: 6.5mm; border-radius: 50%; background: var(--purple); color: #fff; font-size: 8.5pt; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+
+.back { page-break-before: always; text-align: center; padding-top: 70mm; }
+.back img { width: 22mm; }
+.back h2 { margin-top: 6mm; }
+.back p { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="glow"></div><div class="glow2"></div>
+  <div class="badge"><img src="logo-mark.png" alt=""></div>
+  <div class="school">The School of Purpose Global Ltd</div>
+  <h1>Student<br><span>Handbook</span></h1>
+  <p class="lead">Everything you need to know about studying at the School of Purpose: how the programme works, how the campus works, and what we expect of one another.</p>
+  <div class="foot"><span>schoolofpurposeglobal.com</span><span>Edition 1 · December 2026</span></div>
+</div>
+
+<section style="page-break-before: auto">
+  <div class="kicker">WELCOME</div>
+  <h2>A word before you begin</h2>
+  <div class="letter">
+    <p>Congratulations on your admission, and welcome to the School of Purpose.</p>
+    <p>You did not end up here by accident. Something in you is asking the questions this school was built to answer: Why am I here? What was I made for? What do I do with what I have been given?</p>
+    <p>Over the coming weeks you will look up, to understand what purpose is and where it comes from; look within, to see the gifts, story and capacity you carry; and look around you, to find the needs and people your life is meant to serve. You will leave with your Prophetic Blueprint: a clear, written account of who you are and what you are called to do.</p>
+    <p>This handbook explains how the school works. Please read it once from start to finish, and keep it close. When you are unsure of something, the answer is probably here. If it is not, write to us.</p>
+    <p>We are glad you are here. Let's begin.</p>
+  </div>
+  <div class="sign">
+    <div class="name">Olajide Ajibowo, Esq.</div>
+    <div style="color: var(--muted)">Founder, School of Purpose</div>
+  </div>
+</section>
+
+<section class="contents">
+  <div class="kicker">CONTENTS</div>
+  <ol>
+    <li>About the School</li>
+    <li>Your programme</li>
+    <li>Finding your way around the campus</li>
+    <li>Live classes and attendance</li>
+    <li>Assessments, exams and grades</li>
+    <li>Your Prophetic Blueprint and graduation</li>
+    <li>If you do not pass</li>
+    <li>How we treat one another</li>
+    <li>Students under 18</li>
+    <li>Fees</li>
+    <li>Your data and privacy</li>
+    <li>Getting help</li>
+  </ol>
+</section>
+
+<section>
+  <div class="kicker">01</div>
+  <h2>About the School</h2>
+  <p class="intro">The School of Purpose exists to help people discover purpose, develop their potential and be intentional about their contribution.</p>
+  <h3>Our vision</h3>
+  <p>To offer purpose education through a guided virtual learning environment, using structured programmes, teaching resources, books, assignments, community discussions and guided exercises.</p>
+  <h3>What we teach from</h3>
+  <p>Everything taught at the School comes from the Bible and from the founder's books:</p>
+  <ul>
+    <li><strong>Prophetic Blueprint</strong>, the main text of the programme</li>
+    <li><strong>Everybody Is Born Pregnant</strong></li>
+    <li><strong>Formed in Brokenness</strong></li>
+    <li><strong>Re-Engineering Routines</strong></li>
+  </ul>
+  <h3>Who the School is for</h3>
+  <p>The School is for anyone who wants to understand their purpose: people in a season of difficulty, people in a season of success, and everyone in between. You do not need any previous qualification, only a willingness to learn and to do the work.</p>
+  <h3>A virtual campus</h3>
+  <p>The School runs entirely online at <a href="https://schoolofpurposeglobal.com">schoolofpurposeglobal.com</a>. Lessons, the Library, the community and your Blueprint all live on the campus, and live classes take place on Zoom with real lecturers. You can study on a phone, tablet or computer.</p>
+  <div class="note"><p><strong>Tip:</strong> on your phone, open the campus in your browser and choose "Add to Home Screen". It will then open like an app.</p></div>
+</section>
+
+<section>
+  <div class="kicker">02</div>
+  <h2>Your programme</h2>
+  <p class="intro">The School of Purpose Programme runs for 13 weeks and moves through four phases. Each phase builds on the one before it.</p>
+  <div class="phases">
+    <div class="phase"><div class="n">PHASE 1</div><h3>Awaken</h3><div class="tag">Look Up</div><p>Ask deeper questions about purpose, meaning and direction, and build a foundational understanding of purpose and calling.</p></div>
+    <div class="phase"><div class="n">PHASE 2</div><h3>Discover</h3><div class="tag">Look Within</div><p>Explore your strengths, gifts, experiences, values and the areas where you can contribute.</p></div>
+    <div class="phase"><div class="n">PHASE 3</div><h3>Become</h3><div class="tag">Character and Discipline</div><p>Develop the knowledge, character, discipline and capacity to pursue your purpose.</p></div>
+    <div class="phase"><div class="n">PHASE 4</div><h3>Deploy</h3><div class="tag">Look Around You</div><p>Translate what you have learned into action, service, projects and real-world contribution.</p></div>
+  </div>
+  <p>Unless the School sets a cohort differently, the programme has <strong>18 courses and 73 lessons</strong>. Each lesson has notes, and most have a teaching video. Your cohort's start and end dates are on your admission letter and on your Admissions page.</p>
+  <h3>A typical week</h3>
+  <ul>
+    <li>Work through the week's lessons under <strong>Learn</strong>, at your own pace. Mark each lesson done when you finish it.</li>
+    <li>Attend your <strong>live classes</strong> on Zoom. Times are in the Lecture Hall under <strong>Classes</strong>.</li>
+    <li>Complete any <strong>assessments</strong> set for the week.</li>
+    <li>Add to your <strong>Prophetic Blueprint</strong> as each step opens.</li>
+    <li>Take part in <strong>Purpose Square</strong> and your <strong>Tribe</strong>.</li>
+  </ul>
+  <div class="note"><p>Set aside regular time each week. Students who keep a steady rhythm do far better than those who try to catch up at the end.</p></div>
+</section>
+
+<section>
+  <div class="kicker">03</div>
+  <h2>Finding your way around the campus</h2>
+  <p class="intro">When you sign in, a short tour shows you the main places. Here is what each one is for.</p>
+  <div class="places">
+    <div class="place"><h3>Dashboard</h3><p>Your home page: what to do next, upcoming classes, your grades, your streak and the Notice Board, where the School pins announcements.</p></div>
+    <div class="place"><h3>Learn</h3><p>Your courses and lessons, in order. Progress is saved as you go, and "Continue learning" takes you back to where you stopped.</p></div>
+    <div class="place"><h3>Classes (the Lecture Hall)</h3><p>Your live class timetable, the Join button for each class, and recordings when the School adds them.</p></div>
+    <div class="place"><h3>Exams</h3><p>Your assessments and final exams, with your attempts and results.</p></div>
+    <div class="place"><h3>Library</h3><p>Books, notes, articles and videos. You can save resources and keep your place in a book. This handbook is also kept here.</p></div>
+    <div class="place"><h3>Purpose Square</h3><p>The community: share, encourage one another, ask for prayer and ask questions.</p></div>
+    <div class="place"><h3>Tribes</h3><p>Small groups of students who share your Prophetic Blueprint, with weekly challenges. You choose whether to be matched.</p></div>
+    <div class="place"><h3>Chapel</h3><p>A quiet place for devotion and prayer on the campus.</p></div>
+    <div class="place"><h3>Blueprint</h3><p>Where you write your Prophetic Blueprint, step by step, and submit it for review.</p></div>
+    <div class="place"><h3>BOWO AI</h3><p>A study companion that asks questions to help you explore your purpose. It helps you think; it does not replace your lecturers.</p></div>
+    <div class="place"><h3>Game Centre</h3><p>Games built around the programme, including Purpose City and the Prophetic Blueprint Experience, for learning in a lighter way.</p></div>
+    <div class="place"><h3>Notifications and Settings</h3><p>The bell shows updates, which are also sent to your email. In Settings you can change your profile and choose light or night view.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">04</div>
+  <h2>Live classes and attendance</h2>
+  <p class="intro">Live classes are where you meet your lecturers and classmates. Attendance counts towards your final grade.</p>
+  <h3>Joining a class</h3>
+  <ol class="steps">
+    <li>Open <strong>Classes</strong> on the campus and find the class.</li>
+    <li>The <strong>Join</strong> button opens 15 minutes before the start time. Press it to open the Zoom class.</li>
+    <li>Join with your camera on where you can, and use the name you registered with so your lecturer can recognise you.</li>
+  </ol>
+  <div class="note"><p><strong>Always join from the campus, not from a Zoom link saved elsewhere.</strong> Pressing Join on the campus is how your attendance is recorded. If you join Zoom another way, the campus cannot see that you were there.</p></div>
+  <h3>How attendance is recorded</h3>
+  <ul>
+    <li>If you press Join between 15 minutes before the start and 15 minutes after it, you are marked <strong>present</strong>.</li>
+    <li>If you join more than 15 minutes after the start, you are marked <strong>late</strong>.</li>
+    <li>If you do not join, you are marked <strong>absent</strong>.</li>
+    <li>Your lecturer or your <strong>class rep</strong> then confirms the register, and can correct it if something went wrong.</li>
+  </ul>
+  <h3>Class reps</h3>
+  <p>Each class may have a class rep appointed by the School. Class reps help take the register and are a link between students and lecturers. Please support them.</p>
+  <h3>If you miss a class</h3>
+  <p>Watch the recording if one is available in the Lecture Hall, and catch up on the lesson notes. If you will miss classes for a serious reason, write to the School in advance.</p>
+</section>
+
+<section>
+  <div class="kicker">05</div>
+  <h2>Assessments, exams and grades</h2>
+  <p class="intro">Your grade for each course is made up of four parts.</p>
+  <table>
+    <tr><th>Part</th><th>Weight</th><th>What it covers</th></tr>
+    <tr><td>Exams</td><td class="num">50%</td><td>The course's final exam</td></tr>
+    <tr><td>Assessments</td><td class="num">20%</td><td>Assignments and class work set during the course</td></tr>
+    <tr><td>Attendance</td><td class="num">20%</td><td>Your attendance at live classes</td></tr>
+    <tr><td>Participation</td><td class="num">10%</td><td>Your contribution in class and in the community</td></tr>
+  </table>
+  <h3>Grade scale</h3>
+  <table>
+    <tr><th>Score</th><th>Grade</th><th>Points</th></tr>
+    <tr><td>90% and above</td><td class="num">A</td><td>4.0</td></tr>
+    <tr><td>80% to 89%</td><td class="num">B</td><td>3.0</td></tr>
+    <tr><td>70% to 79%</td><td class="num">C</td><td>2.0</td></tr>
+    <tr><td>60% to 69%</td><td class="num">D</td><td>1.0</td></tr>
+    <tr><td>Below 60%</td><td class="num">F</td><td>0</td></tr>
+  </table>
+  <div class="note"><p><strong>The pass mark is 80% at every level.</strong> A score below 80% is not a pass, even though it still earns a letter grade.</p></div>
+  <h3>Taking an exam</h3>
+  <ul>
+    <li>Exams are taken on the campus under <strong>Exams</strong>. Read the instructions first: some exams are timed.</li>
+    <li>Each exam allows a set number of attempts, shown on the exam.</li>
+    <li>Multiple-choice answers are marked straight away. Written answers are marked by your lecturer, and you are told when your result is ready.</li>
+    <li>Your results and feedback are under <strong>Results</strong>, and your overall progress under <strong>Progress</strong>.</li>
+  </ul>
+  <h3>Honesty</h3>
+  <p>Your work must be your own. Do not copy, share answers or let anyone else sit an exam for you. Cheating can lead to a failed result and to the suspension of your account.</p>
+</section>
+
+<section>
+  <div class="kicker">06</div>
+  <h2>Your Prophetic Blueprint and graduation</h2>
+  <p class="intro">The Prophetic Blueprint is the heart of the programme. It is a written account of what you have discovered about who you are and what you are called to do.</p>
+  <h3>Writing your Blueprint</h3>
+  <ul>
+    <li>The Blueprint has <strong>13 steps</strong>, which you complete as you move through the programme under <strong>Blueprint</strong>.</li>
+    <li>When you submit it, it is locked while a lecturer reviews it.</li>
+    <li>It is then either approved, or returned to you with feedback so you can improve it and submit again.</li>
+    <li>An approved Blueprint can be downloaded as a PDF.</li>
+  </ul>
+  <h3>How you graduate</h3>
+  <ol class="steps">
+    <li>Finish every lesson in your programme.</li>
+    <li>Pass every assessment and exam at the pass mark of 80%.</li>
+    <li>Have your Prophetic Blueprint approved.</li>
+    <li>Present and defend your Blueprint before the School.</li>
+    <li>On a successful defence, you are <strong>Commissioned</strong> and receive your certificate.</li>
+  </ol>
+  <h3>Your certificate</h3>
+  <p>Every certificate carries a unique code beginning with <strong>SOP-</strong>. Anyone, such as an employer or a church, can confirm that your certificate is genuine by entering the code on the School's Verify page at <a href="https://schoolofpurposeglobal.com/verify">schoolofpurposeglobal.com/verify</a>. Admission letters and approved Blueprints can be checked the same way.</p>
+</section>
+
+<section>
+  <div class="kicker">07</div>
+  <h2>If you do not pass</h2>
+  <p class="intro">Not passing the first time is not the end of the road. You have two ways forward.</p>
+  <h3>Retake the exam</h3>
+  <p>If you have attempts left on an exam, you can sit it again under <strong>Exams</strong>.</p>
+  <h3>Repeat the classes with a later intake</h3>
+  <p>If you did not pass, you can ask to repeat the classes with a later cohort instead of only retaking the exam. You will find the option on your <strong>Exams</strong> and <strong>Results</strong> pages.</p>
+  <ul>
+    <li>Your request goes to the School for approval.</li>
+    <li>Once approved, you move to the new cohort. The lessons you finished stay marked as done, and your exams start again with a full set of attempts.</li>
+    <li>For a paid programme, repeating is free if you had already paid, unless that programme says repeating students pay again. The repeat option tells you which applies before you ask.</li>
+  </ul>
+  <div class="note"><p>If you are struggling during the programme, do not wait until the exam. Speak to your lecturer or write to the School early. We would much rather help you through than see you repeat.</p></div>
+</section>
+
+<section>
+  <div class="kicker">08</div>
+  <h2>How we treat one another</h2>
+  <p class="intro">The School is a community. These guidelines keep it a safe and honest place to grow.</p>
+  <h3>Be respectful</h3>
+  <p>Treat students, lecturers and staff with respect. Harassment, hate speech, threats and bullying are not allowed anywhere on the campus, in live classes or in School groups.</p>
+  <h3>Keep it honest and safe</h3>
+  <ul>
+    <li>Do not post spam, scams or anything unlawful, or anything you do not have the right to share.</li>
+    <li>Do not cheat, share exam answers, pretend to be someone else, or try to break or probe the campus.</li>
+    <li>Keep your sign-in to yourself. You are responsible for what happens on your account.</li>
+  </ul>
+  <h3>Community spaces</h3>
+  <p>Posts and replies in Purpose Square can be seen by other signed-in members. Share what you are comfortable sharing, and treat what others share with care. Staff may remove content that breaks these guidelines.</p>
+  <h3>School materials</h3>
+  <p>Lessons, notes, books and other resources belong to the School or their authors and are shared with you for your personal study. Please do not copy, resell, republish or pass them, or your access to them, to people who are not students.</p>
+  <h3>If something goes wrong</h3>
+  <p>Breaking these guidelines can lead to content being removed, a warning, or suspension of your account. If someone's behaviour concerns you, tell the School at once.</p>
+</section>
+
+<section>
+  <div class="kicker">09</div>
+  <h2>Students under 18</h2>
+  <p class="intro">Students under 18 are welcome at the School, with the consent and supervision of a parent or guardian.</p>
+  <ul>
+    <li>When applying, an under-18 applicant gives their parent or guardian's name and phone number, and the parent or guardian ticks their consent on the form.</li>
+    <li>The School contacts the parent or guardian before giving final admission.</li>
+    <li>By giving consent, the parent or guardian agrees to the School's terms on the student's behalf and agrees to supervise their use of the campus.</li>
+    <li>A parent or guardian can ask to see, correct or delete their child's information, or withdraw consent, by writing to the School.</li>
+  </ul>
+  <div class="note"><p><strong>To parents and guardians:</strong> we encourage you to take an interest in what your child is learning, and to talk with them about their Blueprint as it takes shape.</p></div>
+
+  <div style="margin-top: 12mm"></div>
+  <div class="kicker">10</div>
+  <h2>Fees</h2>
+  <ul>
+    <li>The <strong>School of Purpose Programme is free.</strong></li>
+    <li>Some specialised programmes charge a fee. The fee, and when it is due, is shown on the programme before you apply and on your Admissions page after admission.</li>
+    <li>For a paid programme, your lessons open once your payment is confirmed. Your receipt is sent to your email.</li>
+    <li>Full details, including refunds, are in the Payments Policy in the Policy Centre on the campus.</li>
+  </ul>
+</section>
+
+<section>
+  <div class="kicker">11</div>
+  <h2>Your data and privacy</h2>
+  <p class="intro">We follow the Nigeria Data Protection Act 2023. Here is the short version; the full Privacy Policy is in the Policy Centre.</p>
+  <ul>
+    <li>We collect what we need to run your studies: your account and admission details, your learning records, your Blueprint, and what you choose to share on the campus.</li>
+    <li>Some of what you share, such as your church or matters of faith, is sensitive personal data. We only use it with your consent.</li>
+    <li>Your Blueprint is seen only by you and the staff who review it.</li>
+    <li>We do not sell your data, and we do not use advertising or tracking cookies.</li>
+    <li>You can ask to see, correct or delete your data at any time by writing to <a href="mailto:hello@schoolofpurposeglobal.com">hello@schoolofpurposeglobal.com</a>.</li>
+  </ul>
+
+  <div style="margin-top: 12mm"></div>
+  <div class="kicker">12</div>
+  <h2>Getting help</h2>
+  <table>
+    <tr><th>If you need</th><th>Go to</th></tr>
+    <tr><td>Answers to common questions</td><td>The Help Centre on the campus</td></tr>
+    <tr><td>Help from the School</td><td><a href="mailto:hello@schoolofpurposeglobal.com">hello@schoolofpurposeglobal.com</a>, or the Contact page</td></tr>
+    <tr><td>Help with a lesson or grade</td><td>Your lecturer, in class or through the School</td></tr>
+    <tr><td>Help with a class register</td><td>Your class rep or lecturer</td></tr>
+    <tr><td>To check a certificate or letter</td><td><a href="https://schoolofpurposeglobal.com/verify">schoolofpurposeglobal.com/verify</a></td></tr>
+    <tr><td>The School's policies</td><td>The Policy Centre, linked at the bottom of every page</td></tr>
+  </table>
+  <p>The School's rules and this handbook may be updated from time to time. The latest version is always on your Admissions page and in the Library.</p>
+</section>
+
+<div class="back">
+  <img src="logo-mark.png" alt="">
+  <h2>Welcome to the journey.</h2>
+  <p>The School of Purpose Global Ltd<br>schoolofpurposeglobal.com · hello@schoolofpurposeglobal.com</p>
+</div>
+
+</body>
+</html>

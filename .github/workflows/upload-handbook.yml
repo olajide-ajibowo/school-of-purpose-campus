@@ -1,0 +1,29 @@
+name: Upload the student handbook
+on:
+  workflow_dispatch:
+    inputs:
+      tell_students:
+        description: "Notify students who already have final admission (true/false)"
+        required: true
+        default: "true"
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    env:
+      CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
+      FILE: content/handbook/School-of-Purpose-Student-Handbook.pdf
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Upload
+        run: |
+          set -euo pipefail
+          URL=$(npx convex run handbook:internalUploadUrl | tail -n1 | tr -d '"')
+          ID=$(curl -fsS -X POST -H "Content-Type: application/pdf" --data-binary @"$FILE" "$URL" | node -pe 'JSON.parse(require("fs").readFileSync(0,"utf8")).storageId')
+          echo "Stored as $ID"
+          npx convex run handbook:internalAttach "{\"storageId\":\"$ID\",\"fileName\":\"School-of-Purpose-Student-Handbook.pdf\",\"tellStudents\":${{ inputs.tell_students }}}"
