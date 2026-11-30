@@ -137,7 +137,7 @@ export default function ProgressPage() {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: "easeOut" }}
-        className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary via-chart-1 to-chart-3 p-6 text-primary-foreground shadow-xl sm:p-8"
+        className="brand-surface relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary via-chart-1 to-chart-3 p-6 text-primary-foreground shadow-xl sm:p-8"
       >
         <div className="absolute -right-10 -top-10 size-44 rounded-full bg-accent/40 blur-2xl" aria-hidden="true" />
         <p className="relative text-xs font-semibold uppercase tracking-[0.25em] text-accent">My progress</p>

@@ -152,3 +152,12 @@
 .dark .bg-accent\/30.text-accent-foreground {
   color: var(--accent);
 }
+/* Big brand panels (stage ladder, student stories, campus tiles, class and exam banners) keep their
+   purple in the night view, with light text, instead of turning into bright green slabs. */
+.dark .brand-surface {
+  --primary: oklch(0.36 0.14 305);
+  --primary-foreground: oklch(0.98 0.01 150);
+}
+.dark .brand-surface .text-accent {
+  color: var(--accent);
+}

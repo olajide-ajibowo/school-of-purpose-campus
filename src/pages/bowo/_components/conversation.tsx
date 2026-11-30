@@ -64,7 +64,7 @@ export default function Conversation({ id, onBack, onDeleted }: { id: Id<"bowoCo
   return (
     // On phones the chat fills the space between the top bar and the bottom menu, so nothing is cut off.
     <section className="fixed inset-x-0 top-16 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 flex flex-col bg-background md:static md:z-auto md:h-[calc(100dvh-9rem)] md:overflow-hidden md:rounded-3xl md:border md:shadow-sm">
-      <header className="flex items-center justify-between gap-2 border-b bg-gradient-to-r from-primary to-chart-1 px-3 py-2.5 text-primary-foreground">
+      <header className="brand-surface flex items-center justify-between gap-2 border-b bg-gradient-to-r from-primary to-chart-1 px-3 py-2.5 text-primary-foreground">
         <div className="flex min-w-0 items-center gap-2">
           <Button size="icon" variant="ghost" className="text-primary-foreground hover:bg-white/15 hover:text-primary-foreground" onClick={onBack} aria-label="Back"><ArrowLeft className="size-4" /></Button>
           <BowoOrb size="sm" thinking={conversation.pending} />

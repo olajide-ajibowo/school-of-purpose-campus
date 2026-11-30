@@ -26,7 +26,7 @@ export default function AboutPage() {
   return (
     <div>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-primary text-primary-foreground">
+      <section className="brand-surface relative overflow-hidden bg-primary text-primary-foreground">
         <div className="pointer-events-none absolute -left-20 -top-20 size-72 rounded-full bg-accent/30 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 right-0 size-80 rounded-full bg-chart-3/40 blur-3xl" />
         <Eye className="pointer-events-none absolute -right-8 top-6 size-56 text-primary-foreground/5" />
@@ -94,7 +94,7 @@ export default function AboutPage() {
                 key={s.name}
                 {...reveal}
                 transition={{ ...reveal.transition, delay: i * 0.08 }}
-                className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary to-chart-1 p-6 text-primary-foreground shadow-lg transition-transform hover:-translate-y-1"
+                className="brand-surface group relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary to-chart-1 p-6 text-primary-foreground shadow-lg transition-transform hover:-translate-y-1"
               >
                 <span className="absolute -right-2 -top-4 font-serif text-8xl font-bold text-primary-foreground/10">0{i + 1}</span>
                 <s.icon className="relative size-9 text-accent" />
@@ -119,7 +119,7 @@ export default function AboutPage() {
           </div>
         </motion.section>
 
-        <motion.section {...reveal} className="relative flex flex-col items-center gap-4 overflow-hidden rounded-3xl bg-primary p-10 text-center text-primary-foreground">
+        <motion.section {...reveal} className="brand-surface relative flex flex-col items-center gap-4 overflow-hidden rounded-3xl bg-primary p-10 text-center text-primary-foreground">
           <div className="pointer-events-none absolute -top-16 left-1/2 size-56 -translate-x-1/2 rounded-full bg-accent/30 blur-3xl" />
           <h2 className="relative text-3xl font-semibold">{t("about.ctaHeading")}</h2>
           <Button asChild variant="secondary" size="lg" className="relative"><Link to="/admissions">{t("about.ctaButton")}</Link></Button>

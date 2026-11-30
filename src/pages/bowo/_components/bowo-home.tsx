@@ -17,7 +17,7 @@ const STARTER_HINTS: { icon: LucideIcon; hint: string }[] = [
 export default function BowoHome({ busy, onStart }: Props) {
   const still = useReducedMotion();
   return (
-    <section className="relative isolate overflow-hidden rounded-[2rem] bg-[linear-gradient(160deg,var(--sidebar),var(--primary)_60%,oklch(0.32_0.14_330))] px-5 pb-8 pt-10 text-sidebar-foreground shadow-xl sm:px-10 sm:pb-10 sm:pt-14">
+    <section className="brand-surface relative isolate overflow-hidden rounded-[2rem] bg-[linear-gradient(160deg,var(--sidebar),var(--primary)_60%,oklch(0.32_0.14_330))] px-5 pb-8 pt-10 text-sidebar-foreground shadow-xl sm:px-10 sm:pb-10 sm:pt-14">
       <motion.div aria-hidden className="absolute -right-24 -top-24 -z-10 size-80 rounded-full bg-accent/20 blur-3xl" animate={still ? undefined : { scale: [1, 1.12, 1] }} transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }} />
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-[radial-gradient(ellipse_at_bottom,rgb(255_255_255/0.08),transparent_70%)]" />
       <motion.div initial={still ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: "easeOut" }} className="mx-auto flex max-w-2xl flex-col items-center gap-5 text-center">
