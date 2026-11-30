@@ -111,7 +111,7 @@ export default function Messages() {
       {withId && current ? (
         <Conversation key={withId} withId={withId} name={current.name} onBack={() => setWithId(null)} />
       ) : (
-        <div className="hidden h-[32rem] flex-col items-center justify-center gap-3 bg-[linear-gradient(160deg,var(--sidebar),var(--primary))] p-8 text-center text-white md:flex">
+        <div className="brand-surface hidden h-[32rem] flex-col items-center justify-center gap-3 bg-[linear-gradient(160deg,var(--sidebar),var(--primary))] p-8 text-center text-white md:flex">
           <p className="font-serif text-3xl">Your conversations</p>
           <p className="max-w-xs text-white/75">Choose someone on the left to message them privately. Only the two of you can read it.</p>
         </div>

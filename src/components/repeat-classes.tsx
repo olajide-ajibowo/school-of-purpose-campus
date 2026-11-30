@@ -70,7 +70,7 @@ export default function RepeatClasses({ className }: { className?: string }) {
                   <legend className="text-sm font-medium">Choose the intake to repeat with</legend>
                   {o.cohorts.map((c) => (
                     <label key={c._id} className="flex cursor-pointer items-center gap-2 text-sm">
-                      <input type="radio" name={`repeat-${o.enrolmentId}`} value={c._id} checked={picked === c._id} onChange={() => setChoice({ ...choice, [o.enrolmentId]: c._id })} className="accent-[var(--primary)]" />
+                      <input type="radio" name={`repeat-${o.enrolmentId}`} value={c._id} checked={picked === c._id} onChange={() => setChoice({ ...choice, [o.enrolmentId]: c._id })} className="brand-surface accent-[var(--primary)]" />
                       {c.name} <span className="text-muted-foreground">({fmtDate(c.startDate)} to {fmtDate(c.endDate)})</span>
                     </label>
                   ))}

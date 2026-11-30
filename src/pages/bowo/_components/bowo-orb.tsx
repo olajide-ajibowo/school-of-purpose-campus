@@ -15,7 +15,7 @@ export default function BowoOrb({ size = "md", thinking = false }: { size?: "sm"
         animate={{ scale: thinking ? [1, 1.35, 1] : [1, 1.15, 1] }}
         transition={{ duration: thinking ? 1.1 : 3.5, repeat: Infinity, ease: "easeInOut" }}
       />
-      <span className="relative flex size-full items-center justify-center rounded-full bg-gradient-to-br from-primary to-chart-1 text-primary-foreground shadow-lg ring-2 ring-accent/60">
+      <span className="brand-surface relative flex size-full items-center justify-center rounded-full bg-gradient-to-br from-primary to-chart-1 text-primary-foreground shadow-lg ring-2 ring-accent/60">
         <span
           role="img"
           aria-label="BOWO AI"

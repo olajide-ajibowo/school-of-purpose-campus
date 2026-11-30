@@ -196,7 +196,7 @@ export default function BlueprintPage() {
   const name = me?.displayName ?? me?.name ?? "";
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <header className="relative overflow-hidden rounded-3xl bg-[linear-gradient(140deg,var(--sidebar),var(--primary))] p-6 text-sidebar-foreground shadow-lg sm:p-8">
+      <header className="brand-surface relative overflow-hidden rounded-3xl bg-[linear-gradient(140deg,var(--sidebar),var(--primary))] p-6 text-sidebar-foreground shadow-lg sm:p-8">
         <PenLine className="pointer-events-none absolute -bottom-6 -right-4 size-40 -rotate-12 text-white/5" aria-hidden="true" />
         <p className="text-sm text-accent">Blueprint Studio</p>
         <h1 className="font-serif text-4xl font-semibold tracking-tight">My Prophetic Blueprint</h1>

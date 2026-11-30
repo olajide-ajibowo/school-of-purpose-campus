@@ -95,7 +95,7 @@ function SideBar() {
   const mine = tribes?.tribes.filter((t) => t.joined) ?? [];
   return (
     <aside className="space-y-4 lg:sticky lg:top-24">
-      <div className="overflow-hidden rounded-3xl bg-[linear-gradient(160deg,var(--sidebar),var(--primary))] p-5 text-white">
+      <div className="brand-surface overflow-hidden rounded-3xl bg-[linear-gradient(160deg,var(--sidebar),var(--primary))] p-5 text-white">
         <h2 className="font-serif text-xl font-semibold">Your tribes</h2>
         {mine.length === 0 ? (
           <p className="mt-1 text-sm text-white/75">You haven't joined a tribe yet. Find the people who share your Prophetic Blueprint.</p>

@@ -116,7 +116,7 @@ function ProgrammeCourses({ programmeId }: { programmeId: Id<"programmes"> }) {
         const phaseDone = courses.filter(isDone).length;
         return (
           <div key={level} className="space-y-3">
-            <div className={cn("relative flex items-center gap-4 overflow-hidden rounded-2xl bg-gradient-to-r p-5 text-white shadow-lg", style.band)}>
+            <div className={cn("brand-surface relative flex items-center gap-4 overflow-hidden rounded-2xl bg-gradient-to-r p-5 text-white shadow-lg", style.band)}>
               <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(160deg,rgb(255_255_255/0.18),transparent_50%)]" />
               <div className="relative flex size-12 shrink-0 items-center justify-center rounded-xl bg-white/20 backdrop-blur">
                 <StageIcon className="size-6" aria-hidden="true" />
