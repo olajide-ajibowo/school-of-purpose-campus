@@ -1,0 +1,355 @@
+{
+ "code": "2.4",
+ "classwork": [
+  {
+   "lesson": "2.4.1",
+   "type": "single",
+   "prompt": "What is a name code?",
+   "options": [
+    "A secret password for prayer",
+    "The name your friends call you",
+    "The decoding of the prophetic meaning of your name as it relates to your purpose",
+    "A code used to verify certificates"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.4.1",
+   "type": "single",
+   "prompt": "Why does the lesson say names matter in the spirit?",
+   "options": [
+    "Names decide how wealthy you will be",
+    "Names are identities in the spirit and connect to your purpose",
+    "Names have no spiritual meaning",
+    "Only biblical names have meaning"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.4.1",
+   "type": "single",
+   "prompt": "Who could not fulfil his purpose until God changed his name?",
+   "options": [
+    "Jacob, who became Israel",
+    "Joseph",
+    "Moses",
+    "David"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.4.1",
+   "type": "single",
+   "prompt": "What did the name Peter (Cephas) signify about Simon's future?",
+   "options": [
+    "That he would write most of the New Testament",
+    "That he would be a king",
+    "That he would become a fisherman again",
+    "His role as a foundational leader, like a rock, in the early Church"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.4.1",
+   "type": "single",
+   "prompt": "What does the name Jesus (Yeshua) mean, and how does it relate to His purpose?",
+   "options": [
+    "'Teacher': He came to teach the law",
+    "'Yahweh saves': He came to save His people from their sins",
+    "'King of kings': He came to rule nations",
+    "'Healer': He came only to heal the sick"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.4.1",
+   "type": "single",
+   "prompt": "How are name codes discovered?",
+   "options": [
+    "By asking a stranger",
+    "By numerology",
+    "They are revealed by God, not calculated",
+    "By choosing a new name you like"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.4.1",
+   "type": "truefalse",
+   "prompt": "If your name carries a hard meaning, it cancels your purpose.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.4.1",
+   "type": "single",
+   "prompt": "What role does a name code play in your blueprint?",
+   "options": [
+    "It has no role",
+    "It confirms what your encounters reveal; it is not the foundation",
+    "It decides your purpose on its own",
+    "It replaces your encounters"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.4.2",
+   "type": "single",
+   "prompt": "Why could Peter correctly say who Jesus was?",
+   "options": [
+    "It was revealed to him by the Father, not learned from people",
+    "The crowds told him",
+    "He read it in a book",
+    "He guessed"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.4.2",
+   "type": "single",
+   "prompt": "Why are people's opinions an unreliable source of your identity?",
+   "options": [
+    "People are never kind",
+    "They judge by present realities and cannot see your destiny",
+    "People always lie",
+    "Opinions are always negative"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.4.2",
+   "type": "short",
+   "prompt": "Complete the line: 'Your identity is in your ______.' (one word)",
+   "options": [],
+   "correct": [
+    "destiny"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.4.2",
+   "type": "single",
+   "prompt": "Which kind of person should you share your vision with?",
+   "options": [
+    "Confidants",
+    "Constituents",
+    "Anyone who asks",
+    "Comrades"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.4.2",
+   "type": "single",
+   "prompt": "What is a 'comrade', in T.D. Jakes' description used in this lesson?",
+   "options": [
+    "A family member",
+    "Someone who loves you and supports your purpose",
+    "Someone who is against what you are against, helps you fight a cause, then leaves",
+    "Someone interested only in what you stand for"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.4.2",
+   "type": "single",
+   "prompt": "What is a 'constituent'?",
+   "options": [
+    "Someone interested only in what you stand for, not in you",
+    "Someone who opposes you",
+    "A mentor",
+    "Someone who loves you deeply"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.4.2",
+   "type": "single",
+   "prompt": "What does 1 Peter 2:9 say about who you are?",
+   "options": [
+    "A servant with no inheritance",
+    "An average person",
+    "A chosen people, a royal priesthood, a holy nation, God's special possession",
+    "Someone defined by past failures"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.4.2",
+   "type": "single",
+   "prompt": "What does it mean to 'let your vision kill your desert'?",
+   "options": [
+    "Give up your vision in hard times",
+    "Move to a new country",
+    "Don't let your present hardships define you; let your vision overcome them",
+    "Avoid all difficult places"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.4.3",
+   "type": "single",
+   "prompt": "What is your contemporary tribe?",
+   "options": [
+    "Your followers on social media",
+    "Bible characters who mirror your destiny",
+    "People in today's world, such as mentors, who share aspects of your blueprint",
+    "Your ethnic group"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.4.3",
+   "type": "truefalse",
+   "prompt": "You can have more than one person in your tribe, each sharing a different aspect of your blueprint.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.4.3",
+   "type": "single",
+   "prompt": "What does Hebrews 13:7 encourage regarding leaders who spoke God's word to you?",
+   "options": [
+    "Consider the outcome of their way of life and imitate their faith",
+    "Compete with them",
+    "Ignore them once you grow",
+    "Copy their exact careers"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.4.3",
+   "type": "multi",
+   "prompt": "What do you look for when you mirror someone's life?",
+   "options": [
+    "How they overcame, or why they didn't",
+    "How to become exactly like them",
+    "Their income",
+    "Their challenges",
+    "The adjustments and expectations for your own life"
+   ],
+   "correct": [
+    "0",
+    "3",
+    "4"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "2.4.3",
+   "type": "single",
+   "prompt": "What is the danger the lesson warns of when studying your tribe?",
+   "options": [
+    "Asking mentors for help",
+    "Learning too much from them",
+    "Studying too many Bible characters",
+    "Comparing yourself with them instead of learning from them"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.4.3",
+   "type": "single",
+   "prompt": "What does Galatians 6:4-5 encourage?",
+   "options": [
+    "Compare your work with others to improve",
+    "Work only for recognition",
+    "Pay attention to your own work, so you won't need to compare yourself with anyone",
+    "Let others carry your responsibilities"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  }
+ ],
+ "assignment": [
+  {
+   "lesson": "2.4.1",
+   "type": "essay",
+   "prompt": "Write the meaning of each of your names and why your parents chose them. Then explain, from prayer, prophecy or Scripture, how these meanings connect to your purpose, calling or assignments, and draft your Name Code entry.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  },
+  {
+   "lesson": "2.4.2",
+   "type": "essay",
+   "prompt": "List the labels people have given you based on your present or past. Contrast them with what God has said about you in Scripture, your encounters and your name code. Then explain who your confidants are and what you will share with them.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  },
+  {
+   "lesson": "2.4.3",
+   "type": "essay",
+   "prompt": "Complete your Tribe item: name your biblical tribe and two to four people in your contemporary tribe, the aspect of your blueprint each one mirrors, one challenge one of them faced and how they handled it, and the adjustments and expectations you draw from it.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  }
+ ]
+}

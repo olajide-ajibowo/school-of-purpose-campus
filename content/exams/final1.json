@@ -1,0 +1,474 @@
+{
+ "phase": 1,
+ "final": [
+  {
+   "lesson": "1.1",
+   "type": "single",
+   "prompt": "A student says, 'I don't have a purpose; I'll have to invent one.' Which truth corrects this?",
+   "options": [
+    "Purpose comes from your parents' plans",
+    "Purpose is chosen at graduation",
+    "Only some people are born with a purpose",
+    "Purpose was deposited in your spirit before birth; it is uncovered, not invented"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.1",
+   "type": "single",
+   "prompt": "Which verse is used to show that God knew you and set you apart before you were formed?",
+   "options": [
+    "Jeremiah 1:5",
+    "Matthew 6:33",
+    "Ecclesiastes 3:1",
+    "Psalm 1:1"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.1",
+   "type": "single",
+   "prompt": "A friend feels tired and unfulfilled after work and senses there is more to offer than a salary. What is this, according to Course 1.1?",
+   "options": [
+    "A sign they should quit immediately",
+    "A symptom of purpose",
+    "Proof they are in the wrong country",
+    "Laziness"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.1",
+   "type": "single",
+   "prompt": "What is the first step of discovering purpose in the Look Up, Look Within, Look Around You sequence?",
+   "options": [
+    "Look Up: give your life to Christ and build a relationship with God",
+    "Choose a career",
+    "Look Within: list your talents",
+    "Look Around You: find a problem"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.1",
+   "type": "single",
+   "prompt": "Which statement best captures 'the enemy does not need your ruin'?",
+   "options": [
+    "He needs to possess you",
+    "He only needs to crowd out your purpose with distraction",
+    "He always attacks through dramatic curses",
+    "He is not interested in believers"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.1",
+   "type": "multi",
+   "prompt": "Which of these can the enemy never touch in a believer?",
+   "options": [
+    "Your daily schedule",
+    "The Spirit in you",
+    "God's word over you",
+    "Your phone",
+    "The finished work of the cross"
+   ],
+   "correct": [
+    "1",
+    "2",
+    "4"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "1.1",
+   "type": "single",
+   "prompt": "Your job pays you a salary. What does your work pay you in?",
+   "options": [
+    "Holidays",
+    "Fame",
+    "Titles",
+    "Value"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.1",
+   "type": "single",
+   "prompt": "Which pair describes 'deliver your assignment'?",
+   "options": [
+    "Talk about it, plan forever, avoid risk",
+    "Wait, pray, then do nothing",
+    "Copy someone else's solution",
+    "Conceive the idea, work on the plan, deliver the solution"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.1",
+   "type": "truefalse",
+   "prompt": "Fulfilling your purpose can open the door for someone else to fulfil theirs.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.2",
+   "type": "single",
+   "prompt": "Which scripture describes the ministry of reconciliation?",
+   "options": [
+    "2 Corinthians 5:18-19",
+    "Mark 1:35",
+    "Exodus 2:11-12",
+    "Psalm 139:16"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.2",
+   "type": "single",
+   "prompt": "Ecclesiastes 12:13 calls fearing God and keeping His commandments what?",
+   "options": [
+    "The whole duty of man",
+    "An optional extra",
+    "The same as personal purpose",
+    "A duty only for priests"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.2",
+   "type": "single",
+   "prompt": "Which of these is most likely an assignment rather than a purpose?",
+   "options": [
+    "Restoring hope to young people",
+    "Bringing healing to the sick",
+    "Extending the light of Christ",
+    "Writing books"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.2",
+   "type": "single",
+   "prompt": "What happens when a building has no pillars, in the picture used for calling?",
+   "options": [
+    "It becomes stronger",
+    "It needs more decoration",
+    "Nothing changes",
+    "It lacks support and ultimately crumbles"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.2",
+   "type": "single",
+   "prompt": "Which statement about calling and purpose is correct?",
+   "options": [
+    "Calling and purpose are the same thing",
+    "Calling comes only after retirement",
+    "You have one purpose but can have several callings",
+    "You have several purposes and one calling"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.2",
+   "type": "single",
+   "prompt": "An assignment that starts, pauses and finishes is described as being for what?",
+   "options": [
+    "A lifetime",
+    "Eternity",
+    "A season",
+    "Your calling"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.2",
+   "type": "multi",
+   "prompt": "Which are among the five proofs of a true purpose?",
+   "options": [
+    "Other people approve of it",
+    "It pays well",
+    "There is a witness in your spirit",
+    "It is spiritual: it glorifies God",
+    "It is lasting"
+   ],
+   "correct": [
+    "2",
+    "3",
+    "4"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "1.2",
+   "type": "truefalse",
+   "prompt": "If God reveals something about a non-Christian's purpose, that person still needs to pursue Jesus to fully know and fulfil it.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.3",
+   "type": "single",
+   "prompt": "Which is the correct order of the four steps to salvation?",
+   "options": [
+    "Accept Christ, then decide later about sin",
+    "Confess to a pastor, then join a church",
+    "Acknowledge, confess and forsake, accept Christ, live a godly life",
+    "Live a godly life, then accept Christ"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.3",
+   "type": "single",
+   "prompt": "What is the danger of operating in spiritual gifts while living in sin?",
+   "options": [
+    "It shows God approves of the sin",
+    "There is no danger",
+    "It removes the gifts immediately",
+    "It is dancing on a tightrope of danger; gifts are not proof of relationship"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.3",
+   "type": "single",
+   "prompt": "Why should you pursue Christ, according to Course 1.3?",
+   "options": [
+    "To earn His approval",
+    "Only to find your purpose",
+    "To gain influence",
+    "To discover His love; purpose follows as the natural consequence"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.3",
+   "type": "single",
+   "prompt": "Luke 4:18 shows Jesus was anointed for what?",
+   "options": [
+    "To build the temple",
+    "To avoid suffering",
+    "To become king of Israel",
+    "To function in His God-given purpose"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.3",
+   "type": "single",
+   "prompt": "What was the source of the day's agenda in Jesus' early-morning prayer?",
+   "options": [
+    "The Father's presence; prayer was the source, not support, of His ministry",
+    "The disciples' requests",
+    "His own plans made the night before",
+    "The crowd's demands"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.3",
+   "type": "multi",
+   "prompt": "Which belong to the rhythm of Jesus?",
+   "options": [
+    "Being available to every demand",
+    "Sabbath rest",
+    "Never eating with others",
+    "The guarded morning",
+    "Strategic withdrawal"
+   ],
+   "correct": [
+    "1",
+    "3",
+    "4"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "1.3",
+   "type": "single",
+   "prompt": "Why should new routines be tracked beyond 21 days?",
+   "options": [
+    "Routines never become automatic",
+    "Research shows they take about 66 days on average to become automatic",
+    "Only 7 days are needed",
+    "21 days is too long"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.4",
+   "type": "single",
+   "prompt": "Why should every believer mirror their life with the Bible?",
+   "options": [
+    "To copy their exact actions",
+    "Bible characters explain our lives: their challenges and victories show us adjustments and expectations",
+    "To avoid making personal decisions",
+    "Because the Bible lists everyone's purpose by name"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.4",
+   "type": "single",
+   "prompt": "Which Bible character's story teaches that favour does not always arrive dressed as breakthrough?",
+   "options": [
+    "Joseph",
+    "Moses",
+    "Daniel",
+    "Mary"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.4",
+   "type": "single",
+   "prompt": "The sons of Issachar are mirrored because they understood what?",
+   "options": [
+    "Military strategy",
+    "Times and seasons",
+    "Building and craftsmanship",
+    "Farming"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.4",
+   "type": "single",
+   "prompt": "What was missing when Moses first tried to free his people?",
+   "options": [
+    "Connections",
+    "Passion",
+    "Education",
+    "God's timing and directive"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.4",
+   "type": "truefalse",
+   "prompt": "Struggling to read the Bible for long periods proves that a person loves God less.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.4",
+   "type": "single",
+   "prompt": "Each Bible reading session longer than 10 minutes is described as what?",
+   "options": [
+    "Too long for most people",
+    "An act of deliberate counter-engineering",
+    "Only for pastors",
+    "A waste of time"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.2",
+   "type": "essay",
+   "prompt": "Explain how spiritual purpose, personal purpose, calling and assignments fit together. Use the umbrella, pillar and padlock-and-key pictures, and give an example of one person's blueprint showing all four.",
+   "options": [],
+   "correct": [],
+   "marks": 10
+  },
+  {
+   "lesson": "1.3",
+   "type": "essay",
+   "prompt": "Why must every pursuit of purpose begin with Christ? Draw on the problem of sin, the difference between religion and relationship, and the role of the Holy Spirit, and say what this means for how you will pursue God in the coming weeks.",
+   "options": [],
+   "correct": [],
+   "marks": 10
+  }
+ ]
+}

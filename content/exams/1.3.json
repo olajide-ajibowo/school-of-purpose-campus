@@ -1,0 +1,466 @@
+{
+ "code": "1.3",
+ "classwork": [
+  {
+   "lesson": "1.3.1",
+   "type": "single",
+   "prompt": "Where does every meaningful pursuit of purpose begin and end?",
+   "options": [
+    "In personal effort",
+    "In ambition",
+    "In education",
+    "In Christ"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.3.1",
+   "type": "single",
+   "prompt": "What problem did Jesus come to solve?",
+   "options": [
+    "The problem of political oppression",
+    "The problem of poverty only",
+    "The problem of sickness only",
+    "The problem of sin"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.3.1",
+   "type": "short",
+   "prompt": "Purpose is the most important discovery you can make after what? (one word)",
+   "options": [],
+   "correct": [
+    "salvation"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.3.1",
+   "type": "multi",
+   "prompt": "Which of these are among the four steps to salvation?",
+   "options": [
+    "Acknowledge that you have sinned",
+    "Earn forgiveness through good works",
+    "Confess and forsake your sins",
+    "Wait until you feel worthy",
+    "Accept Christ into your life"
+   ],
+   "correct": [
+    "0",
+    "2",
+    "4"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "1.3.1",
+   "type": "single",
+   "prompt": "Which scripture goes with the step 'acknowledge that you have sinned'?",
+   "options": [
+    "Luke 4:18",
+    "Psalm 5:3",
+    "1 Timothy 6:6",
+    "Romans 3:23"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.3.1",
+   "type": "single",
+   "prompt": "For a believer who has fallen, what must they do with Christ's forgiveness to be truly saved?",
+   "options": [
+    "Keep paying for the sin with guilt",
+    "Wait for a sign before believing it",
+    "Accept the redemption",
+    "Earn it again through good works"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.3.1",
+   "type": "single",
+   "prompt": "What should a new believer do after praying the prayer of salvation?",
+   "options": [
+    "Join a Christ-believing church and walk the journey with others",
+    "Keep the decision to themselves",
+    "Wait until they feel perfect before telling anyone",
+    "Stop praying until they find their purpose"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.3.2",
+   "type": "single",
+   "prompt": "What is the difference between being born a Christian and being born again?",
+   "options": [
+    "There is no difference",
+    "Being born again is personally giving your life to Christ, not just inheriting a faith",
+    "Being born again means attending church more often",
+    "Being born a Christian is a higher level of faith"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.3.2",
+   "type": "single",
+   "prompt": "What does it mean to truly love God, as opposed to merely liking Him?",
+   "options": [
+    "Having spiritual gifts",
+    "Talking about God often",
+    "Attending every church event",
+    "Keeping His commandments and dwelling in His presence"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.3.2",
+   "type": "truefalse",
+   "prompt": "Operating in spiritual gifts proves that a person has a true relationship with God.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.3.2",
+   "type": "single",
+   "prompt": "What did the experience of operating in gifts while living in sin teach about salvation?",
+   "options": [
+    "Gifts make sin acceptable",
+    "Fear of God is not necessary",
+    "Sin has no effect on a believer",
+    "It is not just about loving God but also about fearing Him"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.3.2",
+   "type": "single",
+   "prompt": "Following Christ fully may cost you friends, habits and relationships. What does Matthew 10:39 say about this?",
+   "options": [
+    "You should avoid any cost",
+    "The cost means God is against you",
+    "Only pastors need to pay a cost",
+    "Whoever loses their life for Christ's sake will find it"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.3.2",
+   "type": "single",
+   "prompt": "How does a born-again believer relate to sin differently from someone in religion?",
+   "options": [
+    "They never struggle with sin again",
+    "They are no longer a slave to sin, even if they sometimes slip",
+    "They live in a cycle of guilt",
+    "Sin no longer matters"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.3.2",
+   "type": "short",
+   "prompt": "Complete the line: 'For a bow to hit its target, it must be ______.' (one word)",
+   "options": [],
+   "correct": [
+    "positioned"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.3.3",
+   "type": "single",
+   "prompt": "What should be the main reason for pursuing Christ?",
+   "options": [
+    "Only to discover your purpose",
+    "To discover His love for you and yours for Him",
+    "To gain wealth",
+    "To be respected in church"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.3.3",
+   "type": "short",
+   "prompt": "Complete the line: 'God wants you more than He wants to ______ you.' (one word)",
+   "options": [],
+   "correct": [
+    "use"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.3.3",
+   "type": "single",
+   "prompt": "What is God's true 'portfolio', according to John 3:16-17?",
+   "options": [
+    "Indifference to human struggle",
+    "Love and putting the world right, not accusation",
+    "Distance and authority",
+    "Punishment and blame"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.3.3",
+   "type": "single",
+   "prompt": "What is the natural consequence of pursuing God?",
+   "options": [
+    "Popularity",
+    "A life without difficulties",
+    "Encounters, and with them your purpose",
+    "Instant wealth"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.3.3",
+   "type": "single",
+   "prompt": "What does Matthew 6:33 ask you to seek first?",
+   "options": [
+    "God's kingdom and His righteousness",
+    "Your purpose",
+    "Your career",
+    "Financial security"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.3.3",
+   "type": "truefalse",
+   "prompt": "According to Romans 8, even the worst sins listed in Scripture cannot drive a wedge between a believer and Christ's love.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.3.4",
+   "type": "single",
+   "prompt": "What does the anointing signify?",
+   "options": [
+    "A title given by a church",
+    "A reward for good behaviour",
+    "God choosing and enabling you to perform in His purpose",
+    "A feeling of excitement"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.3.4",
+   "type": "single",
+   "prompt": "What gift did Christ leave for believers, according to John 14:16?",
+   "options": [
+    "Riches",
+    "A written list of everyone's purpose",
+    "The Holy Spirit, the Comforter",
+    "Angels to do the work for them"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.3.4",
+   "type": "single",
+   "prompt": "How does the Holy Spirit teach differently from a classroom?",
+   "options": [
+    "He leads and reveals rather than lecturing and ranking",
+    "He teaches only pastors",
+    "He presses everyone into the same mould",
+    "He gives exams and grades"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.3.4",
+   "type": "single",
+   "prompt": "Why might someone be anointed, gifted or called yet not fulfil their prophetic destiny?",
+   "options": [
+    "They fail to make choices that align with God's help",
+    "Their calling was false",
+    "God withdraws their gifts",
+    "They did not attend Bible school"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.3.4",
+   "type": "truefalse",
+   "prompt": "Discovering your purpose is a lonely journey you must make by yourself.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.3.5",
+   "type": "multi",
+   "prompt": "What does 'looking up' entail?",
+   "options": [
+    "Spending time with God",
+    "Praying",
+    "Waiting for others to tell you your purpose",
+    "Studying His word",
+    "Comparing yourself with others"
+   ],
+   "correct": [
+    "0",
+    "1",
+    "3"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "1.3.5",
+   "type": "single",
+   "prompt": "What does John 5:19 teach about Jesus' daily life?",
+   "options": [
+    "He did whatever people asked of Him",
+    "He planned His day before praying",
+    "He did only what He saw the Father doing",
+    "He rested every day"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.3.5",
+   "type": "single",
+   "prompt": "Why should you guard the first hour after waking?",
+   "options": [
+    "It is the only time God listens",
+    "It is the best time to check messages",
+    "It is when your purpose is decided",
+    "It is when you are most alert and impressionable, and whoever engineers it engineers your day"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.3.5",
+   "type": "single",
+   "prompt": "Before adding any other new routine, how long should you keep the guarded morning?",
+   "options": [
+    "One year",
+    "One day",
+    "Only on Sundays",
+    "28 consecutive days"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.3.5",
+   "type": "single",
+   "prompt": "What is the rule about your phone in the guarded morning?",
+   "options": [
+    "Use the phone to set your agenda",
+    "No screen before the Spirit",
+    "Check messages first, then pray",
+    "Pray while scrolling"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  }
+ ],
+ "assignment": [
+  {
+   "lesson": "1.3.2",
+   "type": "essay",
+   "prompt": "Compare religion and relationship with God using the lesson's four contrasts (how you know God, your devotion, your sin, your gifts). Then describe honestly where your own walk stands today and what would need to change.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  },
+  {
+   "lesson": "1.3.3",
+   "type": "essay",
+   "prompt": "Describe the picture of God you grew up with. Using John 3:16-17 and Romans 8:31-39, explain how that picture compares with God's real portfolio, and how this changes the reason you pursue Him.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  },
+  {
+   "lesson": "1.3.5",
+   "type": "essay",
+   "prompt": "Write your personal pursuit plan: when and where you will meet God daily, how you will keep your phone away, your Scripture plan, your prayer focus, and who will check on you. Explain how it follows the rhythm of Jesus.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  }
+ ]
+}

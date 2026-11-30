@@ -1,0 +1,321 @@
+{
+ "code": "4.2",
+ "classwork": [
+  {
+   "lesson": "4.2.1",
+   "type": "short",
+   "prompt": "Complete the line: 'If God must help man, it is through ______.' (one word)",
+   "options": [],
+   "correct": [
+    "man"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.2.1",
+   "type": "single",
+   "prompt": "How does the blueprint sheet define destiny helpers?",
+   "options": [
+    "People who owe you favours",
+    "People God sends to assist you in fulfilling your prophetic blueprint",
+    "Anyone with money",
+    "Only family members"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.2.1",
+   "type": "single",
+   "prompt": "What does Ezekiel 22:30 show about how God works?",
+   "options": [
+    "God looks for people to stand in the gap; He chooses to work through people",
+    "God never uses people",
+    "God does not need anyone",
+    "God works only through angels"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.2.1",
+   "type": "single",
+   "prompt": "Who can be a destiny helper?",
+   "options": [
+    "Only wealthy people",
+    "Only pastors",
+    "Anyone God sends: men or women, businesspeople or children",
+    "Only people older than you"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.2.1",
+   "type": "single",
+   "prompt": "What should you do when you notice a pattern in who helps you?",
+   "options": [
+    "Enquire of God about it, while staying flexible to the Spirit",
+    "Avoid that kind of person",
+    "Only accept help from that kind of person",
+    "Ignore the pattern"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.2.1",
+   "type": "single",
+   "prompt": "What balancing truth may come with a pattern of help?",
+   "options": [
+    "Patterns are always coincidence",
+    "Warnings cancel your helpers",
+    "A pattern of help can also point to a destiny warning",
+    "Helpers can never be a risk"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.2.1",
+   "type": "short",
+   "prompt": "Complete the line: 'People are messengers. Focus on the ______.' (one word)",
+   "options": [],
+   "correct": [
+    "sender"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.2.2",
+   "type": "single",
+   "prompt": "Who should you share your full vision with?",
+   "options": [
+    "Confidants",
+    "Comrades",
+    "Constituents",
+    "Everyone you work with"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.2.2",
+   "type": "single",
+   "prompt": "Why should you not share your vision with constituents?",
+   "options": [
+    "They care about what you stand for, not you, and may bypass you",
+    "They are too busy",
+    "They never help with goals",
+    "They are always enemies"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.2.2",
+   "type": "single",
+   "prompt": "How long do comrades usually stay?",
+   "options": [
+    "For a lifetime",
+    "Until the shared fight is won",
+    "They never leave",
+    "Only one day"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.2.2",
+   "type": "single",
+   "prompt": "What does Mark 4:33-34 show about how Jesus shared Himself?",
+   "options": [
+    "He told everyone everything",
+    "He told no one anything",
+    "He only spoke to the twelve",
+    "He taught the crowds in parables but explained everything to His own disciples"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.2.2",
+   "type": "multi",
+   "prompt": "Which were Jesus' circles of trust, from widest to closest?",
+   "options": [
+    "The crowds",
+    "The Pharisees",
+    "The twelve",
+    "The three",
+    "The seventy-two"
+   ],
+   "correct": [
+    "0",
+    "2",
+    "3",
+    "4"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "4.2.2",
+   "type": "truefalse",
+   "prompt": "Sharing your full blueprint only with one or two confidants is a form of suspicion.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.2.2",
+   "type": "single",
+   "prompt": "What does Proverbs 18:24 say about a true friend?",
+   "options": [
+    "Friends always compete",
+    "All friends are unreliable",
+    "There is a friend who sticks closer than a brother",
+    "Brothers are better than friends"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.2.3",
+   "type": "single",
+   "prompt": "What does Hebrews 10:24-25 ask believers to do?",
+   "options": [
+    "Avoid one another",
+    "Spur one another on towards love and good deeds and keep meeting together",
+    "Compete in good deeds",
+    "Meet only on special occasions"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.2.3",
+   "type": "multi",
+   "prompt": "What marked the first purpose community in Acts 2?",
+   "options": [
+    "Fellowship and meals",
+    "Prayer and generosity",
+    "Competition",
+    "Teaching",
+    "Private success only"
+   ],
+   "correct": [
+    "0",
+    "1",
+    "3"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "4.2.3",
+   "type": "single",
+   "prompt": "What is an accountability partner?",
+   "options": [
+    "A social media follower",
+    "One trusted person who knows the full truth and meets with you weekly",
+    "A boss who supervises you",
+    "An audience to perform for"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.2.3",
+   "type": "single",
+   "prompt": "Why should accountability be two-way?",
+   "options": [
+    "It works best between people who both want to grow",
+    "Only one person should be accountable",
+    "It is quicker",
+    "It avoids honesty"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.2.3",
+   "type": "single",
+   "prompt": "How does a purpose community differ from digital connections?",
+   "options": [
+    "It is always large",
+    "It replaces church",
+    "It requires nothing",
+    "It requires something and gives something back"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.2.3",
+   "type": "short",
+   "prompt": "Complete the line: 'Not hundreds who require nothing. A ______ who walk with you.' (one word)",
+   "options": [],
+   "correct": [
+    "few"
+   ],
+   "marks": 1
+  }
+ ],
+ "assignment": [
+  {
+   "lesson": "4.2.1",
+   "type": "essay",
+   "prompt": "List the people who have helped you significantly: who, when and how. Describe the patterns you notice, any warning the pattern may suggest, and draft your Destiny Helper entry. Explain how you will keep your focus on the Sender.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  },
+  {
+   "lesson": "4.2.2",
+   "type": "essay",
+   "prompt": "Map your launch circle without naming anyone who has not agreed: describe the constituents you will partner with, the comrades who share a cause with you, and your one or two confidants. Explain what you will share with each, using how Jesus shared Himself as your model.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  },
+  {
+   "lesson": "4.2.3",
+   "type": "essay",
+   "prompt": "Describe your accountability partnership (your weekly day and time, and the questions you will ask each other) and the purposeful community you will commit to. Explain why deployment needs community, using Acts 2 and Hebrews 10:24-25.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  }
+ ]
+}

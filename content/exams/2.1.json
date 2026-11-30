@@ -1,0 +1,421 @@
+{
+ "code": "2.1",
+ "classwork": [
+  {
+   "lesson": "2.1.1",
+   "type": "single",
+   "prompt": "What are encounters the natural consequence of?",
+   "options": [
+    "Your pursuit of God",
+    "Your age",
+    "Your education",
+    "Your talents"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.1.1",
+   "type": "single",
+   "prompt": "How does the blueprint sheet define encounters?",
+   "options": [
+    "Dreams that always predict the future",
+    "Chance meetings with important people",
+    "Emotional experiences in church",
+    "Prophetic revelations sent to guide and assure you on the path of purpose"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.1.1",
+   "type": "multi",
+   "prompt": "In which forms do encounters come?",
+   "options": [
+    "Coincidences with no meaning",
+    "Leadings",
+    "Horoscopes",
+    "Summonings",
+    "Visions"
+   ],
+   "correct": [
+    "1",
+    "3",
+    "4"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "2.1.1",
+   "type": "multi",
+   "prompt": "What three things do encounters bring?",
+   "options": [
+    "Fame",
+    "Wealth",
+    "Conviction",
+    "Information",
+    "Direction"
+   ],
+   "correct": [
+    "2",
+    "3",
+    "4"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "2.1.1",
+   "type": "single",
+   "prompt": "What does it mean that 'most encounters are unplanned'?",
+   "options": [
+    "They only happen in church services",
+    "Many seem quite natural, so you must stay sensitive to them",
+    "They cannot be recognised",
+    "They come only after long fasting"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.1.1",
+   "type": "truefalse",
+   "prompt": "Encounters can include vetted revelations from other people, not only what you receive yourself.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.1.1",
+   "type": "single",
+   "prompt": "How can repetitive pain relate to encounters?",
+   "options": [
+    "Pain always means you are outside God's will",
+    "Pain cancels encounters",
+    "God may shed light on repetitive pain as a signal of your purpose",
+    "Pain has nothing to do with purpose"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.1.2",
+   "type": "single",
+   "prompt": "Why should you write down encounters with dates?",
+   "options": [
+    "To show others how spiritual you are",
+    "Because dates make encounters true",
+    "Dates are not important",
+    "To document what God shows you and build accurate timelines"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.1.2",
+   "type": "single",
+   "prompt": "When recording an encounter, what goes in the 'What happened' field?",
+   "options": [
+    "Your first guess at the meaning",
+    "What your friends think it means",
+    "Only the date",
+    "A plain description, without adding meaning yet"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.1.2",
+   "type": "single",
+   "prompt": "In the bike-riding-uphill vision, what would have happened without God's interpretation?",
+   "options": [
+    "The young man would have been wrongly told he had a spirit of delay",
+    "He would have found his purpose sooner",
+    "He would have stopped riding bikes",
+    "Nothing would have changed"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.1.2",
+   "type": "short",
+   "prompt": "Complete the line: 'It was not a setback but a ______.' (one word or hyphenated)",
+   "options": [],
+   "correct": [
+    "set-up",
+    "setup",
+    "set up"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.1.2",
+   "type": "multi",
+   "prompt": "Which tests should every revelation pass before you build on it?",
+   "options": [
+    "Does it point you to Christ?",
+    "Did it come from a famous preacher?",
+    "Have godly people confirmed it?",
+    "Does it make you feel important?",
+    "Does it agree with God's word?"
+   ],
+   "correct": [
+    "0",
+    "2",
+    "4"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "2.1.2",
+   "type": "single",
+   "prompt": "What does 1 Thessalonians 5:20-21 tell believers to do with prophecies?",
+   "options": [
+    "Test them all and hold on to what is good",
+    "Only accept prophecies from family",
+    "Accept every prophecy immediately",
+    "Ignore all prophecies"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.1.2",
+   "type": "single",
+   "prompt": "A prophetic word seems slow to come to pass. What does this lesson advise?",
+   "options": [
+    "Look for a new prophet",
+    "Conclude that it was not from God",
+    "Don't be too quick to conclude; delay may be God's set-up",
+    "Force it to happen"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.1.3",
+   "type": "single",
+   "prompt": "To what did God attach your purpose when He created you?",
+   "options": [
+    "Your school results",
+    "Your parents' professions",
+    "Your innate desires, skills, passion and gifting",
+    "Your country of birth"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.1.3",
+   "type": "single",
+   "prompt": "What should you search out as a clue to your purpose?",
+   "options": [
+    "Things that are fashionable",
+    "Things that pay the most money",
+    "Things your friends are doing",
+    "Things you do with ease, without anyone forcing you"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.1.3",
+   "type": "single",
+   "prompt": "What does Proverbs 18:16 say about a person's gift?",
+   "options": [
+    "It must be hidden",
+    "It fades with age",
+    "It makes room for them and brings them before great men",
+    "It is only for church use"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.1.3",
+   "type": "single",
+   "prompt": "What should you do with the childhood dreams the world silenced?",
+   "options": [
+    "Pursue them without praying",
+    "Forget them as childish",
+    "Give them to someone else",
+    "Bring them back to life and bring them to God"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.1.3",
+   "type": "truefalse",
+   "prompt": "Flashbacks are conclusions that tell you exactly what your purpose is.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.1.3",
+   "type": "single",
+   "prompt": "Why does the lesson encourage spending time alone, away from friends and social media?",
+   "options": [
+    "It allows critical reflection and high sensitivity to yourself",
+    "Social media is sinful",
+    "Friends are always a bad influence",
+    "Purpose is only found in isolation forever"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.1.4",
+   "type": "single",
+   "prompt": "What is prophetic anatomy?",
+   "options": [
+    "The study of the human body in Scripture",
+    "A prophecy about your health",
+    "A documentation of how God speaks to you and operates through you",
+    "A list of your spiritual gifts only"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.1.4",
+   "type": "single",
+   "prompt": "Why can your prophetic anatomy change frequently?",
+   "options": [
+    "Because it is only a guess",
+    "You cannot cage God to speak in only one way",
+    "Because you choose how God speaks",
+    "Because God is unreliable"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.1.4",
+   "type": "multi",
+   "prompt": "Which of these are channels through which God may speak?",
+   "options": [
+    "Dreams and visions",
+    "Lucky numbers",
+    "Scripture",
+    "An inner witness",
+    "Horoscopes"
+   ],
+   "correct": [
+    "0",
+    "2",
+    "3"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "2.1.4",
+   "type": "single",
+   "prompt": "Besides how God speaks, what else does prophetic anatomy notice?",
+   "options": [
+    "Your favourite worship songs",
+    "Your physical appearance",
+    "Your financial status",
+    "The subjects God most often speaks to you about"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.1.4",
+   "type": "single",
+   "prompt": "Why is knowing your prophetic anatomy important?",
+   "options": [
+    "It proves you are more spiritual than others",
+    "It helps you discern what God is doing through each manifestation",
+    "It replaces the need for Scripture",
+    "It lets you control when God speaks"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.1.4",
+   "type": "short",
+   "prompt": "Complete the line: 'What you know, you will walk in. What you walk in, you will ______.' (one word)",
+   "options": [],
+   "correct": [
+    "manifest"
+   ],
+   "marks": 1
+  }
+ ],
+ "assignment": [
+  {
+   "lesson": "2.1.1",
+   "type": "essay",
+   "prompt": "Make an inventory of encounters in your life: dreams, visions, prophetic words, leadings and moments that seemed natural but now look like God speaking. Explain what information, conviction or direction each one gave you.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  },
+  {
+   "lesson": "2.1.2",
+   "type": "essay",
+   "prompt": "Record three encounters properly using the six fields: date, type, what happened, interpretation, confirmation and blueprint item. Say which one still needs interpretation or confirmation, and how you will test it.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  },
+  {
+   "lesson": "2.1.4",
+   "type": "essay",
+   "prompt": "Draft your prophetic anatomy in your own words. Describe the channels through which God most often speaks to you and the subjects He most often speaks to you about, with real examples.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+from lib import *
+L1,L2,L3,L4="1.1.1","1.1.2","1.1.3","1.1.4"
+cw=[
+S(L1,"What is the 'pregnancy' every person is born with?","The purpose the Creator placed in them before they were born","A talent they develop through training","The career their parents choose for them","A dream that comes only in adulthood"),
+S(L1,"When fully mature, what does the 'product' of that pregnancy become?","A solution to a problem in life","A source of personal wealth","A title or position","A comfortable life"),
+S(L1,"In Jeremiah 1:5, the Hebrew word yada ('knew') describes what kind of knowing?","Relational, covenantal, deeply personal knowing","Knowing facts and information about someone","Knowing someone only from a distance","Knowing someone after meeting them in person"),
+S(L1,"What does 'existence before existence' teach about your purpose?","God planted it in your spirit before you came to earth, so it is not missing","You must create your purpose from nothing","Your purpose begins when you finish school","Your purpose is decided by your circumstances"),
+M(L1,"Which of these are symptoms of purpose?",["A longing for more that will not go away","Something you do with ease that others notice","A problem in society you cannot ignore"],["Wanting the same job as your friends","Avoiding every kind of discomfort"]),
+S(L1,"How is the 'ultrasound' of purpose done?","By looking at Christ","By taking a personality test","By asking friends what you should do","By following the highest-paying career"),
+TF(L1,"When you notice your passions and talents, you should immediately declare them to be your purpose.",False),
+S(L1,"What does the example of waste being recycled into power teach?","Nothing is useless; its purpose may simply not be discovered yet","Some people are born without any purpose","Only valuable things have a purpose","What others call you is your true identity"),
+SH(L1,"Complete the line: 'You are not matter, but you ______.' (one word)","matter"),
+S(L2,"Why is purpose a matter of spiritual warfare?","Because every spiritual attack is an attempt to undermine your purpose","Because purpose can only be found through fighting other people","Because the devil wants to give you a different purpose","Because purpose is only for those who are never attacked"),
+S(L2,"The devil is after your life and also after what?","The quality of your life","Your possessions only","Your family background","Your educational certificates"),
+M(L2,"Which three moves make up the enemy's oldest strategy in Genesis 3?",["He questioned what God said","He reframed a protective boundary as God holding back","He engineered desire"],["He openly denied that God exists","He forced Eve to eat by violence"]),
+S(L2,"According to 2 Corinthians 4:4, how does the enemy most often work against people?","By blinding their perception so they cannot see clearly","By possessing every unbeliever","By making them openly hate God","By taking away their talents"),
+S(L2,"What is the enemy's primary objective against a believer?","The quiet prevention of their purpose through distraction","A dramatic destruction of their life","Making them famous so they become proud","Taking away their salvation"),
+M(L2,"Which of these are targets the enemy aims at?",["Your mind","Your identity","Your time"],["Your shoe size","Your nationality"]),
+TF(L2,"Every pain you experience is an attack from the devil.",False),
+S(L2,"Which of these can the enemy never touch in a believer's life?","The Spirit of God in you","Your daily schedule","Your social media accounts","Your comfort"),
+S(L3,"What single question helps you understand your purpose?","What problem necessitated my arrival on earth?","What job pays the most money?","What do my parents want me to become?","What are people my age doing?"),
+S(L3,"According to the lesson, what are people paid for?","The problems they solve","The effort they make","The hours they spend","The certificates they hold"),
+S(L3,"How does your work differ from your job?","Your job pays a salary; your work pays you in value","Your job is spiritual; your work is not","There is no difference between them","Your work pays more money than your job"),
+S(L3,"What does it mean to be 'blessed to be a blessing'?","God blesses you so that you can bless others and the nations","God blesses only those who are already rich","A blessing should be kept for yourself","Blessings come only after you retire"),
+S(L3,"What question does Jaime Casap suggest we ask young people instead of 'What do you want to be when you grow up?'","What problem do you want to solve?","Which company do you want to work for?","How much do you want to earn?","Who is your role model?"),
+TF(L3,"When you discover your purpose and work in it, you cannot be restless, bored or lonely.",True),
+M(L4,"What are the three Ds of purpose?",["Discover","Deliver","Die empty"],["Delay","Decide later"]),
+S(L4,"What happens when you fail to discover what you were born to do?","You will be underrated or mis-rated","You will automatically find another purpose","Nothing changes in your life","You will become wealthy faster"),
+S(L4,"What is an 'overdue pregnancy'?","A purpose you have carried for years without delivering it","A dream that has already been fulfilled","A talent you have trained well","A purpose that belongs to someone else"),
+S(L4,"Why is the grave called the richest place on earth?","It holds untapped potential, books, companies and solutions people never delivered","Because people are buried with their money","Because land in cemeteries is expensive","Because it is where every purpose is fulfilled"),
+S(L4,"What does it mean to 'die empty'?","To deliver everything God sent you to deliver","To spend all your money before you die","To live without any desires","To retire early"),
+S(L4,"What does 'the charm in smallness' teach?","Start small and conquer your locality before you conquer the world","Never start until you have enough money","Small dreams are better than big ones","Only big projects make a difference"),
+SH(L4,"Complete the line: 'Seeds are what drive roots, not ______.' (one word)","fruits","fruit"),
+]
+asg=[
+E(L1,"Using the four symptoms of purpose, describe which symptoms you see in your own life today. Give a real example for each one, and explain why these are signs of a purpose God placed in you rather than proof of what your purpose is."),
+E(L3,"Name one problem in your community that moves you deeply. Explain who suffers because of it, what you already know or do well that could help, and how solving it would make you 'blessed to be a blessing'."),
+E(L4,"Describe an idea, dream or assignment you have carried without delivering it. Explain what has stopped you, who is waiting on the other side of your delivery, and the first small step you will take this week."),
+]
+save("1.1",cw,asg)

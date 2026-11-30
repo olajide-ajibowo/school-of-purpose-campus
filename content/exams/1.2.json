@@ -1,0 +1,473 @@
+{
+ "code": "1.2",
+ "classwork": [
+  {
+   "lesson": "1.2.1",
+   "type": "multi",
+   "prompt": "What are the two types of purpose?",
+   "options": [
+    "Temporary purpose",
+    "Spiritual purpose",
+    "Personal purpose",
+    "Financial purpose"
+   ],
+   "correct": [
+    "1",
+    "2"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "1.2.1",
+   "type": "single",
+   "prompt": "What is every believer's spiritual purpose?",
+   "options": [
+    "To be at peace with everyone and nothing more",
+    "To become a pastor",
+    "To build wealth for the church",
+    "To reconcile people within their target audience to God"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.2.1",
+   "type": "single",
+   "prompt": "Why does this course begin with spiritual purpose?",
+   "options": [
+    "Personal purpose does not matter to God",
+    "If you fail your spiritual assignment, your personal purpose becomes irrelevant",
+    "Spiritual purpose is easier than personal purpose",
+    "Spiritual purpose is only for church leaders"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.2.1",
+   "type": "truefalse",
+   "prompt": "Love, peace and goodness are the whole of your spiritual purpose.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.2.1",
+   "type": "single",
+   "prompt": "What was God's own motivation for reconciling us to Himself?",
+   "options": [
+    "Love",
+    "Duty",
+    "Reward",
+    "Fear"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.2.1",
+   "type": "single",
+   "prompt": "What posture must you keep while fulfilling any purpose?",
+   "options": [
+    "Fear God and keep His commandments",
+    "Seek fame and influence first",
+    "Rely only on your own wisdom",
+    "Keep your purpose secret"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.2.1",
+   "type": "single",
+   "prompt": "What happens to a specific purpose pursued without fulfilling your eternal purpose?",
+   "options": [
+    "It succeeds more quickly",
+    "It becomes an effort in futility that leads to destruction",
+    "It becomes a spiritual purpose",
+    "Nothing; the two are unrelated"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.2.2",
+   "type": "single",
+   "prompt": "How many personal purposes can a person have?",
+   "options": [
+    "One, with several assignments and callings",
+    "None until they are married",
+    "As many as they have talents",
+    "Two: one for work and one for church"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.2.2",
+   "type": "single",
+   "prompt": "What does it usually mean when someone says 'my purposes are\u2026'?",
+   "options": [
+    "They are describing their spiritual purpose",
+    "They are describing their calling",
+    "They have found several purposes",
+    "They are most likely naming assignments"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.2.2",
+   "type": "single",
+   "prompt": "In the picture used in this lesson, purpose is the umbrella. What are assignments?",
+   "options": [
+    "Separate purposes of their own",
+    "A replacement for the purpose",
+    "A breakdown of the purpose",
+    "The pillars the purpose rests on"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.2.2",
+   "type": "single",
+   "prompt": "Someone whose purpose is to restore hope in young people believes writing books is his purpose. What is the result?",
+   "options": [
+    "Nothing changes",
+    "He fulfils his purpose faster",
+    "He limits his purpose and ends with an incomplete destiny",
+    "He gains more callings"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.2.2",
+   "type": "truefalse",
+   "prompt": "Your purpose is something you create for yourself.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.2.2",
+   "type": "single",
+   "prompt": "How should you hold the first draft of your purpose?",
+   "options": [
+    "Secretly, without praying about it",
+    "Loosely, in pencil, to be refined as you pursue God",
+    "Fixed, never to be changed",
+    "As a final decision made by your family"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.2.3",
+   "type": "single",
+   "prompt": "What is a calling?",
+   "options": [
+    "The platform through which your purpose is fulfilled",
+    "A feeling of excitement about a job",
+    "A task for one season",
+    "Another word for purpose"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.2.3",
+   "type": "single",
+   "prompt": "If purpose is the padlock, what is calling?",
+   "options": [
+    "The thief who breaks it",
+    "The key that unlocks it",
+    "The chain that holds it",
+    "The door it is attached to"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.2.3",
+   "type": "single",
+   "prompt": "What does calling determine, according to this lesson?",
+   "options": [
+    "Your date of birth",
+    "Your spiritual purpose",
+    "Your family background",
+    "Resource allocation and opportunities"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.2.3",
+   "type": "single",
+   "prompt": "Why would it be inappropriate for a lawyer to treat the sick in a doctor's place?",
+   "options": [
+    "Lawyers are less important than doctors",
+    "The law forbids lawyers from helping people",
+    "Doctors have more faith",
+    "Each calling provides legitimacy and capability for specific purposes"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.2.3",
+   "type": "truefalse",
+   "prompt": "A calling must be something religious, such as being a pastor.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.2.3",
+   "type": "short",
+   "prompt": "Complete the line: 'God doesn't change you in order to call you. His call ______ you.' (one word)",
+   "options": [],
+   "correct": [
+    "changes"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.2.4",
+   "type": "single",
+   "prompt": "What is an assignment?",
+   "options": [
+    "A spiritual gift",
+    "The platform your purpose rests on",
+    "The tasks you use to fulfil your purpose",
+    "Your one lifelong purpose"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.2.4",
+   "type": "multi",
+   "prompt": "How long can assignments last?",
+   "options": [
+    "For a season",
+    "For a lifetime",
+    "Only one day",
+    "They never end once started"
+   ],
+   "correct": [
+    "0",
+    "1"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "1.2.4",
+   "type": "single",
+   "prompt": "Where should assignments be drawn from?",
+   "options": [
+    "From what is popular",
+    "From what pays the most",
+    "From the Holy Spirit, in partnership with Him",
+    "From intellectual guesswork"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.2.4",
+   "type": "single",
+   "prompt": "In the Sample Blueprint, what do Methuselah John's assignments (community development, a podcast, sharing food with children) have in common?",
+   "options": [
+    "They are each a separate purpose",
+    "They all sit under his one purpose of bearing light",
+    "They are his callings",
+    "They are unrelated to his purpose"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.2.4",
+   "type": "single",
+   "prompt": "Why will you later set timelines for your assignments?",
+   "options": [
+    "Because callings change every year",
+    "Because assignments are time-bound and timelines show you what you have not done",
+    "Because God needs a schedule",
+    "Because purpose expires"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.2.5",
+   "type": "multi",
+   "prompt": "Which of these are proofs of a true purpose?",
+   "options": [
+    "It makes you famous",
+    "It is found in God",
+    "It is lasting",
+    "It is a solution to a problem",
+    "It is easy"
+   ],
+   "correct": [
+    "1",
+    "2",
+    "3"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "1.2.5",
+   "type": "single",
+   "prompt": "What does it mean that a purpose is 'spiritual'?",
+   "options": [
+    "It must be done in church",
+    "It has nothing to do with daily work",
+    "It glorifies God",
+    "It must be the work of a pastor"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.2.5",
+   "type": "single",
+   "prompt": "What is the 'witness in your spirit'?",
+   "options": [
+    "A sign in the sky",
+    "A knowing from the Holy Spirit that this truly is your purpose",
+    "Approval from your friends",
+    "A test result"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.2.5",
+   "type": "single",
+   "prompt": "If your draft purpose fails one of the five proofs, what have you likely found?",
+   "options": [
+    "A sign that you have no purpose",
+    "An assignment rather than your purpose",
+    "Your spiritual purpose",
+    "A false calling"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.2.5",
+   "type": "truefalse",
+   "prompt": "A purpose that lasts only for a season, like a part-time job, can still be your true purpose.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.2.5",
+   "type": "single",
+   "prompt": "Where else will the five proofs be used in the programme?",
+   "options": [
+    "In the Tribes challenges",
+    "They are not used again",
+    "In the admission interview only",
+    "As the rubric for the Capstone Blueprint Defence"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  }
+ ],
+ "assignment": [
+  {
+   "lesson": "1.2.2",
+   "type": "essay",
+   "prompt": "List up to four things you have called 'my purpose' in the past. Explain which of them are really assignments, and propose one purpose that could sit over all of them like an umbrella.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  },
+  {
+   "lesson": "1.2.3",
+   "type": "essay",
+   "prompt": "Describe the platforms or roles where people readily receive you and where resources flow most easily in your life. Explain what these suggest about your possible callings, using the padlock-and-key picture.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  },
+  {
+   "lesson": "1.2.5",
+   "type": "essay",
+   "prompt": "Write your draft purpose and test it honestly against each of the five proofs of prophetic destiny. For each proof, give evidence rather than a simple yes or no.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+from lib import *
+L1,L2,L3,L4,L5="1.2.1","1.2.2","1.2.3","1.2.4","1.2.5"
+cw=[
+M(L1,"What are the two types of purpose?",["Spiritual purpose","Personal purpose"],["Financial purpose","Temporary purpose"]),
+S(L1,"What is every believer's spiritual purpose?","To reconcile people within their target audience to God","To become a pastor","To be at peace with everyone and nothing more","To build wealth for the church"),
+S(L1,"Why does this course begin with spiritual purpose?","If you fail your spiritual assignment, your personal purpose becomes irrelevant","Spiritual purpose is easier than personal purpose","Personal purpose does not matter to God","Spiritual purpose is only for church leaders"),
+TF(L1,"Love, peace and goodness are the whole of your spiritual purpose.",False),
+S(L1,"What was God's own motivation for reconciling us to Himself?","Love","Duty","Fear","Reward"),
+S(L1,"What posture must you keep while fulfilling any purpose?","Fear God and keep His commandments","Seek fame and influence first","Rely only on your own wisdom","Keep your purpose secret"),
+S(L1,"What happens to a specific purpose pursued without fulfilling your eternal purpose?","It becomes an effort in futility that leads to destruction","It succeeds more quickly","It becomes a spiritual purpose","Nothing; the two are unrelated"),
+S(L2,"How many personal purposes can a person have?","One, with several assignments and callings","As many as they have talents","Two: one for work and one for church","None until they are married"),
+S(L2,"What does it usually mean when someone says 'my purposes are…'?","They are most likely naming assignments","They have found several purposes","They are describing their calling","They are describing their spiritual purpose"),
+S(L2,"In the picture used in this lesson, purpose is the umbrella. What are assignments?","A breakdown of the purpose","A replacement for the purpose","Separate purposes of their own","The pillars the purpose rests on"),
+S(L2,"Someone whose purpose is to restore hope in young people believes writing books is his purpose. What is the result?","He limits his purpose and ends with an incomplete destiny","He fulfils his purpose faster","Nothing changes","He gains more callings"),
+TF(L2,"Your purpose is something you create for yourself.",False),
+S(L2,"How should you hold the first draft of your purpose?","Loosely, in pencil, to be refined as you pursue God","Fixed, never to be changed","Secretly, without praying about it","As a final decision made by your family"),
+S(L3,"What is a calling?","The platform through which your purpose is fulfilled","Another word for purpose","A task for one season","A feeling of excitement about a job"),
+S(L3,"If purpose is the padlock, what is calling?","The key that unlocks it","The door it is attached to","The thief who breaks it","The chain that holds it"),
+S(L3,"What does calling determine, according to this lesson?","Resource allocation and opportunities","Your spiritual purpose","Your date of birth","Your family background"),
+S(L3,"Why would it be inappropriate for a lawyer to treat the sick in a doctor's place?","Each calling provides legitimacy and capability for specific purposes","Lawyers are less important than doctors","Doctors have more faith","The law forbids lawyers from helping people"),
+TF(L3,"A calling must be something religious, such as being a pastor.",False),
+SH(L3,"Complete the line: 'God doesn't change you in order to call you. His call ______ you.' (one word)","changes"),
+S(L4,"What is an assignment?","The tasks you use to fulfil your purpose","Your one lifelong purpose","The platform your purpose rests on","A spiritual gift"),
+M(L4,"How long can assignments last?",["For a season","For a lifetime"],["They never end once started","Only one day"]),
+S(L4,"Where should assignments be drawn from?","From the Holy Spirit, in partnership with Him","From intellectual guesswork","From what is popular","From what pays the most"),
+S(L4,"In the Sample Blueprint, what do Methuselah John's assignments (community development, a podcast, sharing food with children) have in common?","They all sit under his one purpose of bearing light","They are each a separate purpose","They are his callings","They are unrelated to his purpose"),
+S(L4,"Why will you later set timelines for your assignments?","Because assignments are time-bound and timelines show you what you have not done","Because purpose expires","Because callings change every year","Because God needs a schedule"),
+M(L5,"Which of these are proofs of a true purpose?",["It is lasting","It is found in God","It is a solution to a problem"],["It makes you famous","It is easy"]),
+S(L5,"What does it mean that a purpose is 'spiritual'?","It glorifies God","It must be the work of a pastor","It must be done in church","It has nothing to do with daily work"),
+S(L5,"What is the 'witness in your spirit'?","A knowing from the Holy Spirit that this truly is your purpose","Approval from your friends","A sign in the sky","A test result"),
+S(L5,"If your draft purpose fails one of the five proofs, what have you likely found?","An assignment rather than your purpose","A false calling","A sign that you have no purpose","Your spiritual purpose"),
+TF(L5,"A purpose that lasts only for a season, like a part-time job, can still be your true purpose.",False),
+S(L5,"Where else will the five proofs be used in the programme?","As the rubric for the Capstone Blueprint Defence","In the admission interview only","In the Tribes challenges","They are not used again"),
+]
+asg=[
+E(L2,"List up to four things you have called 'my purpose' in the past. Explain which of them are really assignments, and propose one purpose that could sit over all of them like an umbrella."),
+E(L3,"Describe the platforms or roles where people readily receive you and where resources flow most easily in your life. Explain what these suggest about your possible callings, using the padlock-and-key picture."),
+E(L5,"Write your draft purpose and test it honestly against each of the five proofs of prophetic destiny. For each proof, give evidence rather than a simple yes or no."),
+]
+save("1.2",cw,asg)

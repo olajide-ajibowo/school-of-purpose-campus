@@ -1,0 +1,392 @@
+{
+ "code": "2.2",
+ "classwork": [
+  {
+   "lesson": "2.2.1",
+   "type": "single",
+   "prompt": "What is the difference between 'the pain of purpose' and 'the purpose of pain'?",
+   "options": [
+    "The first is physical pain; the second is emotional pain",
+    "The first is the burden of pursuing purpose; the second is what God does with pain to shape you",
+    "The first is from the devil; the second is from God",
+    "They mean exactly the same thing"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.2.1",
+   "type": "single",
+   "prompt": "A dream that once inspired you starts to feel bitter. What does this lesson suggest it may be?",
+   "options": [
+    "The burden of purpose, not necessarily a curse",
+    "Proof that the dream was never from God",
+    "A sign to abandon the dream",
+    "Punishment for past sins"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.2.1",
+   "type": "truefalse",
+   "prompt": "God sends pain to afflict people who are pursuing their purpose.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.2.1",
+   "type": "single",
+   "prompt": "What does the story of Mary teach about favour?",
+   "options": [
+    "Favour does not always arrive as breakthrough; it can be disguised as shame and pain",
+    "Shame means favour has been withdrawn",
+    "Favour is only for priests",
+    "Favour always brings immediate comfort"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.2.1",
+   "type": "single",
+   "prompt": "Why does the lesson say you cannot pray away the pain of purpose?",
+   "options": [
+    "Fasting is more powerful than prayer",
+    "Prayer does not work",
+    "It is part of how God shapes you; instead, focus on God and He will show you the why",
+    "God does not hear prayers about pain"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.2.1",
+   "type": "single",
+   "prompt": "How is the magnitude of your pain related to your purpose?",
+   "options": [
+    "It is directly proportional to the magnitude of your purpose",
+    "Pain only comes to people without purpose",
+    "Bigger pain means a smaller purpose",
+    "There is no relationship"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.2.1",
+   "type": "single",
+   "prompt": "What should you do if the pain you are carrying feels too heavy?",
+   "options": [
+    "Speak to your pastor, a mentor or a trusted adult, and keep bringing it to God",
+    "Carry it alone in silence",
+    "Stop pursuing your purpose",
+    "Post about it on social media for validation"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.2.2",
+   "type": "single",
+   "prompt": "What does the picture of the potter teach?",
+   "options": [
+    "Pain means God has finished with you",
+    "You must shape yourself",
+    "Even while you are pressed and moulded, God never lets go of you",
+    "God throws away clay that looks formless"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.2.2",
+   "type": "short",
+   "prompt": "In the School of Purpose, we don't call pain, pain. What do we call it? (one word)",
+   "options": [],
+   "correct": [
+    "process"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.2.2",
+   "type": "single",
+   "prompt": "What does Genesis 50:20 show about painful experiences?",
+   "options": [
+    "God causes harm to teach lessons",
+    "What others intended for harm, God can use for good",
+    "Joseph's brothers did nothing wrong",
+    "Painful experiences have no meaning"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.2.2",
+   "type": "truefalse",
+   "prompt": "God orchestrates our pain, but He can turn it into building blocks.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.2.2",
+   "type": "multi",
+   "prompt": "What does pain give you, according to this lesson?",
+   "options": [
+    "Equipped hindsight",
+    "Freedom from all future trouble",
+    "A sharper mindset",
+    "Automatic wealth",
+    "Foresight"
+   ],
+   "correct": [
+    "0",
+    "2",
+    "4"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "2.2.2",
+   "type": "single",
+   "prompt": "What does understanding the purpose of pain keep you from doing?",
+   "options": [
+    "Helping others",
+    "Needing God",
+    "Ever feeling pain again",
+    "Squandering the scars you bear"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.2.2",
+   "type": "single",
+   "prompt": "What does John 16:33 promise alongside trouble in this world?",
+   "options": [
+    "A life without any trouble",
+    "That trouble only comes to unbelievers",
+    "Peace in Christ, who has overcome the world",
+    "Riches after suffering"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.2.3",
+   "type": "single",
+   "prompt": "When the same kind of pain keeps returning, what should you look for?",
+   "options": [
+    "Someone to blame",
+    "A new church",
+    "A way to avoid all pain",
+    "The theme that repeats, not just the event"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.2.3",
+   "type": "short",
+   "prompt": "Complete the line: 'Your scars will make you a ______.' (one word)",
+   "options": [],
+   "correct": [
+    "star"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.2.3",
+   "type": "single",
+   "prompt": "Who are often the people you are sent to?",
+   "options": [
+    "People who have never suffered",
+    "People who share your repeated pain",
+    "Only your family",
+    "Only famous people"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.2.3",
+   "type": "single",
+   "prompt": "What does 2 Corinthians 1:3-4 teach about comfort?",
+   "options": [
+    "Only pastors can comfort others",
+    "God comforts us so that we can comfort others with the same comfort",
+    "Comfort should be kept for ourselves",
+    "Comfort comes only after trouble ends"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.2.3",
+   "type": "multi",
+   "prompt": "Which steps help you trace your repeated-pain pattern?",
+   "options": [
+    "Circle the themes that repeat",
+    "Notice who you relate to most easily because of what you have been through",
+    "Blame others for each season",
+    "List your painful seasons by age",
+    "Forget the painful seasons quickly"
+   ],
+   "correct": [
+    "0",
+    "1",
+    "3"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "2.2.3",
+   "type": "truefalse",
+   "prompt": "Every painful experience is a signal of your purpose.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.2.4",
+   "type": "single",
+   "prompt": "What is the 'backstage'?",
+   "options": [
+    "The hidden season of preparation before your purpose is seen",
+    "The period after you retire",
+    "A time of rest with no responsibilities",
+    "A place to hide from God"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.2.4",
+   "type": "single",
+   "prompt": "Why should you resist hastily claiming your passions, talents and life issues as your purpose?",
+   "options": [
+    "They are never related to purpose",
+    "Others will copy them",
+    "God needs to confirm what they mean in the backstage",
+    "Claiming them is sinful"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.2.4",
+   "type": "multi",
+   "prompt": "What is the backstage for?",
+   "options": [
+    "Building foundations your purpose will stand on",
+    "Seeking validation on social media",
+    "Performing for an audience",
+    "Training through fasting, deep study and prayer"
+   ],
+   "correct": [
+    "0",
+    "3"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "2.2.4",
+   "type": "short",
+   "prompt": "Complete the line: 'Your purpose is not a performance for an audience, but a ______ to fulfil.' (one word)",
+   "options": [],
+   "correct": [
+    "mission"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.2.4",
+   "type": "single",
+   "prompt": "What does Colossians 3:2 tell believers to set their minds on?",
+   "options": [
+    "Their past failures",
+    "Things above, not earthly things",
+    "Earthly success",
+    "Other people's opinions"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  }
+ ],
+ "assignment": [
+  {
+   "lesson": "2.2.1",
+   "type": "essay",
+   "prompt": "Describe a dream or vision in your life that has started to feel heavy or bitter. Using this lesson, explain whether it may be the burden of purpose, and how favour has sometimes come to you dressed as shame or pain.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  },
+  {
+   "lesson": "2.2.3",
+   "type": "essay",
+   "prompt": "Trace your repeated-pain pattern: list your painful seasons, name the themes that repeat, and write what each season built in you. Explain who you now relate to most easily, and what this may suggest about the people you are sent to. Share only what you are comfortable sharing.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  },
+  {
+   "lesson": "2.2.4",
+   "type": "essay",
+   "prompt": "Write your 30-day backstage plan. Name the passions or talents you have been quick to call your purpose, where you have sought validation instead of preparation, the disciplines you will practise (when and for how long), and who will hold you accountable.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  }
+ ]
+}

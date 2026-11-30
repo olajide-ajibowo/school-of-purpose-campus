@@ -1,0 +1,40 @@
+from lib import *
+L1,L2,L3,L4,L5="1.3.1","1.3.2","1.3.3","1.3.4","1.3.5"
+cw=[
+S(L1,"Where does every meaningful pursuit of purpose begin and end?","In Christ","In education","In ambition","In personal effort"),
+S(L1,"What problem did Jesus come to solve?","The problem of sin","The problem of poverty only","The problem of political oppression","The problem of sickness only"),
+SH(L1,"Purpose is the most important discovery you can make after what? (one word)","salvation"),
+M(L1,"Which of these are among the four steps to salvation?",["Acknowledge that you have sinned","Confess and forsake your sins","Accept Christ into your life"],["Earn forgiveness through good works","Wait until you feel worthy"]),
+S(L1,"Which scripture goes with the step 'acknowledge that you have sinned'?","Romans 3:23","1 Timothy 6:6","Psalm 5:3","Luke 4:18"),
+S(L1,"For a believer who has fallen, what must they do with Christ's forgiveness to be truly saved?","Accept the redemption","Earn it again through good works","Wait for a sign before believing it","Keep paying for the sin with guilt"),
+S(L1,"What should a new believer do after praying the prayer of salvation?","Join a Christ-believing church and walk the journey with others","Keep the decision to themselves","Wait until they feel perfect before telling anyone","Stop praying until they find their purpose"),
+S(L2,"What is the difference between being born a Christian and being born again?","Being born again is personally giving your life to Christ, not just inheriting a faith","There is no difference","Being born again means attending church more often","Being born a Christian is a higher level of faith"),
+S(L2,"What does it mean to truly love God, as opposed to merely liking Him?","Keeping His commandments and dwelling in His presence","Talking about God often","Attending every church event","Having spiritual gifts"),
+TF(L2,"Operating in spiritual gifts proves that a person has a true relationship with God.",False),
+S(L2,"What did the experience of operating in gifts while living in sin teach about salvation?","It is not just about loving God but also about fearing Him","Gifts make sin acceptable","Fear of God is not necessary","Sin has no effect on a believer"),
+S(L2,"Following Christ fully may cost you friends, habits and relationships. What does Matthew 10:39 say about this?","Whoever loses their life for Christ's sake will find it","You should avoid any cost","Only pastors need to pay a cost","The cost means God is against you"),
+S(L2,"How does a born-again believer relate to sin differently from someone in religion?","They are no longer a slave to sin, even if they sometimes slip","They never struggle with sin again","They live in a cycle of guilt","Sin no longer matters"),
+SH(L2,"Complete the line: 'For a bow to hit its target, it must be ______.' (one word)","positioned"),
+S(L3,"What should be the main reason for pursuing Christ?","To discover His love for you and yours for Him","Only to discover your purpose","To gain wealth","To be respected in church"),
+SH(L3,"Complete the line: 'God wants you more than He wants to ______ you.' (one word)","use"),
+S(L3,"What is God's true 'portfolio', according to John 3:16-17?","Love and putting the world right, not accusation","Punishment and blame","Distance and authority","Indifference to human struggle"),
+S(L3,"What is the natural consequence of pursuing God?","Encounters, and with them your purpose","Instant wealth","A life without difficulties","Popularity"),
+S(L3,"What does Matthew 6:33 ask you to seek first?","God's kingdom and His righteousness","Your career","Your purpose","Financial security"),
+TF(L3,"According to Romans 8, even the worst sins listed in Scripture cannot drive a wedge between a believer and Christ's love.",True),
+S(L4,"What does the anointing signify?","God choosing and enabling you to perform in His purpose","A reward for good behaviour","A title given by a church","A feeling of excitement"),
+S(L4,"What gift did Christ leave for believers, according to John 14:16?","The Holy Spirit, the Comforter","A written list of everyone's purpose","Angels to do the work for them","Riches"),
+S(L4,"How does the Holy Spirit teach differently from a classroom?","He leads and reveals rather than lecturing and ranking","He gives exams and grades","He teaches only pastors","He presses everyone into the same mould"),
+S(L4,"Why might someone be anointed, gifted or called yet not fulfil their prophetic destiny?","They fail to make choices that align with God's help","God withdraws their gifts","Their calling was false","They did not attend Bible school"),
+TF(L4,"Discovering your purpose is a lonely journey you must make by yourself.",False),
+M(L5,"What does 'looking up' entail?",["Spending time with God","Studying His word","Praying"],["Comparing yourself with others","Waiting for others to tell you your purpose"]),
+S(L5,"What does John 5:19 teach about Jesus' daily life?","He did only what He saw the Father doing","He planned His day before praying","He did whatever people asked of Him","He rested every day"),
+S(L5,"Why should you guard the first hour after waking?","It is when you are most alert and impressionable, and whoever engineers it engineers your day","It is the only time God listens","It is the best time to check messages","It is when your purpose is decided"),
+S(L5,"Before adding any other new routine, how long should you keep the guarded morning?","28 consecutive days","One day","One year","Only on Sundays"),
+S(L5,"What is the rule about your phone in the guarded morning?","No screen before the Spirit","Check messages first, then pray","Pray while scrolling","Use the phone to set your agenda"),
+]
+asg=[
+E(L2,"Compare religion and relationship with God using the lesson's four contrasts (how you know God, your devotion, your sin, your gifts). Then describe honestly where your own walk stands today and what would need to change."),
+E(L3,"Describe the picture of God you grew up with. Using John 3:16-17 and Romans 8:31-39, explain how that picture compares with God's real portfolio, and how this changes the reason you pursue Him."),
+E(L5,"Write your personal pursuit plan: when and where you will meet God daily, how you will keep your phone away, your Scripture plan, your prayer focus, and who will check on you. Explain how it follows the rhythm of Jesus."),
+]
+save("1.3",cw,asg)

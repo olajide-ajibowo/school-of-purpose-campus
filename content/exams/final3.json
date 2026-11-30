@@ -1,0 +1,471 @@
+{
+ "phase": 3,
+ "final": [
+  {
+   "lesson": "3.1",
+   "type": "single",
+   "prompt": "A believer says, 'I keep failing at my morning devotion because I lack discipline.' What does Course 3.1 suggest may be happening?",
+   "options": [
+    "They should give up mornings",
+    "Morning devotion is unnecessary",
+    "They do not love God",
+    "They may be fighting a designed system with willpower alone"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.1",
+   "type": "single",
+   "prompt": "Which of these is an example of routine engineering at the level of identity?",
+   "options": [
+    "Scrolling at night",
+    "Believing 'I'm just not a morning person' when it was installed",
+    "Checking your phone on waking",
+    "Craving sugar"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.1",
+   "type": "single",
+   "prompt": "What three moves did the serpent use in Genesis 3?",
+   "options": [
+    "He bribed, lied and fled",
+    "He threatened, forced and destroyed",
+    "He prayed, fasted and tempted",
+    "He questioned, reframed and engineered desire"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.1",
+   "type": "single",
+   "prompt": "Why does the lesson say Jeremiah 1:5 matters against generational patterns?",
+   "options": [
+    "It proves families do not matter",
+    "It means you have no inheritance",
+    "God knew, set apart and appointed you before any engineering reached you",
+    "It applies only to prophets"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.1",
+   "type": "single",
+   "prompt": "Which statement about the hidden curriculum of school is correct?",
+   "options": [
+    "It has no effect after graduation",
+    "It can teach dependency on approval, comparison and waiting for permission",
+    "It always develops prophetic identity",
+    "It only teaches maths and language"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.1",
+   "type": "single",
+   "prompt": "Why is the stopping point so important in the attention economy?",
+   "options": [
+    "Platforms add stopping points to help you",
+    "Stopping points are only for Sabbath",
+    "Stopping points waste time",
+    "Every pause is a moment of choice, and platforms are designed to remove it"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.1",
+   "type": "single",
+   "prompt": "Which pair correctly matches John's three channels to what they engineer?",
+   "options": [
+    "They engineer nothing",
+    "Lust of the flesh: status; lust of the eyes: appetite; pride of life: desire",
+    "All three engineer only money",
+    "Lust of the flesh: appetite; lust of the eyes: desire; pride of life: identity and status"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.1",
+   "type": "multi",
+   "prompt": "Which of these can the invisible engineer never touch?",
+   "options": [
+    "Your phone settings",
+    "Your daily schedule",
+    "The finished work of the cross",
+    "The church",
+    "The indwelling Spirit"
+   ],
+   "correct": [
+    "2",
+    "3",
+    "4"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "3.2",
+   "type": "single",
+   "prompt": "What did Daniel do that is described as 'pre-decision'?",
+   "options": [
+    "He decided after eating",
+    "He resolved not to defile himself before the meal was served",
+    "He waited for the king's permission",
+    "He asked others to decide for him"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.2",
+   "type": "single",
+   "prompt": "How did Daniel relate to Babylon's system?",
+   "options": [
+    "He openly rebelled",
+    "He fully assimilated",
+    "He withdrew completely",
+    "He engaged it with excellence while keeping fixed boundaries"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.2",
+   "type": "single",
+   "prompt": "What does John 5:19 reveal about Jesus' life?",
+   "options": [
+    "He did only what He saw the Father doing",
+    "He planned His own agenda",
+    "He followed the crowd's demands",
+    "He worked without rest"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.2",
+   "type": "single",
+   "prompt": "How did Jesus counter each wilderness temptation?",
+   "options": [
+    "By running away",
+    "With argument",
+    "With a miracle",
+    "With the specific Word of Scripture"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.2",
+   "type": "truefalse",
+   "prompt": "Daniel's prayer routine survived the decree because it had been built in ordinary time.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.3",
+   "type": "single",
+   "prompt": "Why does the rebuild install one pillar at a time?",
+   "options": [
+    "There is only one pillar",
+    "Pillars cannot work together",
+    "Sequence over simultaneity: changing everything at once leads to overwhelm and relapse",
+    "It is faster"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.3",
+   "type": "multi",
+   "prompt": "Which are among the five pillars of the rebuild?",
+   "options": [
+    "Financial investment",
+    "The guarded morning",
+    "Governed attention",
+    "Prophetic community",
+    "Weekly entertainment"
+   ],
+   "correct": [
+    "1",
+    "2",
+    "3"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "3.3",
+   "type": "single",
+   "prompt": "What does a high Engineering Access Score show?",
+   "options": [
+    "That your routine is self-governed",
+    "That you sleep well",
+    "That you are spiritually mature",
+    "That outside systems have heavy access to key points of your day"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.3",
+   "type": "single",
+   "prompt": "Which are the load-bearing walls of the weekly architecture?",
+   "options": [
+    "Social media, news and entertainment",
+    "Sleep, food and television",
+    "Shopping, travel and work",
+    "The Sabbath, the guarded morning and the deep work investment"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.3",
+   "type": "single",
+   "prompt": "What typically happens in weeks 1 to 4 of a new routine?",
+   "options": [
+    "Identity shift",
+    "Immediate fruitfulness",
+    "Resistance and discomfort, which is the old engineering fighting back",
+    "Nothing changes"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.4",
+   "type": "single",
+   "prompt": "Which statement best describes the mind's role in purpose?",
+   "options": [
+    "It cannot be changed",
+    "It is less important than talent",
+    "It is the channel through which purpose finds expression and ideas are generated",
+    "It only stores memories"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.4",
+   "type": "single",
+   "prompt": "An idea is popular but has nothing to do with your purpose. What does Course 3.4 say?",
+   "options": [
+    "Trends are always from God",
+    "Ideas do not matter",
+    "Follow every trend",
+    "The trend is not always the purpose; purpose puts your ideas in perspective"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.4",
+   "type": "single",
+   "prompt": "Which story illustrates that a good idea attracts resources even without money?",
+   "options": [
+    "The refrigerator in Dallol",
+    "The students who organised a conference with no bank account",
+    "Beethoven composing",
+    "The three bricklayers"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.4",
+   "type": "single",
+   "prompt": "A student keeps giving presentations without preparing, and they keep failing. Which teaching explains this?",
+   "options": [
+    "Presentations are not important",
+    "Lack of preparedness is the great secret to failure",
+    "Failure is always spiritual attack",
+    "Some people are born to fail"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.4",
+   "type": "single",
+   "prompt": "Where does true self-motivation come from?",
+   "options": [
+    "From money",
+    "From God within you: Christ in you",
+    "From other people's praise",
+    "From competition"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.5",
+   "type": "single",
+   "prompt": "Tiredness and dissatisfaction can be God's signal to do what?",
+   "options": [
+    "Blame others",
+    "Quit your purpose",
+    "Ignore the feeling",
+    "Rest and re-evaluate how you are spending your time and energy"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.5",
+   "type": "single",
+   "prompt": "What is the right response when something you want is 'not yet'?",
+   "options": [
+    "Force it to happen now",
+    "Worry until it comes",
+    "Wait patiently and keep taking steps, trusting the process",
+    "Give up"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.5",
+   "type": "single",
+   "prompt": "How should you handle counsel, even from someone who discourages you?",
+   "options": [
+    "Accept it without thinking",
+    "Argue against it",
+    "Receive it and examine it without prejudice",
+    "Reject it immediately"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.5",
+   "type": "single",
+   "prompt": "What lesson does 'the crown picks the scars' teach?",
+   "options": [
+    "Those who persevere through failure and pain are the ones crowned",
+    "Only the talented are crowned",
+    "Failure is final",
+    "Scars disqualify you"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.2",
+   "type": "truefalse",
+   "prompt": "Daniel stayed inside Babylon's system and served it with excellence.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.4",
+   "type": "single",
+   "prompt": "What does Joseph's gift working in prison illustrate?",
+   "options": [
+    "Let your vision kill your desert",
+    "Dreams should be abandoned",
+    "Prisons end purpose",
+    "Gifts only work in palaces"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.5",
+   "type": "truefalse",
+   "prompt": "Depending on human praise is a reliable way to stay motivated.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.3",
+   "type": "essay",
+   "prompt": "Describe how routine engineering has shaped your own daily life, using what you found in your Routine Audit. Then explain your rebuild plan: which pillars you will install, in what order, and how the examples of Daniel and Jesus guide you.",
+   "options": [],
+   "correct": [],
+   "marks": 10
+  },
+  {
+   "lesson": "3.4",
+   "type": "essay",
+   "prompt": "Take one idea that flows from your purpose. Explain its vision, why it is not merely a trend, how you are preparing (knowledge, skill and character), and how you will keep going in a desert season.",
+   "options": [],
+   "correct": [],
+   "marks": 10
+  }
+ ]
+}

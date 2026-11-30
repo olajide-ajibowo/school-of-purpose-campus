@@ -1,0 +1,413 @@
+{
+ "code": "2.3",
+ "classwork": [
+  {
+   "lesson": "2.3.1",
+   "type": "multi",
+   "prompt": "What are the three Ts of talent?",
+   "options": [
+    "Tell",
+    "Trace",
+    "Trade",
+    "Train",
+    "Test"
+   ],
+   "correct": [
+    "1",
+    "2",
+    "3"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "2.3.1",
+   "type": "single",
+   "prompt": "What is a talent?",
+   "options": [
+    "An innate ability from God designed for your unique assignments",
+    "A spiritual gift from the Holy Spirit",
+    "A skill you can only learn at school",
+    "A hobby with no link to purpose"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.3.1",
+   "type": "multi",
+   "prompt": "Through what does your gift make room for your purpose?",
+   "options": [
+    "Luck",
+    "People",
+    "Resources",
+    "Places",
+    "Titles"
+   ],
+   "correct": [
+    "1",
+    "2",
+    "3"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "2.3.1",
+   "type": "short",
+   "prompt": "Complete the line: 'If purpose is the lock, talent is the ______.' (one word)",
+   "options": [],
+   "correct": [
+    "key"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.3.1",
+   "type": "single",
+   "prompt": "Many people see their gift but do not recognise it. What is the problem, according to this lesson?",
+   "options": [
+    "They are too young",
+    "They are not looking with knowledge and understanding",
+    "Gifts are only for some people",
+    "They have no gifts"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.3.1",
+   "type": "single",
+   "prompt": "What does 'What God calls for, He provides for' mean for your talents?",
+   "options": [
+    "Calling and gifts are unrelated",
+    "You must provide your own gifts",
+    "If God called you to a purpose, He has already placed the gifts for it inside you",
+    "God provides money before He calls you"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.3.2",
+   "type": "single",
+   "prompt": "Why is it not enough just to trace and trade a talent?",
+   "options": [
+    "Trading is sinful",
+    "Talents never change",
+    "Tracing a talent is a waste of time",
+    "Talents need training to reach their full potential and become marketable"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.3.2",
+   "type": "single",
+   "prompt": "How does a trained ability differ from a natural ability?",
+   "options": [
+    "It cannot be useful to others",
+    "It shows up consistently and reliably, even under pressure",
+    "It is given at birth",
+    "It is raw and uneven"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.3.2",
+   "type": "single",
+   "prompt": "What does the parable of the talents (Matthew 25:15) teach about comparison?",
+   "options": [
+    "You should copy the person with the most talents",
+    "People receive different amounts according to their abilities, so run your own race",
+    "Those with fewer talents are less loved",
+    "Everyone receives exactly the same"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.3.2",
+   "type": "short",
+   "prompt": "Complete the line: 'If you do not grow something you want, something you don't ______ will grow.' (one word)",
+   "options": [],
+   "correct": [
+    "want"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.3.2",
+   "type": "single",
+   "prompt": "Someone wants to be a good public speaker but never practises speaking in public. What is happening?",
+   "options": [
+    "Their talent is growing naturally",
+    "They are being humble",
+    "Unintentional growth: their lack of skill and stage fright are growing",
+    "Nothing is happening"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.3.2",
+   "type": "single",
+   "prompt": "What is one of the most effective ways to train a talent?",
+   "options": [
+    "Waiting until you are paid",
+    "Comparing yourself with others",
+    "Service, even in unpaid roles",
+    "Keeping it to yourself"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.3.3",
+   "type": "single",
+   "prompt": "What does it mean that 'your talent sponsors your purpose'?",
+   "options": [
+    "A trained talent can become a marketable skill that funds your purpose",
+    "Talents must be given away for free",
+    "Your purpose pays for your talent",
+    "Purpose has no financial needs"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.3.3",
+   "type": "single",
+   "prompt": "What was the problem of the servant who buried his master's money?",
+   "options": [
+    "He did not know the master",
+    "He had too little to start with",
+    "Laziness alone",
+    "Fear"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.3.3",
+   "type": "truefalse",
+   "prompt": "Many talents are buried today because they are too small to matter.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.3.3",
+   "type": "single",
+   "prompt": "What lesson does the story of Jack Ma teach in this course?",
+   "options": [
+    "Rejection proves you have no talent",
+    "Success comes without rejection",
+    "Don't let a bad situation distract you from what is within you; problem solvers create value",
+    "Only technology talents matter"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.3.3",
+   "type": "single",
+   "prompt": "What is the order from gift to sponsor?",
+   "options": [
+    "Trace, train, trade, sponsor",
+    "Trade, trace, train, sponsor",
+    "Train, sponsor, trace, trade",
+    "Sponsor, trade, train, trace"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.3.3",
+   "type": "single",
+   "prompt": "Which of these may be traded for financial gain to sponsor your purpose?",
+   "options": [
+    "Your spiritual gifts",
+    "Neither",
+    "Your talents",
+    "Both talents and spiritual gifts"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.3.4",
+   "type": "single",
+   "prompt": "How do spiritual gifts differ from talents?",
+   "options": [
+    "They are only for pastors",
+    "They are weaker than talents",
+    "They are learned at school",
+    "They are supernatural, going beyond physical abilities"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.3.4",
+   "type": "multi",
+   "prompt": "Which of these gifts appear in Romans 12 or 1 Corinthians 12?",
+   "options": [
+    "Beautifying spaces",
+    "Baking",
+    "Prophecy",
+    "Word of knowledge",
+    "Administration"
+   ],
+   "correct": [
+    "2",
+    "3",
+    "4"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "2.3.4",
+   "type": "single",
+   "prompt": "Why must spiritual gifts never be used for financial gain?",
+   "options": [
+    "They are freely received and should be used only as the Holy Spirit directs",
+    "They are worth too little",
+    "Using them for gain is illegal",
+    "They stop working after one use"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.3.4",
+   "type": "short",
+   "prompt": "Complete the line: 'A spiritual gift is a resource. God is the ______.' (one word)",
+   "options": [],
+   "correct": [
+    "source"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.3.4",
+   "type": "single",
+   "prompt": "How do you discover your spiritual gifts?",
+   "options": [
+    "By looking up, within and around, and through mentorship and service",
+    "By taking an online quiz",
+    "By asking for gifts you admire",
+    "By copying a famous preacher"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.3.5",
+   "type": "single",
+   "prompt": "Before writing a spiritual gift on your blueprint sheet, what should you check?",
+   "options": [
+    "Can you earn money from it?",
+    "Has it operated more than once, built others up, and been confirmed by mature believers?",
+    "Does it make you look impressive?",
+    "Do your friends have the same gift?"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.3.5",
+   "type": "single",
+   "prompt": "How should entries on your blueprint sheet be written?",
+   "options": [
+    "Only the gifts you wish you had",
+    "Short, specific phrases, with dates where possible",
+    "Without any evidence",
+    "Long essays about each gift"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.3.5",
+   "type": "single",
+   "prompt": "According to 1 Peter 4:10, why were gifts given?",
+   "options": [
+    "To serve others, as faithful stewards of God's grace",
+    "To keep for ourselves",
+    "To make us famous",
+    "To compete with others"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  }
+ ],
+ "assignment": [
+  {
+   "lesson": "2.3.2",
+   "type": "essay",
+   "prompt": "Choose one of your talents. Explain whether it is mostly natural or already trained, what is still raw about it, what you will learn in the next 90 days, and where you will serve in order to train it.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  },
+  {
+   "lesson": "2.3.3",
+   "type": "essay",
+   "prompt": "Describe how one of your talents could become a marketable skill that sponsors your purpose. Who has a problem it solves, what would make it excellent enough to trade, and what is your first step this month?",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  },
+  {
+   "lesson": "2.3.5",
+   "type": "essay",
+   "prompt": "Fill your Talent and Spiritual Gift items. List your talents and spiritual gifts with one piece of evidence or example for each, explain how you tested them, and say why talents may sponsor your purpose while spiritual gifts must never be traded.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  }
+ ]
+}

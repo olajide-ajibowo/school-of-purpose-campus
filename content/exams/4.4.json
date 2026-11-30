@@ -1,0 +1,326 @@
+{
+ "code": "4.4",
+ "classwork": [
+  {
+   "lesson": "4.4.1",
+   "type": "single",
+   "prompt": "What is a prophetic blueprint?",
+   "options": [
+    "A comprehensive guide to everything the Lord has called you to do, including warnings and enablements",
+    "A list of your achievements",
+    "A prediction of your future wealth",
+    "A building plan"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.4.1",
+   "type": "single",
+   "prompt": "How many items does the prophetic blueprint in this programme have?",
+   "options": [
+    "Twenty",
+    "Thirteen",
+    "Five",
+    "Seven"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.4.1",
+   "type": "single",
+   "prompt": "Why is the list of blueprint items not exhaustive?",
+   "options": [
+    "Students may add anything they like",
+    "Revelation is progressive, and God may reveal more",
+    "It changes every year by rule",
+    "The author forgot some items"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.4.1",
+   "type": "single",
+   "prompt": "What structure should each item of your blueprint follow?",
+   "options": [
+    "Only the item name",
+    "Your name, then the item, its definition and your response",
+    "A long essay for each item",
+    "Questions without answers"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.4.1",
+   "type": "multi",
+   "prompt": "Which checks should a blueprint pass before you submit it?",
+   "options": [
+    "Consistent: every item connects to your purpose",
+    "Long and impressive",
+    "Dated",
+    "Confirmed by Scripture, the Spirit's witness and godly people",
+    "Copied from the Sample Blueprint"
+   ],
+   "correct": [
+    "0",
+    "2",
+    "3"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "4.4.1",
+   "type": "single",
+   "prompt": "In which course did you study destiny warnings?",
+   "options": [
+    "Course 1.1",
+    "Course 4.2",
+    "Course 2.5",
+    "Course 3.3"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.4.1",
+   "type": "single",
+   "prompt": "What makes a blueprint strong, as the Sample Blueprint shows?",
+   "options": [
+    "It uses difficult words",
+    "Its items hang together around its purpose",
+    "It has the most items",
+    "It is written quickly"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.4.2",
+   "type": "single",
+   "prompt": "What is the Blueprint Defence?",
+   "options": [
+    "A testing of your blueprint before a panel, not an exam of perfection",
+    "A debate you must win",
+    "A formality with no feedback",
+    "A test of memory"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.4.2",
+   "type": "single",
+   "prompt": "What serves as the rubric for the defence?",
+   "options": [
+    "The five Proofs of Prophetic Destiny",
+    "The opinions of your friends",
+    "The number of items completed",
+    "The length of the presentation"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.4.2",
+   "type": "single",
+   "prompt": "Under the proof 'purpose solves a problem', what might the panel ask?",
+   "options": [
+    "What problem, and for whom?",
+    "Who taught you?",
+    "How famous will you become?",
+    "How much money will it make?"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.4.2",
+   "type": "single",
+   "prompt": "About how long should your defence presentation be?",
+   "options": [
+    "Ten to fifteen minutes",
+    "One hour",
+    "As long as you like",
+    "Two minutes"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.4.2",
+   "type": "single",
+   "prompt": "How should you handle a question you cannot yet answer?",
+   "options": [
+    "Refuse to answer",
+    "Be honest and say 'I don't know yet'",
+    "Make up an answer",
+    "Change the subject"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.4.2",
+   "type": "short",
+   "prompt": "Complete the line: 'Receive counsel. Then ______ it.' (one word)",
+   "options": [],
+   "correct": [
+    "examine"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.4.3",
+   "type": "multi",
+   "prompt": "What are the steps of defence day?",
+   "options": [
+    "Sign off",
+    "Revise",
+    "Present",
+    "Listen",
+    "Argue"
+   ],
+   "correct": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "4.4.3",
+   "type": "truefalse",
+   "prompt": "Once your blueprint is signed off, discovery is finished.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.4.3",
+   "type": "single",
+   "prompt": "What does the Lionel Richie story in this lesson teach?",
+   "options": [
+    "Delivering your assignment can help people in ways you may never see",
+    "Music is the only valid purpose",
+    "Fame is the goal of purpose",
+    "Day-dreaming is always wasteful"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.4.3",
+   "type": "single",
+   "prompt": "What is the 'only barrier' to delivering your purpose today, according to this lesson?",
+   "options": [
+    "Technology",
+    "Distance",
+    "Money",
+    "You"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.4.3",
+   "type": "short",
+   "prompt": "Complete the line: 'The sole goal of everyone should be to die ______.' (one word)",
+   "options": [],
+   "correct": [
+    "empty"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.4.3",
+   "type": "single",
+   "prompt": "What are the four phases of the journey, in order?",
+   "options": [
+    "Awaken, Discover, Become, Deploy",
+    "Discover, Awaken, Deploy, Become",
+    "Deploy, Become, Discover, Awaken",
+    "Become, Awaken, Deploy, Discover"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.4.3",
+   "type": "single",
+   "prompt": "What does 'stay connected, and the Source will create the resource' mean?",
+   "options": [
+    "As you stay connected to God, He provides what your purpose needs",
+    "You must find all resources before starting",
+    "Connections with rich people bring success",
+    "Resources come only from the internet"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  }
+ ],
+ "assignment": [
+  {
+   "lesson": "4.4.1",
+   "type": "essay",
+   "prompt": "Compile your full prophetic blueprint using the Clean Sheet format: your name, each of the thirteen items, its definition and your response. Note which items are still thin and how you will seek God and confirmation for them.",
+   "options": [],
+   "correct": [],
+   "marks": 20
+  },
+  {
+   "lesson": "4.4.2",
+   "type": "essay",
+   "prompt": "Prepare your defence: for each of the five Proofs of Prophetic Destiny, write the evidence you will present. Write the three questions you most hope nobody asks, answer them honestly, and record the feedback from your rehearsal.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  },
+  {
+   "lesson": "4.4.3",
+   "type": "essay",
+   "prompt": "After your defence, write your commissioning statement: who God made you and what you are going to deliver. Add the feedback you received and what you will change, your first 90 days of deployment, and who you will report back to.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  }
+ ]
+}

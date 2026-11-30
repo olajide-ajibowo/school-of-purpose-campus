@@ -1,0 +1,387 @@
+{
+ "code": "1.4",
+ "classwork": [
+  {
+   "lesson": "1.4.1",
+   "type": "single",
+   "prompt": "What is your 'biblical tribe'?",
+   "options": [
+    "The tribe your parents come from",
+    "The people in your Bible study group",
+    "The church denomination you belong to",
+    "The Bible characters who mirror your destiny"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.4.1",
+   "type": "single",
+   "prompt": "What do the people in your tribe do for your prophetic blueprint?",
+   "options": [
+    "They decide your purpose for you",
+    "They X-ray it: they share a similar purpose, calling, assignment, gifts or warnings",
+    "They give you your calling",
+    "They replace your need to pray"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.4.1",
+   "type": "multi",
+   "prompt": "What does mirroring your life with a Bible character show you?",
+   "options": [
+    "Their victories",
+    "Who you should marry",
+    "Your exact date of success",
+    "The adjustments you should make",
+    "Their challenges"
+   ],
+   "correct": [
+    "0",
+    "3",
+    "4"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "1.4.1",
+   "type": "single",
+   "prompt": "What is the difference between your biblical tribe and your contemporary tribe?",
+   "options": [
+    "Biblical tribe is Bible characters; contemporary tribe is people in today's world such as mentors",
+    "There is no difference",
+    "Contemporary tribe is only famous people",
+    "Biblical tribe is your family; contemporary tribe is your friends"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.4.1",
+   "type": "single",
+   "prompt": "According to 1 Corinthians 10:11, why were the Bible stories written down?",
+   "options": [
+    "For scholars only",
+    "To entertain readers",
+    "As examples and warnings for us",
+    "Only as history"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.4.1",
+   "type": "single",
+   "prompt": "What does the life of Joseph teach in the books?",
+   "options": [
+    "Prison means God has rejected you",
+    "Leaders should avoid hardship",
+    "Dreams always come true quickly",
+    "A dream of leadership can survive prison; let your vision kill your desert"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.4.1",
+   "type": "single",
+   "prompt": "What did Daniel model inside Babylon's system?",
+   "options": [
+    "Adopting Babylon's habits to fit in",
+    "Hiding his faith from the king",
+    "Leaving Babylon to keep his faith",
+    "Governing his plate and keeping his prayer routine"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.4.1",
+   "type": "short",
+   "prompt": "Complete the line: 'You are a product of ancestral ______.' (one word)",
+   "options": [],
+   "correct": [
+    "labours",
+    "labors"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.4.2",
+   "type": "single",
+   "prompt": "What is the first step in mirroring a Bible character?",
+   "options": [
+    "Write your adjustments",
+    "Read the whole story slowly, from beginning to end",
+    "Choose the character with the most miracles",
+    "Pray for a sign"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.4.2",
+   "type": "multi",
+   "prompt": "Which of these are steps in the six-step mirroring method?",
+   "options": [
+    "Copy their exact life choices",
+    "Skip the parts where they failed",
+    "List their challenges and warnings",
+    "Pray it through and write what the Holy Spirit shows you",
+    "Name their blueprint: purpose, calling and assignments"
+   ],
+   "correct": [
+    "2",
+    "3",
+    "4"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "1.4.2",
+   "type": "single",
+   "prompt": "What did Moses do when he first acted on his passion to free his people?",
+   "options": [
+    "He gathered an army",
+    "He acted in his own strength and timing, killed an Egyptian and fled",
+    "He waited patiently for God's directive",
+    "He went straight to Pharaoh"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.4.2",
+   "type": "short",
+   "prompt": "Complete the line: 'Egypt educated Moses. The ______ prepared him.' (one word)",
+   "options": [],
+   "correct": [
+    "wilderness"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.4.2",
+   "type": "single",
+   "prompt": "What adjustment does Moses' story give the student about passion?",
+   "options": [
+    "Passion means you have found your calling",
+    "Passion is a symptom of purpose, not permission; wait for God's directive",
+    "Passion is permission to act immediately",
+    "Passion should be ignored"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.4.2",
+   "type": "single",
+   "prompt": "What expectation does Moses' story set for a believer?",
+   "options": [
+    "Education alone is enough preparation",
+    "Wilderness seasons mean God has rejected you",
+    "Assignments come without any delay",
+    "A wilderness season may come before an assignment, as preparation rather than punishment"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.4.2",
+   "type": "single",
+   "prompt": "How did Moses finally overcome?",
+   "options": [
+    "He relied on his Egyptian education",
+    "He found new connections in Pharaoh's palace",
+    "He met God at the burning bush and acted on God's directives, not his own",
+    "He gave up his assignment"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.4.2",
+   "type": "truefalse",
+   "prompt": "If you feel a strong push to solve a problem, you should act immediately even if it is not in line with God's word.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.4.3",
+   "type": "single",
+   "prompt": "Why has sustained Bible reading become hard for many people today?",
+   "options": [
+    "People no longer love God",
+    "The Bible is out of date",
+    "Reading is not important for faith",
+    "Attention has been rewired by the attention economy, not because they love God less"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.4.3",
+   "type": "single",
+   "prompt": "Roughly how long does a chapter of Scripture usually need in sustained focus?",
+   "options": [
+    "15 to 30 seconds",
+    "It needs no focus",
+    "3 to 7 minutes",
+    "Two hours"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.4.3",
+   "type": "single",
+   "prompt": "What does it mean to be 'fighting neurological rewiring with willpower'?",
+   "options": [
+    "Relying on effort alone instead of changing the structures that fragment attention",
+    "Willpower is always enough",
+    "Praying harder is the only answer",
+    "Your brain cannot change"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.4.3",
+   "type": "truefalse",
+   "prompt": "The capacity for focused attention that has been rewired can be rebuilt.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.4.3",
+   "type": "single",
+   "prompt": "What does 'take captive every thought' (2 Corinthians 10:5) teach about the mind?",
+   "options": [
+    "The mind does not affect faith",
+    "Only pastors need to control their thoughts",
+    "Thoughts cannot be controlled",
+    "Disciplining the mind is a war, not a gentle exercise"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.4.3",
+   "type": "multi",
+   "prompt": "Which actions help rebuild your 'reading muscle'?",
+   "options": [
+    "Read 15 uninterrupted minutes daily",
+    "Read only when you feel inspired",
+    "Turn off non-essential notifications",
+    "Put your phone in another room",
+    "Read while watching videos"
+   ],
+   "correct": [
+    "0",
+    "2",
+    "3"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "1.4.3",
+   "type": "single",
+   "prompt": "What does Philippians 4:8 give you?",
+   "options": [
+    "A reading plan",
+    "A filter for what you feed your mind",
+    "A prayer schedule",
+    "A list of Bible characters"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.4.3",
+   "type": "single",
+   "prompt": "What does the lesson say comparison, anxiety and restlessness are on social platforms?",
+   "options": [
+    "What the platforms were designed to produce",
+    "Accidental side effects",
+    "Unrelated to the platforms",
+    "Signs of spiritual maturity"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  }
+ ],
+ "assignment": [
+  {
+   "lesson": "1.4.1",
+   "type": "essay",
+   "prompt": "Shortlist two or three Bible characters who may explain your life. For each, explain what in their challenges, assignment or gifts resembles what you sense in yourself.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  },
+  {
+   "lesson": "1.4.2",
+   "type": "essay",
+   "prompt": "Mirror one Bible character using the six-step method: read, name their blueprint, list challenges and warnings, note how they overcame or failed, draw your adjustments and expectations, and pray it through. Write what you found at each step.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  },
+  {
+   "lesson": "1.4.3",
+   "type": "essay",
+   "prompt": "Run the 15-minute daily reading experiment for one week. Report your screen-time before you started, what you changed, and what you noticed about your focus, your peace and your understanding of Scripture.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  }
+ ]
+}

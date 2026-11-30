@@ -1,0 +1,305 @@
+{
+ "code": "3.2",
+ "classwork": [
+  {
+   "lesson": "3.2.1",
+   "type": "single",
+   "prompt": "What was Babylon doing when it took Jerusalem's brightest young men?",
+   "options": [
+    "Sending them back home after training",
+    "Harvesting their minds to make them think like Babylonians",
+    "Destroying them",
+    "Making them priests of Israel"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.2.1",
+   "type": "multi",
+   "prompt": "Which four areas did Babylon's programme target?",
+   "options": [
+    "Identity",
+    "Thinking",
+    "Finances",
+    "Vocation",
+    "Body"
+   ],
+   "correct": [
+    "0",
+    "1",
+    "3",
+    "4"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "3.2.1",
+   "type": "single",
+   "prompt": "How did Babylon target Daniel's identity?",
+   "options": [
+    "By taking his money",
+    "By making him a soldier",
+    "By sending him to prison",
+    "By changing his name to Belteshazzar"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.2.1",
+   "type": "single",
+   "prompt": "What does the Hebrew sam ('resolved', Daniel 1:8) mean?",
+   "options": [
+    "To delay a decision",
+    "To argue loudly",
+    "To give up",
+    "To set or fix: the matter was settled before the meal"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.2.1",
+   "type": "short",
+   "prompt": "Complete the principle: 'Pre-decision beats ______.' (one word)",
+   "options": [],
+   "correct": [
+    "willpower"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.2.1",
+   "type": "single",
+   "prompt": "How did Daniel respond to the system around him?",
+   "options": [
+    "He openly rebelled against the king",
+    "He adopted all of Babylon's ways",
+    "He served it with excellence while holding fixed boundaries where it clashed with his identity",
+    "He withdrew from Babylon completely"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.2.1",
+   "type": "truefalse",
+   "prompt": "Withdrawal and assimilation are both failures in the way Daniel engaged Babylon.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.2.1",
+   "type": "single",
+   "prompt": "When a decree banned prayer, why did Daniel's prayer routine hold?",
+   "options": [
+    "It had been built in ordinary time, so it held in crisis",
+    "He asked the king for an exception",
+    "He stopped praying for thirty days",
+    "He prayed in secret for the first time"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.2.1",
+   "type": "multi",
+   "prompt": "Which are among Daniel's seven principles?",
+   "options": [
+    "Hiding your faith to keep your job",
+    "Long obedience in the same direction",
+    "Excellence as witness",
+    "Avoiding all government work",
+    "Community"
+   ],
+   "correct": [
+    "1",
+    "2",
+    "4"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "3.2.1",
+   "type": "single",
+   "prompt": "Who stood with Daniel as his community?",
+   "options": [
+    "Hananiah, Mishael and Azariah",
+    "Paul and Silas",
+    "Peter, James and John",
+    "Moses and Aaron"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.2.2",
+   "type": "single",
+   "prompt": "How is Jesus' life different from Daniel's in relation to the world's engineering?",
+   "options": [
+    "He withdrew from society completely",
+    "He resisted Babylon from inside it",
+    "His life was so aligned with the Father that the engineering had nothing to attach to",
+    "He had no routine"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.2.2",
+   "type": "multi",
+   "prompt": "Which belong to Jesus' daily rhythm?",
+   "options": [
+    "The guarded morning",
+    "Meals with purpose",
+    "Strategic withdrawal",
+    "Sabbath rest",
+    "Being always available to every demand"
+   ],
+   "correct": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "3.2.2",
+   "type": "single",
+   "prompt": "What does blepei ('sees', John 5:19) describe?",
+   "options": [
+    "A single glance before big decisions",
+    "Seeing only in dreams",
+    "Continuous, habitual seeing of what the Father is doing",
+    "Looking at Scripture once a week"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.2.2",
+   "type": "short",
+   "prompt": "Complete the line: 'The prayer was not support for the ministry. It was the ______ of the ministry.' (one word)",
+   "options": [],
+   "correct": [
+    "source"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.2.2",
+   "type": "single",
+   "prompt": "How did Jesus answer each temptation in the wilderness?",
+   "options": [
+    "By staying silent",
+    "With the specific Word of Scripture, not argument",
+    "By performing a miracle",
+    "By arguing with the devil"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.2.2",
+   "type": "single",
+   "prompt": "In the temptation of 'all the kingdoms', what was the engineering?",
+   "options": [
+    "A right goal offered by a wrong route",
+    "A threat of death",
+    "Targeting hunger",
+    "An engineered spectacle"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.2.2",
+   "type": "single",
+   "prompt": "What does chr\u0113stos ('easy', Matthew 11:30) mean about Jesus' yoke?",
+   "options": [
+    "It is for everyone in the same way",
+    "It requires no effort",
+    "It is light because it is empty",
+    "It is well-fitting to the shape of your calling"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.2.2",
+   "type": "single",
+   "prompt": "What is the order of priorities in Jesus' rhythm?",
+   "options": [
+    "People first, then the Father",
+    "The Father first, then purpose, then people",
+    "Work first, then prayer",
+    "Purpose first, then rest"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.2.2",
+   "type": "truefalse",
+   "prompt": "Jesus consulted the Father only for major decisions.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  }
+ ],
+ "assignment": [
+  {
+   "lesson": "3.2.1",
+   "type": "essay",
+   "prompt": "Write and sign your own Daniel 1:8 pre-decision statement. Explain which of Babylon's four targets is most under attack in your life, the boundary you are settling in advance, your three daily prayer windows, and who will hold you accountable.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  },
+  {
+   "lesson": "3.2.2",
+   "type": "essay",
+   "prompt": "Hold a John 5:19 Morning for seven days (silence, Scripture and prayer before any phone). Describe what had colonised your first hour before, what you did each morning, and what shifted when your days began with the Father's agenda.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  }
+ ]
+}

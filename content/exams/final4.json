@@ -1,0 +1,468 @@
+{
+ "phase": 4,
+ "final": [
+  {
+   "lesson": "4.1",
+   "type": "single",
+   "prompt": "Phase 04 is about which step of discovery?",
+   "options": [
+    "Look Up",
+    "Look Within",
+    "Look Around You",
+    "Look Back"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.1",
+   "type": "single",
+   "prompt": "A student assumes their audience must be 'everyone in Nigeria' because they were born there. What does Course 4.1 say?",
+   "options": [
+    "Audience is a niche found through a journey in the spirit, not assumed from birthplace or logic",
+    "Audience does not matter",
+    "They are correct",
+    "Everyone has the same audience"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.1",
+   "type": "single",
+   "prompt": "Who shows the right way to respond to a burden for a problem?",
+   "options": [
+    "Nehemiah, who prayed, waited and planned before acting",
+    "Saul, who acted without God",
+    "Jonah, who ran away",
+    "Moses, who acted on impulse"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.1",
+   "type": "single",
+   "prompt": "What did God reveal to Bezalel besides his gift?",
+   "options": [
+    "Nothing else",
+    "How, why, where and for whom to use it, and who would work with him",
+    "Only his salary",
+    "Only the materials"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.1",
+   "type": "single",
+   "prompt": "What does the 'me and my family only' mentality miss?",
+   "options": [
+    "That family matters",
+    "That purpose is connected to beneficiaries beyond yourself",
+    "Nothing; it is correct",
+    "That money is useful"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.1",
+   "type": "truefalse",
+   "prompt": "Purpose sometimes exploits problems for personal gain.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.1",
+   "type": "multi",
+   "prompt": "Which three things must you know well to serve your audience?",
+   "options": [
+    "The profit margin",
+    "The competition",
+    "The problem",
+    "The recipient",
+    "The solution"
+   ],
+   "correct": [
+    "2",
+    "3",
+    "4"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "4.2",
+   "type": "single",
+   "prompt": "How does God usually help people, according to Course 4.2?",
+   "options": [
+    "Only through miracles",
+    "Only through money",
+    "Through other people He sends",
+    "He does not help"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.2",
+   "type": "single",
+   "prompt": "Why should your focus be on the Sender rather than the messenger?",
+   "options": [
+    "People are messengers; God is the source of help",
+    "Helpers should be ignored",
+    "Senders never change",
+    "Messengers are unimportant"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.2",
+   "type": "single",
+   "prompt": "Which group should hear your full vision?",
+   "options": [
+    "All your comrades",
+    "Your one or two confidants",
+    "Every constituent",
+    "The crowds"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.2",
+   "type": "single",
+   "prompt": "How did Jesus model sharing with different circles?",
+   "options": [
+    "He taught crowds in parables and explained everything to His own disciples",
+    "He told everyone everything",
+    "He shared only with Pharisees",
+    "He shared nothing"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.2",
+   "type": "single",
+   "prompt": "What does an accountability partnership require?",
+   "options": [
+    "A large audience",
+    "A strict supervisor",
+    "An online follower",
+    "A trusted person who knows the full truth, meeting regularly, ideally both ways"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.2",
+   "type": "multi",
+   "prompt": "What marked the early church as a purpose community?",
+   "options": [
+    "Teaching and prayer",
+    "Competition for status",
+    "Fellowship and shared meals",
+    "Generosity to anyone in need"
+   ],
+   "correct": [
+    "0",
+    "2",
+    "3"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "4.3",
+   "type": "single",
+   "prompt": "Why do timelines matter?",
+   "options": [
+    "They replace prayer",
+    "They predict the future",
+    "They make you famous",
+    "They measure your purpose impact and show what you have not yet done"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.3",
+   "type": "single",
+   "prompt": "What happens when timelines are set without waiting on God?",
+   "options": [
+    "They become more accurate",
+    "Comparison with others creeps in",
+    "Everything goes faster",
+    "Nothing changes"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.3",
+   "type": "single",
+   "prompt": "Which teaching warns you to count the cost before building?",
+   "options": [
+    "Habakkuk 2:3",
+    "Zechariah 4:10",
+    "Psalm 31:15",
+    "Luke 14:28-30"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.3",
+   "type": "single",
+   "prompt": "How many major assignments per quarter does the launch plan recommend for most people?",
+   "options": [
+    "Five",
+    "None",
+    "Ten",
+    "About one"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.3",
+   "type": "single",
+   "prompt": "What should you do when a milestone in your plan has not happened?",
+   "options": [
+    "Give up",
+    "Start a new plan elsewhere",
+    "Evaluate, adjust and keep going",
+    "Hide it"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.3",
+   "type": "truefalse",
+   "prompt": "The charm in smallness means you should never aim to grow big.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.4",
+   "type": "single",
+   "prompt": "What are the five Proofs of Prophetic Destiny used for in the Capstone?",
+   "options": [
+    "As the admission criteria",
+    "As a test of memory",
+    "As the rubric for the Blueprint Defence",
+    "As a list of gifts"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.4",
+   "type": "single",
+   "prompt": "Which proof asks, 'How was it birthed in your pursuit of Christ?'",
+   "options": [
+    "There is a witness in your spirit",
+    "Purpose is lasting",
+    "Purpose is found in God",
+    "Purpose solves a problem"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.4",
+   "type": "single",
+   "prompt": "What should happen after your blueprint is signed off?",
+   "options": [
+    "Keep it open and review it every quarter, because revelation is progressive",
+    "Give it to someone else",
+    "Throw it away",
+    "Never change it again"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.4",
+   "type": "single",
+   "prompt": "A student finishes the programme but never acts on their blueprint. Which teaching does this go against?",
+   "options": [
+    "Die empty: deliver all God sent you to deliver",
+    "Count the cost",
+    "The charm in smallness",
+    "Receive counsel, then examine it"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.4",
+   "type": "multi",
+   "prompt": "Which are among the thirteen items of the prophetic blueprint?",
+   "options": [
+    "Target audience",
+    "Net worth",
+    "Destiny helper",
+    "Name code",
+    "Favourite food"
+   ],
+   "correct": [
+    "0",
+    "2",
+    "3"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "4.4",
+   "type": "single",
+   "prompt": "How should you respond to feedback at your defence?",
+   "options": [
+    "Receive it humbly, then examine it without prejudice",
+    "Argue with the panel",
+    "Reject anything critical",
+    "Accept everything without thinking"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.1",
+   "type": "single",
+   "prompt": "Which scripture shows that a blessing is meant to flow through you to others?",
+   "options": [
+    "Mark 1:35",
+    "Proverbs 4:23",
+    "Daniel 1:8",
+    "Genesis 12:2-3"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.2",
+   "type": "single",
+   "prompt": "Which kind of person helps you fight a shared cause and then moves on?",
+   "options": [
+    "A mentor",
+    "A confidant",
+    "A destiny helper",
+    "A comrade"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.3",
+   "type": "single",
+   "prompt": "Which is a properly written timeline?",
+   "options": [
+    "'I'll write a book someday.'",
+    "'I will finish the first draft by 31 December.'",
+    "'Maybe next year.'",
+    "'When I feel ready.'"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.1",
+   "type": "truefalse",
+   "prompt": "Once you understand a problem well enough, the solution will not take long.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.4",
+   "type": "short",
+   "prompt": "Complete the three Ds of purpose: discover, deliver and die ______. (one word)",
+   "options": [],
+   "correct": [
+    "empty"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "4.1",
+   "type": "essay",
+   "prompt": "Describe your target audience and the problem you are sent to solve for them. Explain how you discovered it (encounters, repeated pain, burden and prayer), and how your gifts and destiny helpers connect to serving them.",
+   "options": [],
+   "correct": [],
+   "marks": 10
+  },
+  {
+   "lesson": "4.3",
+   "type": "essay",
+   "prompt": "Summarise your 12-month launch plan: your first assignment with its audience, helpers, milestones, cost and guardrails, and your review rhythm. Explain how it reflects your purpose, your timelines and the charm in smallness.",
+   "options": [],
+   "correct": [],
+   "marks": 10
+  }
+ ]
+}

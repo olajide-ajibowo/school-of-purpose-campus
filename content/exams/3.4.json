@@ -1,0 +1,411 @@
+{
+ "code": "3.4",
+ "classwork": [
+  {
+   "lesson": "3.4.1",
+   "type": "single",
+   "prompt": "Why is the mind central to purpose?",
+   "options": [
+    "It is the channel through which your purpose finds expression and generates ideas to solve problems",
+    "It has nothing to do with purpose",
+    "It replaces the need for prayer",
+    "It decides your family background"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.4.1",
+   "type": "single",
+   "prompt": "What does Hebrews 11:3 teach about the seen and the unseen?",
+   "options": [
+    "The seen came before the unseen",
+    "What we see was created by what we don't see",
+    "Only the visible is real",
+    "The unseen is unimportant"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.4.1",
+   "type": "single",
+   "prompt": "Why should you guard your heart and mind with all diligence (Proverbs 4:23)?",
+   "options": [
+    "It is easily lost",
+    "Out of it flow the issues of life",
+    "It makes you more popular",
+    "Others will steal your ideas"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.4.1",
+   "type": "short",
+   "prompt": "Complete the line: 'If you do not know, your life will not ______.' (one word)",
+   "options": [],
+   "correct": [
+    "glow"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.4.1",
+   "type": "single",
+   "prompt": "How does your purpose act as a filter for your mind?",
+   "options": [
+    "It has no effect on what you learn",
+    "It blocks all new information",
+    "It accepts everything",
+    "It tells you which information to accept and which to sieve out"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.4.1",
+   "type": "single",
+   "prompt": "What does Beethoven's story teach in this lesson?",
+   "options": [
+    "Music is the only purpose that matters",
+    "A mind fed with deep knowledge can keep you going even when circumstances fail",
+    "Losing a sense ends your purpose",
+    "Talent needs no knowledge"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.4.2",
+   "type": "single",
+   "prompt": "Where do ideas ultimately come from, according to this lesson?",
+   "options": [
+    "God, whether innate or learned from the environment",
+    "Only from experience",
+    "Only from other people",
+    "Only from school"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.4.2",
+   "type": "multi",
+   "prompt": "What does a good idea attract?",
+   "options": [
+    "Problems",
+    "Places",
+    "People",
+    "Rivals only",
+    "Resources"
+   ],
+   "correct": [
+    "1",
+    "2",
+    "4"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "3.4.2",
+   "type": "single",
+   "prompt": "What do the 'God Wide Web' and the 'World Wide Web' represent?",
+   "options": [
+    "Two social media platforms",
+    "Prayer and entertainment",
+    "Church websites",
+    "Seeking direction in God's presence and researching information"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.4.2",
+   "type": "single",
+   "prompt": "What does 'the trend is not always the purpose' mean?",
+   "options": [
+    "Trends are sinful",
+    "Purpose never changes",
+    "You should always follow trends",
+    "Popular activities may not be what God made you for; purpose creates the trend you should follow"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.4.2",
+   "type": "multi",
+   "prompt": "What must a good idea be, according to this lesson?",
+   "options": [
+    "Expensive",
+    "Feasible",
+    "Reliable",
+    "Original",
+    "Popular"
+   ],
+   "correct": [
+    "1",
+    "2",
+    "3"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "3.4.2",
+   "type": "short",
+   "prompt": "Complete the line: 'Worry is a misuse of your ______.' (one word)",
+   "options": [],
+   "correct": [
+    "imagination"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.4.3",
+   "type": "single",
+   "prompt": "What is vision?",
+   "options": [
+    "Good eyesight",
+    "A dream you forget",
+    "The ability to see where you are going through your inner sense, before you get there physically",
+    "A plan for this week only"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.4.3",
+   "type": "single",
+   "prompt": "Where are visions found, according to this lesson?",
+   "options": [
+    "In crowds",
+    "In stillness, meditation and understanding",
+    "On social media",
+    "In places of distraction"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.4.3",
+   "type": "single",
+   "prompt": "In the story of the three bricklayers, what did the third one see?",
+   "options": [
+    "Only the task of laying bricks",
+    "The vision: building a cathedral",
+    "Only a wall",
+    "Nothing at all"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.4.3",
+   "type": "single",
+   "prompt": "What is the difference between reality and vision?",
+   "options": [
+    "Reality is what you saw; vision is what you are seeing",
+    "They are the same",
+    "Reality is the future",
+    "Vision is fantasy; reality is truth"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.4.3",
+   "type": "truefalse",
+   "prompt": "Choosing not to live a purpose-driven life is not a decision.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.4.4",
+   "type": "single",
+   "prompt": "What is the great secret to failure?",
+   "options": [
+    "Bad luck",
+    "Lack of money",
+    "Too much planning",
+    "The lack of preparedness"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.4.4",
+   "type": "single",
+   "prompt": "What do ants teach in Proverbs 6:6-8?",
+   "options": [
+    "They never plan",
+    "They rely on others for food",
+    "They work only when watched",
+    "They prepare in every season without needing a ruler"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.4.4",
+   "type": "multi",
+   "prompt": "Which areas must you prepare holistically?",
+   "options": [
+    "A real written plan",
+    "Popularity",
+    "Luck",
+    "Knowledge and skill",
+    "Character"
+   ],
+   "correct": [
+    "0",
+    "3",
+    "4"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "3.4.4",
+   "type": "single",
+   "prompt": "What is intrinsic motivation?",
+   "options": [
+    "Motivation from fear",
+    "Motivation from others' praise",
+    "Motivation from rewards",
+    "Motivation born of what you love, rather than outside factors such as money"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.4.4",
+   "type": "single",
+   "prompt": "What does the refrigerator in a hot place illustrate?",
+   "options": [
+    "Machines are better than people",
+    "True self-motivation comes from a source within, from God, not from surrounding forces",
+    "Hot places are bad for purpose",
+    "Motivation depends on your environment"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.4.5",
+   "type": "single",
+   "prompt": "What does Joseph's time in prison teach?",
+   "options": [
+    "God forgets people in hard places",
+    "Your gift can still work and open doors even when your situation contradicts your vision",
+    "Dreams of leadership are wrong",
+    "Prison ends your purpose"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.4.5",
+   "type": "short",
+   "prompt": "Complete the line: 'Do not let your desert kill your vision; let your vision kill your ______.' (one word)",
+   "options": [],
+   "correct": [
+    "desert"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.4.5",
+   "type": "truefalse",
+   "prompt": "You can be too old or too young for God's purpose.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.4.5",
+   "type": "single",
+   "prompt": "Why do you need a strong 'why'?",
+   "options": [
+    "It replaces planning",
+    "It impresses other people",
+    "Life will always demand a reason, and a strong why will move you through noise and difficulty",
+    "It guarantees an easy road"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  }
+ ],
+ "assignment": [
+  {
+   "lesson": "3.4.2",
+   "type": "essay",
+   "prompt": "List three ideas you have had and the problem each one solves. Explain which flows from your purpose and which are just trends, and test your strongest idea: is it feasible, reliable and original?",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  },
+  {
+   "lesson": "3.4.4",
+   "type": "essay",
+   "prompt": "Write a first plan for your strongest idea: its vision (your 'cathedral'), what must be true for it to succeed, three milestones with dates, the character and skills you must prepare, and what you will do this week.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  },
+  {
+   "lesson": "3.4.5",
+   "type": "essay",
+   "prompt": "Describe the desert season you are in, what your vision says about it, and your strong why for pursuing your purpose. Explain how Joseph's story and 1 John 4:4 speak to your situation.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  }
+ ]
+}

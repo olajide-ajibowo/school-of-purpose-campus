@@ -1,0 +1,419 @@
+{
+ "code": "3.5",
+ "classwork": [
+  {
+   "lesson": "3.5.1",
+   "type": "short",
+   "prompt": "Complete the line: 'Being ______ could be a gift.' (one word)",
+   "options": [],
+   "correct": [
+    "tired"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.5.1",
+   "type": "single",
+   "prompt": "When we feel tired or dissatisfied, what are we often too quick to conclude?",
+   "options": [
+    "That it is laziness or a spiritual attack",
+    "That we need rest",
+    "That we need to change something",
+    "That God is speaking"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.5.1",
+   "type": "multi",
+   "prompt": "What can tiredness be a signal to do?",
+   "options": [
+    "Re-evaluate how you spend your time and energy",
+    "Make a change",
+    "Blame others",
+    "Rest",
+    "Give up on your purpose"
+   ],
+   "correct": [
+    "0",
+    "1",
+    "3"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "3.5.1",
+   "type": "single",
+   "prompt": "What does the rice-and-stew lesson teach?",
+   "options": [
+    "Tiredness is always laziness",
+    "Your parents are always wrong",
+    "Never change how you do things",
+    "Change often comes when you grow tired of the same routine"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.5.1",
+   "type": "single",
+   "prompt": "What did the sons of Issachar understand (1 Chronicles 12:32)?",
+   "options": [
+    "How to fight wars",
+    "How to farm",
+    "How to build the temple",
+    "The times, and what Israel should do"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.5.2",
+   "type": "single",
+   "prompt": "What does 'everything you want is spelt T.I.M.E' mean?",
+   "options": [
+    "Time is not important",
+    "Everything comes instantly",
+    "Growth and the things you desire come through seasons and patience",
+    "Time is money"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.5.2",
+   "type": "single",
+   "prompt": "What is the 'microwave generation' mindset?",
+   "options": [
+    "Wanting answers instantly and worrying when they do not come",
+    "Planning far ahead",
+    "Being patient",
+    "Cooking quickly"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.5.2",
+   "type": "single",
+   "prompt": "What two reasons might explain why you do not yet have something you want?",
+   "options": [
+    "It is always 'now'",
+    "It is either 'not meant' or 'not yet'",
+    "It is always 'never'",
+    "Other people are blocking it"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.5.2",
+   "type": "single",
+   "prompt": "What should you do with desires that are 'not meant' for you?",
+   "options": [
+    "Pursue them harder",
+    "Blame God",
+    "Bring them to God and let Him prune them",
+    "Hide them"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.5.2",
+   "type": "single",
+   "prompt": "What does Romans 8:24 (MSG) say about waiting?",
+   "options": [
+    "Waiting is wasted time",
+    "Waiting means you have failed",
+    "Waiting does not diminish us; we are enlarged in the waiting, like a pregnant mother",
+    "Waiting is a punishment"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.5.2",
+   "type": "multi",
+   "prompt": "What are the stages of the pregnant mother's way of waiting?",
+   "options": [
+    "Wait patiently",
+    "Conceive: be clear about what you want",
+    "Worry constantly",
+    "Take steps",
+    "Give up when it takes long"
+   ],
+   "correct": [
+    "0",
+    "1",
+    "3"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "3.5.3",
+   "type": "single",
+   "prompt": "What do early leadership failures become, according to this lesson?",
+   "options": [
+    "Nothing important",
+    "Proof you cannot lead",
+    "Training for later leadership",
+    "Reasons to avoid leadership"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.5.3",
+   "type": "single",
+   "prompt": "What made the difference at the next opportunity after a failure?",
+   "options": [
+    "Luck",
+    "Having more money",
+    "Avoiding responsibility",
+    "Being better prepared, more confident and enthusiastic"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.5.3",
+   "type": "short",
+   "prompt": "Complete the line: 'It is impossible until it's ______.' (one word)",
+   "options": [],
+   "correct": [
+    "done"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.5.3",
+   "type": "single",
+   "prompt": "What does 'the crown picks the scars' mean?",
+   "options": [
+    "Scars disqualify you",
+    "Only people without scars succeed",
+    "Those ready to persevere and push through their scars until they win are the ones crowned",
+    "Crowns are given randomly"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.5.3",
+   "type": "single",
+   "prompt": "What does grit help you do?",
+   "options": [
+    "Keep going uphill when you want to quit",
+    "Avoid all difficulty",
+    "Win without effort",
+    "Impress others"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.5.4",
+   "type": "single",
+   "prompt": "What can hype from friends set you up for?",
+   "options": [
+    "Guaranteed success",
+    "Humility",
+    "Disappointment",
+    "Better skills"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.5.4",
+   "type": "single",
+   "prompt": "What does disappointment often tempt us to do?",
+   "options": [
+    "Become more honest",
+    "Pray more",
+    "Save face: pretend, blame or cover it up",
+    "Celebrate others"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.5.4",
+   "type": "single",
+   "prompt": "What does Galatians 1:10 ask?",
+   "options": [
+    "Whether we are rich",
+    "Whether we have enough friends",
+    "Whether we are trying to win human approval or God's",
+    "Whether we are famous"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.5.4",
+   "type": "single",
+   "prompt": "What is a personal 'award system'?",
+   "options": [
+    "Asking others to praise you",
+    "Celebrating your own wins, however small, without depending on people's praise",
+    "Replacing thanksgiving to God",
+    "Giving yourself medals in public"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.5.4",
+   "type": "truefalse",
+   "prompt": "Creating your own award system replaces thanksgiving to God.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.5.5",
+   "type": "single",
+   "prompt": "What kind of friends are 'a weapon in your arsenal'?",
+   "options": [
+    "Friends who are famous",
+    "Friends who never give advice",
+    "Friends who agree with everything",
+    "Friends who tell you what you need, not just what you want to hear"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.5.5",
+   "type": "single",
+   "prompt": "How should you treat counsel, according to this lesson?",
+   "options": [
+    "Accept all counsel blindly",
+    "Receive it, then examine it without prejudice",
+    "Reject counsel from people who discourage you",
+    "Ignore all counsel"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.5.5",
+   "type": "single",
+   "prompt": "What does Matthew 10:16 ask believers to be?",
+   "options": [
+    "As shrewd as snakes and as innocent as doves",
+    "As fast as eagles",
+    "As quiet as mice",
+    "As strong as lions"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.5.5",
+   "type": "single",
+   "prompt": "What does this lesson say about some fights?",
+   "options": [
+    "Some victories are better won by walking away",
+    "Fighting protects your purpose",
+    "Walking away is always cowardice",
+    "Every fight must be won"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.5.5",
+   "type": "multi",
+   "prompt": "What are the parts of a scars-to-stars testimony?",
+   "options": [
+    "The process",
+    "The star",
+    "The praise",
+    "The excuse",
+    "The scar"
+   ],
+   "correct": [
+    "0",
+    "1",
+    "2",
+    "4"
+   ],
+   "marks": 2
+  }
+ ],
+ "assignment": [
+  {
+   "lesson": "3.5.2",
+   "type": "essay",
+   "prompt": "Describe something you want badly right now. Explain what steps you have taken, whether it feels like 'not yet' or 'not meant' and why, and how you will wait well: what you will keep doing and what you will stop worrying about.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  },
+  {
+   "lesson": "3.5.4",
+   "type": "essay",
+   "prompt": "Describe a time you expected recognition and didn't receive it, and how you responded. Then design your personal award system: which wins you will celebrate, how you will celebrate them, and how you will keep God's approval above people's praise.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  },
+  {
+   "lesson": "3.5.5",
+   "type": "essay",
+   "prompt": "Write your scars-to-stars testimony in about one page: the scar (a painful season, failure or disappointment), the process (what you learned and how God was at work), the star (what it is becoming), and the praise. Share only what you are comfortable sharing.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  }
+ ]
+}

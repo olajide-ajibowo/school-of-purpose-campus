@@ -1,0 +1,401 @@
+{
+ "code": "3.3",
+ "classwork": [
+  {
+   "lesson": "3.3.1",
+   "type": "single",
+   "prompt": "What does a forensic Routine Audit reveal?",
+   "options": [
+    "Whose agenda your time, attention, appetite and identity are really serving",
+    "How much you earn",
+    "How many friends you have",
+    "Which church you should attend"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.3.1",
+   "type": "multi",
+   "prompt": "Which rules apply when doing the Routine Audit?",
+   "options": [
+    "Record only your best days",
+    "Name the engineer honestly",
+    "Resist the urge to justify",
+    "Describe what is, not what you aspire to",
+    "Defend each habit as you write it"
+   ],
+   "correct": [
+    "1",
+    "2",
+    "3"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "3.3.1",
+   "type": "single",
+   "prompt": "In the book's sample time audit, nine of eleven blocks were installed. How does the lesson describe this?",
+   "options": [
+    "Proof of laziness",
+    "A normal, healthy day",
+    "A sign the person has no purpose",
+    "Not a character failure but an engineering success"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.3.1",
+   "type": "single",
+   "prompt": "What does the Engineering Access Score measure?",
+   "options": [
+    "How often you go to church",
+    "Your income",
+    "Your exam results",
+    "How much access outside systems have to ten key points in your day"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.3.1",
+   "type": "single",
+   "prompt": "For most people, what is the single highest-leverage change?",
+   "options": [
+    "Buying a new phone",
+    "Moving house",
+    "Changing jobs",
+    "The morning"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.3.1",
+   "type": "short",
+   "prompt": "Complete the line: 'The audit is not the punishment. It is the ______.' (one word)",
+   "options": [],
+   "correct": [
+    "preparation"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.3.2",
+   "type": "multi",
+   "prompt": "What are the three principles of the rebuild?",
+   "options": [
+    "Architecture over willpower",
+    "Sequence over simultaneity",
+    "Identity before behaviour",
+    "Change everything at once",
+    "Rely on motivation"
+   ],
+   "correct": [
+    "0",
+    "1",
+    "2"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "3.3.2",
+   "type": "single",
+   "prompt": "Why is 'architecture over willpower' important?",
+   "options": [
+    "Architecture means building a new house",
+    "Willpower is finite, but structure persists and makes the right routine the easy path",
+    "Structure makes habits harder",
+    "Willpower is unlimited"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.3.2",
+   "type": "multi",
+   "prompt": "What are the three non-negotiables of the guarded morning?",
+   "options": [
+    "A written daily intention",
+    "Checking news first",
+    "The John 5:19 structure: silence, Scripture and prayer",
+    "A long to-do list",
+    "No screen before the Spirit"
+   ],
+   "correct": [
+    "0",
+    "2",
+    "4"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "3.3.2",
+   "type": "single",
+   "prompt": "What is a 'deep work block'?",
+   "options": [
+    "60 to 90 minutes of single-task work on your most important assignment, with your phone in another room",
+    "An hour of social media",
+    "A day off",
+    "A gym session"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.3.2",
+   "type": "single",
+   "prompt": "What does the notification audit require?",
+   "options": [
+    "Reducing notifications slightly",
+    "Turning on more alerts",
+    "Deleting your phone",
+    "Turning off every non-essential notification"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.3.2",
+   "type": "short",
+   "prompt": "Complete the line: 'You are not relaxing when you scroll. You are being ______.' (one word)",
+   "options": [],
+   "correct": [
+    "captured"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.3.2",
+   "type": "single",
+   "prompt": "How should you respond when the new routine feels hard in the first weeks?",
+   "options": [
+    "Return to your old routine",
+    "Stop, because it is not working",
+    "Add all the other pillars at once",
+    "Persist: it is the old engineering resisting the new"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.3.3",
+   "type": "single",
+   "prompt": "What is the 'Daniel baseline' in Pillar 3?",
+   "options": [
+    "A default of vegetables, whole grains, legumes, fruit, unprocessed protein and water",
+    "Eating only once a week",
+    "Avoiding all food from markets",
+    "Fasting every day"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.3.3",
+   "type": "single",
+   "prompt": "Why does identity change matter more than behaviour change alone?",
+   "options": [
+    "Behaviour change without identity change is fragile; identity change produces behaviour change from inside",
+    "Identity cannot change",
+    "They are unrelated",
+    "Behaviour does not matter"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.3.3",
+   "type": "multi",
+   "prompt": "Which practices belong to Pillar 4, the identity anchor?",
+   "options": [
+    "A thirty-day comparison fast",
+    "A larger social media following",
+    "A daily declaration read aloud each morning",
+    "A new wardrobe",
+    "A prophetic purpose statement"
+   ],
+   "correct": [
+    "0",
+    "2",
+    "4"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "3.3.3",
+   "type": "single",
+   "prompt": "What should you do with each shame story that fights your identity?",
+   "options": [
+    "Share it online",
+    "Accept it as true",
+    "Write a reply to it from Scripture",
+    "Ignore it completely"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.3.3",
+   "type": "short",
+   "prompt": "Complete the line: 'Counter-engineering alone is fragile. In community, it is ______.' (one word)",
+   "options": [],
+   "correct": [
+    "resilient"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.3.3",
+   "type": "single",
+   "prompt": "What does Ecclesiastes 4:12 say about a cord of three strands?",
+   "options": [
+    "It must be cut",
+    "It is not quickly broken",
+    "It is weaker than one strand",
+    "It is too heavy to carry"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.3.4",
+   "type": "single",
+   "prompt": "Why does the rebuild run over twelve weeks in sequence?",
+   "options": [
+    "Twelve weeks is a holy number",
+    "It is the length of every course",
+    "Changing everything at once produces overwhelm and a retreat to old patterns",
+    "Because routines never last"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.3.4",
+   "type": "single",
+   "prompt": "What should be the focus of weeks 1 to 4 of the twelve-week programme?",
+   "options": [
+    "Pillar 1: the guarded morning",
+    "Pillar 5: community",
+    "Pillar 3: food",
+    "All five pillars together"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.3.4",
+   "type": "multi",
+   "prompt": "Which are the three 'load-bearing walls' of your weekly architecture?",
+   "options": [
+    "The deep work investment",
+    "A long commute",
+    "The guarded morning",
+    "The Sabbath",
+    "Daily entertainment"
+   ],
+   "correct": [
+    "0",
+    "2",
+    "3"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "3.3.4",
+   "type": "single",
+   "prompt": "About how long do new routines take to become automatic, according to the research cited?",
+   "options": [
+    "21 days exactly",
+    "About 66 days on average",
+    "One week",
+    "One year"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.3.4",
+   "type": "single",
+   "prompt": "What is the order of the progression as new routines take root?",
+   "options": [
+    "Identity shift, then resistance",
+    "Fruitfulness first, then resistance",
+    "Resistance, stabilisation, identity shift, then fruitfulness",
+    "There is no progression"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.3.4",
+   "type": "short",
+   "prompt": "Complete the question: 'Your routine will be engineered. The question is: by ______?' (one word)",
+   "options": [],
+   "correct": [
+    "whom"
+   ],
+   "marks": 1
+  }
+ ],
+ "assignment": [
+  {
+   "lesson": "3.3.1",
+   "type": "essay",
+   "prompt": "Complete the Routine Audit and summarise it: how many of your time blocks are chosen and how many installed, your Engineering Access Score with your three highest invasion points, the installed belief that most contradicts Jeremiah 1:5 and where it came from, and your single highest-leverage change.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  },
+  {
+   "lesson": "3.3.3",
+   "type": "essay",
+   "prompt": "Write your daily identity declaration (three or four sentences) and your one-paragraph prophetic purpose statement. Then explain who your accountability partner is, when you will meet, and which two engineered food items you will remove for thirty days.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  },
+  {
+   "lesson": "3.3.4",
+   "type": "essay",
+   "prompt": "Plan your twelve-week rebuild: your start and review dates, your weekly architecture (deep work, relationships, learning and Sabbath days), how you will track your 28 days of the guarded morning, and how you will measure progress against your Routine Audit at week 12.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  }
+ ]
+}

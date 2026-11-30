@@ -1,0 +1,459 @@
+{
+ "phase": 2,
+ "final": [
+  {
+   "lesson": "2.1",
+   "type": "single",
+   "prompt": "Phase 02 is about which step of discovery?",
+   "options": [
+    "Look Within",
+    "Look Up",
+    "Launch",
+    "Look Around You"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.1",
+   "type": "single",
+   "prompt": "A student keeps having the same kind of dream but has never written it down. What should they do first?",
+   "options": [
+    "Tell everyone about it",
+    "Ignore it unless it repeats ten times",
+    "Document it with the date, type and a plain description",
+    "Act on it immediately"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.1",
+   "type": "single",
+   "prompt": "Which of these is the right way to handle a prophetic word you have received?",
+   "options": [
+    "Test it against Scripture, Christ, the Spirit's witness and godly confirmation",
+    "Keep it secret and never test it",
+    "Reject it if it seems slow to happen",
+    "Accept it because the speaker is famous"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.1",
+   "type": "single",
+   "prompt": "What do your childhood flashbacks give you?",
+   "options": [
+    "Your final purpose",
+    "Proof of your calling",
+    "Nothing of value",
+    "Clues to your purpose, to be brought to God, not conclusions"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.1",
+   "type": "single",
+   "prompt": "Methuselah John says, 'There is often a verse or a biblical story that accompanies me giving a prophetic word.' Which blueprint item is this?",
+   "options": [
+    "Name code",
+    "Prophetic anatomy",
+    "Destiny warning",
+    "Talent"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.1",
+   "type": "truefalse",
+   "prompt": "Most encounters are dramatic and planned, so you will always recognise them immediately.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.2",
+   "type": "single",
+   "prompt": "A student who keeps facing rejection asks if they are cursed. What does Course 2.2 suggest first?",
+   "options": [
+    "Blame their family",
+    "Bring it to God; it may be the burden of purpose, not a curse",
+    "Assume it is a curse from their village",
+    "Stop pursuing their dream"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.2",
+   "type": "single",
+   "prompt": "Which statement about God and pain is correct?",
+   "options": [
+    "Pain means God is absent",
+    "God has no involvement with pain",
+    "God sends pain as punishment",
+    "God doesn't send pain to afflict you, but He intertwines it with your purpose"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.2",
+   "type": "single",
+   "prompt": "Which Bible figure shows that pits can become pulpits?",
+   "options": [
+    "Jonah",
+    "Joseph",
+    "Judas",
+    "Saul"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.2",
+   "type": "single",
+   "prompt": "Why might the people who share your repeated pain be important?",
+   "options": [
+    "They may be the people you are sent to comfort and serve",
+    "You should avoid them",
+    "They will fulfil your purpose for you",
+    "They are the cause of your pain"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.2",
+   "type": "single",
+   "prompt": "What is the backstage NOT for?",
+   "options": [
+    "Fasting, study and prayer",
+    "Preparation for the frontlines",
+    "Building foundations",
+    "Seeking attention and validation"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.2",
+   "type": "multi",
+   "prompt": "Which describe purpose as taught in the backstage lesson?",
+   "options": [
+    "Something that needs endurance to the end",
+    "A way to please crowds",
+    "A performance for an audience",
+    "A mission to fulfil"
+   ],
+   "correct": [
+    "0",
+    "3"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "2.3",
+   "type": "single",
+   "prompt": "What is the main difference between a talent and a spiritual gift?",
+   "options": [
+    "A talent is a natural ability that can sponsor your purpose; a spiritual gift is supernatural and never for gain",
+    "There is no difference",
+    "Spiritual gifts can be sold; talents cannot",
+    "Talents come from the Holy Spirit"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.3",
+   "type": "single",
+   "prompt": "What happens if you never train a talent you have discovered?",
+   "options": [
+    "It transfers to someone else",
+    "It becomes a spiritual gift",
+    "It stays raw and uneven, and unintentional growth works against you",
+    "It improves on its own"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.3",
+   "type": "single",
+   "prompt": "Which parable warns against burying your talent out of fear?",
+   "options": [
+    "The parable of the talents (Matthew 25)",
+    "The good Samaritan",
+    "The prodigal son",
+    "The parable of the sower"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.3",
+   "type": "single",
+   "prompt": "Which of these belongs on the Talent item rather than the Spiritual Gift item?",
+   "options": [
+    "Gifts of healing",
+    "Prophecy",
+    "Word of knowledge",
+    "Baking"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.3",
+   "type": "single",
+   "prompt": "What does 'freely you have received; freely give' (Matthew 10:8) apply to?",
+   "options": [
+    "Salaries",
+    "Spiritual gifts",
+    "Talents traded for income",
+    "School fees"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.3",
+   "type": "truefalse",
+   "prompt": "Comparing your progress with others' is the best way to grow your talent.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.4",
+   "type": "single",
+   "prompt": "Why did Jacob's name change to Israel matter?",
+   "options": [
+    "It was only a nickname",
+    "It had no spiritual meaning",
+    "He could not fulfil his purpose until God changed his name",
+    "It made him wealthier"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.4",
+   "type": "single",
+   "prompt": "Where should your identity come from?",
+   "options": [
+    "Your friends' opinions",
+    "Your past failures",
+    "Revelation from the Father",
+    "Your social media following"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.4",
+   "type": "single",
+   "prompt": "Which kind of person helps you fight a cause but leaves once it is won?",
+   "options": [
+    "A confidant",
+    "A comrade",
+    "A mentor",
+    "A constituent"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.4",
+   "type": "single",
+   "prompt": "What is the purpose of your tribe?",
+   "options": [
+    "To choose your career for you",
+    "To find people to compete with",
+    "To learn from people who X-ray your blueprint, not to compete with them",
+    "To replace prayer"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.5",
+   "type": "single",
+   "prompt": "Which statement about destiny warnings is correct?",
+   "options": [
+    "They are the same for everyone",
+    "They follow the nature of your purpose and may concern things that are not sinful",
+    "They are always about sin",
+    "They are only for pastors"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.5",
+   "type": "single",
+   "prompt": "What is the relationship between destiny warnings and consecration?",
+   "options": [
+    "Warnings replace consecration",
+    "They are unrelated",
+    "Warnings tell you what to guard; consecration is how you guard it",
+    "Consecration replaces warnings"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.5",
+   "type": "single",
+   "prompt": "Which level of God's will is described as 'the realm of the consecrated'?",
+   "options": [
+    "The permissive will",
+    "The perfect will",
+    "The general will",
+    "The popular will"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.5",
+   "type": "single",
+   "prompt": "What posture is required when the called visits the Caller?",
+   "options": [
+    "Demanding answers",
+    "Brokenness, empty of ego and hidden motives",
+    "Silence about your needs",
+    "Confidence in your achievements"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.5",
+   "type": "single",
+   "prompt": "Someone discovers their purpose but stops guarding their life. What does Course 2.5 say is missing?",
+   "options": [
+    "Consecration, which keeps purpose alive",
+    "More talent",
+    "Popularity",
+    "A bigger platform"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.5",
+   "type": "truefalse",
+   "prompt": "Something that is lawful for you may still be a destiny warning for you.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.2",
+   "type": "truefalse",
+   "prompt": "The people who share your repeated pain may be the people you are sent to.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.3",
+   "type": "short",
+   "prompt": "Complete the three Ts of talent: trace, train and ______. (one word)",
+   "options": [],
+   "correct": [
+    "trade"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "2.1",
+   "type": "essay",
+   "prompt": "Choose one encounter from your life. Explain how you documented it, how you sought its interpretation, how you tested it, and which blueprint item it confirms. Then describe your prophetic anatomy.",
+   "options": [],
+   "correct": [],
+   "marks": 10
+  },
+  {
+   "lesson": "2.5",
+   "type": "essay",
+   "prompt": "Using what you have learned in Phase 02, explain how your destiny warnings and your consecration protect your purpose. Give at least two of your own warnings with the consecration response you have paired with each.",
+   "options": [],
+   "correct": [],
+   "marks": 10
+  }
+ ]
+}

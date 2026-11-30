@@ -1,0 +1,496 @@
+{
+ "code": "3.1",
+ "classwork": [
+  {
+   "lesson": "3.1.1",
+   "type": "single",
+   "prompt": "What is routine engineering?",
+   "options": [
+    "The deliberate, systematic process by which outside forces install patterns of behaviour, thought and desire, often without your consent",
+    "Any habit you choose freely",
+    "A plan you make for your own day",
+    "A school subject about machines"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.1.1",
+   "type": "multi",
+   "prompt": "On which three levels does routine engineering work?",
+   "options": [
+    "Neurology",
+    "Finance",
+    "Behaviour",
+    "Geography",
+    "Identity"
+   ],
+   "correct": [
+    "0",
+    "2",
+    "4"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "3.1.1",
+   "type": "single",
+   "prompt": "Which level of routine engineering is described as the most dangerous?",
+   "options": [
+    "Identity: installed beliefs about who you are, which feel like personal convictions",
+    "Neurology",
+    "None; they are all harmless",
+    "Behaviour"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.1.1",
+   "type": "single",
+   "prompt": "Why do most people never notice routine engineering?",
+   "options": [
+    "It never affects anyone",
+    "Only experts are affected",
+    "It is always obvious",
+    "It feels familiar, it is presented as freedom, and its results are normalised"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.1.1",
+   "type": "single",
+   "prompt": "Someone says, 'I'm just not a morning person.' What does this lesson suggest?",
+   "options": [
+    "Mornings are not important",
+    "It proves they lack discipline",
+    "It is always true self-knowledge",
+    "It may be an installed programme rather than true self-knowledge"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.1.2",
+   "type": "single",
+   "prompt": "What does it mean that we 'enter a manuscript already in progress'?",
+   "options": [
+    "We should never question our upbringing",
+    "Family, culture and generations shaped us before we could choose",
+    "We start life with a blank page",
+    "Our lives are already fully decided by fate"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.1.2",
+   "type": "single",
+   "prompt": "How do families most often install patterns, according to this lesson?",
+   "options": [
+    "Through atmosphere, not only instruction",
+    "Only through punishment",
+    "They do not install patterns",
+    "Only through rules"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.1.2",
+   "type": "single",
+   "prompt": "What does 'al-pi darko' in Proverbs 22:6 point to?",
+   "options": [
+    "Training a child according to their unique, God-given bent",
+    "Training children to obey without question",
+    "Training only boys",
+    "Training every child in exactly the same way"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.1.2",
+   "type": "single",
+   "prompt": "What does Exodus 20:5-6 show about generational patterns?",
+   "options": [
+    "Disruption reaches three or four generations, but love reaches a thousand generations of those who love God",
+    "Children are always punished for their parents' sins forever",
+    "Blessing is weaker than disruption",
+    "Generations have no effect on each other"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.1.2",
+   "type": "short",
+   "prompt": "Complete the line: 'The world's engineers got to you early. But God got to you ______.' (one word)",
+   "options": [],
+   "correct": [
+    "first"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.1.3",
+   "type": "single",
+   "prompt": "What was modern compulsory schooling originally designed to produce?",
+   "options": [
+    "Entrepreneurs",
+    "Independent thinkers",
+    "Obedient workers",
+    "Prophetic leaders"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.1.3",
+   "type": "single",
+   "prompt": "Which of these is part of the 'hidden curriculum' named in this lesson?",
+   "options": [
+    "Learning to rest",
+    "Discovering your purpose",
+    "Emotional dependency: your wellbeing depends on an authority's approval",
+    "Learning to pray"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.1.3",
+   "type": "single",
+   "prompt": "How can external rewards affect devotion such as prayer and Bible reading?",
+   "options": [
+    "They replace the need for devotion",
+    "They have no effect",
+    "They always strengthen devotion",
+    "They can kill the joy, so devotion fades when no one is watching"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.1.3",
+   "type": "truefalse",
+   "prompt": "This lesson teaches that education is bad and should be avoided.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.1.3",
+   "type": "short",
+   "prompt": "Complete the line: 'School can teach you what others know. The ______ can teach you what only God knows about you.' (one word)",
+   "options": [],
+   "correct": [
+    "spirit"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.1.4",
+   "type": "single",
+   "prompt": "In the attention economy, what are you?",
+   "options": [
+    "The owner",
+    "The designer",
+    "The product being sold",
+    "The customer"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.1.4",
+   "type": "multi",
+   "prompt": "Which design tactics keep people on platforms?",
+   "options": [
+    "Reminding users to rest",
+    "Infinite scroll with no stopping point",
+    "Unpredictable rewards like likes and notifications",
+    "Amplifying content that provokes anger and fear",
+    "Limiting time on the app"
+   ],
+   "correct": [
+    "1",
+    "2",
+    "3"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "3.1.4",
+   "type": "single",
+   "prompt": "Why does comparison spread on social media, according to this lesson?",
+   "options": [
+    "It happens only to weak people",
+    "Comparison is always healthy",
+    "Platforms amplify content that makes you envious, because it keeps you engaged",
+    "People are naturally evil"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.1.4",
+   "type": "single",
+   "prompt": "What does raphah ('be still', Psalm 46:10) mean?",
+   "options": [
+    "To scroll slowly",
+    "To release, let go and cease striving: to stop",
+    "To speak loudly",
+    "To work harder"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.1.4",
+   "type": "multi",
+   "prompt": "Which responses help you reclaim your attention?",
+   "options": [
+    "Install stopping points",
+    "Guard the first hour",
+    "Audit your emotional diet",
+    "Rely on willpower alone",
+    "Turn on more notifications"
+   ],
+   "correct": [
+    "0",
+    "1",
+    "2"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "3.1.5",
+   "type": "single",
+   "prompt": "What is the 'bliss point' in food engineering?",
+   "options": [
+    "The time of day you should eat",
+    "A healthy portion size",
+    "The exact mix of sugar, salt and fat that overrides your body's signal that it has had enough",
+    "A type of fruit"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.1.5",
+   "type": "single",
+   "prompt": "What does naos ('temple', 1 Corinthians 6:19) emphasise about your body?",
+   "options": [
+    "It is not important to God",
+    "It belongs only to you",
+    "It is an ordinary building",
+    "It is the inner sanctuary, where what enters is governed by holiness, not availability"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.1.5",
+   "type": "single",
+   "prompt": "What did Daniel do before proposing his ten-day test?",
+   "options": [
+    "He asked the king for permission to fast forever",
+    "He resolved, settling the matter before the conversation began",
+    "He hid his decision",
+    "He ate the king's food first"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.1.5",
+   "type": "single",
+   "prompt": "What is the right attitude to food in this lesson?",
+   "options": [
+    "Eat whatever is available",
+    "Food has nothing to do with purpose",
+    "Strict restriction",
+    "Stewardship of the body you serve your purpose with, not perfectionism or guilt"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.1.6",
+   "type": "single",
+   "prompt": "What is the difference between guilt and shame?",
+   "options": [
+    "Guilt attacks identity; shame leads to repentance",
+    "They are the same thing",
+    "Shame is always healthy",
+    "Guilt says 'I did something wrong'; shame says 'I am something wrong'"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.1.6",
+   "type": "single",
+   "prompt": "What does pheug\u014d ('flee', 1 Corinthians 6:18) describe?",
+   "options": [
+    "Standing still and resisting",
+    "Decisive movement away from danger, as Joseph ran from Potiphar's wife",
+    "Careful negotiation with temptation",
+    "Slowly reducing exposure"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.1.6",
+   "type": "multi",
+   "prompt": "Which steps lead towards restoration?",
+   "options": [
+    "Anchor recovery in your identity in God's design",
+    "Hide the struggle from everyone",
+    "Install barriers before relying on willpower",
+    "Rely only on willpower",
+    "Walk with one trusted person who knows the truth"
+   ],
+   "correct": [
+    "0",
+    "2",
+    "4"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "3.1.7",
+   "type": "single",
+   "prompt": "Which three channels does 1 John 2:16 name?",
+   "options": [
+    "Money, power and fame",
+    "Food, sleep and work",
+    "The lust of the flesh, the lust of the eyes and the pride of life",
+    "Family, school and church"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.1.7",
+   "type": "single",
+   "prompt": "What is the invisible engineer's main aim against believers?",
+   "options": [
+    "Making them rich",
+    "Making them famous",
+    "The quiet prevention of their purpose through distraction",
+    "Open, dramatic attacks only"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.1.7",
+   "type": "single",
+   "prompt": "Why is prayer especially targeted, according to this lesson?",
+   "options": [
+    "Prayer is too difficult",
+    "It is the one activity the enemy cannot monetise, so his tools are designed to crowd it out",
+    "Prayer has no power",
+    "Prayer is not important"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "3.1.7",
+   "type": "single",
+   "prompt": "Which piece of the armour of God counters specific temptations, as Jesus did in Matthew 4?",
+   "options": [
+    "The sword of the Spirit: the Word",
+    "The belt of truth",
+    "The shield of faith",
+    "The helmet of salvation"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  }
+ ],
+ "assignment": [
+  {
+   "lesson": "3.1.1",
+   "type": "essay",
+   "prompt": "Write out your typical day and mark each activity as chosen or installed. Explain which level of engineering (behaviour, neurology or identity) has shaped you most, and name one belief about yourself that may be installed rather than revealed.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  },
+  {
+   "lesson": "3.1.4",
+   "type": "essay",
+   "prompt": "Run the seven-day first-hour experiment: no screens for the first 60 minutes after waking. Report your screen-time before you began, what you did with the hour, what was hard, and what changed in your spirit, emotions and clarity.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  },
+  {
+   "lesson": "3.1.7",
+   "type": "essay",
+   "prompt": "Map the six visible engineers in your own life and what each produces in you. Name the target (mind, body, identity, relationships or time) most under assault, and explain how specific pieces of the armour of God and a new practice will counter it.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  }
+ ]
+}

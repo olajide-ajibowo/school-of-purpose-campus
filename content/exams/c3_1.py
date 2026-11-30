@@ -1,0 +1,41 @@
+from lib import *
+L1,L2,L3,L4,L5,L6,L7=[f"3.1.{i}" for i in range(1,8)]
+cw=[
+S(L1,"What is routine engineering?","The deliberate, systematic process by which outside forces install patterns of behaviour, thought and desire, often without your consent","A plan you make for your own day","A school subject about machines","Any habit you choose freely"),
+M(L1,"On which three levels does routine engineering work?",["Behaviour","Neurology","Identity"],["Finance","Geography"]),
+S(L1,"Which level of routine engineering is described as the most dangerous?","Identity: installed beliefs about who you are, which feel like personal convictions","Behaviour","Neurology","None; they are all harmless"),
+S(L1,"Why do most people never notice routine engineering?","It feels familiar, it is presented as freedom, and its results are normalised","It never affects anyone","It is always obvious","Only experts are affected"),
+S(L1,"Someone says, 'I'm just not a morning person.' What does this lesson suggest?","It may be an installed programme rather than true self-knowledge","It is always true self-knowledge","Mornings are not important","It proves they lack discipline"),
+S(L2,"What does it mean that we 'enter a manuscript already in progress'?","Family, culture and generations shaped us before we could choose","Our lives are already fully decided by fate","We should never question our upbringing","We start life with a blank page"),
+S(L2,"How do families most often install patterns, according to this lesson?","Through atmosphere, not only instruction","Only through rules","Only through punishment","They do not install patterns"),
+S(L2,"What does 'al-pi darko' in Proverbs 22:6 point to?","Training a child according to their unique, God-given bent","Training every child in exactly the same way","Training only boys","Training children to obey without question"),
+S(L2,"What does Exodus 20:5-6 show about generational patterns?","Disruption reaches three or four generations, but love reaches a thousand generations of those who love God","Children are always punished for their parents' sins forever","Generations have no effect on each other","Blessing is weaker than disruption"),
+SH(L2,"Complete the line: 'The world's engineers got to you early. But God got to you ______.' (one word)","first"),
+S(L3,"What was modern compulsory schooling originally designed to produce?","Obedient workers","Prophetic leaders","Independent thinkers","Entrepreneurs"),
+S(L3,"Which of these is part of the 'hidden curriculum' named in this lesson?","Emotional dependency: your wellbeing depends on an authority's approval","Learning to pray","Discovering your purpose","Learning to rest"),
+S(L3,"How can external rewards affect devotion such as prayer and Bible reading?","They can kill the joy, so devotion fades when no one is watching","They always strengthen devotion","They have no effect","They replace the need for devotion"),
+TF(L3,"This lesson teaches that education is bad and should be avoided.",False),
+SH(L3,"Complete the line: 'School can teach you what others know. The ______ can teach you what only God knows about you.' (one word)","spirit"),
+S(L4,"In the attention economy, what are you?","The product being sold","The customer","The owner","The designer"),
+M(L4,"Which design tactics keep people on platforms?",["Unpredictable rewards like likes and notifications","Infinite scroll with no stopping point","Amplifying content that provokes anger and fear"],["Reminding users to rest","Limiting time on the app"]),
+S(L4,"Why does comparison spread on social media, according to this lesson?","Platforms amplify content that makes you envious, because it keeps you engaged","People are naturally evil","Comparison is always healthy","It happens only to weak people"),
+S(L4,"What does raphah ('be still', Psalm 46:10) mean?","To release, let go and cease striving: to stop","To work harder","To speak loudly","To scroll slowly"),
+M(L4,"Which responses help you reclaim your attention?",["Guard the first hour","Install stopping points","Audit your emotional diet"],["Turn on more notifications","Rely on willpower alone"]),
+S(L5,"What is the 'bliss point' in food engineering?","The exact mix of sugar, salt and fat that overrides your body's signal that it has had enough","A healthy portion size","A type of fruit","The time of day you should eat"),
+S(L5,"What does naos ('temple', 1 Corinthians 6:19) emphasise about your body?","It is the inner sanctuary, where what enters is governed by holiness, not availability","It is an ordinary building","It belongs only to you","It is not important to God"),
+S(L5,"What did Daniel do before proposing his ten-day test?","He resolved, settling the matter before the conversation began","He ate the king's food first","He asked the king for permission to fast forever","He hid his decision"),
+S(L5,"What is the right attitude to food in this lesson?","Stewardship of the body you serve your purpose with, not perfectionism or guilt","Strict restriction","Eat whatever is available","Food has nothing to do with purpose"),
+S(L6,"What is the difference between guilt and shame?","Guilt says 'I did something wrong'; shame says 'I am something wrong'","They are the same thing","Guilt attacks identity; shame leads to repentance","Shame is always healthy"),
+S(L6,"What does pheugō ('flee', 1 Corinthians 6:18) describe?","Decisive movement away from danger, as Joseph ran from Potiphar's wife","Careful negotiation with temptation","Slowly reducing exposure","Standing still and resisting"),
+M(L6,"Which steps lead towards restoration?",["Install barriers before relying on willpower","Walk with one trusted person who knows the truth","Anchor recovery in your identity in God's design"],["Hide the struggle from everyone","Rely only on willpower"]),
+S(L7,"Which three channels does 1 John 2:16 name?","The lust of the flesh, the lust of the eyes and the pride of life","Money, power and fame","Food, sleep and work","Family, school and church"),
+S(L7,"What is the invisible engineer's main aim against believers?","The quiet prevention of their purpose through distraction","Open, dramatic attacks only","Making them rich","Making them famous"),
+S(L7,"Why is prayer especially targeted, according to this lesson?","It is the one activity the enemy cannot monetise, so his tools are designed to crowd it out","Prayer is not important","Prayer is too difficult","Prayer has no power"),
+S(L7,"Which piece of the armour of God counters specific temptations, as Jesus did in Matthew 4?","The sword of the Spirit: the Word","The belt of truth","The shield of faith","The helmet of salvation"),
+]
+asg=[
+E(L1,"Write out your typical day and mark each activity as chosen or installed. Explain which level of engineering (behaviour, neurology or identity) has shaped you most, and name one belief about yourself that may be installed rather than revealed."),
+E(L4,"Run the seven-day first-hour experiment: no screens for the first 60 minutes after waking. Report your screen-time before you began, what you did with the hour, what was hard, and what changed in your spirit, emotions and clarity."),
+E(L7,"Map the six visible engineers in your own life and what each produces in you. Name the target (mind, body, identity, relationships or time) most under assault, and explain how specific pieces of the armour of God and a new practice will counter it."),
+]
+save("3.1",cw,asg)

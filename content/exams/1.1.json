@@ -1,0 +1,478 @@
+{
+ "code": "1.1",
+ "classwork": [
+  {
+   "lesson": "1.1.1",
+   "type": "single",
+   "prompt": "What is the 'pregnancy' every person is born with?",
+   "options": [
+    "The career their parents choose for them",
+    "A dream that comes only in adulthood",
+    "A talent they develop through training",
+    "The purpose the Creator placed in them before they were born"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.1.1",
+   "type": "single",
+   "prompt": "When fully mature, what does the 'product' of that pregnancy become?",
+   "options": [
+    "A solution to a problem in life",
+    "A comfortable life",
+    "A title or position",
+    "A source of personal wealth"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.1.1",
+   "type": "single",
+   "prompt": "In Jeremiah 1:5, the Hebrew word yada ('knew') describes what kind of knowing?",
+   "options": [
+    "Relational, covenantal, deeply personal knowing",
+    "Knowing facts and information about someone",
+    "Knowing someone only from a distance",
+    "Knowing someone after meeting them in person"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.1.1",
+   "type": "single",
+   "prompt": "What does 'existence before existence' teach about your purpose?",
+   "options": [
+    "Your purpose is decided by your circumstances",
+    "Your purpose begins when you finish school",
+    "God planted it in your spirit before you came to earth, so it is not missing",
+    "You must create your purpose from nothing"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.1.1",
+   "type": "multi",
+   "prompt": "Which of these are symptoms of purpose?",
+   "options": [
+    "Wanting the same job as your friends",
+    "Something you do with ease that others notice",
+    "Avoiding every kind of discomfort",
+    "A problem in society you cannot ignore",
+    "A longing for more that will not go away"
+   ],
+   "correct": [
+    "1",
+    "3",
+    "4"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "1.1.1",
+   "type": "single",
+   "prompt": "How is the 'ultrasound' of purpose done?",
+   "options": [
+    "By following the highest-paying career",
+    "By taking a personality test",
+    "By asking friends what you should do",
+    "By looking at Christ"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.1.1",
+   "type": "truefalse",
+   "prompt": "When you notice your passions and talents, you should immediately declare them to be your purpose.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.1.1",
+   "type": "single",
+   "prompt": "What does the example of waste being recycled into power teach?",
+   "options": [
+    "What others call you is your true identity",
+    "Some people are born without any purpose",
+    "Nothing is useless; its purpose may simply not be discovered yet",
+    "Only valuable things have a purpose"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.1.1",
+   "type": "short",
+   "prompt": "Complete the line: 'You are not matter, but you ______.' (one word)",
+   "options": [],
+   "correct": [
+    "matter"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.1.2",
+   "type": "single",
+   "prompt": "Why is purpose a matter of spiritual warfare?",
+   "options": [
+    "Because every spiritual attack is an attempt to undermine your purpose",
+    "Because purpose is only for those who are never attacked",
+    "Because purpose can only be found through fighting other people",
+    "Because the devil wants to give you a different purpose"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.1.2",
+   "type": "single",
+   "prompt": "The devil is after your life and also after what?",
+   "options": [
+    "Your possessions only",
+    "The quality of your life",
+    "Your family background",
+    "Your educational certificates"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.1.2",
+   "type": "multi",
+   "prompt": "Which three moves make up the enemy's oldest strategy in Genesis 3?",
+   "options": [
+    "He openly denied that God exists",
+    "He reframed a protective boundary as God holding back",
+    "He forced Eve to eat by violence",
+    "He questioned what God said",
+    "He engineered desire"
+   ],
+   "correct": [
+    "1",
+    "3",
+    "4"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "1.1.2",
+   "type": "single",
+   "prompt": "According to 2 Corinthians 4:4, how does the enemy most often work against people?",
+   "options": [
+    "By taking away their talents",
+    "By blinding their perception so they cannot see clearly",
+    "By possessing every unbeliever",
+    "By making them openly hate God"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.1.2",
+   "type": "single",
+   "prompt": "What is the enemy's primary objective against a believer?",
+   "options": [
+    "Taking away their salvation",
+    "A dramatic destruction of their life",
+    "The quiet prevention of their purpose through distraction",
+    "Making them famous so they become proud"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.1.2",
+   "type": "multi",
+   "prompt": "Which of these are targets the enemy aims at?",
+   "options": [
+    "Your nationality",
+    "Your mind",
+    "Your identity",
+    "Your shoe size",
+    "Your time"
+   ],
+   "correct": [
+    "1",
+    "2",
+    "4"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "1.1.2",
+   "type": "truefalse",
+   "prompt": "Every pain you experience is an attack from the devil.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.1.2",
+   "type": "single",
+   "prompt": "Which of these can the enemy never touch in a believer's life?",
+   "options": [
+    "The Spirit of God in you",
+    "Your daily schedule",
+    "Your social media accounts",
+    "Your comfort"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.1.3",
+   "type": "single",
+   "prompt": "What single question helps you understand your purpose?",
+   "options": [
+    "What are people my age doing?",
+    "What do my parents want me to become?",
+    "What job pays the most money?",
+    "What problem necessitated my arrival on earth?"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.1.3",
+   "type": "single",
+   "prompt": "According to the lesson, what are people paid for?",
+   "options": [
+    "The problems they solve",
+    "The effort they make",
+    "The hours they spend",
+    "The certificates they hold"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.1.3",
+   "type": "single",
+   "prompt": "How does your work differ from your job?",
+   "options": [
+    "Your job pays a salary; your work pays you in value",
+    "Your job is spiritual; your work is not",
+    "There is no difference between them",
+    "Your work pays more money than your job"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.1.3",
+   "type": "single",
+   "prompt": "What does it mean to be 'blessed to be a blessing'?",
+   "options": [
+    "God blesses only those who are already rich",
+    "Blessings come only after you retire",
+    "A blessing should be kept for yourself",
+    "God blesses you so that you can bless others and the nations"
+   ],
+   "correct": [
+    "3"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.1.3",
+   "type": "single",
+   "prompt": "What question does Jaime Casap suggest we ask young people instead of 'What do you want to be when you grow up?'",
+   "options": [
+    "Who is your role model?",
+    "How much do you want to earn?",
+    "What problem do you want to solve?",
+    "Which company do you want to work for?"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.1.3",
+   "type": "truefalse",
+   "prompt": "When you discover your purpose and work in it, you cannot be restless, bored or lonely.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.1.4",
+   "type": "multi",
+   "prompt": "What are the three Ds of purpose?",
+   "options": [
+    "Die empty",
+    "Discover",
+    "Deliver",
+    "Delay",
+    "Decide later"
+   ],
+   "correct": [
+    "0",
+    "1",
+    "2"
+   ],
+   "marks": 2
+  },
+  {
+   "lesson": "1.1.4",
+   "type": "single",
+   "prompt": "What happens when you fail to discover what you were born to do?",
+   "options": [
+    "You will automatically find another purpose",
+    "Nothing changes in your life",
+    "You will be underrated or mis-rated",
+    "You will become wealthy faster"
+   ],
+   "correct": [
+    "2"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.1.4",
+   "type": "single",
+   "prompt": "What is an 'overdue pregnancy'?",
+   "options": [
+    "A purpose you have carried for years without delivering it",
+    "A dream that has already been fulfilled",
+    "A talent you have trained well",
+    "A purpose that belongs to someone else"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.1.4",
+   "type": "single",
+   "prompt": "Why is the grave called the richest place on earth?",
+   "options": [
+    "It holds untapped potential, books, companies and solutions people never delivered",
+    "Because people are buried with their money",
+    "Because it is where every purpose is fulfilled",
+    "Because land in cemeteries is expensive"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.1.4",
+   "type": "single",
+   "prompt": "What does it mean to 'die empty'?",
+   "options": [
+    "To deliver everything God sent you to deliver",
+    "To spend all your money before you die",
+    "To retire early",
+    "To live without any desires"
+   ],
+   "correct": [
+    "0"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.1.4",
+   "type": "single",
+   "prompt": "What does 'the charm in smallness' teach?",
+   "options": [
+    "Small dreams are better than big ones",
+    "Start small and conquer your locality before you conquer the world",
+    "Never start until you have enough money",
+    "Only big projects make a difference"
+   ],
+   "correct": [
+    "1"
+   ],
+   "marks": 1
+  },
+  {
+   "lesson": "1.1.4",
+   "type": "short",
+   "prompt": "Complete the line: 'Seeds are what drive roots, not ______.' (one word)",
+   "options": [],
+   "correct": [
+    "fruits",
+    "fruit"
+   ],
+   "marks": 1
+  }
+ ],
+ "assignment": [
+  {
+   "lesson": "1.1.1",
+   "type": "essay",
+   "prompt": "Using the four symptoms of purpose, describe which symptoms you see in your own life today. Give a real example for each one, and explain why these are signs of a purpose God placed in you rather than proof of what your purpose is.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  },
+  {
+   "lesson": "1.1.3",
+   "type": "essay",
+   "prompt": "Name one problem in your community that moves you deeply. Explain who suffers because of it, what you already know or do well that could help, and how solving it would make you 'blessed to be a blessing'.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  },
+  {
+   "lesson": "1.1.4",
+   "type": "essay",
+   "prompt": "Describe an idea, dream or assignment you have carried without delivering it. Explain what has stopped you, who is waiting on the other side of your delivery, and the first small step you will take this week.",
+   "options": [],
+   "correct": [],
+   "marks": 15
+  }
+ ]
+}
