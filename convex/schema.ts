@@ -1095,6 +1095,8 @@ export default defineSchema({
     pinnedFirst: v.optional(v.id("questionBank")),
     // Always shown last.
     pinnedLast: v.optional(v.id("questionBank")),
+    // Replaced by a newer set: hidden from students even when closed.
+    retired: v.optional(v.boolean()),
   })
     .index("by_course", ["courseId"])
     .index("by_published", ["published"]),

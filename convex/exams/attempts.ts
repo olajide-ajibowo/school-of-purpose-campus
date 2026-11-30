@@ -49,8 +49,8 @@ export const available = query({
   handler: async (ctx) => {
     const user = await getViewer(ctx);
     if (!user) return [];
-    const staff = isStaffRole(user.role);
-    const exams = await ctx.db.query("exams").withIndex("by_published", (q) => q.eq("published", true)).take(100);
+    // Closed exams are listed too, so students can see what is coming; they open when a lecturer switches them on.
+    const exams = (await ctx.db.query("exams").take(500)).filter((e) => e.published || e.retired !== true);
     // Programme completion is shared by every final exam in it, so work it out once.
     const completion = new Map<Id<"programmes">, ProgrammeLessons>();
     const out = [];
@@ -74,8 +74,8 @@ export const available = query({
         courseTitle: course?.title ?? "",
         courseLevel: course?.level ?? 0,
         programmeTitle,
-        // Final exams open only once every lesson in the programme is done. Staff can always preview.
-        unlocked: lessons === null || staff || lessons.complete,
+        // Opening an exam is the lecturer's decision.
+        unlocked: e.published,
         lessonsDone: lessons?.done ?? null,
         lessonsTotal: lessons?.total ?? null,
         instructions: e.instructions,
@@ -95,15 +95,10 @@ export const start = mutation({
   handler: async (ctx, args): Promise<Id<"examAttempts">> => {
     const user = await requireViewer(ctx);
     const exam = await ctx.db.get("exams", args.examId);
-    if (!exam || !exam.published) throw new ConvexError({ code: "NOT_FOUND", message: "Exam not available" });
+    if (!exam || exam.retired) throw new ConvexError({ code: "NOT_FOUND", message: "Exam not available" });
+    if (!exam.published) throw new ConvexError({ code: "FORBIDDEN", message: "This opens when your lecturer switches it on" });
     if (!(await canTake(ctx, user, exam))) throw new ConvexError({ code: "FORBIDDEN", message: "Enrol in this course to take the exam" });
-    if (isFinalExam(exam) && !isStaffRole(user.role)) {
-      const programmeId = await programmeOfExam(ctx, exam);
-      const lessons = programmeId ? await programmeLessons(ctx, user._id, programmeId) : null;
-      if (!lessons?.complete) {
-        throw new ConvexError({ code: "FORBIDDEN", message: `Finish every lesson in the programme first (${lessons?.done ?? 0} of ${lessons?.total ?? 0} done)` });
-      }
-    }
+    // Each phase final opens when a lecturer or admin switches it on at exam time.
     const attempts = await ctx.db.query("examAttempts").withIndex("by_user_and_exam", (q) => q.eq("userId", user._id).eq("examId", exam._id)).take(20);
     const open = attempts.find((a) => a.status === "in_progress");
     if (open) return open._id;
