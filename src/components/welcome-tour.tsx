@@ -97,7 +97,7 @@ export const ADMITTED_STEPS: Step[] = [
     eyebrow: "Blueprint",
     title: "Build your Prophetic Blueprint",
     body: "As you learn, you write down your purpose, calling and assignments. Your Blueprint also matches you to your tribe in the Square.",
-    points: ["Weekly tracker and routine", "Download it as a PDF", "Your capstone at the end"],
+    points: ["Weekly tracker and routine", "Download it as a PDF", "Your Blueprint Defence at the end"],
     to: "/blueprint",
     cta: "Open Blueprint",
   },

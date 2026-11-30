@@ -1,33 +1,104 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "convex/react";
-import { motion } from "motion/react";
-import { ArrowRight, BookOpen, CalendarCheck, CalendarDays, CheckCircle2, ClipboardCheck, GraduationCap, TrendingUp } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import { ArrowRight, BookOpen, CalendarDays, Check, ClipboardCheck, Compass, Rocket, Sprout, Sparkles, TrendingUp } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { api } from "@/convex/_generated/api.js";
 import type { FunctionReturnType } from "convex/server";
-import { Badge } from "@/components/ui/badge.tsx";
 import { Button } from "@/components/ui/button.tsx";
-import { Progress } from "@/components/ui/progress.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty.tsx";
-import { levelName } from "@/lib/levels.ts";
+import { LEVELS, levelName, levelTagline } from "@/lib/levels.ts";
 import { cn } from "@/lib/utils.ts";
 import { STANDING } from "./_lib/standing.ts";
 
 type Entry = NonNullable<FunctionReturnType<typeof api.progress.overview.mine>>[number];
 
-const CARD = "rounded-2xl border border-foreground/10 bg-card/80 p-5 shadow-[0_8px_24px_-12px_rgb(0_0_0/0.2)] backdrop-blur-xl";
+const PHASE_ICON: Record<number, LucideIcon> = { 100: Sprout, 200: Compass, 300: BookOpen, 400: Rocket };
 
-function Stat({ icon: Icon, label, value, hint }: { icon: LucideIcon; label: string; value: string; hint: string }) {
+// A circular gauge. `light` draws it for a dark banner.
+function Ring({ pct, size = 120, stroke = 10, light, children }: { pct: number | null; size?: number; stroke?: number; light?: boolean; children?: React.ReactNode }) {
+  const reduce = useReducedMotion();
+  const r = (size - stroke) / 2;
+  const c = 2 * Math.PI * r;
+  const value = Math.max(0, Math.min(100, pct ?? 0));
   return (
-    <div className={cn(CARD, "flex flex-col items-start gap-2 p-4 sm:flex-row sm:gap-3 sm:p-5")}>
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-secondary-foreground"><Icon className="size-5" aria-hidden="true" /></span>
+    <div className="relative shrink-0" style={{ width: size, height: size }}>
+      <svg viewBox={`0 0 ${size} ${size}`} className="size-full -rotate-90" aria-hidden="true">
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={stroke} className={light ? "stroke-white/15" : "stroke-muted"} />
+        <motion.circle
+          cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={stroke} strokeLinecap="round"
+          className={light ? "stroke-accent" : "stroke-primary"} strokeDasharray={c}
+          initial={{ strokeDashoffset: c }} animate={{ strokeDashoffset: c * (1 - value / 100) }}
+          transition={{ duration: reduce ? 0 : 1.1, ease: "easeOut" }}
+        />
+      </svg>
+      <div className="absolute inset-0 flex flex-col items-center justify-center text-center">{children}</div>
+    </div>
+  );
+}
+
+function Gauge({ label, pct, line }: { label: string; pct: number | null; line: string }) {
+  return (
+    <div className="flex items-center gap-4 rounded-3xl border bg-card p-4 shadow-sm">
+      <Ring pct={pct} size={76} stroke={8}>
+        <span className="text-lg font-semibold">{pct === null ? "–" : `${pct}%`}</span>
+      </Ring>
       <div className="min-w-0">
-        <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">{label}</p>
-        <p className="font-serif text-2xl font-semibold leading-tight">{value}</p>
-        <p className="text-xs text-muted-foreground">{hint}</p>
+        <p className="font-semibold">{label}</p>
+        <p className="text-sm text-muted-foreground">{line}</p>
       </div>
     </div>
+  );
+}
+
+function Journey({ e }: { e: Entry }) {
+  return (
+    <section className="space-y-4" aria-labelledby="journey-title">
+      <h2 id="journey-title" className="font-serif text-2xl font-semibold">Your journey</h2>
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        {LEVELS.map((lv, i) => {
+          const rows = e.courses.rows.filter((c) => c.level === lv);
+          if (rows.length === 0) return null;
+          const done = rows.filter((c) => c.complete).length;
+          const units = rows.reduce((n, c) => n + c.total, 0);
+          const unitsDone = rows.reduce((n, c) => n + c.done, 0);
+          const pct = units ? Math.round((unitsDone / units) * 100) : 0;
+          const finished = done === rows.length;
+          const Icon = PHASE_ICON[lv] ?? Sparkles;
+          return (
+            <div key={lv} className={cn("flex flex-col rounded-3xl border p-5 shadow-sm", finished ? "border-accent bg-accent/15" : "bg-card")}>
+              <div className="flex items-center gap-3">
+                <span className={cn("flex size-11 items-center justify-center rounded-2xl", finished ? "bg-accent text-accent-foreground" : "bg-primary/10 text-primary")}><Icon className="size-5" /></span>
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Phase {i + 1}</p>
+                  <p className="font-serif text-xl font-semibold leading-tight">{levelName(lv)}</p>
+                </div>
+                <span className="ml-auto text-sm font-semibold">{pct}%</span>
+              </div>
+              <p className="mt-1 text-xs text-muted-foreground">{levelTagline(lv)}</p>
+              <div className="mt-3 h-2 overflow-hidden rounded-full bg-muted">
+                <div className="h-full rounded-full bg-primary transition-[width] duration-700" style={{ width: `${pct}%` }} />
+              </div>
+              <ul className="mt-4 space-y-1">
+                {rows.map((c) => (
+                  <li key={c.courseId}>
+                    <Link to={`/learn/${c.courseId}`} className="group flex items-center gap-2.5 rounded-xl px-2 py-1.5 text-sm hover:bg-muted">
+                      <span className={cn("flex size-5 shrink-0 items-center justify-center rounded-full border-2", c.complete ? "border-primary bg-primary text-primary-foreground" : c.done > 0 ? "border-primary" : "border-muted-foreground/30")}>
+                        {c.complete && <Check className="size-3" strokeWidth={3} />}
+                      </span>
+                      <span className={cn("min-w-0 flex-1 truncate", c.complete && "text-muted-foreground")}>{c.title}</span>
+                      <span className="shrink-0 text-xs text-muted-foreground">{c.done}/{c.total}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
+      </div>
+    </section>
   );
 }
 
@@ -35,134 +106,125 @@ function NextSteps({ e }: { e: Entry }) {
   const steps = [
     e.next.course && { to: `/learn/${e.next.course._id}`, icon: BookOpen, title: "Continue your course", detail: e.next.course.title },
     e.next.session && {
-      to: `/classes/${e.next.session._id}`,
-      icon: CalendarDays,
-      title: "Next live class",
+      to: `/classes/${e.next.session._id}`, icon: CalendarDays, title: "Next live class",
       detail: `${e.next.session.title} · ${new Date(e.next.session.startsAt).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}`,
     },
-    e.next.exam && { to: "/assessments", icon: ClipboardCheck, title: "Exam waiting for you", detail: e.next.exam.title },
+    e.next.exam && { to: "/assessments", icon: ClipboardCheck, title: "Waiting for you", detail: e.next.exam.title },
   ].filter((s): s is { to: string; icon: LucideIcon; title: string; detail: string } => Boolean(s));
-
+  if (steps.length === 0) return null;
   return (
-    <div className={cn(CARD, "space-y-3")}>
-      <h3 className="font-semibold">Next steps</h3>
-      {steps.length === 0 ? (
-        <p className="flex items-center gap-2 text-sm text-muted-foreground"><CheckCircle2 className="size-4 text-primary" aria-hidden="true" /> You are up to date. Well done.</p>
-      ) : (
-        <ul className="space-y-2">
-          {steps.map((s) => (
-            <li key={s.title}>
-              <Link to={s.to} className="group flex cursor-pointer items-center gap-3 rounded-xl border border-transparent p-2 transition-colors hover:border-border hover:bg-muted/60">
-                <s.icon className="size-5 shrink-0 text-primary" aria-hidden="true" />
-                <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-medium">{s.title}</span>
-                  <span className="block truncate text-xs text-muted-foreground">{s.detail}</span>
-                </span>
-                <ArrowRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-}
-
-function ProgrammeOverview({ e }: { e: Entry }) {
-  const look = STANDING[e.standing.status];
-  return (
-    <section className="space-y-4" aria-labelledby={`p-${e.enrolmentId}`}>
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div className="min-w-0">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">{e.cohortName}</p>
-          <h2 id={`p-${e.enrolmentId}`} className="text-2xl font-semibold">{e.programmeTitle}</h2>
-        </div>
-        {e.status === "completed" ? <Badge>Completed</Badge> : <Badge variant="secondary" className={look.badge}><look.icon className="size-3.5" aria-hidden="true" />{look.label}</Badge>}
-      </div>
-
-      {e.status !== "completed" && e.standing.reasons.length > 0 && (
-        <div className="rounded-2xl border border-primary/20 bg-secondary/50 p-4 text-sm">
-          <p className="font-medium">Where to focus</p>
-          <ul className="mt-1 list-disc space-y-0.5 pl-5 text-muted-foreground">{e.standing.reasons.map((r) => <li key={r}>{r}</li>)}</ul>
-        </div>
-      )}
-
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat icon={BookOpen} label="Lessons" value={`${e.lessons.pct}%`} hint={`${e.lessons.done} of ${e.lessons.total} done`} />
-        <Stat icon={GraduationCap} label="Courses" value={`${e.courses.done} / ${e.courses.total}`} hint="Courses finished" />
-        <Stat icon={CalendarCheck} label="Attendance" value={e.attendance.pct === null ? "-" : `${e.attendance.pct}%`} hint={e.attendance.counted ? `${e.attendance.attended} of ${e.attendance.counted} classes` : "No classes held yet"} />
-        <Stat icon={TrendingUp} label="Exam average" value={e.exams.avg === null ? "-" : `${e.exams.avg}%`} hint={e.exams.taken ? `${e.exams.passed} of ${e.exams.taken} passed` : "No exams marked yet"} />
-      </div>
-
-      <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
-        <div className={cn(CARD, "space-y-4")}>
-          <div className="space-y-1">
-            <div className="flex justify-between text-sm"><span className="font-semibold">Programme pace</span><span className="text-muted-foreground">{e.lessons.pct}% done</span></div>
-            <div className="relative">
-              <Progress value={e.lessons.pct} aria-label={`${e.lessons.pct}% of lessons done`} />
-              {e.status !== "completed" && e.lessons.expectedPct > 0 && (
-                <div className="absolute -top-1 h-4 w-0.5 rounded bg-foreground/50" style={{ left: `${e.lessons.expectedPct}%` }} aria-hidden="true" />
-              )}
-            </div>
-            {e.status !== "completed" && <p className="text-xs text-muted-foreground">The marker shows where the cohort timetable expects you to be ({e.lessons.expectedPct}%).</p>}
-          </div>
-          <ul className="space-y-3">
-            {e.courses.rows.map((c) => (
-              <li key={c.courseId}>
-                <Link to={`/learn/${c.courseId}`} className="block cursor-pointer space-y-1 rounded-lg p-1 hover:bg-muted/60">
-                  <div className="flex items-center justify-between gap-3 text-sm">
-                    <span className="min-w-0 truncate">{c.title}</span>
-                    <span className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
-                      {levelName(c.level)}
-                      {c.complete ? <CheckCircle2 className="size-4 text-primary" aria-label="Finished" /> : <span>{c.done}/{c.total}</span>}
-                    </span>
-                  </div>
-                  <Progress value={c.total ? Math.round((c.done / c.total) * 100) : 0} className="h-1.5" aria-hidden="true" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <NextSteps e={e} />
+    <section className="space-y-3" aria-label="What to do next">
+      <h2 className="font-serif text-2xl font-semibold">Up next</h2>
+      <div className="grid gap-3 sm:grid-cols-3">
+        {steps.map((s, i) => (
+          <Link key={s.title} to={s.to} className={cn("group flex flex-col gap-3 rounded-3xl p-5 shadow-sm transition-transform hover:-translate-y-0.5", i === 0 ? "brand-surface bg-primary text-primary-foreground" : "border bg-card")}>
+            <span className={cn("flex size-10 items-center justify-center rounded-2xl", i === 0 ? "bg-white/15" : "bg-primary/10 text-primary")}><s.icon className="size-5" /></span>
+            <span>
+              <span className="block font-semibold">{s.title}</span>
+              <span className={cn("line-clamp-2 text-sm", i === 0 ? "opacity-85" : "text-muted-foreground")}>{s.detail}</span>
+            </span>
+            <ArrowRight className="mt-auto size-4 transition-transform group-hover:translate-x-1" />
+          </Link>
+        ))}
       </div>
     </section>
   );
 }
 
-export default function ProgressPage() {
-  const data = useQuery(api.progress.overview.mine, {});
+function Programme({ e }: { e: Entry }) {
+  const look = STANDING[e.standing.status];
+  const completed = e.status === "completed";
   return (
     <div className="space-y-8">
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, ease: "easeOut" }}
-        className="brand-surface relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary via-chart-1 to-chart-3 p-6 text-primary-foreground shadow-xl sm:p-8"
-      >
-        <div className="absolute -right-10 -top-10 size-44 rounded-full bg-accent/40 blur-2xl" aria-hidden="true" />
-        <p className="relative text-xs font-semibold uppercase tracking-[0.25em] text-accent">My progress</p>
-        <h1 className="relative mt-1 text-3xl font-semibold tracking-tight sm:text-4xl">How you are doing</h1>
-        <p className="relative mt-2 max-w-xl text-sm text-primary-foreground/85">Lessons, classes and exams in one place, with what to do next.</p>
-      </motion.div>
-
-      {data === undefined ? (
-        <div className="space-y-4">
-          <Skeleton className="h-8 w-1/3" />
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">{Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-24" />)}</div>
-          <Skeleton className="h-64" />
+      <section className="brand-surface relative overflow-hidden rounded-[2rem] bg-[linear-gradient(150deg,var(--sidebar),var(--primary)_70%)] p-6 text-sidebar-foreground shadow-xl sm:p-8">
+        <div aria-hidden className="absolute -right-16 -top-16 size-56 rounded-full bg-accent/20 blur-3xl" />
+        <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center">
+          <Ring pct={e.lessons.pct} size={140} stroke={12} light>
+            <span className="font-serif text-4xl font-semibold">{e.lessons.pct}%</span>
+            <span className="text-xs opacity-80">complete</span>
+          </Ring>
+          <div className="min-w-0 space-y-2">
+            <p className="text-sm opacity-80">{e.cohortName}</p>
+            <h1 className="font-serif text-3xl font-semibold leading-tight sm:text-4xl">{e.programmeTitle}</h1>
+            <p className="text-sm opacity-85">{e.lessons.done} of {e.lessons.total} lessons · {e.courses.done} of {e.courses.total} courses finished</p>
+            <span className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold", completed ? "bg-accent text-accent-foreground" : e.standing.status === "on_track" ? "bg-accent text-accent-foreground" : "bg-white/15")}>
+              {completed ? <><Check className="size-4" /> Completed</> : <><look.icon className="size-4" /> {look.label}</>}
+            </span>
+          </div>
         </div>
-      ) : data === null || data.length === 0 ? (
-        <Empty>
-          <EmptyHeader>
-            <EmptyMedia variant="icon"><TrendingUp /></EmptyMedia>
-            <EmptyTitle>No progress to show yet</EmptyTitle>
-            <EmptyDescription>Once you are enrolled in a cohort, your lessons, attendance and exam scores appear here.</EmptyDescription>
-          </EmptyHeader>
-          <EmptyContent><Button asChild size="sm"><Link to="/admissions">Explore programmes</Link></Button></EmptyContent>
-        </Empty>
-      ) : (
-        data.map((e) => <ProgrammeOverview key={e.enrolmentId} e={e} />)
+        {!completed && e.lessons.expectedPct > 0 && (
+          <p className="relative mt-5 rounded-2xl bg-white/10 px-4 py-3 text-sm">
+            {e.lessons.pct >= e.lessons.expectedPct
+              ? `You're ahead of the class timetable, which expects ${e.lessons.expectedPct}% by now. Keep going.`
+              : `The class timetable expects ${e.lessons.expectedPct}% by now. A few lessons this week will catch you up.`}
+          </p>
+        )}
+      </section>
+
+      {!completed && e.standing.reasons.length > 0 && (
+        <div className="rounded-3xl border border-chart-4/40 bg-chart-4/10 p-5">
+          <p className="font-semibold">Where to focus this week</p>
+          <ul className="mt-2 space-y-1 text-sm text-muted-foreground">{e.standing.reasons.map((r) => <li key={r} className="flex gap-2"><span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-chart-4" />{r}</li>)}</ul>
+        </div>
       )}
+
+      <NextSteps e={e} />
+
+      <section className="grid gap-3 sm:grid-cols-3" aria-label="Scores">
+        <Gauge label="Lessons" pct={e.lessons.pct} line={`${e.lessons.done} of ${e.lessons.total} done`} />
+        <Gauge label="Attendance" pct={e.attendance.pct} line={e.attendance.counted ? `${e.attendance.attended} of ${e.attendance.counted} classes` : "No classes held yet"} />
+        <Gauge label="Exam average" pct={e.exams.avg} line={e.exams.taken ? `${e.exams.passed} of ${e.exams.taken} passed` : "No exams marked yet"} />
+      </section>
+
+      <Journey e={e} />
+    </div>
+  );
+}
+
+export default function ProgressPage() {
+  const data = useQuery(api.progress.overview.mine, {});
+  const [pick, setPick] = useState<string | null>(null);
+
+  if (data === undefined) {
+    return (
+      <div className="space-y-6">
+        <Skeleton className="h-56 rounded-[2rem]" />
+        <div className="grid gap-3 sm:grid-cols-3">{Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-24 rounded-3xl" />)}</div>
+        <Skeleton className="h-72 rounded-3xl" />
+      </div>
+    );
+  }
+  if (data === null || data.length === 0) {
+    return (
+      <Empty className="rounded-3xl border border-dashed">
+        <EmptyHeader>
+          <EmptyMedia variant="icon"><TrendingUp /></EmptyMedia>
+          <EmptyTitle>No progress to show yet</EmptyTitle>
+          <EmptyDescription>Once you are enrolled in a cohort, your lessons, attendance and exam scores appear here.</EmptyDescription>
+        </EmptyHeader>
+        <EmptyContent><Button asChild size="sm"><Link to="/admissions">Explore programmes</Link></Button></EmptyContent>
+      </Empty>
+    );
+  }
+
+  // One programme at a time; the current one first.
+  const ordered = [...data].sort((a, b) => Number(a.status === "completed") - Number(b.status === "completed"));
+  const current = ordered.find((e) => e.enrolmentId === pick) ?? ordered[0];
+  return (
+    <div className="space-y-6">
+      {ordered.length > 1 && (
+        <nav className="flex gap-1 overflow-x-auto rounded-2xl border bg-card p-1" aria-label="Programme">
+          {ordered.map((e) => (
+            <button
+              key={e.enrolmentId} type="button" aria-pressed={e.enrolmentId === current.enrolmentId} onClick={() => setPick(e.enrolmentId)}
+              className={cn("flex-1 cursor-pointer whitespace-nowrap rounded-xl px-4 py-2 text-sm font-medium transition-colors", e.enrolmentId === current.enrolmentId ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted")}
+            >
+              {e.programmeTitle} <span className="opacity-70">· {e.cohortName}</span>
+            </button>
+          ))}
+        </nav>
+      )}
+      <Programme e={current} />
     </div>
   );
 }

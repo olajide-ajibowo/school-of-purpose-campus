@@ -22,7 +22,7 @@ const COURSES: CourseSeed[] = [
   { level: 300, title: "Tribe, Prophetic Anatomy, Name Code, Destiny Helpers", source: "Blueprint ch. 9-11, 13", outcome: "Full blueprint drafted", description: "Completing the blueprint." },
   { level: 400, title: "Marriage Blueprint (8 weeks)", source: "School of Purpose", outcome: "Couple-ready or single-ready marriage plan", description: "Eight-week marriage blueprint." },
   { level: 400, title: "Look Around You: Target Audience and Launch", source: "Blueprint ch. 12, 14", outcome: "Target audience and 12-month plan defined", description: "Target audience and launch." },
-  { level: 400, title: "Capstone: Blueprint Defence", source: "All", outcome: "Final portfolio presented and signed off", description: "Final portfolio and defence." },
+  { level: 400, title: "Blueprint Defence", source: "All", outcome: "Final portfolio presented and signed off", description: "Final portfolio and defence." },
 ];
 
 const LESSON_SHAPE = [

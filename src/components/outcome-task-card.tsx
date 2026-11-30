@@ -153,7 +153,7 @@ export default function OutcomeTaskCard({ code, staff }: { code: string; staff: 
       {task.kind === "capstone" && (
         <>
           <p className="text-sm">Submit your final portfolio: all 13 blueprint items, your completed Clean Sheet and your 12-month launch plan. Your lecturer reviews it against the five Proofs of Prophetic Destiny, then schedules your defence.</p>
-          <Button asChild size="sm"><Link to="/blueprint?tab=capstone">Open my capstone</Link></Button>
+          <Button asChild size="sm"><Link to="/blueprint?tab=defence">Open my defence</Link></Button>
         </>
       )}
       {task.kind === "submission" && (staff ? <p className="text-sm text-muted-foreground">{task.prompt} Student answers are in the Staff portal under Outcomes.</p> : <SubmissionTaskBox code={code} task={task} />)}
