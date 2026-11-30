@@ -1,0 +1,20 @@
+{
+  "code": "1.3.3", "lesson": 3, "title": "God Wants You More Than He Wants to Use You", "icon": "heart",
+  "scenes": [
+    { "type": "title", "narration": "Lesson three. God wants you more than He wants to use you." },
+    { "type": "point", "kicker": "Why you pursue Him", "heading": "Love first. Purpose follows.", "chips": ["His love for you", "your love for Him"],
+      "narration": "Your pursuit of Christ should not be only for purpose or the meaning of life, even though that is why you were created. Pursue Him to discover His love for you, and yours for Him. Purpose will be the natural consequence of your pursuit of Him. God wants you more than He wants to use you." },
+    { "type": "table", "kicker": "God's real portfolio", "heading": "Who God really is", "cols": ["", "The false picture", "The truth"], "rows": [["His stance", "Distant and scary", "A loving Father"], ["His aim", "To point an accusing finger", "To help and put things right"], ["His love", "Earned and fragile", "Unconditional, for ever"]],
+      "narration": "Many people have made God look authoritarian, distant and scary, handing out guilt, blame and punishment. That is not the portfolio of God. It sounds more like the portfolio of Satan. From the very beginning, God set a foundation of unconditional love for you." },
+    { "type": "quote", "kicker": "His portfolio", "heading": "He came to help", "quote": "God didn't go to all the trouble of sending his Son merely to point an accusing finger… He came to help, to put the world right again.", "ref": "John 3:17 (MSG)",
+      "narration": "God didn't go to all the trouble of sending His Son merely to point an accusing finger. He came to help, to put the world right again." },
+    { "type": "quote", "kicker": "Nothing can drive a wedge", "heading": "With God on our side", "quote": "Do you think anyone is going to be able to drive a wedge between us and Christ's love for us? There is no way!", "ref": "Romans 8:35 (MSG)",
+      "narration": "Do you think anyone is going to be able to drive a wedge between us and Christ's love for us? There is no way. Not trouble, not hard times, not hunger, not even the worst sins listed in Scripture." },
+    { "type": "flow", "kicker": "A love affair with your Maker", "heading": "Bonding makes everything clearer", "items": [{ "icon": "heart", "label": "Relationship" }, { "icon": "link", "label": "Bonding" }, { "icon": "eye", "label": "Clarity" }, { "icon": "sparkles", "label": "Encounters" }],
+      "narration": "Looking up, looking within and looking around all depend on a love affair with your Maker. When you have a relationship with Him, He lets out everything about Himself to you, and when you do the same, there is a bonding. With time, your purpose, your identity and your visions become clearer. Encounters are the natural consequence of your pursuit of God." },
+    { "type": "quote", "kicker": "Seek first", "heading": "His kingdom above all", "quote": "But seek first his kingdom and his righteousness, and all these things will be given to you as well.", "ref": "Matthew 6:33 (NIV)",
+      "narration": "Seek first His kingdom and His righteousness. When you make God the centre of your life, He provides for all your needs." },
+    { "type": "close", "kicker": "This week", "heading": "Spend time just knowing Him.", "items": ["Pursue Christ to know His love", "Purpose is the natural consequence", "God's portfolio is love, not accusation"], "next": "The Holy Spirit: You Have Been Chosen",
+      "narration": "This week, plan one time with God just to know Him, without asking for anything. Next lesson: the Holy Spirit. You have been chosen." }
+  ]
+}
