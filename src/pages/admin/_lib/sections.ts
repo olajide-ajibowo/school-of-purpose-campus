@@ -93,7 +93,7 @@ export const SECTION_GROUPS: SectionGroup[] = [
     sections: [
       { id: "pricing", label: "Pricing and access", description: "Fees, coupons, preview lessons and granting access.", icon: Wallet, adminOnly: true },
       { id: "website", label: "Website content", description: "Change the words and pictures on the home and about pages.", icon: Globe, adminOnly: true },
-      { id: "school", label: "School details", description: "Email, WhatsApp, address and RC number shown to the public.", icon: Building2, adminOnly: true },
+      { id: "school", label: "School details", description: "Contact details shown to the public, and the student handbook.", icon: Building2, adminOnly: true },
     ],
   },
 ];

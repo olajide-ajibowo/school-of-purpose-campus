@@ -108,11 +108,11 @@ const TOPICS: Topic[] = [
     title: "Upload the student handbook",
     summary: "Students read and download it once they have final admission.",
     steps: [
-      "Open School settings and find Student handbook.",
+      "Open School details and find Student handbook.",
       "Leave Tell students who already have final admission switched on if you want them notified, then upload the PDF.",
       "To change it later, upload the new PDF: it replaces the old one.",
     ],
-    open: { tab: "school", label: "Open School settings" },
+    open: { tab: "school", label: "Open School details" },
     adminOnly: true,
   },
   {
