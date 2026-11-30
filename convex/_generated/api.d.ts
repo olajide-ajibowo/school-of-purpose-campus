@@ -17,6 +17,7 @@ import type * as academics_admission from "../academics/admission.js";
 import type * as academics_programmes from "../academics/programmes.js";
 import type * as academics_repeat from "../academics/repeat.js";
 import type * as academics_catalog from "../academics/catalog.js";
+import type * as academics_cohortDates from "../academics/cohortDates.js";
 import type * as academics_enrolment from "../academics/enrolment.js";
 import type * as academics_interviews from "../academics/interviews.js";
 import type * as academics_letters from "../academics/letters.js";
@@ -145,6 +146,7 @@ declare const fullApi: ApiFromModules<{
   "academics/programmes": typeof academics_programmes;
   "academics/repeat": typeof academics_repeat;
   "academics/catalog": typeof academics_catalog;
+  "academics/cohortDates": typeof academics_cohortDates;
   "academics/enrolment": typeof academics_enrolment;
   "academics/interviews": typeof academics_interviews;
   "academics/letters": typeof academics_letters;
