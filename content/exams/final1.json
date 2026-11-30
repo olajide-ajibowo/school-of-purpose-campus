@@ -2,6 +2,15 @@
  "phase": 1,
  "final": [
   {
+   "lesson": "1.2",
+   "type": "essay",
+   "prompt": "The chicken and the egg: which one comes first? Using this analogy, explain purpose, calling and assignment, and how each one leads to the next.",
+   "options": [],
+   "correct": [],
+   "marks": 10,
+   "pinFirst": true
+  },
+  {
    "lesson": "1.1",
    "type": "single",
    "prompt": "A student says, 'I don't have a purpose; I'll have to invent one.' Which truth corrects this?",
