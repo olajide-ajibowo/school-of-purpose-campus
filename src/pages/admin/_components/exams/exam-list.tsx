@@ -43,7 +43,7 @@ function Report({ examId }: { examId: Id<"exams"> }) {
   );
 }
 
-export default function ExamList({ isAdmin }: { isAdmin: boolean }) {
+export default function ExamList(_props: { isAdmin: boolean }) {
   const exams = useQuery(api.exams.staff.list, {});
   const setPublished = useMutation(api.exams.staff.setPublished);
   const remove = useMutation(api.exams.staff.remove);
@@ -69,7 +69,7 @@ export default function ExamList({ isAdmin }: { isAdmin: boolean }) {
 
   return (
     <div className="space-y-4">
-      {!isAdmin && <p className="rounded-xl bg-muted/60 p-3 text-sm text-muted-foreground">Only an admin can open these to students.</p>}
+      <p className="rounded-xl bg-muted/60 p-3 text-sm text-muted-foreground">Everything stays hidden from students until you switch it on. Open class work and assignments during or after the class, and a final exam when it is exam time. Switch it off again to hide it.</p>
       <div className="flex flex-wrap gap-2">
         {(["all", ...EXAM_KIND_LIST] as const).map((k) => (
           <button
@@ -106,7 +106,7 @@ export default function ExamList({ isAdmin }: { isAdmin: boolean }) {
                   <label className={cn("flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-medium", e.published ? "bg-chart-2/15 text-foreground" : "bg-muted text-muted-foreground")}>
                     {e.published ? <LockOpen className="size-4 text-chart-2" /> : <Lock className="size-4" />}
                     {e.published ? "Open" : "Closed"}
-                    {isAdmin && <Switch checked={e.published} disabled={toggle.pending} aria-label={e.published ? "Close to students" : "Open to students"} onCheckedChange={(v) => void toggle.run(e._id, v)} />}
+                    <Switch checked={e.published} disabled={toggle.pending} aria-label={e.published ? "Close to students" : "Open to students"} onCheckedChange={(v) => void toggle.run(e._id, v)} />
                   </label>
                   <Button size="sm" variant="secondary" onClick={() => setOpen(open === e._id ? null : e._id)}><BarChart3 className="size-4" /> Results</Button>
                   {!e.hasAttempts && (

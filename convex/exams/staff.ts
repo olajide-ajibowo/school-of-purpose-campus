@@ -235,11 +235,12 @@ export const create = mutation({
   },
 });
 
-// Opening and closing is an admin decision, as the school requested.
+// Lecturers and admins open an exam when its time comes: class work and assignments during or after
+// the class, finals at exam time. Closed exams are hidden from students.
 export const setPublished = mutation({
   args: { examId: v.id("exams"), published: v.boolean() },
   handler: async (ctx, args) => {
-    await requireAdmin(ctx);
+    await requireStaff(ctx);
     const exam = await ctx.db.get("exams", args.examId);
     if (!exam) throw new ConvexError({ code: "NOT_FOUND", message: "Exam not found" });
     await ctx.db.patch("exams", exam._id, { published: args.published });

@@ -169,7 +169,7 @@ export const scheduleDefence = mutation({
     const url = args.url?.trim() || undefined;
     if (url && !/^https?:\/\//i.test(url)) throw new ConvexError({ code: "BAD_REQUEST", message: "The meeting link must start with https://" });
     await ctx.db.patch("capstones", c._id, { status: "defence_scheduled", defenceAt: new Date(args.at).toISOString(), defenceUrl: url });
-    await notify(ctx, c.userId, "classes", "Your Blueprint Defence is scheduled", "Open your capstone for the date, time and link.", "/blueprint?tab=capstone");
+    await notify(ctx, c.userId, "classes", "Your Blueprint Defence is scheduled", "Open your capstone for the date, time and Zoom link. Dress your purpose and bring all you have written.", "/blueprint?tab=capstone");
     return null;
   },
 });
