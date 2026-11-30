@@ -1,0 +1,21 @@
+{
+  "code": "1.3.4", "lesson": 4, "title": "The Holy Spirit: You Have Been Chosen", "icon": "flame",
+  "scenes": [
+    { "type": "title", "narration": "Lesson four. The Holy Spirit. You have been chosen." },
+    { "type": "quote", "kicker": "You have been chosen", "heading": "Anointed for purpose", "quote": "The Spirit of the Lord is upon me, because he hath anointed me to preach the gospel to the poor.", "ref": "Luke 4:18 (KJV)",
+      "narration": "Jesus Christ was anointed with the Holy Spirit to function in His God-given purpose on earth. The anointing is God choosing you to perform in His purpose: the Spirit of God enabling you to manifest the assignment He gave you before your birth." },
+    { "type": "quote", "kicker": "The gift Christ left", "heading": "Another Comforter", "quote": "And I will pray the Father, and he shall give you another Comforter, that he may abide with you for ever.", "ref": "John 14:16 (KJV)",
+      "narration": "And Christ left you this same gift. I will pray the Father, and He shall give you another Comforter, that He may abide with you for ever." },
+    { "type": "point", "kicker": "Not a lonely ride", "heading": "It's a ride with the Holy Spirit.", "chips": ["consecrated", "chosen", "ready to unleash"],
+      "narration": "It is not a lonely ride. It is a ride with the Holy Spirit. God has put the Holy Spirit in you to lead you on the path of fulfilment. He has consecrated you, chosen you and made you ready to unleash." },
+    { "type": "table", "kicker": "The ultimate teacher", "heading": "He will guide you into all truth", "cols": ["", "The classroom", "The Holy Spirit"], "rows": [["Method", "Lectures", "Leads"], ["Measures you by", "Ranking", "Revelation"], ["Shapes you", "Presses you into a mould", "Unfolds what was woven in before birth"]],
+      "narration": "When the Spirit of truth comes, He will guide you into all truth. The Greek word means to lead the way, as a guide leads a traveller through unfamiliar terrain. The classroom lectures; the Spirit leads. The classroom ranks you; the Spirit reveals. The classroom presses you into a mould; the Spirit unfolds what was woven into you before birth." },
+    { "type": "quote", "kicker": "Remember this", "heading": "What only God knows", "quote": "Thirteen years of school can teach you what others know. A lifetime with the Spirit can teach you what only God knows about you.", "ref": "Re-Engineering Routines",
+      "narration": "Thirteen years of school can teach you what others know. A lifetime with the Spirit can teach you what only God knows about you." },
+    { "type": "point", "kicker": "His witness, your partnership", "heading": "Your blueprint is drawn from the Spirit, with you.",
+      "body": "And this is how we know that he lives in us: We know it by the Spirit he gave us. 1 John 3:24",
+      "narration": "Your blueprint is not intellectual guesswork. You draw it from the Holy Spirit, in partnership with Him, and He puts a witness in your heart: a knowing beyond your senses. But it is a partnership. If you fail to make aligned choices, you may be anointed and gifted, yet not fulfil your prophetic destiny." },
+    { "type": "close", "kicker": "Try this", "heading": "Ten minutes of silence before God.", "items": ["The anointing is God choosing and enabling you", "The Spirit does not lecture; He leads", "Partner with Him through your choices"], "next": "Your Personal Pursuit Plan",
+      "narration": "For your activity, begin with ten minutes of silence before God: no words, no agenda, no requests. Then write what you sensed, however small. Next lesson: your personal pursuit plan." }
+  ]
+}

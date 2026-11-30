@@ -1,0 +1,23 @@
+{
+  "code": "1.3.1", "lesson": 1, "title": "Jesus Is the Ticket to Purpose", "icon": "key-round",
+  "scenes": [
+    { "type": "title", "narration": "Lesson one. Jesus is the ticket to purpose." },
+    { "type": "point", "kicker": "Where it begins", "heading": "Every pursuit of purpose begins and ends in Christ.", "chips": ["salvation first", "then purpose"],
+      "narration": "Every meaningful pursuit of purpose begins and ends in Christ. That is why every one of these books closes with the same invitation. Purpose is the most important discovery you can make after salvation. Salvation comes first." },
+    { "type": "quote", "kicker": "A promise", "heading": "No better yesterday", "quote": "No one who ever met Jesus ever experienced a better yesterday.", "ref": "Everybody Is Born Pregnant",
+      "narration": "No one who ever met Jesus ever experienced a better yesterday." },
+    { "type": "flow", "kicker": "The problem and the solution", "heading": "Jesus solved the problem of sin", "items": [{ "icon": "circle-alert", "label": "The problem: sin" }, { "icon": "shield-check", "label": "The solution: Jesus" }, { "icon": "heart-handshake", "label": "Salvation received" }, { "icon": "compass", "label": "The journey of purpose" }],
+      "narration": "You learned that every purpose is a solution to a problem. The purpose of Jesus Christ on earth was to solve the problem of sin, and salvation was the solution. That is why the first step of Look Up is to give your life to Christ and build a relationship with God. One of the first journeys the Holy Spirit will take you on is the journey of purpose." },
+    { "type": "point", "kicker": "From the author", "heading": "Born into a Christian home, not yet born again.",
+      "body": "Christ solved my problem: my religiosity, my double-minded and sinful life. I took up the everlasting solution.",
+      "narration": "The author puts it this way. I was born into a Christian home, but I was not born again. The purpose of Jesus Christ on earth was to solve the problem I had: my religiosity, my double-minded and sinful life. I took up the everlasting solution. I got the solution of salvation." },
+    { "type": "steps", "kicker": "As simple as can be", "heading": "Four steps to salvation", "items": ["Acknowledge that you have sinned · Romans 3:23", "Confess and forsake your sins · 1 John 1:9", "Accept Christ into your life · John 3:16", "Begin to live a godly life · 1 Timothy 6:6"],
+      "narration": "Accepting Jesus Christ as your Lord and personal Saviour is as simple as can be. First, acknowledge that you have sinned. Second, confess and forsake your sins. Third, accept Christ into your life. Fourth, begin to live a godly life." },
+    { "type": "quote", "kicker": "The heart of it", "heading": "God so loved the world", "quote": "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.", "ref": "John 3:16 (KJV)",
+      "narration": "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life." },
+    { "type": "steps", "kicker": "If you have fallen", "heading": "Christ has already forgiven you. Accept it.", "items": ["Confess your sins to Christ", "Acknowledge the righteousness of Christ", "Ask for strength and discipline never to go back", "Forgive yourself, and believe you are forgiven"],
+      "narration": "If you have fallen, Christ has forgiven you of all sins, yesterday, today and tomorrow. But you must accept this redemption. Confess your sins to Christ. Acknowledge His righteousness. Ask God for the strength and discipline never to go back. Forgive yourself, and believe that you have been truly forgiven." },
+    { "type": "close", "kicker": "After you pray", "heading": "Find a church. Tell your lecturer.", "items": ["Every pursuit of purpose begins and ends in Christ", "Acknowledge, confess, accept, live a godly life", "Walk the journey with others"], "next": "Born a Christian, Not Yet Born Again",
+      "narration": "If you prayed today, congratulations. Find a Christ-believing church and become a member of the body of Christ. Tell your School of Purpose lecturer too, so the school can walk with you. Journeying with Christ is filled with joy, peace, love and security. Next lesson: born a Christian, not yet born again." }
+  ]
+}
