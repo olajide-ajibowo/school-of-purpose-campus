@@ -8,6 +8,12 @@ on:
       attach:
         description: "Attach to the lessons (false = make and keep for review only)"
         default: "true"
+      voice:
+        description: "Narration voice (empty = default). Set mode to voices to compare voices."
+        default: ""
+      mode:
+        description: "make or voices"
+        default: "make"
 permissions:
   contents: write
 jobs:
@@ -25,10 +31,17 @@ jobs:
       - run: |
           mkdir /tmp/vdeps && cd /tmp/vdeps && npm init -y >/dev/null && npm i puppeteer-core lucide-static >/dev/null
           ln -s /tmp/vdeps/node_modules $GITHUB_WORKSPACE/content/videos/node_modules
-      - env:
+      - if: inputs.mode == 'voices'
+        env:
           CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
+        run: pip install numpy >/dev/null && bash content/videos/voices.sh
+      - if: inputs.mode != 'voices'
+        env:
+          CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
+          VOICE: ${{ inputs.voice }}
         run: node content/videos/pipeline.mjs content/videos/${{ inputs.folder }} ${{ inputs.attach }}
-      - name: Keep a copy for review on the video-samples branch
+      - if: inputs.mode != 'voices'
+        name: Keep a copy for review on the video-samples branch
         run: |
           cd /tmp/out && git init -q && git checkout -q -b video-samples && git add -A
           git -c user.name=video -c user.email=video@local commit -qm "lesson videos"
