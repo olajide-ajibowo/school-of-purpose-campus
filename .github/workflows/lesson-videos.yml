@@ -34,7 +34,11 @@ jobs:
       - if: inputs.mode == 'voices'
         env:
           CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
-        run: pip install numpy >/dev/null && bash content/videos/voices.sh
+        run: |
+          pip install numpy >/dev/null && bash content/videos/voices.sh
+          mkdir /tmp/vo && cp /tmp/*.mp3 /tmp/vo/ && cd /tmp/vo && git init -q && git checkout -q -b voice-samples && git add -A
+          git -c user.name=video -c user.email=video@local commit -qm voices
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" voice-samples
       - if: inputs.mode != 'voices'
         env:
           CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
