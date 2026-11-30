@@ -1,5 +1,7 @@
 name: Live site audit
 on: workflow_dispatch
+permissions:
+  contents: write
 jobs:
   audit:
     runs-on: ubuntu-latest
@@ -14,6 +16,14 @@ jobs:
           npm i playwright@1 @axe-core/playwright@4 >/dev/null
           npx playwright install --with-deps chromium >/dev/null
           node crawl.mjs
+      - name: Publish results to the audit-results branch (public pages only)
+        working-directory: content/audit
+        run: |
+          mkdir /tmp/out && cp -r report.json shots /tmp/out/
+          cd /tmp/out && for f in shots/*.png; do convert "$f" -resize '50%' -quality 70 "${f%.png}.jpg" && rm "$f"; done || true
+          git init -q && git checkout -q -b audit-results && git add -A
+          git -c user.name=audit -c user.email=audit@local commit -qm "audit results"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" audit-results
       - uses: actions/upload-artifact@v4
         with:
           name: audit
