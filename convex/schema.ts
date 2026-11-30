@@ -1091,6 +1091,10 @@ export default defineSchema({
     // Missing on older rows means class work.
     kind: v.optional(examKindValidator),
     groupWork: v.optional(v.boolean()),
+    // Always shown first, even when the other questions are shuffled.
+    pinnedFirst: v.optional(v.id("questionBank")),
+    // Always shown last.
+    pinnedLast: v.optional(v.id("questionBank")),
   })
     .index("by_course", ["courseId"])
     .index("by_published", ["published"]),

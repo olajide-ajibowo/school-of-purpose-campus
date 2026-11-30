@@ -57,6 +57,7 @@ import type * as emails_receipt from "../emails/receipt.js";
 import type * as emails_send from "../emails/send.js";
 import type * as exams_attempts from "../exams/attempts.js";
 import type * as exams_bulk from "../exams/bulk.js";
+import type * as exams_load from "../exams/load.js";
 import type * as exams_cleanup from "../exams/cleanup.js";
 import type * as exams_generate from "../exams/generate.js";
 import type * as exams_marking from "../exams/marking.js";
@@ -184,6 +185,7 @@ declare const fullApi: ApiFromModules<{
   "emails/send": typeof emails_send;
   "exams/attempts": typeof exams_attempts;
   "exams/bulk": typeof exams_bulk;
+  "exams/load": typeof exams_load;
   "exams/cleanup": typeof exams_cleanup;
   "exams/generate": typeof exams_generate;
   "exams/marking": typeof exams_marking;
