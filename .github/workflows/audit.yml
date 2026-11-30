@@ -1,0 +1,23 @@
+name: Live site audit
+on: workflow_dispatch
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - working-directory: content/audit
+        run: |
+          npm init -y >/dev/null
+          npm i playwright@1 @axe-core/playwright@4 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+          node crawl.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audit
+          path: |
+            content/audit/report.json
+            content/audit/shots
+          retention-days: 3
