@@ -128,3 +128,13 @@ export const publishNew = internalMutation({
     return { published: exams.length };
   },
 });
+
+// Closes every exam. Lecturers and admins open each one when its class or exam time comes.
+export const closeAll = internalMutation({
+  args: {},
+  handler: async (ctx) => {
+    const exams = await ctx.db.query("exams").withIndex("by_published", (q) => q.eq("published", true)).take(1000);
+    for (const e of exams) await ctx.db.patch("exams", e._id, { published: false });
+    return { closed: exams.length };
+  },
+});

@@ -64,9 +64,10 @@ describe("exams", () => {
     await lecturer.mutation(api.exams.staff.create, { courseId, kind: "classwork", ...settings, questionIds: ids });
     const [exam] = await lecturer.query(api.exams.staff.list, {});
     expect(exam!.published).toBe(false);
-    await expect(lecturer.mutation(api.exams.staff.setPublished, { examId: exam!._id, published: true })).rejects.toThrow();
-    await admin.mutation(api.exams.staff.setPublished, { examId: exam!._id, published: true });
+    await lecturer.mutation(api.exams.staff.setPublished, { examId: exam!._id, published: true });
     expect((await t.run((ctx) => ctx.db.get("exams", exam!._id)))?.published).toBe(true);
+    await admin.mutation(api.exams.staff.setPublished, { examId: exam!._id, published: false });
+    expect((await t.run((ctx) => ctx.db.get("exams", exam!._id)))?.published).toBe(false);
   });
 });
 

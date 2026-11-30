@@ -77,6 +77,11 @@ async function isEligible(
       if (!attempts.some((a) => a.passed === true)) return false;
     }
   }
+  // A programme that includes the 4.4 capstone also needs the Blueprint Defence signed off.
+  if (courses.some((c) => c.code === "4.4")) {
+    const capstone = await ctx.db.query("capstones").withIndex("by_user", (q) => q.eq("userId", userId)).first();
+    if (capstone?.status !== "commissioned") return false;
+  }
   // A programme with no lessons yet can never be "complete".
   return lessonCount > 0;
 }
@@ -89,7 +94,7 @@ export const claim = mutation({
       throw new ConvexError({
         code: "FORBIDDEN",
         message:
-          "Complete every lesson, pass every assessment and pass the final exam to earn your certificate",
+          "Complete every lesson, pass every assessment and final exam, and defend your Prophetic Blueprint to earn your certificate",
       });
     }
     return await issue(ctx, user, args.programmeId);

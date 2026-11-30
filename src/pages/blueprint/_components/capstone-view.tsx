@@ -73,11 +73,24 @@ export default function CapstoneView({ onOpenTracker }: { onOpenTracker: () => v
         </div>
       )}
 
+      {status !== "commissioned" && (
+        <div className="space-y-2 rounded-2xl border bg-card p-5 text-sm">
+          <p className="font-semibold">What the defence is</p>
+          <p>Every student ends the School by presenting their Prophetic Blueprint to a panel in a live Zoom class. You present everything you have written, answer the panel's questions and receive their counsel. You can do it before or after your final exam, and you need it to graduate.</p>
+          <ul className="list-disc space-y-1 pl-5">
+            <li><span className="font-semibold">Dress your purpose.</span> Come dressed in a way that shows what you were born to do.</li>
+            <li><span className="font-semibold">Bring all you have written:</span> your 13 blueprint items and your 12-month launch plan.</li>
+            <li><span className="font-semibold">Keep it to 10 to 15 minutes,</span> following the order in lesson 4.4.2.</li>
+          </ul>
+        </div>
+      )}
+
       {c?.defenceAt && status === "defence_scheduled" && (
         <div className="space-y-1 rounded-2xl border-2 border-primary/30 bg-card p-5">
           <p className="flex items-center gap-2 font-semibold"><CalendarClock className="size-5 text-primary" /> Your defence</p>
           <p>{new Date(c.defenceAt).toLocaleString([], { dateStyle: "full", timeStyle: "short" })}</p>
-          {c.defenceUrl && <a href={c.defenceUrl} target="_blank" rel="noreferrer" className="text-primary underline">Join link</a>}
+          {c.defenceUrl && <a href={c.defenceUrl} target="_blank" rel="noreferrer" className="text-primary underline">Join the Zoom class</a>}
+          <p className="text-sm text-muted-foreground">Dress your purpose, have your blueprint open, and join a few minutes early.</p>
         </div>
       )}
 
