@@ -18,7 +18,8 @@ async function failedExams(ctx: QueryCtx, userId: Id<"users">, programmeId: Id<"
   const out: Failed[] = [];
   for (const c of courses) {
     const exams = await ctx.db.query("exams").withIndex("by_course", (q) => q.eq("courseId", c._id)).take(20);
-    for (const exam of exams) {
+    // Closed exams were replaced and no longer count.
+    for (const exam of exams.filter((e) => e.published)) {
       const attempts = await ctx.db.query("examAttempts").withIndex("by_user_and_exam", (q) => q.eq("userId", userId).eq("examId", exam._id)).take(20);
       const graded = attempts.filter((a) => a.status === "graded" && a.score !== undefined);
       if (graded.length === 0) continue;
