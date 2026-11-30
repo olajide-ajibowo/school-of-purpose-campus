@@ -167,7 +167,7 @@ export default function Testimonials() {
   const next = () => setActive((a) => (a + 1) % TESTIMONIALS.length);
 
   return (
-    <section aria-labelledby="testimonials-title" className="relative isolate overflow-hidden bg-primary py-16 text-primary-foreground sm:py-24">
+    <section aria-labelledby="testimonials-title" className="brand-surface relative isolate overflow-hidden bg-primary py-16 text-primary-foreground sm:py-24">
       {/* Soft glowing orbs for depth */}
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_15%_20%,oklch(0.82_0.16_150/0.28),transparent_40%),radial-gradient(circle_at_85%_75%,oklch(0.6_0.15_330/0.35),transparent_45%),radial-gradient(circle_at_50%_50%,oklch(0.45_0.18_305/0.6),transparent_70%)]" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(oklch(1_0_0/0.08)_1px,transparent_1px)] [background-size:22px_22px]" />

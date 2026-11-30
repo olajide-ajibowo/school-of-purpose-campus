@@ -85,7 +85,7 @@ export function FinalCard(props: Props & { phaseName: string }) {
   const { exam, phaseName } = props;
   const { status } = statusOf(exam);
   return (
-    <div className="relative isolate overflow-hidden rounded-3xl bg-[linear-gradient(135deg,var(--sidebar),var(--primary)_70%)] p-5 text-sidebar-foreground shadow-lg sm:p-6">
+    <div className="brand-surface relative isolate overflow-hidden rounded-3xl bg-[linear-gradient(135deg,var(--sidebar),var(--primary)_70%)] p-5 text-sidebar-foreground shadow-lg sm:p-6">
       <GraduationCap aria-hidden className="absolute -bottom-6 -right-4 -z-10 size-36 opacity-10" />
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">

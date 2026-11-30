@@ -9,7 +9,7 @@ import { bestScore, examState } from "@/pages/assessments/_lib/exam-status.ts";
 
 const STATE_LABEL = { passed: "Passed", resume: "In progress", waiting: "Awaiting marking", retry: "Try again", locked: "No attempts left", new: "Ready" } as const;
 
-// Class work and assignments the admin has opened for this course, shown under the lessons.
+// Class work and assignments for this course, shown under the lessons. Closed ones say so.
 export default function CourseExams({ courseId }: { courseId: Id<"courses"> }) {
   const exams = useQuery(api.exams.attempts.available, {});
   const mine = (exams ?? []).filter((e) => e.courseId === courseId && e.kind !== "final");
@@ -32,7 +32,7 @@ export default function CourseExams({ courseId }: { courseId: Id<"courses"> }) {
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-semibold">{e.title}</span>
                 <span className="block text-xs text-muted-foreground">
-                  {EXAM_KINDS[e.kind].label} · {STATE_LABEL[state]}{best !== null ? ` · best ${best}%` : ""}
+                  {EXAM_KINDS[e.kind].label} · {!e.unlocked && e.attempts.length === 0 ? "Opens when your lecturer switches it on" : STATE_LABEL[state]}{best !== null ? ` · best ${best}%` : ""}
                 </span>
               </span>
               <ArrowRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />

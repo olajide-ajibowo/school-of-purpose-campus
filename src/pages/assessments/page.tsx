@@ -65,7 +65,7 @@ export default function AssessmentsPage() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-8">
-      <section className="relative isolate overflow-hidden rounded-[2rem] bg-[linear-gradient(160deg,var(--sidebar),var(--primary)_60%,oklch(0.32_0.14_330))] px-6 py-8 text-sidebar-foreground shadow-xl sm:px-10">
+      <section className="brand-surface relative isolate overflow-hidden rounded-[2rem] bg-[linear-gradient(160deg,var(--sidebar),var(--primary)_60%,oklch(0.32_0.14_330))] px-6 py-8 text-sidebar-foreground shadow-xl sm:px-10">
         <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-[radial-gradient(ellipse_at_bottom,rgb(255_255_255/0.08),transparent_70%)]" />
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-md space-y-2">

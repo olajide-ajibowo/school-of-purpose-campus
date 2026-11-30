@@ -34,7 +34,7 @@ export default function ResourceCard({ r, isStaff }: { r: Resource; isStaff: boo
 
   return (
     <div className="flex flex-col overflow-hidden rounded-2xl border bg-card shadow-sm">
-      <div className="relative flex h-40 items-center justify-center bg-gradient-to-br from-primary/90 to-primary/60">
+      <div className="brand-surface relative flex h-40 items-center justify-center bg-gradient-to-br from-primary/90 to-primary/60">
         {r.locked && (
           <div className="absolute inset-0 z-10 flex items-center justify-center bg-black/45">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-background/90 px-3 py-1 text-xs font-medium"><Lock className="size-3.5" /> Campus Pass</span>

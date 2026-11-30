@@ -67,7 +67,7 @@ export default function ClassesPage() {
       <Guide />
 
       {schedule === undefined ? <Skeleton className="h-56 rounded-3xl" /> : next ? (
-        <section aria-labelledby="next-class" className="relative overflow-hidden rounded-3xl bg-[linear-gradient(140deg,var(--sidebar),var(--primary))] p-6 text-sidebar-foreground shadow-lg sm:p-8">
+        <section aria-labelledby="next-class" className="brand-surface relative overflow-hidden rounded-3xl bg-[linear-gradient(140deg,var(--sidebar),var(--primary))] p-6 text-sidebar-foreground shadow-lg sm:p-8">
           <div className="pointer-events-none absolute -right-12 -top-12 size-56 rounded-full bg-accent/20 blur-3xl" />
           <div className="relative space-y-4">
             <p className="flex items-center gap-2 text-sm font-medium">

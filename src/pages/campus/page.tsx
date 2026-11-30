@@ -18,7 +18,7 @@ type Building = { id: string; name: string; hint: string; icon: LucideIcon; to: 
 // The original campus colours: fresh green, deep purple and soft mint.
 const TONE = {
   accent: "bg-accent text-accent-foreground",
-  primary: "bg-primary text-primary-foreground",
+  primary: "brand-surface bg-primary text-primary-foreground",
   secondary: "bg-secondary text-secondary-foreground",
 } as const;
 

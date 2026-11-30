@@ -56,7 +56,7 @@ export default function BlueprintStory({ answers, avatarUrl, onExit }: Props) {
   };
 
   return (
-    <div className="overflow-hidden rounded-2xl border bg-primary text-primary-foreground shadow-lg">
+    <div className="brand-surface overflow-hidden rounded-2xl border bg-primary text-primary-foreground shadow-lg">
       <div className="min-h-[26rem] space-y-5 p-5 sm:p-7">
         <AnimatePresence mode="wait">
           {step === "cinema" && (

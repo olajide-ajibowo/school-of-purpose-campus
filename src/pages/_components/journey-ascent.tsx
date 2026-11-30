@@ -33,7 +33,7 @@ export default function JourneyAscent({ stages }: { stages: AscentStage[] }) {
   const current = stages[active];
 
   return (
-    <section className="relative overflow-hidden bg-primary text-primary-foreground" aria-label="The four stages of the journey">
+    <section className="brand-surface relative overflow-hidden bg-primary text-primary-foreground" aria-label="The four stages of the journey">
       <div className="pointer-events-none absolute -left-24 top-0 size-80 rounded-full bg-primary-foreground/10 blur-3xl" />
       <div className="pointer-events-none absolute -right-24 bottom-0 size-80 rounded-full bg-chart-3/40 blur-3xl" />
       <div className="relative mx-auto max-w-4xl px-4 py-12 sm:py-16">
