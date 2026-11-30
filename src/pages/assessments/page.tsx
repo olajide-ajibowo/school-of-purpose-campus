@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useMutation, useQuery } from "convex/react";
 import { ConvexError } from "convex/values";
-import { ClipboardCheck, PlayCircle } from "lucide-react";
+import { ClipboardCheck, Lock, PlayCircle } from "lucide-react";
 import { toast } from "sonner";
 import { api } from "@/convex/_generated/api.js";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
@@ -13,16 +13,28 @@ import {
 } from "@/components/ui/dialog.tsx";
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty.tsx";
 import { cn } from "@/lib/utils.ts";
-import ExamCard from "./_components/exam-card.tsx";
+import { FinalCard, TaskRow } from "./_components/exam-card.tsx";
 import RepeatClasses from "@/components/repeat-classes.tsx";
 import { LEVELS, examState, levelOf, type ExamRow } from "./_lib/exam-status.ts";
-import { EXAM_KINDS, EXAM_KIND_LIST, KIND_UI, type ExamKind } from "@/lib/exam-kinds.ts";
 
-const STUDENT_BLURB: Record<ExamKind, string> = {
-  classwork: "Short questions on what was taught. Opened by your lecturer during or after the class.",
-  assignment: "Written answers that apply the teaching to your life. Your lecturer marks them.",
-  final: "One exam at the end of each phase, covering all its courses. Opened at exam time.",
-};
+const byTitle = (a: ExamRow, b: ExamRow) => a.title.localeCompare(b.title, undefined, { numeric: true });
+
+function Ring({ pct }: { pct: number }) {
+  const r = 34;
+  const c = 2 * Math.PI * r;
+  return (
+    <div className="relative size-24 shrink-0">
+      <svg viewBox="0 0 80 80" className="size-full -rotate-90" aria-hidden>
+        <circle cx="40" cy="40" r={r} fill="none" strokeWidth="7" className="stroke-white/15" />
+        <circle cx="40" cy="40" r={r} fill="none" strokeWidth="7" strokeLinecap="round" className="stroke-accent transition-[stroke-dashoffset] duration-700" strokeDasharray={c} strokeDashoffset={c * (1 - pct / 100)} />
+      </svg>
+      <span className="absolute inset-0 flex flex-col items-center justify-center">
+        <span className="text-xl font-semibold">{pct}%</span>
+        <span className="text-[10px] opacity-75">passed</span>
+      </span>
+    </div>
+  );
+}
 
 export default function AssessmentsPage() {
   const exams = useQuery(api.exams.attempts.available, {});
@@ -46,40 +58,47 @@ export default function AssessmentsPage() {
   const all = exams ?? [];
   const openNow = all.filter((e) => e.unlocked && examState(e) !== "passed").length;
   const passed = all.filter((e) => examState(e) === "passed").length;
-  const shown = all.filter((e) => level === 0 || levelOf(e) === level).sort((a, b) => a.title.localeCompare(b.title, undefined, { numeric: true }));
+  const pct = all.length ? Math.round((passed / all.length) * 100) : 0;
+  const phases = LEVELS.filter((l) => (level === 0 || l.n === level) && all.some((e) => levelOf(e) === l.n));
+  const open = (id: string) => navigate(`/assessments/${id}`);
   const attemptsLeft = ready ? Math.max(ready.maxAttempts - ready.attempts.length, 0) : 0;
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
-      <div className="space-y-4 rounded-3xl border bg-card p-6">
-        <div>
-          <h1 className="font-serif text-3xl font-semibold">Assessments</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Your class work, assignments and phase exams. Each one opens when your lecturer switches it on.</p>
+    <div className="mx-auto max-w-5xl space-y-8">
+      <section className="relative isolate overflow-hidden rounded-[2rem] bg-[linear-gradient(160deg,var(--sidebar),var(--primary)_60%,oklch(0.32_0.14_330))] px-6 py-8 text-sidebar-foreground shadow-xl sm:px-10">
+        <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-[radial-gradient(ellipse_at_bottom,rgb(255_255_255/0.08),transparent_70%)]" />
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="max-w-md space-y-2">
+            <h1 className="font-serif text-4xl font-semibold tracking-tight">Assessments</h1>
+            <p className="text-sm leading-relaxed opacity-85">Class work and assignments for every course, and a final exam to close each phase. Each one opens when your lecturer switches it on.</p>
+          </div>
+          <div className="flex items-center gap-5">
+            <Ring pct={pct} />
+            <dl className="space-y-1.5 text-sm">
+              <div className="flex items-baseline gap-2"><dt className="sr-only">Open now</dt><dd className="text-2xl font-semibold text-accent">{openNow}</dd><span className="opacity-80">open now</span></div>
+              <div className="flex items-baseline gap-2"><dt className="sr-only">Passed</dt><dd className="text-lg font-semibold">{passed}</dd><span className="opacity-80">of {all.length} passed</span></div>
+            </dl>
+          </div>
         </div>
-        <div className="grid grid-cols-3 gap-3">
-          <Stat label="Open now" value={openNow} highlight />
-          <Stat label="Passed" value={passed} />
-          <Stat label="In total" value={all.length} />
-        </div>
-      </div>
+      </section>
 
       <RepeatClasses />
 
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Phase">
-        {[{ n: 0, name: "All phases" }, ...LEVELS.map((l) => ({ n: l.n, name: `Phase ${l.n}: ${l.name}` }))].map((l) => (
+      <nav className="flex gap-1 overflow-x-auto rounded-2xl border bg-card p-1" aria-label="Phase">
+        {[{ n: 0, name: "All" }, ...LEVELS].map((l) => (
           <button
-            key={l.n} type="button" role="tab" aria-selected={level === l.n} onClick={() => setLevel(l.n)}
-            className={cn("cursor-pointer rounded-full border px-4 py-1.5 text-sm font-medium transition-colors", level === l.n ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:bg-muted")}
+            key={l.n} type="button" aria-pressed={level === l.n} onClick={() => setLevel(l.n)}
+            className={cn("flex-1 cursor-pointer whitespace-nowrap rounded-xl px-4 py-2 text-sm font-medium transition-colors", level === l.n ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:bg-muted hover:text-foreground")}
           >
-            {l.name}
+            {l.n ? <><span className="opacity-70">Phase {l.n} · </span>{l.name}</> : "All phases"}
           </button>
         ))}
-      </div>
+      </nav>
 
       {exams === undefined ? (
-        <div className="space-y-3">{Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-24 rounded-2xl" />)}</div>
-      ) : shown.length === 0 ? (
-        <Empty className="rounded-2xl border border-dashed">
+        <div className="grid gap-4 md:grid-cols-2">{Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-44 rounded-3xl" />)}</div>
+      ) : phases.length === 0 ? (
+        <Empty className="rounded-3xl border border-dashed">
           <EmptyHeader>
             <EmptyMedia variant="icon"><ClipboardCheck /></EmptyMedia>
             <EmptyTitle>Nothing here yet</EmptyTitle>
@@ -87,36 +106,53 @@ export default function AssessmentsPage() {
           </EmptyHeader>
         </Empty>
       ) : (
-        <div className="space-y-8">
-          {EXAM_KIND_LIST.map((k) => {
-            const group = shown.filter((e) => e.kind === k);
-            if (group.length === 0) return null;
-            const ui = KIND_UI[k];
-            return (
-              <section key={k} className="space-y-3">
-                <div className="flex items-start gap-3">
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary"><ui.icon className="size-4" /></span>
-                  <div>
-                    <h2 className="text-lg font-semibold">{EXAM_KINDS[k].plural}</h2>
-                    <p className="text-sm text-muted-foreground">{STUDENT_BLURB[k]}</p>
-                  </div>
+        phases.map((p) => {
+          const inPhase = all.filter((e) => levelOf(e) === p.n);
+          const finals = inPhase.filter((e) => e.kind === "final").sort(byTitle);
+          const tasks = inPhase.filter((e) => e.kind !== "final");
+          const courses = [...new Map(tasks.sort(byTitle).map((e) => [e.courseId, e])).values()];
+          const done = inPhase.filter((e) => examState(e) === "passed").length;
+          return (
+            <section key={p.n} className="space-y-4">
+              <div className="flex items-end justify-between gap-3 border-b pb-3">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-widest text-primary">Phase {p.n}</p>
+                  <h2 className="font-serif text-3xl font-semibold">{p.name}</h2>
                 </div>
-                <div className="space-y-2">
-                  {group.map((e) => (
-                    <ExamCard key={e._id} exam={e} onStart={() => setReady(e)} onOpen={(id) => navigate(`/assessments/${id}`)} />
-                  ))}
-                </div>
-              </section>
-            );
-          })}
-        </div>
+                <p className="text-sm text-muted-foreground">{done} of {inPhase.length} passed</p>
+              </div>
+              <div className="grid gap-4 md:grid-cols-2">
+                {courses.map((first) => {
+                  const items = tasks.filter((e) => e.courseId === first.courseId).sort((a, b) => (a.kind === "classwork" ? -1 : 1) - (b.kind === "classwork" ? -1 : 1));
+                  const code = first.title.split(" ")[0];
+                  const allClosed = items.every((e) => !e.unlocked && e.attempts.length === 0);
+                  return (
+                    <article key={first.courseId} className="rounded-3xl border bg-card px-5 pt-5 pb-2 shadow-sm">
+                      <div className="flex items-start gap-3">
+                        <span className="rounded-lg bg-primary px-2 py-1 font-mono text-sm font-semibold text-primary-foreground">{code}</span>
+                        <div className="min-w-0 flex-1">
+                          <h3 className="font-semibold leading-snug">{first.courseTitle}</h3>
+                          {allClosed && <p className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground"><Lock className="size-3" /> Opens when your lecturer switches it on</p>}
+                        </div>
+                      </div>
+                      <div className="mt-2 divide-y">
+                        {items.map((e) => <TaskRow key={e._id} exam={e} onStart={() => setReady(e)} onOpen={open} />)}
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+              {finals.map((e) => <FinalCard key={e._id} exam={e} phaseName={`Phase ${p.n}`} onStart={() => setReady(e)} onOpen={open} />)}
+            </section>
+          );
+        })
       )}
 
       <Dialog open={ready !== null} onOpenChange={(o) => !o && !starting && setReady(null)}>
         <DialogContent className="sm:max-w-lg">
           <DialogHeader>
             <DialogTitle className="font-serif text-2xl">{ready?.title}</DialogTitle>
-            <DialogDescription>Read this before you begin.</DialogDescription>
+            <DialogDescription>{ready?.kind === "final" ? "Covers every course in this phase." : ready?.courseTitle}</DialogDescription>
           </DialogHeader>
           {ready && (
             <div className="space-y-4 text-sm">
@@ -141,15 +177,6 @@ export default function AssessmentsPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </div>
-  );
-}
-
-function Stat({ label, value, highlight }: { label: string; value: number; highlight?: boolean }) {
-  return (
-    <div className={cn("rounded-2xl p-3", highlight ? "bg-primary text-primary-foreground" : "bg-muted/60")}>
-      <p className="text-2xl font-semibold">{value}</p>
-      <p className={cn("text-xs", highlight ? "opacity-90" : "text-muted-foreground")}>{label}</p>
     </div>
   );
 }
