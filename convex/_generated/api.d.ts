@@ -121,6 +121,7 @@ import type * as push_reminders from "../push/reminders.js";
 import type * as search_global from "../search/global.js";
 import type * as seed from "../seed.js";
 import type * as handbook from "../handbook.js";
+import type * as review_contentFixes from "../review/contentFixes.js";
 import type * as review_curriculumExport from "../review/curriculumExport.js";
 import type * as review_moveHerculesFiles from "../review/moveHerculesFiles.js";
 import type * as review_siteAudit from "../review/siteAudit.js";
@@ -253,6 +254,7 @@ declare const fullApi: ApiFromModules<{
   "search/global": typeof search_global;
   seed: typeof seed;
   handbook: typeof handbook;
+  "review/contentFixes": typeof review_contentFixes;
   "review/curriculumExport": typeof review_curriculumExport;
   "review/moveHerculesFiles": typeof review_moveHerculesFiles;
   "review/siteAudit": typeof review_siteAudit;
