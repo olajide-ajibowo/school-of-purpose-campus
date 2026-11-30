@@ -48,7 +48,7 @@ export const issue = internalAction({
     const final = l.kind === "final";
     const label = final ? "final admission letter" : "provisional admission letter";
     const intro = final
-      ? `Following your interview, your admission into the ${l.programmeTitle} (${l.cohortName}) at The School of Purpose is now final.`
+      ? `Following your interview, your admission into the ${l.programmeTitle} (${l.cohortName}) at The School of Purpose is now final.${l.hasHandbook ? " The student handbook is now open to you on your Admissions page and in the Library: please read it before your classes begin." : ""}`
       : `You have been given provisional admission into the ${l.programmeTitle} (${l.cohortName}) at The School of Purpose. Your admission becomes final after your admission interview, so please book your interview time on the Admissions page.`;
     const cta = final ? { text: "Begin your journey", url: `${SITE}/learn` } : { text: "Book your interview", url: `${SITE}/admissions` };
     try {

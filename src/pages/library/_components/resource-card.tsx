@@ -54,7 +54,7 @@ export default function ResourceCard({ r, isStaff }: { r: Resource; isStaff: boo
               <Badge variant="secondary">{r.category}</Badge>
               {!r.published && <Badge variant="destructive">Draft</Badge>}
               {r.archived && <Badge variant="destructive">Archived</Badge>}
-              {(r.access ?? "members") === "members" && <Badge className="bg-chart-2 text-white">Free</Badge>}
+              {(r.access ?? "members") === "members" && <Badge className="bg-accent text-accent-foreground">Free</Badge>}
               {r.access && r.access !== "members" && <Badge>{r.access === "staff" ? "Staff only" : r.access === "pass" ? "Campus Pass" : "Enrolled"}</Badge>}
             </div>
             <h3 className="text-lg font-semibold leading-tight">{r.title}</h3>

@@ -381,7 +381,7 @@ export const admitFinal = mutation({
     await enrolInCohort(ctx, student, cohort);
     await ctx.db.patch("admissionApplications", app._id, { status: "admitted", admittedAt: new Date().toISOString(), admittedByName: adminName(admin) });
     await issueLetter(ctx, admin, app, cohort, "final");
-    await notify(ctx, app.userId, "reviews", "Final admission confirmed", `Congratulations! Following your interview, your admission to ${cohort.name} is now final. Your final admission letter is on its way to ${app.email}.`, `/admissions/apply/${cohort._id}`, undefined, { email: "none" });
+    await notify(ctx, app.userId, "reviews", "Final admission confirmed", `Congratulations! Following your interview, your admission to ${cohort.name} is now final. Your final admission letter is on its way to ${app.email}.${(await ctx.db.query("schoolSettings").first())?.handbookStorageId ? " The student handbook is now open to you on your Admissions page." : ""}`, `/admissions/apply/${cohort._id}`, undefined, { email: "none" });
     return null;
   },
 });

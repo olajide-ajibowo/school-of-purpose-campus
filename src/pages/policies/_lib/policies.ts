@@ -107,7 +107,7 @@ export const POLICIES: Policy[] = [
         `If you are not happy with how we handle your data, please tell us first so we can put it right. You also have the right to complain to the ${NDPC}.`,
       ] },
       { heading: "Under 18s", body: [
-        "The programme is designed for adults. Under section 31 of the NDPA, anyone under 18 can only apply with the consent of a parent or legal guardian.",
+        "Applicants under 18 are welcome to apply with the consent and supervision of a parent or legal guardian, as section 31 of the NDPA requires.",
         "The admission form asks every applicant whether they are 18 or older. An applicant under 18 must give their parent or guardian's name and phone number, and the parent or guardian must tick their consent. If an email is given we write to the parent or guardian to confirm, and staff contact them before final admission.",
         "A parent or guardian can ask to see, correct or delete their child's data, or withdraw consent, by writing to the school email. If we learn that someone under 18 applied without consent, we will stop processing and delete their form.",
       ] },
@@ -124,6 +124,7 @@ export const POLICIES: Policy[] = [
       { heading: "Using the campus", body: [
         "By creating an account you agree to these terms and to the other policies listed in the Policy Centre.",
         "You are responsible for activity on your account. Do not share your sign-in with others.",
+        "Students under 18 may use the campus with the consent of a parent or guardian, who agrees to these terms on their behalf and supervises their use of the campus.",
       ] },
       { heading: "Your work", body: ["You keep ownership of the work you write, including your Purpose Blueprint. You allow the School to store it and show it to the lecturers and administrators who review it."] },
       { heading: "Programmes and certificates", body: [

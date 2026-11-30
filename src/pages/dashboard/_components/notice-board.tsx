@@ -93,12 +93,13 @@ export default function NoticeBoard() {
       ) : (
         <div className="grid gap-4 sm:grid-cols-2">
           {notes.map((n, i) => (
-            <article key={n.id} className={cn("relative rounded-md px-4 pb-4 pt-6 text-foreground shadow-[0_6px_14px_-6px_rgb(0_0_0/0.45)]", TILT[i % TILT.length])} style={{ backgroundColor: PAPER[i % PAPER.length] }}>
+            <article key={n.id} className={cn("relative rounded-md px-4 pb-4 pt-6 text-[oklch(0.24_0.06_305)] shadow-[0_6px_14px_-6px_rgb(0_0_0/0.45)]", TILT[i % TILT.length])} style={{ backgroundColor: PAPER[i % PAPER.length] }}>
               <Pin color={PIN[i % PIN.length]} />
-              <p className="text-xs font-semibold text-muted-foreground">{n.label}</p>
+              {/* The notes are paper-coloured in both day and night view, so the ink stays dark. */}
+              <p className="text-xs font-semibold text-[oklch(0.45_0.04_305)]">{n.label}</p>
               <h3 className="font-serif text-lg font-semibold leading-snug">{n.title}</h3>
               <p className="mt-1 line-clamp-5 whitespace-pre-wrap text-sm">{n.body}</p>
-              {n.removable && <button type="button" onClick={n.removable} className="absolute right-2 top-2 cursor-pointer text-muted-foreground hover:text-red-600" aria-label="Take down notice"><Trash2 className="size-3.5" /></button>}
+              {n.removable && <button type="button" onClick={n.removable} className="absolute right-2 top-2 cursor-pointer text-[oklch(0.45_0.04_305)] hover:text-red-600" aria-label="Take down notice"><Trash2 className="size-3.5" /></button>}
             </article>
           ))}
           {polls.map((p, j) => {

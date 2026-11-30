@@ -142,3 +142,13 @@
     cursor: pointer;
   }
 }
+
+/* Night view: the main colour turns green, the same green as the highlight colour, so
+   highlight text on a main-colour panel would disappear. Use the panel's own text colour there. */
+.dark :is(.bg-primary, .from-primary) .text-accent {
+  color: var(--primary-foreground);
+}
+/* Soft green chips ("Paid", "Preview"): dark text on a dark tinted chip is hard to read at night. */
+.dark .bg-accent\/30.text-accent-foreground {
+  color: var(--accent);
+}

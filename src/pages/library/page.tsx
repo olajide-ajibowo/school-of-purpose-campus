@@ -14,6 +14,7 @@ import RequireAuth from "@/components/require-auth.tsx";
 import ResourceCard from "./_components/resource-card.tsx";
 import ResourceDialog from "./_components/add-resource-dialog.tsx";
 import { KINDS, type Kind } from "./_lib/kinds.ts";
+import HandbookCard from "@/components/handbook-card.tsx";
 
 function Library_() {
   const { isStaff } = useViewer();
@@ -44,6 +45,7 @@ function Library_() {
         </div>
         {isStaff && <ResourceDialog />}
       </div>
+      <HandbookCard />
       <div className="flex flex-wrap items-center gap-3">
         <div className="relative min-w-60 flex-1">
           <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />

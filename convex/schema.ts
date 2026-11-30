@@ -118,6 +118,10 @@ export default defineSchema({
     whatsapp: v.optional(v.string()),
     address: v.optional(v.string()),
     rcNumber: v.optional(v.string()),
+    // The student handbook (PDF), opened by students once they have final admission.
+    handbookStorageId: v.optional(v.id("_storage")),
+    handbookFileName: v.optional(v.string()),
+    handbookUpdatedAt: v.optional(v.string()),
   }),
 
   // Website wording and pictures changed by admins. Missing keys use the text built into the page.

@@ -13,7 +13,7 @@ import { Input } from "@/components/ui/input.tsx";
 import { Textarea } from "@/components/ui/textarea.tsx";
 
 const CONTACT_INFO: InfoSection[] = [
-  { title: "Admissions questions", body: "Ask about programmes, cohort start dates, available seats and who is eligible to apply. Admission is open to adults aged 18 and over." },
+  { title: "Admissions questions", body: "Ask about programmes, cohort start dates, available seats and who is eligible to apply. Anyone can apply. Applicants under 18 apply with a parent or guardian's consent and supervision." },
   { title: "Student support", body: "Current students can contact us about course access, live classes, assessments, results, certificates and their student account." },
   { title: "Document verification", body: "If a certificate or Prophetic Blueprint document needs to be confirmed, you can check its code on the verification page, or write to us and we will help." },
   { title: "Response time", body: "Please include your name, a valid email address and as much detail as you can. We read every message and reply as soon as we are able." },
