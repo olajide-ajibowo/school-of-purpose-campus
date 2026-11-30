@@ -1,0 +1,22 @@
+name: Load approved exams
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Open the new exams to students"
+        default: "true"
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    env:
+      CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
+      PUBLISH: ${{ inputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: node content/exams/load.mjs

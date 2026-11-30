@@ -145,7 +145,10 @@ export const get = query({
     const exam = await ctx.db.get("exams", attempt.examId);
     if (!exam) return null;
     const questions = await loadQuestions(ctx, exam);
-    const ordered = exam.shuffleQuestions ? seededShuffle(questions, attempt.seed) : questions;
+    const shuffled = exam.shuffleQuestions ? seededShuffle(questions, attempt.seed) : questions;
+    const first = shuffled.filter((q) => q._id === exam.pinnedFirst);
+    const last = shuffled.filter((q) => q._id === exam.pinnedLast && q._id !== exam.pinnedFirst);
+    const ordered = [...first, ...shuffled.filter((q) => q._id !== exam.pinnedFirst && q._id !== exam.pinnedLast), ...last];
     const finished = attempt.status !== "in_progress";
     return {
       attempt: { _id: attempt._id, status: attempt.status, deadline: attempt.deadline ?? null, score: attempt.score ?? null, passed: attempt.passed ?? null, feedback: attempt.feedback ?? null },

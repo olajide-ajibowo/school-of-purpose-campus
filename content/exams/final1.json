@@ -478,6 +478,15 @@
    "options": [],
    "correct": [],
    "marks": 10
+  },
+  {
+   "lesson": "Phase 1",
+   "type": "essay",
+   "prompt": "Your School of Purpose journey: describe your experience of the School of Purpose so far, through the end of Phase 1. What has changed in you, which teaching or moment helped you most, and what should the School improve? Be specific and honest.",
+   "options": [],
+   "correct": [],
+   "marks": 5,
+   "pinLast": true
   }
  ]
 }
