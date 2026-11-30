@@ -160,5 +160,5 @@
 }
 .dark .brand-surface .text-accent,
 .dark .brand-surface .text-primary {
-  color: var(--accent);
+  color: oklch(0.86 0.14 150);
 }
