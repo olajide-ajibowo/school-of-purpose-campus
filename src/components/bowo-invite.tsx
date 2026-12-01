@@ -75,7 +75,7 @@ export default function BowoInvite() {
           <Sparkles className="size-3.5 text-[#5ee39a]" /> BOWO AI · your purpose companion
         </p>
         <h2 className="mt-4 text-balance font-serif text-4xl font-semibold leading-[1.08] text-white sm:text-6xl">
-          Talk to someone who gets{" "}
+          Start the conversation about{" "}
           <span className="bg-gradient-to-r from-[#c9a2f0] to-[#5ee39a] bg-clip-text text-transparent">why you're here.</span>
         </h2>
         <p className="mt-4 max-w-xl text-lg text-white/70">BOWO listens, asks the right questions back, and helps you see what you were born to do. Awake at 2am, whenever you are.</p>
