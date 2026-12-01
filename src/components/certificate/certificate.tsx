@@ -193,9 +193,9 @@ export default function Certificate({ data, art, sample }: { data: CertificateDa
       <div className="absolute flex items-end justify-between" style={{ left: 120, right: 120, bottom: 96 }}>
         <div style={{ width: 280, textAlign: "center", position: "relative" }}>
           <div style={{ height: 70, display: "flex", alignItems: "flex-end", justifyContent: "center", position: "relative" }}>
-            {art.stampUrl && <img src={art.stampUrl} alt="" style={{ position: "absolute", height: 96, left: 150, bottom: -26, opacity: 0.82, transform: "rotate(-9deg)", mixBlendMode: "multiply" }} />}
+            {art.stampUrl && <img src={art.stampUrl} alt="" style={{ position: "absolute", height: 104, left: 168, bottom: -6, opacity: 0.9, transform: "rotate(-8deg)", mixBlendMode: "multiply" }} />}
             {art.signatureUrl ? (
-              <img src={art.signatureUrl} alt="" style={{ maxHeight: 70, maxWidth: 240, position: "relative", mixBlendMode: "multiply" }} />
+              <img src={art.signatureUrl} alt="" style={{ maxHeight: 76, maxWidth: 200, position: "relative", left: -30, mixBlendMode: "multiply" }} />
             ) : (
               <span style={{ fontFamily: "'Great Vibes', cursive", fontSize: 44, color: "#1f2a6b", position: "relative", lineHeight: 1 }}>{art.signatoryName}</span>
             )}
