@@ -5,10 +5,33 @@ import torch, scipy.io.wavfile
 from transformers import VitsModel, AutoTokenizer
 
 lang, outdir = sys.argv[1], sys.argv[2]
-code = {"yo": "yor", "ig": "ibo"}[lang]
+# Soro-TTS: MMS voices fine-tuned on recorded Nigerian speech (Google WAXAL). Meta has no Igbo voice of its own.
+CANDIDATES = {"yo": ["Shinzmann/soro-tts-yor", "facebook/mms-tts-yor"], "ig": ["Shinzmann/soro-tts-ibo"]}[lang]
 os.makedirs(outdir, exist_ok=True)
-tok = AutoTokenizer.from_pretrained(f"facebook/mms-tts-{code}")
-model = VitsModel.from_pretrained(f"facebook/mms-tts-{code}")
+for name in CANDIDATES:
+    try:
+        tok = AutoTokenizer.from_pretrained(name)
+        model = VitsModel.from_pretrained(name)
+        print("voice model:", name)
+        break
+    except Exception as e:
+        print("not available:", name, str(e)[:120])
+else:
+    raise SystemExit("no voice model")
+
+# Yoruba and Igbo spelling has no c, q or x, so English names are respelt the way they are said.
+RESPELL = [
+    ("School of Purpose", "Sikuul of Pọ́pọs"), ("school of purpose global dot com", "sikuul of pọpọs globaal dọọti kọọmu"),
+    ("slash admissions", "sílaashi admishọn"), ("hello at", "heló àti"), ("Campus Square", "Kampọs Sikuẹẹ"),
+    ("Lecture Hall", "Lẹkṣọ Họọlu"), ("Help Centre", "Hẹẹlpu Sẹntà"), ("Prophetic Blueprint", "Pirofẹtiki Bulupirinti"),
+    ("Blueprint Studio", "Bulupirinti Situdio"), ("Admissions Gate", "Admishọn Geeti"), ("Begin Your Journey", "Bigin Yọọ Jọni"),
+    ("Assessments", "Asẹsmẹnti"), ("My Progress", "Mai Pirogirẹsi"), ("Defence", "Difẹnsi"), ("Google", "Guugu"),
+    ("Learn", "Lẹẹn"), ("Join", "Jọinni"), ("January", "Janiwari"), ("April", "Eprilu"), ("email", "imeeli"),
+]
+def respell(t):
+    for a, b in RESPELL:
+        t = re.sub(re.escape(a), b, t, flags=re.I)
+    return t
 vocab = set(tok.get_vocab().keys())
 print("uroman needed:", getattr(tok, "is_uroman", None))
 
@@ -23,7 +46,7 @@ scenes = json.load(open(os.path.join(os.path.dirname(__file__), "tour.json")))["
 torch.manual_seed(7)
 for i, s in enumerate(scenes):
     t = s["text"][lang]
-    text = t.get("say", t["n"])
+    text = respell(t.get("say", t["n"]))
     best = min((clean(text, f) for f in ("NFC", "NFD")), key=lambda r: len(r[1]))
     if best[1]:
         print(f"s{i}: characters the model does not know (left out): {''.join(best[1])}")
