@@ -193,9 +193,20 @@ export const artwork = query({
   args: {},
   handler: async (ctx) => {
     const s = await ctx.db.query("schoolSettings").first();
+    // Without a certificate-specific upload, use the school stamp and the owner's signature
+    // already saved for Blueprint approvals and admission letters.
+    const assets = await ctx.db.query("staffAssets").order("desc").take(100);
+    const stamp = s?.stampStorageId ?? assets.find((a) => a.kind === "stamp")?.storageId;
+    let signature = s?.signatureStorageId;
+    if (!signature) {
+      for (const a of assets.filter((x) => x.kind === "signature")) {
+        const who = await ctx.db.get("users", a.userId);
+        if (who?.role === "owner") { signature = a.storageId; break; }
+      }
+    }
     return {
-      signatureUrl: s?.signatureStorageId ? await ctx.storage.getUrl(s.signatureStorageId) : null,
-      stampUrl: s?.stampStorageId ? await ctx.storage.getUrl(s.stampStorageId) : null,
+      signatureUrl: signature ? await ctx.storage.getUrl(signature) : null,
+      stampUrl: stamp ? await ctx.storage.getUrl(stamp) : null,
       signatoryName: s?.signatoryName || "Olajide Ajibowo",
       signatoryTitle: s?.signatoryTitle || "Founder",
       rcNumber: (s?.rcNumber ?? "").replace(/^RC\s*/i, ""),
