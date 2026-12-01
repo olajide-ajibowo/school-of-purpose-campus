@@ -93,6 +93,9 @@ export default defineSchema({
     reason: v.optional(v.string()),
     goals: v.optional(v.string()),
     termsAcceptedAt: v.optional(v.string()),
+    // Account deletion: set when the student asks; everything is erased 14 days later unless restored.
+    deletionRequestedAt: v.optional(v.string()),
+    deletionRemoveCertificate: v.optional(v.boolean()),
     onboardedAt: v.optional(v.string()),
     // When the student finished or skipped the welcome tour.
     tourSeenAt: v.optional(v.string()),

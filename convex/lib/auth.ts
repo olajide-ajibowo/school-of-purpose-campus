@@ -9,7 +9,11 @@ export async function getViewer(
   if (!identity) return null;
   // Tokens from our own sign-in carry "userId|sessionId" as the subject.
   const userId = ctx.db.normalizeId("users", identity.subject.split("|")[0] ?? "");
-  if (userId) return await ctx.db.get(userId);
+  if (userId) {
+    const user = await ctx.db.get(userId);
+    // An account waiting to be deleted is treated as signed out everywhere.
+    return user?.deletionRequestedAt ? null : user;
+  }
   // Otherwise match the stored sign-in id (older records and tests).
   return await ctx.db
     .query("users")
