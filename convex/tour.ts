@@ -37,3 +37,16 @@ export const save = internalMutation({
     return `${args.lang}: saved`;
   },
 });
+
+// Takes a language's guide video off the site and deletes its files.
+export const remove = internalMutation({
+  args: { lang: v.string() },
+  handler: async (ctx, args): Promise<string> => {
+    const row = await ctx.db.query("tourVideos").withIndex("by_lang", (q) => q.eq("lang", args.lang)).unique();
+    if (!row) return `${args.lang}: none`;
+    await ctx.storage.delete(row.videoId);
+    if (row.posterId) await ctx.storage.delete(row.posterId);
+    await ctx.db.delete("tourVideos", row._id);
+    return `${args.lang}: removed`;
+  },
+});

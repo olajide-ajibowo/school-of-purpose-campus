@@ -4,7 +4,7 @@ on:
     inputs:
       langs:
         description: "Languages (en, yo, ig, fr, es)"
-        default: "en,yo,ig,fr,es"
+        default: "en,fr,es"
       publish:
         description: "Put them on the website (false = make for review only)"
         default: "true"
