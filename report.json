@@ -1,0 +1,25 @@
+{
+ "report": [
+  {
+   "path": "/certificate/sample",
+   "view": "desktop",
+   "scheme": "light",
+   "status": 200,
+   "ms": 7700,
+   "finalUrl": "https://schoolofpurposeglobal.com/certificate/sample",
+   "title": "School of Purpose | Discover why you were born | School of Purpose",
+   "overflowX": false,
+   "hOver": [],
+   "brokenImgs": [],
+   "smells": [
+    "NaN"
+   ],
+   "h1": [],
+   "words": 454,
+   "errors": [],
+   "failed": [],
+   "axe": []
+  }
+ ],
+ "linkResults": []
+}
