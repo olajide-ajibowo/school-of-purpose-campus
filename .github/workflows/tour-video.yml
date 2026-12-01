@@ -46,7 +46,7 @@ jobs:
           pip install -q "transformers==4.47.1" "outetts==0.2.3" uroman inflect huggingface_hub
           git clone -q --depth 1 https://github.com/saheedniyi02/yarngpt.git /tmp/yarngpt-src && mkdir -p /tmp/yg && ln -s /tmp/yarngpt-src /tmp/yg/yarngpt
           mkdir -p /tmp/wt
-          python3 -c "from huggingface_hub import hf_hub_download as d; d('novateur/WavTokenizer-medium-speech-75token','wavtokenizer_mediumdata_frame75_3s_nq1_code4096_dim512_kmeans200_attn.yaml',local_dir='/tmp/wt'); d('novateur/WavTokenizer-large-speech-75token','wavtokenizer_large_speech_320_24k.ckpt',local_dir='/tmp/wt')"
+          python3 -c "from huggingface_hub import hf_hub_download as d; d('saheedniyi/YarnGPT2','wavtokenizer_mediumdata_frame75_3s_nq1_code4096_dim512_kmeans200_attn.yaml',local_dir='/tmp/wt'); d('saheedniyi/YarnGPT2','wavtokenizer_large_speech_320_24k.ckpt',local_dir='/tmp/wt')"
           export PYTHONPATH=/tmp/yg
           if echo "${{ inputs.langs }}" | grep -q yo; then python3 content/videos/tour/yarn.py yo "${{ inputs.yoruba_voice }}" /tmp/tts-yo; fi
           if echo "${{ inputs.langs }}" | grep -q ig; then python3 content/videos/tour/yarn.py ig "${{ inputs.igbo_voice }}" /tmp/tts-ig; fi
