@@ -206,7 +206,7 @@ export default function Certificate({ data, art, sample }: { data: CertificateDa
 
         <div style={{ marginBottom: 2 }}>
           {/* The school's official stamp; the drawn seal only when no stamp has been saved. */}
-          {art.stampUrl ? <img src={art.stampUrl} alt="School of Purpose official stamp" style={{ width: 170, height: 170, objectFit: "contain", transform: "rotate(-6deg)", mixBlendMode: "multiply" }} /> : <Seal rc={art.rcNumber} size={166} />}
+          {art.stampUrl ? <img src={art.stampUrl} alt="School of Purpose official stamp" style={{ width: 170, height: 170, objectFit: "contain", mixBlendMode: "multiply" }} /> : <Seal rc={art.rcNumber} size={166} />}
         </div>
 
         <div style={{ width: 280, display: "flex", alignItems: "flex-end", justifyContent: "flex-end", gap: 12 }}>
