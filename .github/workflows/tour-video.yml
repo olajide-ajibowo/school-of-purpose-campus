@@ -43,7 +43,7 @@ jobs:
         name: Yoruba and Igbo narration (YarnGPT2)
         run: |
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install -q "transformers==4.47.1" "outetts==0.2.3" uroman inflect huggingface_hub
+          pip install -q "transformers==4.47.1" "outetts==0.2.3" uroman inflect huggingface_hub scipy
           git clone -q --depth 1 https://github.com/saheedniyi02/yarngpt.git /tmp/yarngpt-src && mkdir -p /tmp/yg && ln -s /tmp/yarngpt-src /tmp/yg/yarngpt
           mkdir -p /tmp/wt
           python3 content/videos/tour/fetch_wt.py

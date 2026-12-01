@@ -2,7 +2,7 @@
 # python yarn.py <lang yo|ig> <speaker e.g. yoruba_male2> <outdir>
 # Needs the yarngpt repo on PYTHONPATH and the WavTokenizer files in /tmp/wt.
 import json, os, re, sys, time
-import numpy as np, torch, torchaudio
+import numpy as np, torch, scipy.io.wavfile
 from transformers import AutoModelForCausalLM
 from yarngpt.audiotokenizer import AudioTokenizerV2
 
@@ -50,5 +50,5 @@ for i, s in enumerate(scenes):
     for p in parts:
         pieces += [squeeze(speak(p)), np.zeros(int(SR * 0.35), dtype=np.float32)]
     wav = np.concatenate(pieces[:-1]).astype(np.float32)
-    torchaudio.save(os.path.join(outdir, f"s{i}.wav"), torch.from_numpy(wav).unsqueeze(0), SR)
+    scipy.io.wavfile.write(os.path.join(outdir, f"s{i}.wav"), SR, wav)
     print(f"s{i}: {len(wav) / SR:.1f}s of speech in {time.time() - t0:.0f}s", flush=True)
