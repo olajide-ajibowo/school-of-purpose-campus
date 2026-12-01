@@ -267,7 +267,7 @@ function Done({ data, title, onEdit, cohortId }: { data: Prefill; title: string;
   const { status, letters } = data;
   const view =
     status === "admitted"
-      ? { icon: <CheckCircle2 className="mx-auto size-12 text-chart-2" />, heading: "Your admission is final", body: `Congratulations! Following your interview, your admission to ${title} is confirmed. Your final admission letter has been emailed to you and can be viewed below.` }
+      ? { icon: <CheckCircle2 className="mx-auto size-12 text-chart-2" />, heading: "Your admission is final", body: `Congratulations! Following your interview, your admission to the ${title} is confirmed. Your final admission letter has been emailed to you and can be viewed below.` }
       : status === "approved"
         ? { icon: <CheckCircle2 className="mx-auto size-12 text-chart-2" />, heading: "Provisional admission", body: `Congratulations! You have been given provisional admission to ${title}. Your provisional letter has been emailed to you. Please book your admission interview below. After the interview, the school will issue your final admission letter.` }
         : status === "declined"
