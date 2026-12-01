@@ -73,6 +73,7 @@ function Result({ code }: { code: string }) {
       <p className="text-sm text-muted-foreground">
         Issued {fmtDate(cert.issuedAt)} &middot; {cert.code}
       </p>
+      <Button asChild variant="secondary" size="sm" className="mt-2"><Link to={`/certificate/${cert.code}`}>View the certificate</Link></Button>
     </div>
   );
 }

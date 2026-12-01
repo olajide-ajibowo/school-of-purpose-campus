@@ -9,7 +9,7 @@ type Meta = { title: string; description: string };
 const DEFAULT_META: Meta = {
   title: "School of Purpose | Discover why you were born",
   description:
-    "You were born for a reason. Discover it at the School of Purpose: free online classes, real mentors and your own Prophetic Blueprint. Join the next cohort.",
+    "Not sure where your life is going? Discover your purpose in 13 weeks: free live online classes, real mentors and a written plan for your life. Open to everyone. Join the next cohort.",
 };
 
 const ROUTE_META: Record<string, Meta> = {

@@ -107,6 +107,7 @@ import type * as live_sessions from "../live/sessions.js";
 import type * as live_token from "../live/token.js";
 import type * as notifications from "../notifications.js";
 import type * as payments_admin from "../payments/admin.js";
+import type * as payments_certificate from "../payments/certificate.js";
 import type * as payments_checkout from "../payments/checkout.js";
 import type * as payments_plans from "../payments/plans.js";
 import type * as payments_records from "../payments/records.js";
@@ -241,6 +242,7 @@ declare const fullApi: ApiFromModules<{
   "live/token": typeof live_token;
   notifications: typeof notifications;
   "payments/admin": typeof payments_admin;
+  "payments/certificate": typeof payments_certificate;
   "payments/checkout": typeof payments_checkout;
   "payments/plans": typeof payments_plans;
   "payments/records": typeof payments_records;

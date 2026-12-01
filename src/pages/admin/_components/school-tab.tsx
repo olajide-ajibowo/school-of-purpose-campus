@@ -108,6 +108,68 @@ function HandbookSettings() {
   );
 }
 
+
+function CertificateArtwork() {
+  const art = useQuery(api.certificates.artwork, {});
+  const getUrl = useMutation(api.certificates.artworkUploadUrl);
+  const save = useMutation(api.certificates.saveArtwork);
+  const [busy, setBusy] = useState(false);
+  const [name, setName] = useState<string | null>(null);
+  const [title, setTitle] = useState<string | null>(null);
+
+  const upload = async (file: File, which: "signatureStorageId" | "stampStorageId") => {
+    if (!file.type.startsWith("image/")) { toast.error("Please choose a picture (PNG is best)."); return; }
+    setBusy(true);
+    try {
+      const storageId = await uploadFile(() => getUrl(), file);
+      await save({ [which]: storageId });
+      toast.success(which === "signatureStorageId" ? "Signature saved" : "Stamp saved");
+    } catch (e) {
+      toast.error(e instanceof Error && !("data" in e) ? e.message : errorMessage(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const slot = (label: string, url: string | null | undefined, which: "signatureStorageId" | "stampStorageId") => (
+    <div className="space-y-2 rounded-xl border p-3">
+      <p className="text-sm font-medium">{label}</p>
+      <div className="flex h-24 items-center justify-center rounded-lg bg-[#fbf6ea]">{url ? <img src={url} alt={label} className="max-h-20 max-w-full" /> : <span className="text-xs text-muted-foreground">Not uploaded</span>}</div>
+      <div className="flex gap-2">
+        <Button asChild size="sm" variant="secondary" disabled={busy}>
+          <label className="cursor-pointer"><Upload className="size-4" /> {url ? "Replace" : "Upload"}<input type="file" accept="image/png,image/jpeg,image/webp" hidden disabled={busy} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void upload(f, which); }} /></label>
+        </Button>
+        {url && <Button size="sm" variant="ghost" disabled={busy} onClick={() => void save({ [which]: null }).then(() => toast.success("Removed"), (e) => toast.error(errorMessage(e)))}><Trash2 className="size-4" /> Remove</Button>}
+      </div>
+    </div>
+  );
+
+  return (
+    <section className="space-y-4 rounded-2xl border bg-card p-5 shadow-sm">
+      <div className="flex items-start gap-3">
+        <BookMarked className="mt-1 size-5 shrink-0 text-primary" aria-hidden="true" />
+        <div>
+          <h3 className="text-lg font-semibold">Certificates: signature and stamp</h3>
+          <p className="text-sm text-muted-foreground">Printed on every certificate. Use a clear photo or scan on a plain white or see-through background; PNG works best. <a href="/certificate/sample" target="_blank" rel="noreferrer" className="text-primary underline">See a sample certificate</a>.</p>
+        </div>
+      </div>
+      {art === undefined ? <Skeleton className="h-32 w-full" /> : (
+        <>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {slot("Signature", art.signatureUrl, "signatureStorageId")}
+            {slot("Company stamp", art.stampUrl, "stampStorageId")}
+          </div>
+          <div className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+            <div className="space-y-1.5"><Label htmlFor="sig-name">Name under the signature</Label><Input id="sig-name" value={name ?? art.signatoryName} onChange={(e) => setName(e.target.value)} /></div>
+            <div className="space-y-1.5"><Label htmlFor="sig-title">Title</Label><Input id="sig-title" value={title ?? art.signatoryTitle} onChange={(e) => setTitle(e.target.value)} /></div>
+            <Button disabled={busy || (name === null && title === null)} onClick={() => void save({ signatoryName: name ?? undefined, signatoryTitle: title ?? undefined }).then(() => { toast.success("Saved"); setName(null); setTitle(null); }, (e) => toast.error(errorMessage(e)))}>Save</Button>
+          </div>
+        </>
+      )}
+    </section>
+  );
+}
+
 export default function SchoolTab() {
   const contact = useQuery(api.settings.contact, {});
   if (!contact) return <Skeleton className="h-72 w-full" />;
@@ -115,6 +177,7 @@ export default function SchoolTab() {
     <div className="space-y-6">
       <Form initial={contact} />
       <HandbookSettings />
+      <CertificateArtwork />
     </div>
   );
 }

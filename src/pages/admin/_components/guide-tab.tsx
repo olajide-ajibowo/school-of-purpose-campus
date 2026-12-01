@@ -80,6 +80,20 @@ const TOPICS: Topic[] = [
     adminOnly: true,
   },
   {
+    id: "certificate-fee",
+    title: "Set or change a certificate price",
+    summary: "The classes can be free while the certificate has a fee. The School of Purpose certificate is ₦5,000 in Nigeria and $5 abroad.",
+    steps: [
+      "Open Pricing and access. Under each programme there is a Certificate price box.",
+      "Enter the naira price for Nigeria and the dollar price for everyone else, then press Save price. Leave both empty to make the certificate free.",
+      "Students see the new price at once. Visitors abroad also see a rough figure in their own currency.",
+      "When a student pays, their certificate is issued straight away. If someone pays by bank transfer, issue the certificate yourself from their record.",
+      "Upload the signature and company stamp printed on certificates in School details.",
+    ],
+    open: { tab: "pricing", label: "Open Pricing and access" },
+    adminOnly: true,
+  },
+  {
     id: "transfer",
     title: "Bank transfers: grant access",
     summary: "Until online card payment is switched on, students pay by bank transfer.",

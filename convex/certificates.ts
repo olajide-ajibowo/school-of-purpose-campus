@@ -1,6 +1,6 @@
 import { ConvexError, v } from "convex/values";
 import { mutation, query } from "./_generated/server";
-import type { MutationCtx } from "./_generated/server";
+import type { MutationCtx, QueryCtx } from "./_generated/server";
 import type { Doc, Id } from "./_generated/dataModel";
 import { getViewer, requireAdmin, requireViewer } from "./lib/auth.ts";
 import { liveCourses, liveLessons } from "./lib/visibility.ts";
@@ -16,10 +16,42 @@ function makeCode(): string {
   return out;
 }
 
+// The certificate fee in kobo and cents, or null when the certificate is free.
+export function certificateFeeOf(p: Doc<"programmes">): { ngn: number; usd: number } | null {
+  const f = p.certificateFee;
+  return f && (f.ngn > 0 || f.usd > 0) ? f : null;
+}
+
+export async function certificatePayment(ctx: QueryCtx | MutationCtx, userId: Id<"users">, programmeId: Id<"programmes">) {
+  const rows = await ctx.db.query("payments").withIndex("by_user", (q) => q.eq("userId", userId)).order("desc").take(100);
+  return rows.find((r) => r.offeringType === "certificate" && r.programmeId === programmeId && r.status === "success") ?? null;
+}
+
+// The name on the certificate is the full name given at admission, when there is one.
+async function legalName(ctx: MutationCtx, user: Doc<"users">, programmeId: Id<"programmes">): Promise<{ name: string; cohortName?: string }> {
+  const apps = await ctx.db.query("admissionApplications").withIndex("by_user_and_cohort", (q) => q.eq("userId", user._id)).take(20);
+  const app = apps.filter((a) => a.programmeId === programmeId).sort((a, b) => b._creationTime - a._creationTime)[0];
+  const enrolments = await ctx.db.query("enrolments").withIndex("by_user", (q) => q.eq("userId", user._id)).take(20);
+  const enrolment = enrolments.filter((e) => e.programmeId === programmeId).sort((a, b) => b._creationTime - a._creationTime)[0];
+  const cohort = enrolment ? await ctx.db.get("cohorts", enrolment.cohortId) : null;
+  const name = (app?.fullName || user.name || user.email || "Student").trim();
+  return { name, cohortName: cohort?.name };
+}
+
+export async function issueCertificate(
+  ctx: MutationCtx,
+  user: Doc<"users">,
+  programmeId: Id<"programmes">,
+  paymentId?: Id<"payments">,
+): Promise<string> {
+  return await issue(ctx, user, programmeId, paymentId);
+}
+
 async function issue(
   ctx: MutationCtx,
   user: Doc<"users">,
   programmeId: Id<"programmes">,
+  paymentId?: Id<"payments">,
 ): Promise<string> {
   const programme = await ctx.db.get("programmes", programmeId);
   if (!programme) {
@@ -32,20 +64,23 @@ async function issue(
   const dup = existing.find((c) => c.programmeId === programmeId && !c.kind);
   if (dup) return dup.code;
   const code = makeCode();
+  const who = await legalName(ctx, user, programmeId);
   await ctx.db.insert("certificates", {
     userId: user._id,
     programmeId,
     code,
-    studentName: user.name ?? user.email ?? "Student",
+    studentName: who.name,
     programmeTitle: programme.title,
     issuedAt: new Date().toISOString(),
+    cohortName: who.cohortName,
+    paymentId,
   });
   return code;
 }
 
 // Eligible when every lesson is complete and every assessment is passed.
-async function isEligible(
-  ctx: MutationCtx,
+export async function isEligible(
+  ctx: QueryCtx | MutationCtx,
   userId: Id<"users">,
   programmeId: Id<"programmes">,
 ): Promise<boolean> {
@@ -97,7 +132,24 @@ export const claim = mutation({
           "Complete every lesson, pass every assessment and final exam, and defend your Prophetic Blueprint to earn your certificate",
       });
     }
+    const programme = await ctx.db.get("programmes", args.programmeId);
+    if (programme && certificateFeeOf(programme) && !(await certificatePayment(ctx, user._id, args.programmeId))) {
+      throw new ConvexError({ code: "PAYMENT_REQUIRED", message: "Pay the certificate fee to receive your certificate." });
+    }
     return await issue(ctx, user, args.programmeId);
+  },
+});
+
+// What a student needs to know before claiming: are they eligible, what it costs and whether it is paid.
+export const claimStatus = query({
+  args: { programmeId: v.id("programmes") },
+  handler: async (ctx, args) => {
+    const user = await getViewer(ctx);
+    const programme = await ctx.db.get("programmes", args.programmeId);
+    if (!user || !programme) return null;
+    const fee = certificateFeeOf(programme);
+    const paid = fee ? !!(await certificatePayment(ctx, user._id, args.programmeId)) : true;
+    return { eligible: await isEligible(ctx, user._id, args.programmeId), fee, paid };
   },
 });
 
@@ -133,5 +185,63 @@ export const verify = query({
       .query("certificates")
       .withIndex("by_code", (q) => q.eq("code", args.code.trim().toUpperCase()))
       .unique();
+  },
+});
+
+// Public: the signature, stamp and company details printed on certificates.
+export const artwork = query({
+  args: {},
+  handler: async (ctx) => {
+    const s = await ctx.db.query("schoolSettings").first();
+    return {
+      signatureUrl: s?.signatureStorageId ? await ctx.storage.getUrl(s.signatureStorageId) : null,
+      stampUrl: s?.stampStorageId ? await ctx.storage.getUrl(s.stampStorageId) : null,
+      signatoryName: s?.signatoryName || "Olajide Ajibowo",
+      signatoryTitle: s?.signatoryTitle || "Founder",
+      rcNumber: (s?.rcNumber ?? "").replace(/^RC\s*/i, ""),
+    };
+  },
+});
+
+export const artworkUploadUrl = mutation({
+  args: {},
+  handler: async (ctx) => {
+    await requireAdmin(ctx);
+    return await ctx.storage.generateUploadUrl();
+  },
+});
+
+export const saveArtwork = mutation({
+  args: {
+    signatureStorageId: v.optional(v.union(v.id("_storage"), v.null())),
+    stampStorageId: v.optional(v.union(v.id("_storage"), v.null())),
+    signatoryName: v.optional(v.string()),
+    signatoryTitle: v.optional(v.string()),
+  },
+  handler: async (ctx, args) => {
+    await requireAdmin(ctx);
+    const row = await ctx.db.query("schoolSettings").first();
+    const patch: Partial<Doc<"schoolSettings">> = {};
+    if (args.signatureStorageId !== undefined) patch.signatureStorageId = args.signatureStorageId ?? undefined;
+    if (args.stampStorageId !== undefined) patch.stampStorageId = args.stampStorageId ?? undefined;
+    if (args.signatoryName !== undefined) patch.signatoryName = args.signatoryName.trim().slice(0, 80);
+    if (args.signatoryTitle !== undefined) patch.signatoryTitle = args.signatoryTitle.trim().slice(0, 80);
+    for (const k of ["signatureStorageId", "stampStorageId"] as const) {
+      const old = row?.[k];
+      if (args[k] !== undefined && old && old !== args[k]) await ctx.storage.delete(old);
+    }
+    if (row) await ctx.db.patch("schoolSettings", row._id, patch);
+    else await ctx.db.insert("schoolSettings", patch);
+    return null;
+  },
+});
+
+// Public: one certificate by code, with what the printed page needs.
+export const byCode = query({
+  args: { code: v.string() },
+  handler: async (ctx, args) => {
+    const c = await ctx.db.query("certificates").withIndex("by_code", (q) => q.eq("code", args.code.trim().toUpperCase())).unique();
+    if (!c) return null;
+    return { code: c.code, studentName: c.studentName, programmeTitle: c.programmeTitle, issuedAt: c.issuedAt, kind: c.kind ?? null, cohortName: c.cohortName ?? null };
   },
 });

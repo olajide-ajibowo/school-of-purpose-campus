@@ -140,7 +140,7 @@ function AdmissionForm({ cohortId, known, onDone }: { cohortId: Id<"cohorts">; k
 
         <Section icon={MessageCircle} title="A little more about you">
           <div className="grid gap-4 sm:grid-cols-2">
-            <TextInput form={form} name="church" label="Church or fellowship" placeholder="Grace Chapel, Lagos" optional />
+            <TextInput form={form} name="church" label="Faith community" placeholder="Church, mosque, fellowship, or leave blank" optional />
             <FormField
               control={form.control}
               name="howHeard"

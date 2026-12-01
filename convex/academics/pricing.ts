@@ -59,7 +59,7 @@ export const adminPricing = query({
   handler: async (ctx) => {
     await requireAdmin(ctx);
     const programmes = (await ctx.db.query("programmes").take(50)).filter((p) => !p.archived);
-    return programmes.map((p) => ({ _id: p._id, title: p.title, isPublished: p.isPublished, pricing: pricingOf(p) }));
+    return programmes.map((p) => ({ _id: p._id, title: p.title, isPublished: p.isPublished, pricing: pricingOf(p), certificateFee: p.certificateFee ?? { ngn: 0, usd: 0 } }));
   },
 });
 
@@ -306,5 +306,29 @@ export const myAccess = query({
         return { enrolmentId: e._id as Id<"enrolments">, programmeTitle: programme?.title ?? "", accessStatus: accessStatusOf(e), paymentDueAt: e.paymentDueAt ?? null };
       }),
     );
+  },
+});
+
+// The price of the certificate (not the classes). In kobo and cents; 0 and 0 makes it free.
+export const setCertificateFee = mutation({
+  args: { programmeId: v.id("programmes"), ngn: v.number(), usd: v.number() },
+  handler: async (ctx, args) => {
+    await requireAdmin(ctx);
+    const programme = await ctx.db.get("programmes", args.programmeId);
+    if (!programme) throw new ConvexError({ code: "NOT_FOUND", message: "Programme not found" });
+    const ok = (n: number) => Number.isInteger(n) && n >= 0 && n <= 1_000_000_000;
+    if (!ok(args.ngn) || !ok(args.usd)) throw bad("Enter amounts of zero or more.");
+    if (args.ngn === 0 && args.usd > 0) throw bad("Set a naira price too. Students in Nigeria pay in naira.");
+    await ctx.db.patch("programmes", programme._id, { certificateFee: { ngn: args.ngn, usd: args.usd } });
+    return null;
+  },
+});
+
+// Public: what each published programme's certificate costs, for the website.
+export const certificateFees = query({
+  args: {},
+  handler: async (ctx) => {
+    const programmes = (await ctx.db.query("programmes").take(50)).filter((p) => p.isPublished && !p.archived);
+    return programmes.map((p) => ({ _id: p._id, title: p.title, fee: p.certificateFee && (p.certificateFee.ngn > 0 || p.certificateFee.usd > 0) ? p.certificateFee : null }));
   },
 });

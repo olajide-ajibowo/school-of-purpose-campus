@@ -58,7 +58,11 @@ function Checking({ reference }: { reference: string }) {
     return (
       <StatusCard tone={{ icon: CheckCircle2, title: "Payment successful", body: `Thank you. ${amount} for ${status.programmeTitle} is confirmed, and your receipt is on its way by email.`, ring: "bg-accent/30 text-accent-foreground" }}>
         <div className="flex w-full flex-col gap-2">
-          <Button asChild size="lg"><Link to="/learn">Start learning</Link></Button>
+          {status.forCertificate ? (
+            <Button asChild size="lg"><Link to="/results">See my certificate</Link></Button>
+          ) : (
+            <Button asChild size="lg"><Link to="/learn">Start learning</Link></Button>
+          )}
           {status.receiptUrl ? (
             <Button asChild variant="secondary"><a href={status.receiptUrl} target="_blank" rel="noreferrer"><Download className="size-4" /> Download receipt</a></Button>
           ) : (

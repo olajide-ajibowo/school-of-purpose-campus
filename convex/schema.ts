@@ -122,6 +122,11 @@ export default defineSchema({
     handbookStorageId: v.optional(v.id("_storage")),
     handbookFileName: v.optional(v.string()),
     handbookUpdatedAt: v.optional(v.string()),
+    // Printed on every certificate: the signatory's signature and the company stamp (transparent PNGs).
+    signatureStorageId: v.optional(v.id("_storage")),
+    stampStorageId: v.optional(v.id("_storage")),
+    signatoryName: v.optional(v.string()),
+    signatoryTitle: v.optional(v.string()),
   }),
 
   // Website wording and pictures changed by admins. Missing keys use the text built into the page.
@@ -142,6 +147,8 @@ export default defineSchema({
     archived: v.optional(v.boolean()),
     // How students get access and what it costs. Missing means free, 13 weeks.
     pricing: v.optional(pricingValidator),
+    // What the certificate costs once the programme is complete, in kobo and cents. Missing or 0 = free.
+    certificateFee: v.optional(v.object({ ngn: v.number(), usd: v.number() })),
   }),
 
   courses: defineTable({
@@ -328,7 +335,7 @@ export default defineSchema({
   // One row per payment attempt. Amounts in the smallest unit (kobo or cents).
   payments: defineTable({
     userId: v.id("users"),
-    offeringType: v.union(v.literal("programme"), v.literal("pass"), v.literal("addon")),
+    offeringType: v.union(v.literal("programme"), v.literal("pass"), v.literal("addon"), v.literal("certificate")),
     offeringId: v.optional(v.string()),
     programmeId: v.optional(v.id("programmes")),
     cohortId: v.optional(v.id("cohorts")),
@@ -815,6 +822,8 @@ export default defineSchema({
     issuedAt: v.string(),
     // "commissioned" = the capstone sign-off certificate. Missing = programme completion.
     kind: v.optional(v.literal("commissioned")),
+    cohortName: v.optional(v.string()),
+    paymentId: v.optional(v.id("payments")),
   })
     .index("by_code", ["code"])
     .index("by_user", ["userId"]),

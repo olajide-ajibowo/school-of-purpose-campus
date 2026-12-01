@@ -1,4 +1,6 @@
-import { useMutation, useQuery } from "convex/react";
+import { useAction as useConvexAction, useMutation, useQuery } from "convex/react";
+import { Link } from "react-router-dom";
+import { useLocalPrice } from "@/lib/local-price.ts";
 import RepeatClasses from "@/components/repeat-classes.tsx";
 import type { FunctionReturnType } from "convex/server";
 import { Award, Lock, Printer } from "lucide-react";
@@ -30,8 +32,26 @@ function programmeRows(enrolments: Enrolments): ProgrammeRow[] {
 }
 
 function ClaimButton({ programmeId }: { programmeId: Id<"programmes"> }) {
+  const status = useQuery(api.certificates.claimStatus, { programmeId });
   const claim = useMutation(api.certificates.claim);
+  const pay = useConvexAction(api.payments.certificate.start);
+  const price = useLocalPrice(status?.fee);
   const { run, pending } = useAction(() => claim({ programmeId }), "Certificate issued!");
+  const { run: runPay, pending: paying } = useAction(async () => {
+    const r = await pay({ programmeId, currency: price?.currency ?? "NGN", returnOrigin: window.location.origin });
+    window.location.href = r.authorizationUrl;
+  });
+  if (status === undefined) return <Skeleton className="h-9 w-40" />;
+  if (status?.fee && !status.paid) {
+    return (
+      <div className="flex flex-col items-end gap-1 text-right">
+        <Button disabled={paying} onClick={() => void runPay()}>
+          <Award className="size-4" /> Get my certificate · {price?.main}
+        </Button>
+        {price?.approx && <span className="text-xs text-muted-foreground">{price.approx}</span>}
+      </div>
+    );
+  }
   return (
     <Button disabled={pending} onClick={() => run()}>
       <Award className="size-4" /> Claim certificate
@@ -55,17 +75,14 @@ export default function ResultsPage() {
         ) : (
           <>
             {certs.map((c) => (
-              <div key={c._id} className="space-y-1 rounded-2xl border-4 border-double border-accent bg-card p-8 text-center print:border-black">
-                <img src="/logo.png" alt="" width={64} height={64} className="mx-auto size-16" />
-                <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">{c.kind === "commissioned" ? "Certificate of commissioning" : "Certificate of completion"}</p>
-                <p className="font-serif text-3xl font-semibold">{c.studentName}</p>
-                <p>{c.kind === "commissioned" ? "has defended their Prophetic Blueprint and is Commissioned" : `has completed ${c.programmeTitle}`}</p>
-                <p className="text-sm text-muted-foreground">
-                  Issued {fmtDate(c.issuedAt)} &middot; Verify at /verify/{c.code}
-                </p>
-                <Button variant="secondary" size="sm" className="print:hidden" onClick={() => window.print()}>
-                  <Printer className="size-4" /> Print
-                </Button>
+              <div key={c._id} className="flex flex-wrap items-center gap-4 rounded-3xl border-2 border-accent/60 bg-card p-5 shadow-sm">
+                <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-accent/25 text-primary"><Award className="size-7" /></span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">{c.kind === "commissioned" ? "Certificate of commissioning" : "Certificate of completion"}</p>
+                  <p className="font-serif text-2xl font-semibold">{c.studentName}</p>
+                  <p className="text-sm text-muted-foreground">{c.programmeTitle} · Issued {fmtDate(c.issuedAt)} · {c.code}</p>
+                </div>
+                <Button asChild><Link to={`/certificate/${c.code}`}><Printer className="size-4" /> View and download</Link></Button>
               </div>
             ))}
             {programmeRows(enrolments)
@@ -87,7 +104,7 @@ export default function ResultsPage() {
                       )}
                     </div>
                     <Progress value={pct} aria-label={`${pct}% complete`} />
-                    {!complete && <p className="text-xs text-muted-foreground">Finish every lesson and pass every assessment to claim your certificate.</p>}
+                    {!complete && <p className="text-xs text-muted-foreground">Finish every lesson, pass your exams and defend your Blueprint to unlock your certificate.</p>}
                   </div>
                 );
               })}

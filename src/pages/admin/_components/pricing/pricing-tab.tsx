@@ -4,6 +4,7 @@ import { api } from "@/convex/_generated/api.js";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs.tsx";
 import ProgrammePricingCard from "./programme-pricing-card.tsx";
+import CertificateFeeCard from "./certificate-fee-card.tsx";
 import CouponsPanel from "./coupons-panel.tsx";
 import GrantAccessPanel from "./grant-access-panel.tsx";
 import PaymentsPanel from "./payments-panel.tsx";
@@ -27,7 +28,12 @@ export default function PricingTab() {
         <p className="text-sm text-muted-foreground">
           Choose how students get into each programme. Paid lessons stay locked until Paystack confirms payment or you grant access.
         </p>
-        {rows.map((r) => <ProgrammePricingCard key={r._id} row={r} />)}
+        {rows.map((r) => (
+          <div key={r._id} className="space-y-3">
+            <ProgrammePricingCard row={r} />
+            <CertificateFeeCard programmeId={r._id} title={r.title} fee={r.certificateFee} />
+          </div>
+        ))}
       </TabsContent>
       <TabsContent value="coupons"><CouponsPanel programmes={programmes} /></TabsContent>
       <TabsContent value="access"><GrantAccessPanel programmes={programmes} /></TabsContent>
