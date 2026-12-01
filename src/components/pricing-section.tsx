@@ -54,7 +54,8 @@ function CertificateNote() {
   );
 }
 
-export default function PricingSection({ className }: { className?: string }) {
+// certificateNote: the certificate fee line under the free card (left off the home page).
+export default function PricingSection({ className, certificateNote = true }: { className?: string; certificateNote?: boolean }) {
   const plans = useQuery(api.payments.plans.publicPlans, {});
   const offerings = useQuery(api.academics.pricing.publicOfferings, {});
   const [period, setPeriod] = useState<Period>("term");
@@ -87,7 +88,7 @@ export default function PricingSection({ className }: { className?: string }) {
           "Tribes, Purpose Square and the campus chapel",
           "A certificate anyone can verify online",
         ]} />
-        <CertificateNote />
+        {certificateNote && <CertificateNote />}
       </motion.div>
     );
   }
