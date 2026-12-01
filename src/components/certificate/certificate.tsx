@@ -120,7 +120,7 @@ export default function Certificate({ data, art, sample }: { data: CertificateDa
   const bg = useMemo(() => rosette(CERT_W / 2, CERT_H / 2 + 10, 300, 18, 26, 0.45), []);
   const qr = useQr(data.code);
   const commissioned = data.kind === "commissioned";
-  const isSop = /school of purpose programme/i.test(data.programmeTitle);
+  const isSop = /^(school of )?purpose programme$/i.test(data.programmeTitle);
   const nameSize = data.studentName.length > 28 ? 50 : data.studentName.length > 20 ? 60 : 70;
 
   return (
