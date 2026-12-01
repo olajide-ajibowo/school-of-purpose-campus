@@ -146,7 +146,7 @@ export default function Index() {
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-primary">Pricing</p>
             <h2 className="text-balance text-3xl font-semibold sm:text-4xl">{t("home.pricingHeading")}</h2>
           </div>
-          <PricingSection />
+          <PricingSection certificateNote={false} />
         </div>
       </section>
 
