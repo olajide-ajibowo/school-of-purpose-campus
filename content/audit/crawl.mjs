@@ -3,7 +3,7 @@ import { chromium } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
 import { mkdirSync, writeFileSync } from "node:fs";
 const BASE = "https://schoolofpurposeglobal.com";
-const PAGES = ["/", "/about", "/admissions", "/contact", "/help", "/policies", "/policies/privacy", "/policies/terms", "/policies/payments",
+const PAGES = ["/certificate/sample", "/", "/about", "/admissions", "/contact", "/help", "/policies", "/policies/privacy", "/policies/terms", "/policies/payments",
   "/policies/acceptable-use", "/policies/digital-resources", "/policies/donations", "/verify", "/verify/NOT-A-CODE", "/signin", "/dashboard", "/no-such-page"];
 const VIEWS = [
   { name: "phone", viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
