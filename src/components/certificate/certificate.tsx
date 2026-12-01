@@ -77,7 +77,6 @@ function rosette(cx: number, cy: number, r: number, petals: number, lines: numbe
 function Seal({ rc, size = 168 }: { rc: string; size?: number }) {
   const r = size / 2;
   const ring = `THE SCHOOL OF PURPOSE GLOBAL LTD · ${rc ? `RC ${rc} · ` : ""}OFFICIAL SEAL · `;
-  const petals = useMemo(() => rosette(r, r, r * 0.5, 12, 10, 0.35), [r]);
   const teeth = Array.from({ length: 60 }, (_, i) => {
     const a = (i / 60) * Math.PI * 2;
     return `${(r + Math.cos(a) * r).toFixed(1)},${(r + Math.sin(a) * r).toFixed(1)} ${(r + Math.cos(a + Math.PI / 60) * (r - 7)).toFixed(1)},${(r + Math.sin(a + Math.PI / 60) * (r - 7)).toFixed(1)}`;
@@ -95,13 +94,13 @@ function Seal({ rc, size = 168 }: { rc: string; size?: number }) {
       <polygon points={teeth} fill="url(#sealGold)" />
       <circle cx={r} cy={r} r={r * 0.9} fill="url(#sealGold)" stroke={GOLD_A} strokeWidth="1" />
       <circle cx={r} cy={r} r={r * 0.86} fill="none" stroke="#fff8dc" strokeOpacity="0.6" strokeWidth="1" />
-      <circle cx={r} cy={r} r={r * 0.62} fill="none" stroke={GOLD_A} strokeWidth="1.2" />
       <text fontFamily="Cinzel, serif" fontSize={size * 0.068} fontWeight="700" fill="#4a3208">
         <textPath href="#sealText" startOffset="0" textLength={2 * Math.PI * r * 0.74 - 4} lengthAdjust="spacing">{ring}</textPath>
       </text>
-      <g opacity="0.55">{petals.map((d, i) => <path key={i} d={d} fill="none" stroke="#5a3e0b" strokeWidth="0.45" />)}</g>
-      <circle cx={r} cy={r} r={r * 0.3} fill="#fffaf0" stroke={GOLD_A} strokeWidth="1" />
-      <image href="/favicon-192.png" x={r - r * 0.24} y={r - r * 0.24} width={r * 0.48} height={r * 0.48} />
+      {/* A large cream centre so the full logo reads clearly */}
+      <circle cx={r} cy={r} r={r * 0.63} fill="#fffaf0" stroke={GOLD_A} strokeWidth="1.5" />
+      <circle cx={r} cy={r} r={r * 0.585} fill="none" stroke={GOLD_B} strokeWidth="0.8" strokeDasharray="1.5 2.5" />
+      <image href="/brand/logo-mark.png" x={r - r * 0.43} y={r - r * 0.49} width={r * 0.86} height={r * 0.97} preserveAspectRatio="xMidYMid meet" />
     </svg>
   );
 }
@@ -206,7 +205,7 @@ export default function Certificate({ data, art, sample }: { data: CertificateDa
           <p style={{ fontSize: 12, color: "#6a5a7e" }}>{art.signatoryTitle}, School of Purpose</p>
         </div>
 
-        <div style={{ marginBottom: 2 }}><Seal rc={art.rcNumber} size={150} /></div>
+        <div style={{ marginBottom: 2 }}><Seal rc={art.rcNumber} size={166} /></div>
 
         <div style={{ width: 280, display: "flex", alignItems: "flex-end", justifyContent: "flex-end", gap: 12 }}>
           <div style={{ textAlign: "right" }}>
