@@ -1,6 +1,8 @@
 // One-off content fixes the owner asked for (30 Nov 2026).
 import { v } from "convex/values";
 import { internalMutation, internalQuery } from "../_generated/server.js";
+import { deleteClassData } from "../live/classroom.ts";
+import { scheduleClassReminder } from "../lib/push.ts";
 
 export const pendingVerses = internalQuery({
   args: {},
@@ -60,5 +62,30 @@ export const renameProgramme = internalMutation({
     const hits = (await ctx.db.query("programmes").take(100)).filter((p) => p.title === args.from);
     for (const p of hits) await ctx.db.patch("programmes", p._id, { title: args.to });
     return hits.length;
+  },
+});
+
+// Deletes a class (and its attendance, questions and recordings) by exact title.
+export const deleteClassByTitle = internalMutation({
+  args: { title: v.string() },
+  handler: async (ctx, args): Promise<string> => {
+    const hits = (await ctx.db.query("sessions").take(1000)).filter((s) => s.title === args.title);
+    for (const s of hits) {
+      await deleteClassData(ctx, s._id);
+      await ctx.db.delete("sessions", s._id);
+    }
+    return hits.map((s) => `${s.title} ${s.startsAt}`).join("; ") || "none";
+  },
+});
+
+// Schedules a class for a cohort found by name (meeting link added later by staff in the Lecture Hall).
+export const scheduleClass = internalMutation({
+  args: { cohortName: v.string(), title: v.string(), lecturerName: v.string(), startsAt: v.string(), durationMin: v.number(), notes: v.optional(v.string()) },
+  handler: async (ctx, { cohortName, ...rest }): Promise<string> => {
+    const cohort = (await ctx.db.query("cohorts").take(200)).find((c) => c.name.toLowerCase() === cohortName.toLowerCase());
+    if (!cohort) throw new Error(`No cohort ${cohortName}`);
+    const id = await ctx.db.insert("sessions", { cohortId: cohort._id, ...rest });
+    await scheduleClassReminder(ctx, id, rest.startsAt);
+    return `${rest.title} scheduled for ${cohort.name} at ${rest.startsAt}`;
   },
 });
