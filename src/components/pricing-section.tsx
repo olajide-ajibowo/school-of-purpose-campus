@@ -44,7 +44,7 @@ const reveal = (i: number) => ({
 // The classes are free; the certificate has a small fee, paid only on completion.
 function CertificateNote() {
   const fees = useQuery(api.academics.pricing.certificateFees, {});
-  const sop = fees?.find((f) => /school of purpose programme/i.test(f.title)) ?? fees?.find((f) => f.fee);
+  const sop = fees?.find((f) => /^(school of )?purpose programme$/i.test(f.title)) ?? fees?.find((f) => f.fee);
   const price = useLocalPrice(sop?.fee);
   if (!sop?.fee || !price) return null;
   return (
