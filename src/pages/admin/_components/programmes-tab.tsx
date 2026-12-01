@@ -65,7 +65,7 @@ function NewProgrammeDialog({ open, onOpenChange }: { open: boolean; onOpenChang
           <fieldset className="space-y-2">
             <legend className="text-sm font-medium">Fee</legend>
             <div className="grid grid-cols-2 gap-2">
-              {[{ v: false, label: "Free", hint: "Like the School of Purpose Programme" }, { v: true, label: "Paid", hint: "A specialised programme with a fee" }].map((o) => (
+              {[{ v: false, label: "Free", hint: "Like the Purpose Programme" }, { v: true, label: "Paid", hint: "A specialised programme with a fee" }].map((o) => (
                 <button
                   key={o.label}
                   type="button"
@@ -219,7 +219,7 @@ export default function ProgrammesTab() {
         <div className="max-w-prose">
           <h2 className="text-xl font-semibold">Programmes</h2>
           <p className="text-sm text-muted-foreground">
-            Every programme the school offers. The School of Purpose Programme is free; specialised programmes can carry a fee.
+            Every programme the school offers. The Purpose Programme is free; specialised programmes can carry a fee.
             Until online payment is switched on, students on a paid programme are asked to pay by bank transfer, and you unlock them in Pricing, Grant access.
           </p>
         </div>

@@ -323,7 +323,7 @@ async function issueLetter(ctx: MutationCtx, admin: Doc<"users">, app: Doc<"admi
       code: makeLetterCode(),
       fullName: app.fullName,
       email: app.email,
-      programmeTitle: programme?.title ?? "School of Purpose Programme",
+      programmeTitle: programme?.title ?? "Purpose Programme",
       cohortName: cohort.name,
       startDate: cohort.startDate,
       endDate: cohort.endDate,
@@ -387,7 +387,7 @@ export const admitFinal = mutation({
 });
 
 async function programmeTitleOf(ctx: QueryCtx, app: Doc<"admissionApplications">) {
-  return (await ctx.db.get("programmes", app.programmeId))?.title ?? "the School of Purpose programme";
+  return (await ctx.db.get("programmes", app.programmeId))?.title ?? "the Purpose Programme";
 }
 
 // Letters of a declined or withdrawn admission stop verifying; admitting again makes them valid again.

@@ -1,0 +1,191 @@
+{
+  "languages": {
+    "en": { "name": "English", "guide": "Video guide", "step": "Step" },
+    "yo": { "name": "Yorùbá", "guide": "Fídíò ìtọ́sọ́nà", "step": "Ìgbésẹ̀" },
+    "ig": { "name": "Igbo", "guide": "Vidiyo nduzi", "step": "Nzọụkwụ" },
+    "fr": { "name": "Français", "guide": "Visite guidée en vidéo", "step": "Étape" },
+    "es": { "name": "Español", "guide": "Guía en vídeo", "step": "Paso" }
+  },
+  "scenes": [
+    {
+      "type": "title",
+      "text": {
+        "en": { "h": "How to use the School of Purpose campus", "n": "Welcome to School of Purpose. In about three minutes, we will show you how to join, and how to find your way around the virtual campus." },
+        "yo": { "h": "Bí a ṣe ń lo ogbà School of Purpose", "n": "Ẹ kú àbọ̀ sí School of Purpose. Ní nǹkan bí ìṣẹ́jú mẹ́ta, a ó fi hàn yín bí ẹ ṣe lè forúkọ sílẹ̀, àti bí ẹ ṣe lè rìn káàkiri ogbà ẹ̀kọ́ orí ayélujára wa." },
+        "ig": { "h": "Otu esi eji kampọs School of Purpose", "n": "Nnọọ na School of Purpose. N'ihe dị ka nkeji atọ, anyị ga-egosi gị otu ị ga-esi debanye aha, na otu ị ga-esi mara ụzọ gị na kampọs mmụta anyị nke ịntanetị." },
+        "fr": { "h": "Comment utiliser le campus de School of Purpose", "n": "Bienvenue à School of Purpose. En trois minutes environ, nous allons vous montrer comment vous inscrire et comment vous repérer sur le campus virtuel." },
+        "es": { "h": "Cómo usar el campus de School of Purpose", "n": "Bienvenido a School of Purpose. En unos tres minutos te mostraremos cómo inscribirte y cómo moverte por el campus virtual." }
+      }
+    },
+    {
+      "shot": "home", "focus": [201, 435, 169, 40],
+      "text": {
+        "en": { "k": "Joining", "h": "Start on our website", "n": "Go to schoolofpurposeglobal.com. Tap Begin Your Journey to get started.", "say": "Go to school of purpose global dot com. Tap Begin Your Journey to get started." },
+        "yo": { "k": "Ìforúkọsílẹ̀", "h": "Ẹ bẹ̀rẹ̀ lórí ìkànnì wa", "n": "Ẹ lọ sí schoolofpurposeglobal.com. Ẹ tẹ bọ́tìnì Begin Your Journey láti bẹ̀rẹ̀.", "say": "Ẹ lọ sí school of purpose global dot com. Ẹ tẹ bọ́tìnì Begin Your Journey láti bẹ̀rẹ̀." },
+        "ig": { "k": "Ịbanye", "h": "Malite na weebụsaịtị anyị", "n": "Gaa na schoolofpurposeglobal.com. Pịa bọtịnụ Begin Your Journey ka ịmalite.", "say": "Gaa na school of purpose global dot com. Pịa bọtịnụ Begin Your Journey ka ịmalite." },
+        "fr": { "k": "Inscription", "h": "Commencez sur notre site", "n": "Rendez-vous sur schoolofpurposeglobal.com. Appuyez sur Begin Your Journey pour commencer.", "say": "Rendez-vous sur school of purpose global point com. Appuyez sur Begin Your Journey pour commencer." },
+        "es": { "k": "Inscripción", "h": "Empieza en nuestra web", "n": "Entra en schoolofpurposeglobal.com. Pulsa Begin Your Journey para comenzar.", "say": "Entra en school of purpose global punto com. Pulsa Begin Your Journey para comenzar." }
+      }
+    },
+    {
+      "shot": "signin", "focus": [555, 215, 427, 38],
+      "text": {
+        "en": { "h": "Create your free account", "n": "Create your account with Google, or with your email and a password. It takes less than a minute." },
+        "yo": { "h": "Ẹ ṣí àkọọ́lẹ̀ ọ̀fẹ́", "n": "Ẹ ṣí àkọọ́lẹ̀ yín pẹ̀lú Google, tàbí pẹ̀lú ímeèlì àti ọ̀rọ̀ aṣínà. Kò ní gbà ju ìṣẹ́jú kan lọ." },
+        "ig": { "h": "Mepee akaụntụ n'efu", "n": "Mepee akaụntụ gị site na Google, ma ọ bụ site na email na paswọọdụ. Ọ naghị ewe karịa otu nkeji." },
+        "fr": { "h": "Créez votre compte gratuit", "n": "Créez votre compte avec Google, ou avec votre adresse e-mail et un mot de passe. Cela prend moins d'une minute." },
+        "es": { "h": "Crea tu cuenta gratuita", "n": "Crea tu cuenta con Google, o con tu correo electrónico y una contraseña. Tarda menos de un minuto." }
+      }
+    },
+    {
+      "shot": "cohorts", "focus": [473, 121, 575, 360],
+      "text": {
+        "en": { "h": "Pick a cohort", "n": "Open the Admissions Gate and choose a cohort. The January cohort runs from the twenty-first of January to the twenty-third of April. It is free to join." },
+        "yo": { "h": "Ẹ yan ẹgbẹ́ akẹ́kọ̀ọ́", "n": "Ẹ ṣí Admissions Gate, kí ẹ sì yan ẹgbẹ́ tí ó bá yín mu. Ẹgbẹ́ ti oṣù January bẹ̀rẹ̀ ní ọjọ́ kọkànlélógún oṣù January, ó sì parí ní ọjọ́ kẹtàlélógún oṣù April. Ọ̀fẹ́ ni láti darapọ̀." },
+        "ig": { "h": "Họrọ otu mmụta", "n": "Mepee Admissions Gate, ma họrọ otu mmụta dabara gị. Otu nke Jenụwarị na-amalite n'ụbọchị iri abụọ na otu nke Jenụwarị, ma kwụsị n'ụbọchị iri abụọ na atọ nke Eprel. Isonye bụ n'efu." },
+        "fr": { "h": "Choisissez une promotion", "n": "Ouvrez l'Admissions Gate et choisissez une promotion. La promotion de janvier va du vingt et un janvier au vingt-trois avril. L'inscription est gratuite." },
+        "es": { "h": "Elige una promoción", "n": "Abre Admissions Gate y elige una promoción. La promoción de enero va del veintiuno de enero al veintitrés de abril. Unirse es gratis." }
+      }
+    },
+    {
+      "shot": "applyform", "focus": [377, 347, 767, 270],
+      "text": {
+        "en": { "h": "Fill the admission form", "n": "Fill the short admission form. It takes about two minutes. If you are under eighteen, a parent gives consent on the form." },
+        "yo": { "h": "Ẹ kún fọ́ọ̀mù ìgbaniwọlé", "n": "Ẹ kún fọ́ọ̀mù ìgbaniwọlé kékeré náà. Ó máa ń gba nǹkan bí ìṣẹ́jú méjì. Bí ẹ kò bá tíì pé ọmọ ọdún méjìdínlógún, òbí yín yóò fọwọ́ sí i lórí fọ́ọ̀mù náà." },
+        "ig": { "h": "Dejupụta fọm nnabata", "n": "Dejupụta obere fọm nnabata ahụ. Ọ na-ewe ihe dị ka nkeji abụọ. Ọ bụrụ na ị karabeghị afọ iri na asatọ, nne ma ọ bụ nna gị ga-enye nkwenye na fọm ahụ." },
+        "fr": { "h": "Remplissez le formulaire d'admission", "n": "Remplissez le court formulaire d'admission. Cela prend environ deux minutes. Si vous avez moins de dix-huit ans, un parent donne son accord sur le formulaire." },
+        "es": { "h": "Rellena el formulario de admisión", "n": "Rellena el breve formulario de admisión. Te llevará unos dos minutos. Si eres menor de dieciocho años, uno de tus padres da su consentimiento en el formulario." }
+      }
+    },
+    {
+      "shot": "admitted", "focus": [420, 418, 696, 36],
+      "text": {
+        "en": { "h": "Get your admission letter", "n": "When you are admitted, your letter arrives by email, and you can always view it here." },
+        "yo": { "h": "Ẹ gba lẹ́tà ìgbaniwọlé", "n": "Nígbà tí a bá gbà yín wọlé, lẹ́tà yín yóò dé sí ímeèlì yín, ẹ sì lè wò ó níbí nígbàkúùgbà." },
+        "ig": { "h": "Nata akwụkwọ nnabata gị", "n": "Mgbe anabatara gị, akwụkwọ ozi gị ga-abịa na email gị, ị nwekwara ike ịhụ ya ebe a mgbe ọ bụla." },
+        "fr": { "h": "Recevez votre lettre d'admission", "n": "Une fois admis, votre lettre arrive par e-mail, et vous pouvez toujours la consulter ici." },
+        "es": { "h": "Recibe tu carta de admisión", "n": "Cuando seas admitido, tu carta llegará por correo electrónico, y siempre podrás verla aquí." }
+      }
+    },
+    {
+      "shot": "campus", "focus": [202, 202, 735, 415],
+      "text": {
+        "en": { "k": "Your campus", "h": "Campus Square", "n": "This is Campus Square, your home base. Every part of the school is one tap away." },
+        "yo": { "k": "Ogbà yín", "h": "Campus Square", "n": "Èyí ni Campus Square, ibùjókòó yín. Gbogbo apá ilé-ẹ̀kọ́ wà ní ìtẹ̀ kan péré." },
+        "ig": { "k": "Kampọs gị", "h": "Campus Square", "n": "Nke a bụ Campus Square, ebe obibi gị. Akụkụ ọ bụla nke ụlọ akwụkwọ dị n'otu mpịa." },
+        "fr": { "k": "Votre campus", "h": "Campus Square", "n": "Voici Campus Square, votre point de départ. Chaque partie de l'école est à portée de clic." },
+        "es": { "k": "Tu campus", "h": "Campus Square", "n": "Esta es Campus Square, tu punto de partida. Cada parte de la escuela está a un toque." }
+      }
+    },
+    {
+      "shot": "learn", "focus": [201, 321, 554, 160],
+      "text": {
+        "en": { "k": "Learning", "h": "Learn: your courses", "n": "Learn holds your courses, phase by phase. Begin with the first course and take one step at a time." },
+        "yo": { "k": "Ẹ̀kọ́", "h": "Learn: àwọn ẹ̀kọ́ yín", "n": "Learn ni ibi tí àwọn ẹ̀kọ́ yín wà, ní ìpele-ìpele. Ẹ bẹ̀rẹ̀ pẹ̀lú ẹ̀kọ́ àkọ́kọ́, kí ẹ sì máa lọ ní ìgbésẹ̀ kọ̀ọ̀kan." },
+        "ig": { "k": "Mmụta", "h": "Learn: ihe ọmụmụ gị", "n": "Learn nwere ihe ọmụmụ gị niile, n'usoro n'usoro. Malite n'ihe ọmụmụ mbụ, gaa n'ihu otu nzọụkwụ n'otu oge." },
+        "fr": { "k": "Apprendre", "h": "Learn : vos cours", "n": "Learn rassemble vos cours, phase par phase. Commencez par le premier cours et avancez pas à pas." },
+        "es": { "k": "Aprender", "h": "Learn: tus cursos", "n": "En Learn están tus cursos, fase por fase. Empieza por el primer curso y avanza paso a paso." }
+      }
+    },
+    {
+      "shot": "course", "focus": [528, 527, 793, 37],
+      "text": {
+        "en": { "h": "Videos and lesson notes", "n": "Every lesson has a short video and lesson notes. Watch, read, and your progress saves by itself." },
+        "yo": { "h": "Fídíò àti àkọsílẹ̀ ẹ̀kọ́", "n": "Ẹ̀kọ́ kọ̀ọ̀kan ní fídíò kúkúrú àti àkọsílẹ̀. Ẹ wò ó, ẹ kà á, ìlọsíwájú yín yóò sì fi ara rẹ̀ pamọ́." },
+        "ig": { "h": "Vidiyo na ndetu nkuzi", "n": "Nkuzi ọ bụla nwere obere vidiyo na ndetu. Lee ya, gụọ ya, ọganihu gị na-echekwa onwe ya." },
+        "fr": { "h": "Vidéos et notes de cours", "n": "Chaque leçon comprend une courte vidéo et des notes. Regardez, lisez, et votre progression s'enregistre toute seule." },
+        "es": { "h": "Vídeos y apuntes", "n": "Cada lección tiene un vídeo corto y apuntes. Mira, lee, y tu progreso se guarda solo." }
+      }
+    },
+    {
+      "shot": "classes", "focus": [313, 287, 896, 281],
+      "text": {
+        "en": { "h": "Lecture Hall: live classes", "n": "In the Lecture Hall you meet your lecturers live. The Join button lights up fifteen minutes before class. Missed a class? Watch the recording." },
+        "yo": { "h": "Lecture Hall: kíláàsì ní tààràtà", "n": "Nínú Lecture Hall, ẹ ó pàdé àwọn olùkọ́ yín ní tààràtà. Bọ́tìnì Join yóò tàn ní ìṣẹ́jú mẹ́ẹ̀ẹ́dógún ṣáájú kíláàsì. Ṣé kíláàsì kan fò yín ru? Ẹ wo fídíò rẹ̀." },
+        "ig": { "h": "Lecture Hall: klaasị ozugbo", "n": "N'ime Lecture Hall, ị ga-ezute ndị nkuzi gị ozugbo. Bọtịnụ Join na-enwu nkeji iri na ise tupu klaasị amalite. Ị tụfuru klaasị? Lee vidiyo e dekọrọ." },
+        "fr": { "h": "Lecture Hall : les cours en direct", "n": "Dans le Lecture Hall, vous retrouvez vos enseignants en direct. Le bouton Join s'allume quinze minutes avant le cours. Vous avez manqué un cours ? Regardez l'enregistrement." },
+        "es": { "h": "Lecture Hall: clases en directo", "n": "En Lecture Hall te encuentras con tus profesores en directo. El botón Join se activa quince minutos antes de la clase. ¿Te perdiste una clase? Mira la grabación." }
+      }
+    },
+    {
+      "shot": "assessments", "focus": [249, 448, 503, 170],
+      "text": {
+        "en": { "h": "Assessments", "n": "Class work, assignments and a final exam for each phase are in Assessments. Each one opens when your lecturer switches it on." },
+        "yo": { "h": "Àwọn ìdánwò", "n": "Iṣẹ́ kíláàsì, iṣẹ́ àṣetiléwá àti ìdánwò àṣekágbá fún ìpele kọ̀ọ̀kan wà nínú Assessments. Ọ̀kọ̀ọ̀kan yóò ṣí nígbà tí olùkọ́ yín bá ṣí i." },
+        "ig": { "h": "Ule na nyocha", "n": "Ọrụ klaasị, ọrụ ụlọ na ule ikpeazụ maka ọkwa ọ bụla dị na Assessments. Nke ọ bụla na-emeghe mgbe onye nkuzi gị meghere ya." },
+        "fr": { "h": "Les évaluations", "n": "Travaux de classe, devoirs et examen final de chaque phase se trouvent dans Assessments. Chacun s'ouvre lorsque votre enseignant l'active." },
+        "es": { "h": "Evaluaciones", "n": "Los trabajos de clase, las tareas y el examen final de cada fase están en Assessments. Cada uno se abre cuando tu profesor lo activa." }
+      }
+    },
+    {
+      "shot": "blueprint", "focus": [377, 297, 768, 36],
+      "text": {
+        "en": { "h": "Blueprint Studio", "n": "In Blueprint Studio you write your Prophetic Blueprint, a written plan for your life. Only you and your lecturers can see it. At the end, you present it to a panel at your Defence." },
+        "yo": { "h": "Blueprint Studio", "n": "Nínú Blueprint Studio, ẹ ó kọ Prophetic Blueprint yín, ìyẹn ètò ìgbésí ayé yín ní àkọsílẹ̀. Ẹ̀yin àti àwọn olùkọ́ yín nìkan ló lè rí i. Ní ìparí, ẹ ó gbé e kalẹ̀ níwájú ìgbìmọ̀ níbi Defence yín." },
+        "ig": { "h": "Blueprint Studio", "n": "Na Blueprint Studio, ị ga-ede Prophetic Blueprint gị, ya bụ atụmatụ ndụ gị e dere ede. Naanị gị na ndị nkuzi gị nwere ike ịhụ ya. Na njedebe, ị ga-egosi ya n'ihu ndị nyocha na Defence gị." },
+        "fr": { "h": "Blueprint Studio", "n": "Dans Blueprint Studio, vous rédigez votre Prophetic Blueprint, un plan écrit pour votre vie. Seuls vous et vos enseignants pouvez le voir. À la fin, vous le présentez devant un jury lors de votre Defence." },
+        "es": { "h": "Blueprint Studio", "n": "En Blueprint Studio escribes tu Prophetic Blueprint, un plan escrito para tu vida. Solo tú y tus profesores pueden verlo. Al final, lo presentas ante un tribunal en tu Defence." }
+      }
+    },
+    {
+      "shot": "bowo", "focus": [430, 407, 661, 60],
+      "text": {
+        "en": { "k": "Help along the way", "h": "Ask BOWO", "n": "Big questions about your life? Ask BOWO, day or night. It listens and helps you think things through." },
+        "yo": { "k": "Ìrànlọ́wọ́", "h": "Ẹ bi BOWO léèrè", "n": "Ṣé ẹ ní ìbéèrè ńlá nípa ayé yín? Ẹ bi BOWO léèrè, lọ́sàn-án tàbí lóru. Ó ń fetí sílẹ̀, ó sì ń ràn yín lọ́wọ́ láti ronú jinlẹ̀." },
+        "ig": { "k": "Enyemaka", "h": "Jụọ BOWO", "n": "Ị nwere nnukwu ajụjụ gbasara ndụ gị? Jụọ BOWO, ehihie ma ọ bụ abalị. Ọ na-ege ntị ma nyere gị aka ịtụgharị uche." },
+        "fr": { "k": "De l'aide en chemin", "h": "Demandez à BOWO", "n": "De grandes questions sur votre vie ? Demandez à BOWO, de jour comme de nuit. Il vous écoute et vous aide à y voir clair." },
+        "es": { "k": "Ayuda en el camino", "h": "Pregunta a BOWO", "n": "¿Tienes grandes preguntas sobre tu vida? Pregunta a BOWO, de día o de noche. Te escucha y te ayuda a pensarlo con calma." }
+      }
+    },
+    {
+      "shot": "library", "focus": [201, 182, 1120, 108],
+      "text": {
+        "en": { "h": "The Library", "n": "The Library has books, notes and the student handbook. Please read the handbook before your first class." },
+        "yo": { "h": "Ilé-ìkàwé", "n": "Ilé-ìkàwé ní àwọn ìwé, àkọsílẹ̀ àti ìwé ìtọ́nisọ́nà akẹ́kọ̀ọ́. Ẹ jọ̀wọ́, ẹ ka ìwé ìtọ́nisọ́nà náà ṣáájú kíláàsì àkọ́kọ́ yín." },
+        "ig": { "h": "Ọbá akwụkwọ", "n": "Ọbá akwụkwọ nwere akwụkwọ, ndetu na akwụkwọ ntuziaka ụmụ akwụkwọ. Biko gụọ akwụkwọ ntuziaka ahụ tupu klaasị mbụ gị." },
+        "fr": { "h": "La bibliothèque", "n": "La bibliothèque contient des livres, des notes et le guide de l'étudiant. Merci de lire le guide avant votre premier cours." },
+        "es": { "h": "La biblioteca", "n": "La biblioteca tiene libros, apuntes y el manual del estudiante. Por favor, lee el manual antes de tu primera clase." }
+      }
+    },
+    {
+      "shot": "progress", "focus": [201, 167, 1120, 204],
+      "text": {
+        "en": { "h": "My Progress", "n": "My Progress shows how far you have come, and what to do next." },
+        "yo": { "h": "My Progress", "n": "My Progress ń fi bí ẹ ṣe jìnnà tó hàn, àti ohun tí ẹ ó ṣe tẹ̀lé e." },
+        "ig": { "h": "My Progress", "n": "My Progress na-egosi ebe i ruru, na ihe ị ga-eme ọzọ." },
+        "fr": { "h": "My Progress", "n": "My Progress montre le chemin parcouru et ce qu'il reste à faire." },
+        "es": { "h": "My Progress", "n": "My Progress muestra cuánto has avanzado y qué hacer a continuación." }
+      }
+    },
+    {
+      "shot": "certificate", "focus": [862, 432, 182, 62],
+      "text": {
+        "en": { "k": "Finishing", "h": "Your certificate", "n": "When you complete the programme, you can claim a certificate that anyone can verify online." },
+        "yo": { "k": "Ìparí", "h": "Ìwé-ẹ̀rí yín", "n": "Nígbà tí ẹ bá parí ètò ẹ̀kọ́ náà, ẹ lè gba ìwé-ẹ̀rí tí ẹnikẹ́ni lè ṣàyẹ̀wò lórí ayélujára." },
+        "ig": { "k": "Mmecha", "h": "Asambodo gị", "n": "Mgbe ị mechara mmemme ahụ, ị nwere ike ịnata asambodo onye ọ bụla nwere ike inyocha n'ịntanetị." },
+        "fr": { "k": "À la fin", "h": "Votre certificat", "n": "Une fois le programme terminé, vous pouvez demander un certificat que tout le monde peut vérifier en ligne." },
+        "es": { "k": "Al terminar", "h": "Tu certificado", "n": "Cuando completes el programa, podrás solicitar un certificado que cualquiera puede verificar en línea." }
+      }
+    },
+    {
+      "shot": "help", "focus": [393, 178, 736, 76],
+      "text": {
+        "en": { "h": "Need help?", "n": "If you get stuck, open the Help Centre, or email hello@schoolofpurposeglobal.com.", "say": "If you get stuck, open the Help Centre, or email hello at school of purpose global dot com." },
+        "yo": { "h": "Ṣé ẹ nílò ìrànlọ́wọ́?", "n": "Bí nǹkan kan bá rú yín lójú, ẹ ṣí Help Centre, tàbí kí ẹ kọ ímeèlì sí hello@schoolofpurposeglobal.com.", "say": "Bí nǹkan kan bá rú yín lójú, ẹ ṣí Help Centre, tàbí kí ẹ kọ ímeèlì sí hello at school of purpose global dot com." },
+        "ig": { "h": "Ị chọrọ enyemaka?", "n": "Ọ bụrụ na ihe gbagwojuru gị anya, mepee Help Centre, ma ọ bụ zitere email na hello@schoolofpurposeglobal.com.", "say": "Ọ bụrụ na ihe gbagwojuru gị anya, mepee Help Centre, ma ọ bụ zitere email na hello at school of purpose global dot com." },
+        "fr": { "h": "Besoin d'aide ?", "n": "Si vous êtes bloqué, ouvrez le Help Centre, ou écrivez à hello@schoolofpurposeglobal.com.", "say": "Si vous êtes bloqué, ouvrez le Help Centre, ou écrivez à hello arobase school of purpose global point com." },
+        "es": { "h": "¿Necesitas ayuda?", "n": "Si te atascas, abre el Help Centre, o escribe a hello@schoolofpurposeglobal.com.", "say": "Si te atascas, abre el Help Centre, o escribe a hello arroba school of purpose global punto com." }
+      }
+    },
+    {
+      "type": "close",
+      "text": {
+        "en": { "h": "Join the next cohort", "n": "That is the tour. Visit schoolofpurposeglobal.com/admissions and join the next cohort. We can't wait to meet you.", "say": "That is the tour. Visit school of purpose global dot com, slash admissions, and join the next cohort. We can't wait to meet you." },
+        "yo": { "h": "Ẹ darapọ̀ mọ́ ẹgbẹ́ tó ń bọ̀", "n": "Ìrìn-àjò wa parí síbí. Ẹ lọ sí schoolofpurposeglobal.com/admissions, kí ẹ sì darapọ̀ mọ́ ẹgbẹ́ tó ń bọ̀. Inú wa yóò dùn láti pàdé yín.", "say": "Ìrìn-àjò wa parí síbí. Ẹ lọ sí school of purpose global dot com, slash admissions, kí ẹ sì darapọ̀ mọ́ ẹgbẹ́ tó ń bọ̀. Inú wa yóò dùn láti pàdé yín." },
+        "ig": { "h": "Sonye n'otu na-esote", "n": "Nke a bụ njedebe nleta anyị. Gaa na schoolofpurposeglobal.com/admissions ma sonye n'otu na-esote. Anyị na-atụ anya izute gị.", "say": "Nke a bụ njedebe nleta anyị. Gaa na school of purpose global dot com, slash admissions, ma sonye n'otu na-esote. Anyị na-atụ anya izute gị." },
+        "fr": { "h": "Rejoignez la prochaine promotion", "n": "C'est la fin de la visite. Rendez-vous sur schoolofpurposeglobal.com/admissions et rejoignez la prochaine promotion. Nous avons hâte de vous rencontrer.", "say": "C'est la fin de la visite. Rendez-vous sur school of purpose global point com, slash admissions, et rejoignez la prochaine promotion. Nous avons hâte de vous rencontrer." },
+        "es": { "h": "Únete a la próxima promoción", "n": "Eso es todo. Entra en schoolofpurposeglobal.com/admissions y únete a la próxima promoción. Tenemos muchas ganas de conocerte.", "say": "Eso es todo. Entra en school of purpose global punto com, barra admissions, y únete a la próxima promoción. Tenemos muchas ganas de conocerte." }
+      }
+    }
+  ]
+}

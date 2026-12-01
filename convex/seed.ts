@@ -45,7 +45,7 @@ export const seedCurriculum = mutation({
       });
     }
     const programmeId = await ctx.db.insert("programmes", {
-      title: "School of Purpose Programme",
+      title: "Purpose Programme",
       description:
         "A structured journey from foundation to deployment that ends with your completed Prophetic Blueprint and a certificate.",
       isPublished: true,

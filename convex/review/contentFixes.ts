@@ -53,3 +53,12 @@ export const setCertificateFeeByTitle = internalMutation({
     return hits.map((p) => p.title);
   },
 });
+
+export const renameProgramme = internalMutation({
+  args: { from: v.string(), to: v.string() },
+  handler: async (ctx, args) => {
+    const hits = (await ctx.db.query("programmes").take(100)).filter((p) => p.title === args.from);
+    for (const p of hits) await ctx.db.patch("programmes", p._id, { title: args.to });
+    return hits.length;
+  },
+});

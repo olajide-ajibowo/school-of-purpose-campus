@@ -179,7 +179,7 @@ export default function Certificate({ data, art, sample }: { data: CertificateDa
           {commissioned ? (
             <>having presented and defended a Prophetic Blueprint before a panel of the School, is hereby commissioned to live and serve in the purpose for which they were born.</>
           ) : isSop ? (
-            <>has satisfactorily completed the <b style={{ color: PURPLE }}>School of Purpose Programme</b>, a thirteen-week course of study through the four phases of Awaken, Discover, Become and Deploy, and has presented and defended a Prophetic Blueprint before a panel of the School.</>
+            <>has satisfactorily completed the <b style={{ color: PURPLE }}>Purpose Programme</b>, a thirteen-week course of study through the four phases of Awaken, Discover, Become and Deploy, and has presented and defended a Prophetic Blueprint before a panel of the School.</>
           ) : (
             <>has satisfactorily completed the programme of study in <b style={{ color: PURPLE }}>{data.programmeTitle}</b>, meeting every requirement set by the School.</>
           )}

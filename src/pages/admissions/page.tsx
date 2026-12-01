@@ -10,6 +10,7 @@ import AdmissionFaq from "./_components/admission-faq.tsx";
 import CohortCard from "./_components/cohort-card.tsx";
 import PricingSection from "@/components/pricing-section.tsx";
 import HandbookCard from "@/components/handbook-card.tsx";
+import TourVideo from "@/components/tour-video.tsx";
 
 export default function AdmissionsPage() {
   const open = useQuery(api.academics.enrolment.openCohorts, {});
@@ -61,6 +62,8 @@ export default function AdmissionsPage() {
       </section>
 
       <AdmissionSteps />
+
+      <TourVideo compact />
 
       <section className="space-y-4">
         <div>

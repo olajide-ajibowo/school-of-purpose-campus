@@ -1,0 +1,48 @@
+name: Make the website guide video
+on:
+  workflow_dispatch:
+    inputs:
+      langs:
+        description: "Languages (en, yo, ig, fr, es)"
+        default: "en,yo,ig,fr,es"
+      publish:
+        description: "Put them on the website (false = make for review only)"
+        default: "true"
+      voice:
+        description: "Narration voice for English, French and Spanish"
+        default: "nova"
+permissions:
+  contents: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core >/dev/null
+      - run: |
+          mkdir /tmp/vdeps && cd /tmp/vdeps && npm init -y >/dev/null && npm i puppeteer-core lucide-static >/dev/null
+          ln -s /tmp/vdeps/node_modules $GITHUB_WORKSPACE/content/videos/node_modules
+      - if: contains(inputs.langs, 'yo') || contains(inputs.langs, 'ig')
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q transformers scipy uroman
+          for l in yo ig; do
+            if echo "${{ inputs.langs }}" | grep -q "$l"; then python3 content/videos/tour/mms.py $l /tmp/tts-$l; fi
+          done
+      - env:
+          CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
+          VOICE: ${{ inputs.voice }}
+        run: node content/videos/tour/pipeline.mjs "${{ inputs.langs }}" ${{ inputs.publish }}
+      - name: Keep a copy for review on the video-samples branch
+        if: always()
+        run: |
+          mkdir -p /tmp/out && cd /tmp/out && git init -q && git checkout -q -b video-samples && git add -A
+          git -c user.name=video -c user.email=video@local commit -qm "guide videos" --allow-empty
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" video-samples

@@ -69,7 +69,7 @@ const TOPICS: Topic[] = [
   {
     id: "programme",
     title: "Add a programme and set its price",
-    summary: "The School of Purpose programme is free. Specialised programmes can charge a fee.",
+    summary: "The Purpose Programme is free. Specialised programmes can charge a fee.",
     steps: [
       "Open Programmes and press New programme. Choose Free or Paid, give the title, description and length, and for a paid one the price in naira.",
       "Add the courses and lessons in Curriculum, then switch on Published when it is ready.",

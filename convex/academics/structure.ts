@@ -7,7 +7,7 @@ import { compareCodes, parseCurriculum } from "../lib/curriculum.ts";
 import { BOOKS } from "../lib/curriculumData.ts";
 import { LESSON_PLACEHOLDER } from "../lib/lessons.ts";
 
-const MAIN_PROGRAMME = "School of Purpose Programme";
+const MAIN_PROGRAMME = "Purpose Programme";
 const OLD_PROGRAMME = "Purpose Foundation";
 const ELECTIVE_MATCH = /marriage blueprint/i;
 // New courses sort after the older ones within each phase until Stage 2 archives the old set.
