@@ -89,3 +89,21 @@ export const scheduleClass = internalMutation({
     return `${rest.title} scheduled for ${cohort.name} at ${rest.startsAt}`;
   },
 });
+
+// Adds back-to-back interview times for a cohort found by name (same rules as the admin screen).
+export const addInterviewSlots = internalMutation({
+  args: { cohortName: v.string(), startsAt: v.array(v.string()), durationMinutes: v.number() },
+  handler: async (ctx, args): Promise<string> => {
+    const cohort = (await ctx.db.query("cohorts").take(200)).find((c) => c.name.toLowerCase() === args.cohortName.toLowerCase());
+    if (!cohort) throw new Error(`No cohort ${args.cohortName}`);
+    let added = 0;
+    for (const t of args.startsAt) {
+      const iso = new Date(Date.parse(t)).toISOString();
+      const dup = await ctx.db.query("interviewSlots").withIndex("by_cohort_and_startsAt", (q) => q.eq("cohortId", cohort._id).eq("startsAt", iso)).first();
+      if (dup) continue;
+      await ctx.db.insert("interviewSlots", { cohortId: cohort._id, startsAt: iso, durationMinutes: args.durationMinutes });
+      added++;
+    }
+    return `${added} interview times added to ${cohort.name}`;
+  },
+});
