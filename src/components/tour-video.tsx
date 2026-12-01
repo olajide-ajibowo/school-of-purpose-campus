@@ -5,11 +5,11 @@ import { cn } from "@/lib/utils.ts";
 
 // The website guide video. Each language is its own narrated video; the picker swaps between them.
 const LANGS: { code: string; label: string; heading: string; sub: string }[] = [
-  { code: "en", label: "English", heading: "See how the campus works", sub: "A three-minute guide: how to join, and how to find your way around." },
+  { code: "en", label: "English", heading: "See how the campus works", sub: "A short guide: how to join, and how to find your way around." },
   { code: "yo", label: "Yorùbá", heading: "Ẹ wo bí ogbà wa ṣe ń ṣiṣẹ́", sub: "Ìtọ́sọ́nà ìṣẹ́jú mẹ́ta: bí ẹ ṣe lè forúkọ sílẹ̀ àti bí ẹ ṣe lè rìn káàkiri." },
   { code: "ig", label: "Igbo", heading: "Lee otu kampọs anyị si arụ ọrụ", sub: "Nduzi nkeji atọ: otu esi debanye aha na otu esi mara ụzọ gị." },
-  { code: "fr", label: "Français", heading: "Découvrez le campus", sub: "Un guide de trois minutes : s'inscrire et se repérer." },
-  { code: "es", label: "Español", heading: "Conoce el campus", sub: "Una guía de tres minutos: cómo inscribirte y moverte por el campus." },
+  { code: "fr", label: "Français", heading: "Découvrez le campus", sub: "Un guide rapide : s'inscrire et se repérer." },
+  { code: "es", label: "Español", heading: "Conoce el campus", sub: "Una guía rápida: cómo inscribirte y moverte por el campus." },
 ];
 
 function preferred(available: string[]) {
