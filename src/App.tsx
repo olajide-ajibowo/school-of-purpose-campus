@@ -28,6 +28,7 @@ const loadAssessments = () => import("./pages/assessments/page.tsx");
 prefetchWhenIdle([loadDashboard, loadLearn, loadClasses, loadLibrary, loadCampus, loadAdmissions, loadBowo, loadMessages, loadAssessments]);
 
 const VerifyPage = lazyPage(() => import("./pages/verify/page.tsx"));
+const CertificatePage = lazyPage(() => import("./pages/certificate/page.tsx"));
 const CampusPage = lazyPage(loadCampus);
 const AdmissionsPage = lazyPage(loadAdmissions);
 const ApplyPage = lazyPage(() => import("./pages/admissions/apply/page.tsx"));
@@ -84,6 +85,7 @@ export default function App() {
             </Route>
             <Route path="/verify" element={<VerifyPage />} />
             <Route path="/verify/:code" element={<VerifyPage />} />
+            <Route path="/certificate/:code" element={<CertificatePage />} />
             <Route element={<AppLayout />}>
               <Route path="/messages" element={<MessagesPage />} />
               <Route path="/welcome" element={<WelcomePage />} />

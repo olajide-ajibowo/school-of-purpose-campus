@@ -120,6 +120,7 @@ export const POLICIES: Policy[] = [
     slug: "terms",
     title: "Terms of Use",
     summary: "The rules for using the School of Purpose Virtual Campus.",
+    effective: "1 December 2026",
     sections: [
       { heading: "Using the campus", body: [
         "By creating an account you agree to these terms and to the other policies listed in the Policy Centre.",
@@ -127,8 +128,9 @@ export const POLICIES: Policy[] = [
         "Students under 18 may use the campus with the consent of a parent or guardian, who agrees to these terms on their behalf and supervises their use of the campus.",
       ] },
       { heading: "Your work", body: ["You keep ownership of the work you write, including your Purpose Blueprint. You allow the School to store it and show it to the lecturers and administrators who review it."] },
+      { heading: "Who the School is for", body: ["The School is open to everyone who wants to discover their purpose, whatever their background or beliefs. Its teaching draws on the Bible and the founder's books, and no one is required to hold any particular faith to enrol or to receive a certificate."] },
       { heading: "Programmes and certificates", body: [
-        "Access to programme content depends on your enrolment. Certificates are issued only when a programme's requirements, as set by the School, are met, and can be checked using the public verification page.",
+        "Access to programme content depends on your enrolment. Certificates are issued only when a programme's requirements, as set by the School, are met and any certificate fee has been paid. Every certificate can be checked on the public verification page.",
         "Creating an account does not by itself give you paid or staff access.",
       ] },
       { heading: "Changes and suspension", body: ["The School may update these terms or suspend accounts that break them. The effective date at the top of each policy shows when it last changed."] },
@@ -137,12 +139,19 @@ export const POLICIES: Policy[] = [
   {
     slug: "payments",
     title: "Payments, Fees, Refunds and Cancellations",
-    summary: "How programme fees, refunds and cancellations are handled.",
+    summary: "Programme and certificate fees, how to pay, refunds and cancellations.",
+    effective: "1 December 2026",
     sections: [
-      { heading: "Online payments", body: ["Online payment is not yet available on this campus. Where a programme carries a fee, the School will confirm the amount and how to pay before you are asked to commit."] },
-      { heading: "Fees", body: ["The fee for each programme, and what it includes, is set by the School and must be stated clearly before you pay. Enrolment is confirmed by the School, not automatically on account creation."] },
+      { heading: "Free classes, paid certificates", body: [
+        "The School of Purpose Programme's classes, lessons and live sessions are free. The official certificate is not: once you have met every requirement (lessons, exams and your Blueprint Defence), you can obtain it by paying the certificate fee shown on the website and in your Graduation Square, currently ₦5,000 in Nigeria or US$5 elsewhere.",
+        "Other programmes may charge for their classes, their certificate, or both. The fee for each is set by the School, may change from time to time, and is always shown before you pay. A change never affects a fee you have already paid.",
+        "Prices outside Nigeria are charged in US dollars; any figure shown in your own currency is an estimate, and your bank's exchange rate applies.",
+      ] },
+      { heading: "How to pay", body: ["Where online payment is available, you pay securely through Paystack, and your receipt is emailed to you. Until it is switched on, write to hello@schoolofpurposeglobal.com and the School will tell you how to pay by bank transfer. A certificate is issued as soon as payment is confirmed."] },
+      { heading: "Fees", body: ["The fee for each programme or certificate, and what it includes, is set by the School and stated clearly before you pay. Enrolment is confirmed by the School, not automatically on account creation."] },
       { heading: "Refunds and cancellations", body: [
-        "Refund and cancellation terms are agreed with the School at the time of enrolment and are not set by this page. Contact the School before paying if you need them in writing.",
+        "A certificate fee is not refundable once the certificate has been issued, because the certificate is delivered immediately. If you paid by mistake or were charged twice, contact the School and we will put it right.",
+        "Refund and cancellation terms for programme fees are agreed with the School at the time of enrolment. Contact the School before paying if you need them in writing.",
         SUPPORT_NOTE,
       ] },
     ],

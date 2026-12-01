@@ -1,3 +1,4 @@
+import { useLocalPrice } from "@/lib/local-price.ts";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "convex/react";
@@ -40,6 +41,19 @@ const reveal = (i: number) => ({
 });
 
 // Explorer (free), Campus Pass and paid standalone programmes, all read from the school's settings.
+// The classes are free; the certificate has a small fee, paid only on completion.
+function CertificateNote() {
+  const fees = useQuery(api.academics.pricing.certificateFees, {});
+  const sop = fees?.find((f) => /school of purpose programme/i.test(f.title)) ?? fees?.find((f) => f.fee);
+  const price = useLocalPrice(sop?.fee);
+  if (!sop?.fee || !price) return null;
+  return (
+    <p className="rounded-2xl bg-white/10 px-4 py-3 text-sm text-white/85 md:col-span-2">
+      <b className="text-white">Your certificate: {price.main}</b>{price.approx ? ` (${price.approx})` : ""}, paid only when you finish. It keeps the school running, so the classes can stay free for everyone.
+    </p>
+  );
+}
+
 export default function PricingSection({ className }: { className?: string }) {
   const plans = useQuery(api.payments.plans.publicPlans, {});
   const offerings = useQuery(api.academics.pricing.publicOfferings, {});
@@ -73,6 +87,7 @@ export default function PricingSection({ className }: { className?: string }) {
           "Tribes, Purpose Square and the campus chapel",
           "A certificate anyone can verify online",
         ]} />
+        <CertificateNote />
       </motion.div>
     );
   }

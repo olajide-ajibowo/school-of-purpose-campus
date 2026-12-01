@@ -131,7 +131,8 @@ export const paymentStatus = query({
       needsReview: !!p.needsReview,
       amount: p.amount,
       currency: p.currency,
-      programmeTitle: programme?.title ?? "your programme",
+      programmeTitle: p.offeringType === "certificate" ? `your ${programme?.title ?? "programme"} certificate` : (programme?.title ?? "your programme"),
+      forCertificate: p.offeringType === "certificate",
       receiptUrl: p.receiptPdfId ? await ctx.storage.getUrl(p.receiptPdfId) : null,
       cohortId: p.cohortId ?? null,
     };

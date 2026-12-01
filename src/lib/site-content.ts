@@ -55,7 +55,7 @@ export const SITE_FIELDS: SiteField[] = [
     f("Home page", "Four phases", `home.level${i + 1}Tagline`, `Phase ${i + 1} tagline`, "text", t),
     f("Home page", "Four phases", `home.level${i + 1}Text`, `Phase ${i + 1} text`, "long", x),
   ]),
-  f("Home page", "The School", "home.schoolHeading", "Heading", "text", "A University for discovering your God-given purpose"),
+  f("Home page", "The School", "home.schoolHeading", "Heading", "text", "A school for discovering why you were born"),
   f("Home page", "The School", "home.schoolBody", "Paragraph", "long", "You were born for something, and the School of Purpose exists to help you find it, shape it and live it. Learn from real lecturers in free online classes, grow with a community walking the same road, and leave with your Prophetic Blueprint: a clear, written account of who you are and what you are called to do."),
   ...HOME_FEATURES.flatMap(([t, x], i) => [
     f("Home page", "The School", `home.feature${i + 1}Title`, `Feature ${i + 1} title`, "text", t),

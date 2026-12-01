@@ -9,7 +9,7 @@ const faqs = (summary: string): Faq[] => [
   { q: "What is the programme like?", a: `${summary} The phases are Awaken, Discover, Become and Deploy.` },
   { q: "What is on the form?", a: "Your email, phone and WhatsApp number, plus a few short agreements. If you applied before, one click fills it in." },
   { q: "What happens after I apply?", a: "The admissions team reviews your form. Once approved, your admission letter is emailed to you and you can start learning." },
-  { q: "Do I get a certificate?", a: "Yes. Students who complete the programme receive a certificate with a unique code anyone can verify." },
+  { q: "Do I get a certificate?", a: "Yes. When you finish the programme, pass your exams and defend your Prophetic Blueprint, you can get your official certificate for a small fee, currently ₦5,000 in Nigeria or $5 elsewhere. The classes stay free; the fee keeps the school running. Each certificate carries the school seal, a signature and a unique code anyone can verify online." },
   { q: "Are there fees?", a: "Each cohort card shows its fee. Our payments policy explains payment options and refunds." },
 ];
 

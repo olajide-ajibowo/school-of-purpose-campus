@@ -182,7 +182,7 @@ export default function Testimonials() {
         >
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">Student stories</p>
           <h2 id="testimonials-title" className="text-balance text-3xl font-semibold sm:text-5xl">In their own words</h2>
-          <p className="text-primary-foreground/75">Tap a bubble to hear from students discovering their God-given purpose.</p>
+          <p className="text-primary-foreground/75">Tap a bubble to hear from students discovering their purpose.</p>
         </motion.div>
 
         <div

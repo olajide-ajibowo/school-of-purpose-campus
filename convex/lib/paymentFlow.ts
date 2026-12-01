@@ -1,4 +1,5 @@
 import { ConvexError } from "convex/values";
+import { issueCertificate } from "../certificates.ts";
 import type { MutationCtx, QueryCtx } from "../_generated/server";
 import type { Doc, Id } from "../_generated/dataModel";
 import { internal } from "../_generated/api";
@@ -180,6 +181,14 @@ export async function settlePayment(ctx: MutationCtx, reference: string, charge:
   }
 
   const paidAt = charge.paidAt ?? new Date().toISOString();
+  // A certificate fee: record it and issue the certificate straight away.
+  if (p.offeringType === "certificate") {
+    await ctx.db.patch("payments", p._id, { status: "success", paidAt, providerData });
+    const user = await ctx.db.get("users", p.userId);
+    if (user && p.programmeId) await issueCertificate(ctx, user, p.programmeId, p._id);
+    await ctx.scheduler.runAfter(0, internal.emails.receipt.send, { paymentId: p._id });
+    return "success";
+  }
   const cohortId = p.cohortId;
   const enrolment = p.enrolmentId
     ? await ctx.db.get("enrolments", p.enrolmentId)

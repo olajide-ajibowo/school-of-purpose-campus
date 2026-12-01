@@ -132,7 +132,7 @@ export const forReceipt = internalQuery({
       last4: p.providerData?.last4 ?? null,
       studentName: user?.displayName || user?.name || "Student",
       email: user?.email ?? null,
-      programmeTitle: programme?.title ?? "Programme",
+      programmeTitle: p.offeringType === "certificate" ? `Certificate: ${programme?.title ?? "Programme"}` : (programme?.title ?? "Programme"),
       cohortName: cohort?.name ?? null,
       schoolEmail: school?.email || "hello@schoolofpurposeglobal.com",
       schoolAddress: school?.address ?? "",
