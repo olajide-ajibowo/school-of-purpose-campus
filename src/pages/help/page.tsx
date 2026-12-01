@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button.tsx";
 import { Input } from "@/components/ui/input.tsx";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion.tsx";
 import { ARTICLES } from "./_lib/articles.ts";
+import TourVideo from "@/components/tour-video.tsx";
 
 export default function HelpPage() {
   const [q, setQ] = useState("");
@@ -18,12 +19,13 @@ export default function HelpPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-6 px-4 py-12">
       <h1 className="text-4xl font-semibold">Help Centre and FAQ</h1>
+      <TourVideo compact />
       <Authenticated>
         <div className="flex flex-col gap-3 rounded-2xl border bg-card p-4 sm:flex-row sm:items-center">
           <Compass className="size-6 shrink-0 text-primary" aria-hidden="true" />
           <div className="min-w-0 flex-1">
             <p className="font-medium">New here, or need a refresher?</p>
-            <p className="text-sm text-muted-foreground">Take the one-minute tour of Learn, Classes, Exams, BOWO AI and Results.</p>
+            <p className="text-sm text-muted-foreground">Take the one-minute click-through tour of Learn, Classes, Exams, BOWO AI and Results inside the campus.</p>
           </div>
           <Button asChild size="sm"><Link to="/dashboard?tour=1">Replay the tour</Link></Button>
         </div>

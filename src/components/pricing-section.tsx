@@ -77,7 +77,7 @@ export default function PricingSection({ className }: { className?: string }) {
         <div className="space-y-3">
           <span className="grid size-12 place-items-center rounded-2xl bg-white/15"><Sparkles className="size-6 text-accent" /></span>
           <h3 className="font-serif text-4xl font-semibold leading-tight">Free to join</h3>
-          <p className="text-white/80">The School of Purpose Programme costs nothing. Apply for the next cohort and start learning straight away.</p>
+          <p className="text-white/80">The Purpose Programme costs nothing. Apply for the next cohort and start learning straight away.</p>
           <Button asChild size="lg" className="mt-2 rounded-full bg-accent text-accent-foreground hover:bg-accent/90"><Link to="/admissions">Apply for the next cohort</Link></Button>
         </div>
         <Perks light items={[

@@ -129,6 +129,14 @@ export default defineSchema({
     signatoryTitle: v.optional(v.string()),
   }),
 
+  // The website guide video, one per language (en, yo, ig, fr, es), shown on Help, Welcome, Admissions and the home page.
+  tourVideos: defineTable({
+    lang: v.string(),
+    videoId: v.id("_storage"),
+    posterId: v.optional(v.id("_storage")),
+    updatedAt: v.string(),
+  }).index("by_lang", ["lang"]),
+
   // Website wording and pictures changed by admins. Missing keys use the text built into the page.
   siteContent: defineTable({
     key: v.string(),

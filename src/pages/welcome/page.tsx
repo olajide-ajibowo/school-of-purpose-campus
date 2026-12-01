@@ -13,6 +13,7 @@ import { Checkbox } from "@/components/ui/checkbox.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { cn } from "@/lib/utils.ts";
 import { useProgrammeSummary } from "@/hooks/use-programme-summary.ts";
+import TourVideo from "@/components/tour-video.tsx";
 
 const INTERESTS = ["Calling and purpose", "Strengths and gifts", "Career direction", "Leadership", "Service and ministry", "Entrepreneurship", "Writing and teaching", "Personal growth"];
 const STAGES = [
@@ -143,6 +144,7 @@ export default function WelcomePage() {
               </li>
             ))}
           </ol>
+          <TourVideo compact />
           <div className="rounded-2xl border bg-muted/50 p-4 text-sm">
             <p className="font-semibold">Your next step: enrol in a programme.</p>
             <p className="text-muted-foreground">Your account does not include programme or staff access automatically. Open Admissions, choose a programme and apply. The School confirms your enrolment.</p>

@@ -4,7 +4,7 @@ import { requireAdmin } from "../lib/auth.ts";
 import { pricingOf } from "../lib/access.ts";
 import { DEFAULT_PRICING, pricingProblem, type Pricing } from "../lib/pricing.ts";
 
-// Staff: the school's programmes in one place. The School of Purpose Programme is free;
+// Staff: the school's programmes in one place. The Purpose Programme is free;
 // specialised programmes can carry a fee. Pricing details live in Pricing; this is the overview.
 
 const bad = (message: string) => new ConvexError({ code: "BAD_REQUEST", message });

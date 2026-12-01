@@ -10,7 +10,7 @@ import Certificate, { CERT_H, CERT_W, type CertificateArt, type CertificateData 
 const SAMPLE: CertificateData = {
   code: "SOP-SAMPLE01",
   studentName: "Adaeze Chukwuma",
-  programmeTitle: "School of Purpose Programme",
+  programmeTitle: "Purpose Programme",
   issuedAt: "2027-04-23T12:00:00.000Z",
   kind: null,
   cohortName: "January Cohort 2027",

@@ -16,11 +16,11 @@ async function setup() {
 describe("programmes", () => {
   it("creates free and paid programmes, hidden until published", async () => {
     const { admin, student } = await setup();
-    await admin.mutation(api.academics.programmes.create, { title: "School of Purpose Programme", description: "Free foundation", paid: false, durationWeeks: 13 });
+    await admin.mutation(api.academics.programmes.create, { title: "Purpose Programme", description: "Free foundation", paid: false, durationWeeks: 13 });
     const paidId = await admin.mutation(api.academics.programmes.create, { title: "Purpose for Leaders", description: "Specialised", paid: true, priceNaira: 50000, durationWeeks: 8 });
     const rows = await admin.query(api.academics.programmes.list, {});
     expect(rows.map((r) => [r.title, r.accessType, r.priceNgn, r.isPublished])).toEqual([
-      ["School of Purpose Programme", "free", 0, false],
+      ["Purpose Programme", "free", 0, false],
       ["Purpose for Leaders", "paid", 5_000_000, false],
     ]);
     await expect(student.mutation(api.academics.programmes.create, { title: "X", description: "Y", paid: false, durationWeeks: 4 })).rejects.toThrow();
