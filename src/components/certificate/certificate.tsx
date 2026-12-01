@@ -194,7 +194,7 @@ export default function Certificate({ data, art, sample }: { data: CertificateDa
         <div style={{ width: 280, textAlign: "center", position: "relative" }}>
           <div style={{ height: 70, display: "flex", alignItems: "flex-end", justifyContent: "center", position: "relative" }}>
             {art.signatureUrl ? (
-              <img src={art.signatureUrl} alt="" style={{ maxHeight: 80, maxWidth: 240, position: "relative", mixBlendMode: "multiply", filter: "contrast(1.6) brightness(0.8)" }} />
+              <img src={art.signatureUrl} alt="" style={{ maxHeight: 80, maxWidth: 240, position: "relative", mixBlendMode: "multiply" }} />
             ) : (
               <span style={{ fontFamily: "'Great Vibes', cursive", fontSize: 44, color: "#1f2a6b", position: "relative", lineHeight: 1 }}>{art.signatoryName}</span>
             )}
