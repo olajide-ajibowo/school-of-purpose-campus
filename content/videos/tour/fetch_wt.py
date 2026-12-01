@@ -1,7 +1,7 @@
 # Finds and downloads the WavTokenizer config and checkpoint YarnGPT2 needs (their location on Hugging Face has moved).
 from huggingface_hub import HfApi, hf_hub_download
 api = HfApi()
-want = {"yaml": ("frame75", ".yaml"), "ckpt": ("large_speech_320_24k", ".ckpt")}
+want = {"yaml": ("frame75", ".yaml"), "ckpt": ("large_speech_320", ".ckpt")}
 found = {}
 for repo in ["saheedniyi/YarnGPT2", "novateur/WavTokenizer-large-speech-75token", "novateur/WavTokenizer-medium-speech-75token",
              "novateur/WavTokenizer", "saheedniyi/YarnGPT", "saheedniyi/YarnGPT-local", "saheedniyi/YarnGPT2b"]:
