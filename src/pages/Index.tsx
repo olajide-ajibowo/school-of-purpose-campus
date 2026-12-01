@@ -23,6 +23,7 @@ import PricingSection from "@/components/pricing-section.tsx";
 import { useSiteContent } from "@/lib/site-content.ts";
 import AdmissionPopup from "@/components/admission-popup.tsx";
 import { TourSection } from "@/components/tour-video.tsx";
+import BowoInvite from "@/components/bowo-invite.tsx";
 
 
 const FEATURE_ICONS: LucideIcon[] = [Video, BookOpenText, PenLine, Users, GraduationCap, BadgeCheck];
@@ -102,6 +103,8 @@ export default function Index() {
           </motion.div>
         </div>
       </section>
+
+      <BowoInvite />
 
       <JourneyAscent stages={levels} />
 

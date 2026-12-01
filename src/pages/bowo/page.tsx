@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useMutation, useQuery } from "convex/react";
 import { ConvexError } from "convex/values";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { ArrowRight, Library, MessageSquareText, ShieldOff, UserRound, Trash2, WifiOff } from "lucide-react";
 import { toast } from "sonner";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog.tsx";
@@ -24,6 +24,9 @@ function Bowo() {
   const removeAll = useMutation(api.bowo.conversations.removeAll);
   const [activeId, setActiveId] = useState<Id<"bowoConversations"> | null>(null);
   const [busy, setBusy] = useState(false);
+  // A question carried in from the home page or a lesson (?q=...) starts a conversation straight away.
+  const [params, setParams] = useSearchParams();
+  const asked = useRef(false);
 
   const begin = async (text: string, attachments: OutgoingAttachment[] = []) => {
     setBusy(true);
@@ -37,6 +40,15 @@ function Bowo() {
       setBusy(false);
     }
   };
+
+  useEffect(() => {
+    const q = params.get("q")?.trim();
+    if (!q || asked.current || !online) return;
+    asked.current = true;
+    setParams({}, { replace: true });
+    void begin(q.slice(0, 2000));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [params, online]);
 
   const clearAll = async () => {
     if (!window.confirm("Delete all of your BOWO AI conversations? This cannot be undone.")) return;

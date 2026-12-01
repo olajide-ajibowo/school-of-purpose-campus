@@ -112,7 +112,7 @@ function MobileNav() {
   const [open, setOpen] = useState(false);
   const [typing, setTyping] = useState(false);
   const primary = items.filter((i) => PRIMARY.includes(i.to));
-  const more = items.filter((i) => !PRIMARY.includes(i.to));
+  const more = items.filter((i) => !PRIMARY.includes(i.to) && i.to !== "/bowo");
   const moreActive = more.some((i) => pathname.startsWith(i.to));
 
   // Hide the bar while the on-screen keyboard is likely open so it never covers form fields.
@@ -140,12 +140,20 @@ function MobileNav() {
         )}
       >
         <div className="mx-auto flex max-w-md items-stretch">
-          {primary.map(({ to, label, icon: Icon }) => (
+          {primary.flatMap(({ to, label, icon: Icon }, i) => [
+            ...(i === 2 ? [
+              <NavLink key="/bowo" to="/bowo" aria-label="BOWO AI" className={({ isActive }) => cn(tab, "relative -mt-5", isActive ? "text-primary" : "text-foreground")}>
+                <span className="flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[0_8px_20px_-6px_rgb(80_20_120/0.6)] ring-4 ring-card">
+                  <Sparkles className="size-5" />
+                </span>
+                BOWO
+              </NavLink>,
+            ] : []),
             <NavLink key={to} to={to} className={({ isActive }) => cn(tab, isActive ? "text-primary" : "text-muted-foreground")}>
               <Icon className="size-5" />
               {label}
-            </NavLink>
-          ))}
+            </NavLink>,
+          ])}
           <button type="button" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)} className={cn(tab, moreActive ? "text-primary" : "text-muted-foreground")}>
             <Ellipsis className="size-5" />
             More
