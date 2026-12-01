@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useQuery } from "convex/react";
-import { ArrowLeft, ArrowRight, ChevronDown, Eye, FileText, ListTree, Lock, MessageCircle, Paperclip } from "lucide-react";
+import { Sparkles, ArrowLeft, ArrowRight, ChevronDown, Eye, FileText, ListTree, Lock, MessageCircle, Paperclip } from "lucide-react";
 import FileLink from "@/components/file-viewer/file-link.tsx";
 import { RESOURCE_SLOTS, type ResourceSlot } from "@/convex/lib/uploadNames.ts";
 import { api } from "@/convex/_generated/api.js";
@@ -111,9 +111,14 @@ export default function CoursePage() {
             </div>
             <Progress value={pct} className="h-2" />
           </div>
-          <Link to="/messages?new=1" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">
-            <MessageCircle className="size-4" /> Ask a lecturer about this course
-          </Link>
+          <div className="flex flex-col items-start gap-2 sm:items-end">
+            <Link to={`/bowo?q=${encodeURIComponent(`Help me understand and apply what I am learning in "${course.title}"${activeUnit?.title ? `, especially the lesson "${activeUnit.title}"` : ""}.`)}`} className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3.5 py-1.5 text-sm font-medium text-primary-foreground hover:opacity-90">
+              <Sparkles className="size-4" /> Ask BOWO about this lesson
+            </Link>
+            <Link to="/messages?new=1" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">
+              <MessageCircle className="size-4" /> Ask a lecturer about this course
+            </Link>
+          </div>
         </div>
       </header>
 
