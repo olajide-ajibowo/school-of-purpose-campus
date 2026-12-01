@@ -9,6 +9,7 @@ import PushSettings from "../notifications/_components/push-settings.tsx";
 import AccountCard from "./_components/account-card.tsx";
 import ProfileForm from "./_components/profile-form.tsx";
 import AppearanceCard from "./_components/appearance-card.tsx";
+import DeleteAccountCard from "./_components/delete-account-card.tsx";
 
 const GLASS = "rounded-2xl border border-foreground/10 bg-card/60 p-5 backdrop-blur-xl";
 
@@ -33,6 +34,7 @@ export default function SettingsPage() {
         <Button asChild variant="secondary"><Link to="/notifications"><Bell className="size-4" /> See my notifications</Link></Button>
         <Button asChild variant="secondary"><Link to="/payments"><Wallet className="size-4" /> My payments and receipts</Link></Button>
       </div>
+      {profile && <DeleteAccountCard className={GLASS} isStaff={["lecturer", "admin", "owner"].includes(profile.role ?? "")} />}
     </div>
   );
 }

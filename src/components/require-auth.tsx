@@ -1,4 +1,7 @@
-import { Authenticated, AuthLoading, Unauthenticated } from "convex/react";
+import { Authenticated, AuthLoading, Unauthenticated, useQuery } from "convex/react";
+import { useAuthActions } from "@convex-dev/auth/react";
+import { api } from "@/convex/_generated/api.js";
+import { Button } from "@/components/ui/button.tsx";
 import { motion } from "motion/react";
 import { SignInButton } from "@/components/ui/signin.tsx";
 import { Link } from "react-router-dom";
@@ -33,7 +36,24 @@ export default function RequireAuth({ children }: { children: React.ReactNode })
           </p>
         </div>
       </Unauthenticated>
-      <Authenticated>{children}</Authenticated>
+      <Authenticated><OpenAccount>{children}</OpenAccount></Authenticated>
     </>
+  );
+}
+
+// An account waiting to be deleted sees this instead of the campus.
+function OpenAccount({ children }: { children: React.ReactNode }) {
+  const pending = useQuery(api.account.deletion.status, {});
+  const { signOut } = useAuthActions();
+  if (pending === undefined) return null;
+  if (!pending) return <>{children}</>;
+  const on = new Date(pending.eraseOn).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  return (
+    <div className="mx-auto flex min-h-[60vh] max-w-md flex-col items-center justify-center gap-4 p-6 text-center">
+      <Brand />
+      <h1 className="text-2xl font-semibold tracking-tight">This account is closed</h1>
+      <p className="text-muted-foreground">You asked us to delete it. Everything will be erased on {on}. Changed your mind? Write to hello@schoolofpurposeglobal.com before then and we will restore it.</p>
+      <Button variant="secondary" onClick={() => void signOut()}>Sign out</Button>
+    </div>
   );
 }

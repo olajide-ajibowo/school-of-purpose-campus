@@ -78,6 +78,7 @@ export const POLICIES: Policy[] = [
           "Class recordings: for the length of the cohort and up to 1 year afterwards.",
           "Certificates: kept so that employers and others can still verify them.",
           "Payment records: for 6 years, as Nigerian tax and accounting law requires.",
+          "Deleting your account: choose Delete my account in Settings. Your account closes at once and everything above is erased 14 days later, except payment records (kept as the law requires) and any certificate you chose to keep. Write to us within those 14 days to undo it.",
         ],
       ] },
       { heading: "How we protect it", body: [
