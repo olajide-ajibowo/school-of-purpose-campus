@@ -5,6 +5,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const BASE = "https://schoolofpurposeglobal.com";
 const PAGES = ["/certificate/sample", "/", "/about", "/admissions", "/contact", "/help", "/policies", "/policies/privacy", "/policies/terms", "/policies/payments",
   "/policies/acceptable-use", "/policies/digital-resources", "/policies/donations", "/verify", "/verify/NOT-A-CODE", "/signin", "/dashboard", "/no-such-page"];
+const ONLY = process.env.ONLY;
 const VIEWS = [
   { name: "phone", viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
   { name: "desktop", viewport: { width: 1440, height: 900 } },
@@ -13,10 +14,10 @@ mkdirSync("shots", { recursive: true });
 const report = [];
 const links = new Set();
 const browser = await chromium.launch();
-for (const view of VIEWS) for (const scheme of ["light", "dark"]) {
+for (const view of ONLY ? VIEWS.filter((v) => v.name === "desktop") : VIEWS) for (const scheme of ONLY ? ["light"] : ["light", "dark"]) {
   const ctx = await browser.newContext({ ...view, colorScheme: scheme });
   await ctx.addInitScript((s) => { try { localStorage.setItem("theme", s); localStorage.setItem(`sop-admission-popup-x`, "0"); } catch {} }, scheme);
-  for (const path of PAGES) {
+  for (const path of ONLY ? ONLY.split(",") : PAGES) {
     const page = await ctx.newPage();
     const errors = [], failed = [];
     page.on("console", (m) => m.type() === "error" && errors.push(m.text().slice(0, 300)));
