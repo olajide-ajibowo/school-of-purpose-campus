@@ -42,6 +42,30 @@ def clean(text, form):
     dropped = sorted(set(ch for ch in t if ch not in vocab and ch != " "))
     return re.sub(r"\s+", " ", kept).strip(), dropped
 
+import numpy as np
+
+# These voices sometimes leave long blank stretches. Any pause longer than 0.4s is cut to 0.3s.
+def squeeze(wav, sr, keep=0.3, longest=0.4):
+    hop = int(sr * 0.02)
+    n = len(wav) // hop
+    energy = np.sqrt((wav[: n * hop].reshape(n, hop) ** 2).mean(1))
+    loud = energy > max(energy.max() * 0.02, 1e-4)
+    out, i = [], 0
+    while i < n:
+        j = i
+        while j < n and loud[j] == loud[i]:
+            j += 1
+        seg = wav[i * hop : j * hop]
+        if not loud[i] and (j - i) * 0.02 > longest:
+            seg = seg[: int(sr * keep)]
+        out.append(seg)
+        i = j
+    out.append(wav[n * hop :])
+    trimmed = np.concatenate(out)
+    # Trim the very start and end too.
+    idx = np.where(np.abs(trimmed) > np.abs(trimmed).max() * 0.02)[0]
+    return trimmed[max(idx[0] - hop, 0) : idx[-1] + hop] if len(idx) else trimmed
+
 scenes = json.load(open(os.path.join(os.path.dirname(__file__), "tour.json")))["scenes"]
 torch.manual_seed(7)
 for i, s in enumerate(scenes):
@@ -62,6 +86,6 @@ for i, s in enumerate(scenes):
             wav = model(**inputs).waveform[0]
         audio.append(wav)
         audio.append(torch.zeros(int(model.config.sampling_rate * 0.35)))
-    full = torch.cat(audio[:-1]).numpy()
+    full = squeeze(torch.cat(audio[:-1]).numpy(), model.config.sampling_rate)
     scipy.io.wavfile.write(os.path.join(outdir, f"s{i}.wav"), model.config.sampling_rate, full)
     print(f"s{i}: {len(full) / model.config.sampling_rate:.1f}s")
