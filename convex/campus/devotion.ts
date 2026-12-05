@@ -6,15 +6,12 @@ export const myNotes = query({
   args: {},
   handler: async (ctx) => {
     const me = await requireViewer(ctx);
-    const devotions = await ctx.db.query("devotions").order("desc").take(14);
+    const notes = await ctx.db
+      .query("devotionNotes")
+      .withIndex("by_user_and_devotion", (q) => q.eq("userId", me._id))
+      .take(1000);
     const out: Record<string, string> = {};
-    for (const d of devotions) {
-      const n = await ctx.db
-        .query("devotionNotes")
-        .withIndex("by_user_and_devotion", (q) => q.eq("userId", me._id).eq("devotionId", d._id))
-        .unique();
-      if (n) out[d._id] = n.note;
-    }
+    for (const n of notes) out[n.devotionId] = n.note;
     return out;
   },
 });
