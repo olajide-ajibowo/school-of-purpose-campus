@@ -151,11 +151,11 @@ export default function ChapelPage() {
       ) : (
         <>
           <article className="overflow-hidden rounded-3xl shadow-xl">
-            <header className="relative bg-[radial-gradient(ellipse_at_50%_0%,rgb(245_158_11/0.35),transparent_55%),linear-gradient(180deg,var(--sidebar),oklch(0.2 0.08 305))] px-6 pb-12 pt-10 text-center text-sidebar-foreground sm:px-12">
+            <header className="relative bg-[radial-gradient(ellipse_at_50%_0%,rgb(245_158_11/0.35),transparent_55%),linear-gradient(180deg,oklch(0.34_0.11_305),oklch(0.2_0.08_305))] px-6 pb-12 pt-10 text-center text-white sm:px-12">
               <Flame className="mx-auto size-7 text-amber-300 drop-shadow-[0_0_12px_rgb(252_211_77/0.8)]" aria-hidden="true" />
-              <p className="mt-3 text-sm text-sidebar-foreground/70">{current.kind === "bible" ? `${current.book ?? ""} · Episode ${current.seq ?? ""}` : new Date(current.publishedAt).toLocaleDateString([], { weekday: "long", day: "numeric", month: "long" })}</p>
+              <p className="mt-3 text-sm text-white/75">{current.kind === "bible" ? `${current.book ?? ""} · Episode ${current.seq ?? ""}` : new Date(current.publishedAt).toLocaleDateString([], { weekday: "long", day: "numeric", month: "long" })}</p>
               <h1 className="mx-auto mt-2 max-w-2xl text-balance font-serif text-3xl font-semibold leading-tight sm:text-5xl">{current.title}</h1>
-              <p className="mx-auto mt-5 max-w-xl font-serif text-lg italic text-accent sm:text-xl">{current.scripture}</p>
+              <p className="mx-auto mt-5 max-w-xl font-serif text-lg italic text-amber-200 sm:text-xl">{current.scripture}</p>
             </header>
             <div className="bg-card px-6 py-8 sm:px-12">
               {current.audioUrl && (
