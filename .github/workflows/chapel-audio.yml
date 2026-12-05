@@ -1,0 +1,30 @@
+name: Chapel audio
+# Publishes Bowo Bible Project episodes on this branch to the Chapel's Bible Study tab.
+on:
+  push:
+    branches: [chapel-audio]
+  workflow_dispatch:
+concurrency: chapel-audio
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: app
+      - uses: actions/checkout@v4
+        with:
+          path: audio
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: app/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - working-directory: app
+        run: pnpm install --frozen-lockfile
+      - working-directory: app
+        run: node ../audio/publish.mjs ../audio
