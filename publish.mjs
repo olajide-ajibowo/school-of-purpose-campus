@@ -9,7 +9,7 @@ const run = (fn, args) =>
 const items = JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8"));
 let added = 0;
 for (const it of items) {
-  if (JSON.parse(run("campus/chapel:audioExists", { title: it.title }))) {
+  if (!it.refresh && JSON.parse(run("campus/chapel:audioExists", { title: it.title }))) {
     console.log("already in the Chapel:", it.title);
     continue;
   }
