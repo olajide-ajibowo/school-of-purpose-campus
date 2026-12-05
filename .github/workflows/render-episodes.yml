@@ -67,13 +67,17 @@ jobs:
       - name: Save the new MP3s on this branch
         working-directory: audio
         run: |
-          find /tmp/art -name '*.mp3' -exec cp {} . \;
-          python3 render/manifest.py
           git config user.name "chapel-audio"
           git config user.email "actions@github.com"
-          git add -A
-          git commit -qm "Rendered episodes" || exit 0
-          for i in 1 2 3; do git pull -q --rebase origin chapel-audio && git push -q origin HEAD:chapel-audio && break; sleep 5; done
+          for i in 1 2 3 4 5; do
+            git fetch -q origin chapel-audio && git reset -q --hard origin/chapel-audio
+            find /tmp/art -name '*.mp3' -exec cp {} . \;
+            python3 render/manifest.py
+            git add -A
+            git commit -qm "Rendered episodes" || exit 0
+            git push -q origin HEAD:chapel-audio && break
+            sleep 10
+          done
       - uses: actions/checkout@v4
         with:
           ref: main
