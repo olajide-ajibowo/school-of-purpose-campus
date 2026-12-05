@@ -14,12 +14,18 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useViewer } from "@/hooks/use-viewer.ts";
 import { cn } from "@/lib/utils.ts";
 
-type Kind = "devotional" | "prayer" | "teaching";
+type Kind = "devotional" | "prayer" | "teaching" | "bible";
 const KINDS: { value: Kind; label: string }[] = [
   { value: "devotional", label: "Devotionals" },
   { value: "prayer", label: "Prayer points" },
   { value: "teaching", label: "Teachings" },
+  { value: "bible", label: "Bible Study" },
 ];
+// Bible Study episodes are published by the audio workflow, not typed in here.
+const POSTABLE = KINDS.filter((k) => k.value !== "bible");
+// Books in Bible order, so episodes play in sequence.
+const BOOK_ORDER = ["Genesis","Exodus","Leviticus","Numbers","Deuteronomy","Joshua","Judges","Ruth","1 Samuel","2 Samuel","1 Kings","2 Kings","1 Chronicles","2 Chronicles","Ezra","Nehemiah","Esther","Job","Psalms","Proverbs","Ecclesiastes","Song of Solomon","Isaiah","Jeremiah","Lamentations","Ezekiel","Daniel","Hosea","Joel","Amos","Obadiah","Jonah","Micah","Nahum","Habakkuk","Zephaniah","Haggai","Zechariah","Malachi","Matthew","Mark","Luke","John","Acts","Romans","1 Corinthians","2 Corinthians","Galatians","Ephesians","Philippians","Colossians","1 Thessalonians","2 Thessalonians","1 Timothy","2 Timothy","Titus","Philemon","Hebrews","James","1 Peter","2 Peter","1 John","2 John","3 John","Jude","Revelation"];
+const bookRank = (b?: string) => { const i = BOOK_ORDER.indexOf(b ?? ""); return i < 0 ? 999 : i; };
 
 function errorMessage(e: unknown): string {
   return e instanceof ConvexError ? (e.data as { message: string }).message : "Something went wrong";
@@ -30,7 +36,7 @@ function NewDevotion({ onDone }: { onDone: () => void }) {
   const [title, setTitle] = useState("");
   const [scripture, setScripture] = useState("");
   const [body, setBody] = useState("");
-  const [kind, setKind] = useState<Kind>("devotional");
+  const [kind, setKind] = useState<Exclude<Kind, "bible">>("devotional");
   const submit = async () => {
     if (!title.trim() || !scripture.trim() || !body.trim()) return toast.error("Fill in the title, scripture and message");
     try {
@@ -48,9 +54,9 @@ function NewDevotion({ onDone }: { onDone: () => void }) {
         <h2 className="font-serif text-lg font-semibold">Post to the Chapel</h2>
         <Button size="icon" variant="ghost" aria-label="Close" onClick={onDone}><X className="size-4" /></Button>
       </div>
-      <Select value={kind} onValueChange={(k) => setKind(k as Kind)}>
+      <Select value={kind} onValueChange={(k) => setKind(k as Exclude<Kind, "bible">)}>
         <SelectTrigger aria-label="Post type"><SelectValue /></SelectTrigger>
-        <SelectContent>{KINDS.map((k) => <SelectItem key={k.value} value={k.value}>{k.label.replace(/s$/, "")}</SelectItem>)}</SelectContent>
+        <SelectContent>{POSTABLE.map((k) => <SelectItem key={k.value} value={k.value}>{k.label.replace(/s$/, "")}</SelectItem>)}</SelectContent>
       </Select>
       <Input placeholder="Title" value={title} onChange={(e) => setTitle(e.target.value)} aria-label="Title" />
       <Input placeholder="Scripture, e.g. Psalm 23:1-3" value={scripture} onChange={(e) => setScripture(e.target.value)} aria-label="Scripture" />
@@ -93,9 +99,15 @@ export default function ChapelPage() {
   const [openId, setOpenId] = useState<Id<"devotions"> | null>(null);
   const [posting, setPosting] = useState(false);
 
-  const shown = devotions?.filter((d) => (d.kind ?? "devotional") === tab) ?? [];
-  const current = shown.find((d) => d._id === openId) ?? shown[0];
-  const others = shown.filter((d) => d._id !== current?._id);
+  const shown = (devotions?.filter((d) => (d.kind ?? "devotional") === tab) ?? []).sort((a, b) =>
+    tab === "bible" ? bookRank(a.book) - bookRank(b.book) || (a.seq ?? 0) - (b.seq ?? 0) : 0,
+  );
+  const [book, setBook] = useState<string | null>(null);
+  const books = tab === "bible" ? [...new Set(shown.map((d) => d.book ?? ""))].filter(Boolean) : [];
+  const activeBook = book && books.includes(book) ? book : books[0];
+  const listed = tab === "bible" ? shown.filter((d) => d.book === activeBook) : shown;
+  const current = listed.find((d) => d._id === openId) ?? listed[0];
+  const others = listed.filter((d) => d._id !== current?._id);
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
@@ -120,6 +132,14 @@ export default function ChapelPage() {
         ))}
       </div>
 
+      {books.length > 1 && (
+        <div className="flex flex-wrap gap-2" aria-label="Books">
+          {books.map((b) => (
+            <button key={b} type="button" onClick={() => { setBook(b); setOpenId(null); }} className={cn("cursor-pointer rounded-full border px-3 py-1 text-sm", b === activeBook ? "border-primary bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted")}>{b}</button>
+          ))}
+        </div>
+      )}
+
       {devotions === undefined ? (
         <Skeleton className="h-96 w-full rounded-3xl" />
       ) : !current ? (
@@ -133,11 +153,17 @@ export default function ChapelPage() {
           <article className="overflow-hidden rounded-3xl shadow-xl">
             <header className="relative bg-[radial-gradient(ellipse_at_50%_0%,rgb(245_158_11/0.35),transparent_55%),linear-gradient(180deg,var(--sidebar),oklch(0.2 0.08 305))] px-6 pb-12 pt-10 text-center text-sidebar-foreground sm:px-12">
               <Flame className="mx-auto size-7 text-amber-300 drop-shadow-[0_0_12px_rgb(252_211_77/0.8)]" aria-hidden="true" />
-              <p className="mt-3 text-sm text-sidebar-foreground/70">{new Date(current.publishedAt).toLocaleDateString([], { weekday: "long", day: "numeric", month: "long" })}</p>
+              <p className="mt-3 text-sm text-sidebar-foreground/70">{current.kind === "bible" ? `${current.book ?? ""} · Episode ${current.seq ?? ""}` : new Date(current.publishedAt).toLocaleDateString([], { weekday: "long", day: "numeric", month: "long" })}</p>
               <h1 className="mx-auto mt-2 max-w-2xl text-balance font-serif text-3xl font-semibold leading-tight sm:text-5xl">{current.title}</h1>
               <p className="mx-auto mt-5 max-w-xl font-serif text-lg italic text-accent sm:text-xl">{current.scripture}</p>
             </header>
             <div className="bg-card px-6 py-8 sm:px-12">
+              {current.audioUrl && (
+                <div className="mx-auto mb-6 max-w-prose rounded-2xl border bg-muted/40 p-4">
+                  <p className="mb-2 text-sm font-medium">Listen to this study</p>
+                  <audio key={current._id} controls preload="none" src={current.audioUrl} className="w-full" />
+                </div>
+              )}
               <div className="mx-auto max-w-prose whitespace-pre-wrap font-serif text-[17px] leading-8 text-foreground/90">{current.body}</div>
               <div className="mx-auto mt-8 flex max-w-prose justify-center">
                 {current.isRead ? (
@@ -153,14 +179,14 @@ export default function ChapelPage() {
 
           {others.length > 0 && (
             <section aria-labelledby="earlier" className="space-y-2">
-              <h2 id="earlier" className="font-serif text-xl font-semibold">Earlier</h2>
+              <h2 id="earlier" className="font-serif text-xl font-semibold">{tab === "bible" ? "More episodes" : "Earlier"}</h2>
               <ul className="divide-y rounded-3xl border bg-card">
                 {others.map((d) => (
                   <li key={d._id}>
                     <button type="button" onClick={() => { setOpenId(d._id); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="flex w-full cursor-pointer items-center gap-4 px-5 py-4 text-left hover:bg-muted/60">
                       <span className="w-14 shrink-0 text-center">
-                        <span className="block font-serif text-2xl font-semibold leading-none">{new Date(d.publishedAt).getDate()}</span>
-                        <span className="text-xs text-muted-foreground">{new Date(d.publishedAt).toLocaleDateString([], { month: "short" })}</span>
+                        <span className="block font-serif text-2xl font-semibold leading-none">{d.kind === "bible" ? d.seq : new Date(d.publishedAt).getDate()}</span>
+                        <span className="text-xs text-muted-foreground">{d.kind === "bible" ? "Episode" : new Date(d.publishedAt).toLocaleDateString([], { month: "short" })}</span>
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block truncate font-medium">{d.title}</span>
