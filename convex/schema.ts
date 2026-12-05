@@ -740,8 +740,16 @@ export default defineSchema({
     body: v.string(),
     publishedAt: v.string(),
     // Older rows have no kind and are shown as devotionals.
-    kind: v.optional(v.union(v.literal("devotional"), v.literal("prayer"), v.literal("teaching"))),
-  }).searchIndex("search_body", { searchField: "body" }),
+    kind: v.optional(
+      v.union(v.literal("devotional"), v.literal("prayer"), v.literal("teaching"), v.literal("bible")),
+    ),
+    // Audio Bible study episodes (Bowo Bible Project).
+    audioId: v.optional(v.id("_storage")),
+    book: v.optional(v.string()),
+    seq: v.optional(v.number()),
+  })
+    .searchIndex("search_body", { searchField: "body" })
+    .index("by_title", ["title"]),
 
   devotionNotes: defineTable({
     userId: v.id("users"),
