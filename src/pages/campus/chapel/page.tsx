@@ -16,10 +16,10 @@ import { cn } from "@/lib/utils.ts";
 
 type Kind = "devotional" | "prayer" | "teaching" | "bible";
 const KINDS: { value: Kind; label: string }[] = [
+  { value: "bible", label: "Bible Study" },
   { value: "devotional", label: "Devotionals" },
   { value: "prayer", label: "Prayer points" },
   { value: "teaching", label: "Teachings" },
-  { value: "bible", label: "Bible Study" },
 ];
 // Bible Study episodes are published by the audio workflow, not typed in here.
 const POSTABLE = KINDS.filter((k) => k.value !== "bible");
@@ -95,7 +95,7 @@ export default function ChapelPage() {
   const devotions = useQuery(api.campus.chapel.list, {});
   const markRead = useMutation(api.campus.chapel.markRead);
   const { isAdmin } = useViewer();
-  const [tab, setTab] = useState<Kind>("devotional");
+  const [tab, setTab] = useState<Kind>("bible");
   const [openId, setOpenId] = useState<Id<"devotions"> | null>(null);
   const [posting, setPosting] = useState(false);
 
