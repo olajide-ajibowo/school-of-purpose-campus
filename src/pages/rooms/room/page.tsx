@@ -68,7 +68,7 @@ function Wave() {
   const people = useParticipants();
   const talking = people.some((p) => p.isSpeaking);
   return (
-    <div aria-hidden className="mx-auto flex h-10 items-center gap-1">
+    <div aria-hidden className="flex h-10 w-full items-center justify-center gap-1">
       {Array.from({ length: 28 }, (_, i) => (
         <motion.span key={i} className="w-1 rounded-full bg-gradient-to-t from-[#7b3fb8] to-[#5ee39a]"
           animate={{ height: talking ? [6, 10 + ((i * 7) % 26), 6] : 4, opacity: talking ? 1 : 0.35 }}
