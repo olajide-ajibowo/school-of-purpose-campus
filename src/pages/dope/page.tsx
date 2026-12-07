@@ -63,63 +63,66 @@ export default function DopePage() {
   const [touchX, setTouchX] = useState<number | null>(null);
   const indexOf = (p: Photo) => all.findIndex((x) => x.id === p.id);
 
+  // Film reel: one full-width frame, then a pair, repeating.
+  const rows: Photo[][] = [];
+  for (let i = 0; i < ordered.length; ) {
+    const single = rows.length % 2 === 0;
+    rows.push(ordered.slice(i, i + (single ? 1 : 2)));
+    i += single ? 1 : 2;
+  }
+  let lastChapter = "";
+
   return (
-    <div className="min-h-screen bg-[#140b1f] text-[#f6efe2] selection:bg-[#e3b45a] selection:text-[#140b1f]">
-      {/* Hero */}
-      <header className="relative isolate flex min-h-[92vh] flex-col justify-end overflow-hidden">
-        <Img p={cover} eager className="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_30%]" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#140b1f] via-[#140b1f]/55 to-[#140b1f]/10" />
-        <nav className="absolute left-0 right-0 top-0 flex items-center justify-between px-5 py-5 text-sm sm:px-10">
-          <Link to="/" className="font-serif text-base text-[#f6efe2]/90 hover:text-white">School of Purpose</Link>
-          <Link to="/admissions" className="rounded-full border border-[#e3b45a]/60 px-4 py-1.5 text-[#e3b45a] hover:bg-[#e3b45a] hover:text-[#140b1f]">Join the next cohort</Link>
-        </nav>
-        <div className="px-5 pb-14 sm:px-10 sm:pb-20">
-          <p className="mb-3 text-sm text-[#e3b45a]">31 January 2026, Lagos</p>
-          <h1 className="font-serif text-[22vw] font-extrabold leading-[0.8] tracking-tight sm:text-[16vw] lg:text-[13rem]">DOPE</h1>
-          <p className="mt-4 max-w-xl font-serif text-2xl leading-snug sm:text-3xl">Discovery of Purpose Conference</p>
-          <p className="mt-3 max-w-lg text-[#f6efe2]/75">
-            Once a year, the School of Purpose opens its doors for one night of worship, teaching and prayer, built around one question: why are you here?
-          </p>
-          <button onClick={() => setOpen(0)} className="mt-7 rounded-full bg-[#e3b45a] px-6 py-3 font-semibold text-[#140b1f] hover:bg-[#f0c877] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e3b45a]">
-            View all {all.length} photos
-          </button>
-        </div>
+    <div className="min-h-screen bg-background text-foreground">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
+        <Link to="/" className="font-serif text-lg font-semibold text-primary">School of Purpose</Link>
+        <Link to="/admissions" className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90">Apply now</Link>
+      </nav>
+
+      <header className="px-2 sm:px-4">
+        <button onClick={() => setOpen(0)} className="relative block w-full overflow-hidden rounded-[var(--radius-xl)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring" aria-label="Open the photos">
+          <Img p={cover} eager className="h-[78vh] w-full object-cover object-[50%_30%]" />
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-5 pb-6 pt-24 text-left text-white sm:px-10 sm:pb-10">
+            <p className="font-serif text-6xl font-extrabold leading-none sm:text-8xl">DOPE 2026</p>
+            <p className="mt-2 text-base text-white/85 sm:text-lg">Discovery of Purpose Conference, 31 January, Lagos</p>
+          </div>
+        </button>
       </header>
 
-      {/* Chapters */}
-      <main className="mx-auto max-w-7xl px-5 sm:px-10">
-        {CHAPTERS.map((c) => {
-          const list = photos.filter((p) => p.chapter === c.name && p.id !== cover.id);
-          if (!list.length) return null;
+      <main className="space-y-2 px-2 pt-2 sm:space-y-4 sm:px-4 sm:pt-4">
+        {rows.map((row, r) => {
+          const chapter = row[0].chapter !== lastChapter ? row[0].chapter : null;
+          lastChapter = row[row.length - 1].chapter;
           return (
-            <section key={c.name} className="grid gap-6 border-t border-[#f6efe2]/10 py-14 lg:grid-cols-[16rem_1fr] lg:gap-12 lg:py-20">
-              <div className="lg:sticky lg:top-10 lg:self-start">
-                <h2 className="font-serif text-4xl text-[#e3b45a]">{c.name}</h2>
-                <p className="mt-3 max-w-xs font-serif text-lg italic leading-relaxed text-[#f6efe2]/80">{c.line}</p>
-              </div>
-              <div className="columns-1 gap-3 sm:columns-2 [&>*]:mb-3">
-                {list.map((p) => (
+            <div key={r}>
+              {chapter && (
+                <div className="flex justify-center py-6 sm:py-10">
+                  <span className="rounded-full bg-secondary px-5 py-2 font-serif text-xl text-secondary-foreground sm:text-2xl">{chapter}</span>
+                </div>
+              )}
+              <div className={row.length === 2 ? "grid grid-cols-2 gap-2 sm:gap-4" : ""}>
+                {row.map((p) => (
                   <button
                     key={p.id}
                     onClick={() => setOpen(indexOf(p))}
-                    className="group block w-full break-inside-avoid overflow-hidden rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#e3b45a]"
+                    className="block w-full overflow-hidden rounded-[var(--radius-lg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
                     aria-label={`Open photo: ${p.alt}`}
                   >
-                    <Img p={p} className="h-auto w-full transition duration-500 group-hover:scale-[1.03]" />
+                    <Img p={p} className={row.length === 2 ? "aspect-[4/5] w-full object-cover" : "max-h-[85vh] w-full object-cover"} />
                   </button>
                 ))}
               </div>
-            </section>
+            </div>
           );
         })}
-
-        <section className="border-t border-[#f6efe2]/10 py-20 text-center">
-          <p className="font-serif text-3xl sm:text-5xl">The next DOPE is coming.</p>
-          <p className="mx-auto mt-4 max-w-md text-[#f6efe2]/75">Start your own discovery now. The Purpose Programme is free, and the next cohort begins in January.</p>
-          <Link to="/admissions" className="mt-8 inline-block rounded-full bg-[#e3b45a] px-6 py-3 font-semibold text-[#140b1f] hover:bg-[#f0c877]">Apply to the Purpose Programme</Link>
-          <p className="mt-12 text-xs text-[#f6efe2]/50">Photographs by {gallery.photographer}</p>
-        </section>
       </main>
+
+      <footer className="mx-auto max-w-2xl px-5 py-20 text-center">
+        <p className="font-serif text-3xl text-primary sm:text-4xl">See you at the next DOPE.</p>
+        <p className="mt-3 text-muted-foreground">Start your own discovery now. The Purpose Programme is free.</p>
+        <Link to="/admissions" className="mt-7 inline-block rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground hover:opacity-90">Apply to the Purpose Programme</Link>
+        <p className="mt-10 text-xs text-muted-foreground">Photographs by {gallery.photographer}</p>
+      </footer>
 
       {/* Lightbox */}
       {open !== null && (
