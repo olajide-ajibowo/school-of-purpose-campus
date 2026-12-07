@@ -92,7 +92,7 @@ export default function DopePage() {
           <h1 className="mt-6 font-serif text-[30vw] font-extrabold leading-[0.78] tracking-tight drop-shadow-[0_8px_40px_rgba(0,0,0,0.45)] sm:text-[12rem] lg:text-[15rem]">DOPE</h1>
           <p className="mt-5 font-serif text-2xl sm:text-4xl">Discovery of Purpose Conference</p>
           <p className="mt-2 text-white/80">31 January 2026, Lagos</p>
-          <a href="#night" className="mt-9 rounded-full bg-white px-7 py-3.5 font-semibold text-primary shadow-xl hover:bg-accent hover:text-accent-foreground">Relive the night</a>
+          <a href="#night" className="mt-9 rounded-full bg-white px-7 py-3.5 font-semibold text-primary shadow-xl hover:bg-accent hover:text-accent-foreground">Relive the day</a>
         </div>
       </header>
 
