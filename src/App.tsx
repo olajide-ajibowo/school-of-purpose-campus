@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { DefaultProviders } from "./components/providers/default.tsx";
 import AppLayout from "./components/app-layout.tsx";
 import PublicLayout from "./components/public-layout.tsx";
@@ -44,7 +44,6 @@ const ChapelPage = lazyPage(() => import("./pages/campus/chapel/page.tsx"));
 const GameCentrePage = lazyPage(() => import("./pages/campus/games/page.tsx"));
 const LibraryPage = lazyPage(loadLibrary);
 const SquarePage = lazyPage(() => import("./pages/square/page.tsx"));
-const RoomsPage = lazyPage(() => import("./pages/rooms/page.tsx"));
 const RoomPage = lazyPage(() => import("./pages/rooms/room/page.tsx"));
 const TribePage = lazyPage(() => import("./pages/square/tribe/page.tsx"));
 const SettingsPage = lazyPage(() => import("./pages/settings/page.tsx"));
@@ -105,7 +104,7 @@ export default function App() {
               <Route path="/assessments/:attemptId" element={<AttemptPage />} />
               <Route path="/library" element={<LibraryPage />} />
               <Route path="/square" element={<SquarePage />} />
-              <Route path="/rooms" element={<RoomsPage />} />
+              <Route path="/rooms" element={<Navigate to="/square" replace />} />
               <Route path="/rooms/:roomId" element={<RoomPage />} />
               <Route path="/square/tribes/:tribeId" element={<TribePage />} />
               <Route path="/notifications" element={<NotificationsPage />} />

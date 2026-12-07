@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils.ts";
 import Feed from "./_components/feed.tsx";
 import Messages from "./_components/messages.tsx";
 import Tribes from "./_components/tribes.tsx";
+import RoomsStrip from "./_components/rooms-strip.tsx";
 import { Avatar } from "./_lib/people.tsx";
 
 type TabId = "feed" | "tribes" | "messages";
@@ -38,6 +39,8 @@ function Square() {
           </div>
         )}
       </header>
+
+      <RoomsStrip />
 
       <nav aria-label="Square sections" className="grid grid-cols-3 gap-1 rounded-2xl border bg-card p-1 shadow-sm sm:inline-grid sm:w-auto">
         {TABS.map(({ id, label, icon: Icon }) => {

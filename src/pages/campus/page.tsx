@@ -2,7 +2,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useQuery } from "convex/react";
 import { motion, useReducedMotion } from "motion/react";
 import {
-  ArrowUpRight, BookOpen, Church, DoorOpen, Gamepad2, GraduationCap, Library, Megaphone, Radio, Sparkles, PenLine, Presentation, Trees, Users,
+  ArrowUpRight, BookOpen, Church, DoorOpen, Gamepad2, GraduationCap, Library, Megaphone, Sparkles, PenLine, Presentation, Trees, Users,
   type LucideIcon,
 } from "lucide-react";
 import { api } from "@/convex/_generated/api.js";
@@ -24,7 +24,6 @@ const TONE = {
 
 const BUILDINGS: Building[] = [
   { id: "bowo", name: "BOWO AI", hint: "Ask anything about your purpose, day or night", icon: Sparkles, to: "/bowo", tone: "primary", wide: true },
-  { id: "rooms", name: "Purpose Rooms", hint: "Live audio conversations", icon: Radio, to: "/rooms", tone: "accent" },
   { id: "gate", name: "Admissions Gate", hint: "Register and join a cohort", icon: DoorOpen, to: "/admissions", tone: "accent" },
   { id: "lecture", name: "Lecture Hall", hint: "Live classes", icon: Presentation, to: "/classes", tone: "primary" },
   { id: "library", name: "Library", hint: "Books, notes and resources", icon: Library, to: "/library", tone: "secondary" },

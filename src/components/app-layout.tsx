@@ -1,5 +1,5 @@
 import { Navigate, NavLink, Outlet, useLocation, useSearchParams } from "react-router-dom";
-import { Radio,
+import {
   BookOpen,
   CalendarDays,
   GraduationCap,
@@ -45,7 +45,6 @@ const NAV: NavItem[] = [
   { to: "/assessments", label: "Exams", icon: ClipboardCheck, group: "My studies" },
   { to: "/classes", label: "Classes", icon: CalendarDays, group: "My studies" },
   { to: "/square", label: "Square", icon: MessagesSquare, group: "Campus life" },
-  { to: "/rooms", label: "Purpose Rooms", icon: Radio, group: "Campus life" },
   { to: "/library", label: "Library", icon: Library, group: "My studies" },
   { to: "/messages", label: "Ask a lecturer", icon: MessageCircle, group: "Help and support" },
   { to: "/bowo", label: "BOWO AI", icon: Sparkles, group: "Campus life" },
