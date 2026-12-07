@@ -81,7 +81,7 @@ export default function DopePage() {
 
       <header className="px-2 sm:px-4">
         <button onClick={() => setOpen(0)} className="relative block w-full overflow-hidden rounded-[var(--radius-xl)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring" aria-label="Open the photos">
-          <Img p={cover} eager className="h-[78vh] w-full object-cover object-[50%_30%]" />
+          <Img p={cover} eager className="aspect-[4/5] w-full object-cover object-[55%_35%] sm:aspect-auto sm:h-[78vh]" />
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-5 pb-6 pt-24 text-left text-white sm:px-10 sm:pb-10">
             <p className="font-serif text-6xl font-extrabold leading-none sm:text-8xl">DOPE 2026</p>
             <p className="mt-2 text-base text-white/85 sm:text-lg">Discovery of Purpose Conference, 31 January, Lagos</p>
