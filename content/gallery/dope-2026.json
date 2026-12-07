@@ -7,16 +7,10 @@
   "cover": "p97",
   "photos": [
     {
-      "id": "p70",
-      "hash": "5211c51ee7f3b6552ad74e41fe45193e",
-      "chapter": "The Word",
-      "alt": "Olajide Ajibowo preaching from the podium to the DOPE audience"
-    },
-    {
-      "id": "p13",
-      "hash": "db168a96c30d31b873794b776d576069",
-      "chapter": "Arrival",
-      "alt": "A guest registering at the Discovery of Purpose Conference welcome desk"
+      "id": "p27",
+      "hash": "f96c4a7bf785e6d81beff3e23d9cbb52",
+      "chapter": "Worship",
+      "alt": "Young people praying with raised hands"
     },
     {
       "id": "p101",
@@ -25,16 +19,16 @@
       "alt": "A worship leader singing with her eyes closed"
     },
     {
-      "id": "p27",
-      "hash": "f96c4a7bf785e6d81beff3e23d9cbb52",
-      "chapter": "Worship",
-      "alt": "Young people praying with raised hands"
-    },
-    {
       "id": "p25",
       "hash": "9d4a95c811ecd7ad732af54ef3fb2893",
       "chapter": "Worship",
       "alt": "Hands clasped in prayer"
+    },
+    {
+      "id": "p70",
+      "hash": "5211c51ee7f3b6552ad74e41fe45193e",
+      "chapter": "The Word",
+      "alt": "Olajide Ajibowo preaching from the podium to the DOPE audience"
     },
     {
       "id": "p97",
@@ -85,6 +79,12 @@
       "alt": "The audience listening to a speaker"
     },
     {
+      "id": "p107",
+      "hash": "03c5f2aebe88b62f0ffb7aa1b29efe04",
+      "chapter": "Ministry",
+      "alt": "The whole room standing in prayer"
+    },
+    {
       "id": "p102",
       "hash": "bb343ef51a6411bcdeaaa20b3dc8e898",
       "chapter": "Ministry",
@@ -101,12 +101,6 @@
       "hash": "491b2550cb3ef508da6968ecfd5ea5ac",
       "chapter": "Ministry",
       "alt": "A joyful moment of ministry"
-    },
-    {
-      "id": "p107",
-      "hash": "03c5f2aebe88b62f0ffb7aa1b29efe04",
-      "chapter": "Ministry",
-      "alt": "The whole room standing in prayer"
     },
     {
       "id": "p113",
@@ -185,6 +179,12 @@
       "hash": "dfa065e7a2df5420189728c9f6a99ac0",
       "chapter": "Family",
       "alt": "At the Discovery of Purpose Conference backdrop"
+    },
+    {
+      "id": "p13",
+      "hash": "db168a96c30d31b873794b776d576069",
+      "chapter": "Arrival",
+      "alt": "A guest registering at the Discovery of Purpose Conference welcome desk"
     }
   ]
 }
