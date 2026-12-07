@@ -130,7 +130,33 @@ export default defineSchema({
     stampStorageId: v.optional(v.id("_storage")),
     signatoryName: v.optional(v.string()),
     signatoryTitle: v.optional(v.string()),
+    // Welcome series, Monday Letter and Purpose Hour reminders. Missing means "test":
+    // everything goes only to the owner until it is switched to "live".
+    engagementMode: v.optional(v.union(v.literal("off"), v.literal("test"), v.literal("live"))),
   }),
+
+  // Every engagement email or push sent, so nobody gets the same one twice and the
+  // one-email-every-two-days limit can be kept.
+  engagementSends: defineTable({
+    userId: v.id("users"),
+    key: v.string(),
+    channel: v.union(v.literal("email"), v.literal("push")),
+    sentAt: v.number(),
+  })
+    .index("by_user_and_key", ["userId", "key"])
+    .index("by_user_and_channel", ["userId", "channel", "sentAt"])
+    .index("by_channel_and_sentAt", ["channel", "sentAt"]),
+
+  // The founder's weekly letter, written in the admin area and emailed on Monday morning.
+  mondayLetters: defineTable({
+    title: v.string(),
+    body: v.string(),
+    status: v.union(v.literal("draft"), v.literal("scheduled"), v.literal("sending"), v.literal("sent")),
+    sendAt: v.optional(v.number()),
+    sentCount: v.optional(v.number()),
+    authorId: v.id("users"),
+    updatedAt: v.number(),
+  }).index("by_status_and_sendAt", ["status", "sendAt"]),
 
   // The website guide video, one per language (en, yo, ig, fr, es), shown on Help, Welcome, Admissions and the home page.
   tourVideos: defineTable({
@@ -1094,6 +1120,9 @@ export default defineSchema({
     pushClasses: v.optional(v.boolean()),
     pushAnnouncements: v.optional(v.boolean()),
     pushStreak: v.optional(v.boolean()),
+    // Welcome emails and gentle nudges; the Monday Letter. Missing means on.
+    engagement: v.optional(v.boolean()),
+    weeklyLetter: v.optional(v.boolean()),
   }).index("by_user", ["userId"]),
 
   // One row per subscribed device. visitorId is the student's user id (older rows: the old Hercules id).

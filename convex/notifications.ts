@@ -50,12 +50,12 @@ export const prefs = query({
   handler: async (ctx) => {
     const me = await requireViewer(ctx);
     const p = await ctx.db.query("notificationPrefs").withIndex("by_user", (q) => q.eq("userId", me._id)).unique();
-    return { reviews: p?.reviews ?? true, messages: p?.messages ?? true, classes: p?.classes ?? true, email: p?.email ?? true };
+    return { reviews: p?.reviews ?? true, messages: p?.messages ?? true, classes: p?.classes ?? true, email: p?.email ?? true, engagement: p?.engagement ?? true, weeklyLetter: p?.weeklyLetter ?? true };
   },
 });
 
 export const setPrefs = mutation({
-  args: { reviews: v.boolean(), messages: v.boolean(), classes: v.boolean(), email: v.optional(v.boolean()) },
+  args: { reviews: v.boolean(), messages: v.boolean(), classes: v.boolean(), email: v.optional(v.boolean()), engagement: v.optional(v.boolean()), weeklyLetter: v.optional(v.boolean()) },
   handler: async (ctx, args) => {
     const me = await requireViewer(ctx);
     const p = await ctx.db.query("notificationPrefs").withIndex("by_user", (q) => q.eq("userId", me._id)).unique();

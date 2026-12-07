@@ -11,6 +11,8 @@ export type Mail = {
   html?: string;
   reply_to?: string;
   attachments?: MailAttachment[];
+  // The html is already a complete designed email: don't wrap it in the standard frame.
+  raw?: boolean;
 };
 
 export async function sendEmail(mail: Mail): Promise<void> {
@@ -24,7 +26,7 @@ export async function sendEmail(mail: Mail): Promise<void> {
       to: Array.isArray(mail.to) ? mail.to : [mail.to],
       subject: mail.subject,
       ...(mail.text ? { text: mail.text } : {}),
-      ...(mail.html ? { html: brandShell(mail.html) } : {}),
+      ...(mail.html ? { html: mail.raw ? mail.html : brandShell(mail.html) } : {}),
       // Replies go to the school's inbox unless a sender sets its own.
       reply_to: mail.reply_to ?? defaultReplyTo(),
       ...(mail.attachments?.length ? { attachments: mail.attachments } : {}),

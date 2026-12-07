@@ -11,6 +11,7 @@ import CohortsTab from "./_components/cohorts-tab.tsx";
 import SessionsTab from "./_components/sessions-tab.tsx";
 import GradingTab from "./_components/grading-tab.tsx";
 import AnnouncementsTab from "./_components/announcements-tab.tsx";
+import EngagementTab from "./_components/engagement-tab.tsx";
 import BlueprintsTab from "./_components/blueprints-tab.tsx";
 import ModerationTab from "./_components/moderation-tab.tsx";
 import ExamsTab from "./_components/exams-tab.tsx";
@@ -53,6 +54,7 @@ function sectionBody(id: SectionId, isAdmin: boolean, open: (id: SectionId) => v
     case "moderation": return <ModerationTab />;
     case "tribes": return <TribesTab />;
     case "announcements": return <AnnouncementsTab />;
+    case "engagement": return <EngagementTab />;
     case "referrals": return <ReferralsTab />;
     case "school": return <SchoolTab />;
     case "pricing": return <PricingTab />;

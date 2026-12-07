@@ -31,6 +31,14 @@ export default function NotificationPrefs({ className }: { className?: string })
         <Switch id="n-classes" checked={prefs.classes} onCheckedChange={(classes) => setPrefs({ ...prefs, classes })} />
         <Label htmlFor="n-classes">Class reminders (in-app and email, about 30 minutes before)</Label>
       </div>
+      <div className="flex items-center gap-2">
+        <Switch id="n-letter" checked={prefs.weeklyLetter} onCheckedChange={(weeklyLetter) => setPrefs({ ...prefs, weeklyLetter })} />
+        <Label htmlFor="n-letter">The Monday Letter from Olajide (once a week)</Label>
+      </div>
+      <div className="flex items-center gap-2">
+        <Switch id="n-engagement" checked={prefs.engagement} onCheckedChange={(engagement) => setPrefs({ ...prefs, engagement })} />
+        <Label htmlFor="n-engagement">Welcome emails and tips for getting started</Label>
+      </div>
     </div>
   );
 }
