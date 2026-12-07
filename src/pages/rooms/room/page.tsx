@@ -177,7 +177,7 @@ function Stage({ info, onLeave }: { info: Info; onLeave: () => void }) {
               <Hand className="size-5" />
             </button>
           )}
-          {info.canModerate && (
+          {info.isHost && (
             <button type="button" onClick={() => { if (window.confirm("End this room for everyone?")) void act(() => close({ roomId: info._id }), "Room ended"); }}
               className="shrink-0 cursor-pointer rounded-full bg-[#ff4d6d] px-4 py-3 text-sm font-semibold text-white hover:brightness-110">End</button>
           )}

@@ -61,7 +61,7 @@ export const remove = action({
 export const close = action({
   args: { roomId: v.id("audioRooms") },
   handler: async (ctx, { roomId }): Promise<null> => {
-    const { roomName } = await ctx.runQuery(internal.rooms.rooms.moderatorCheck, { roomId });
+    const { roomName } = await ctx.runQuery(internal.rooms.rooms.hostCheck, { roomId });
     await ctx.runMutation(internal.rooms.rooms.endRecord, { roomId });
     try {
       const cfg = liveKitConfig();

@@ -95,6 +95,7 @@ export const get = query({
       speakerIds: room.speakerIds,
       me: user._id,
       canModerate: mod,
+      isHost: room.hostId === user._id,
       canSpeak: mod || room.speakerIds.includes(user._id),
       myHandUp: hands.some((h) => h.userId === user._id),
       hands: mod ? hands.map((h) => ({ userId: h.userId, name: h.name, raisedAt: h.raisedAt })) : [],
@@ -177,6 +178,16 @@ export const moderatorCheck = internalQuery({
   handler: async (ctx, { roomId }) => {
     const { user, room } = await load(ctx, roomId);
     if (!(await canModerate(ctx, user, room))) throw new ConvexError({ code: "FORBIDDEN", message: "Only the host can do that." });
+    return { roomName: `purpose-room-${roomId}` };
+  },
+});
+
+// Only the person who started the room can end it.
+export const hostCheck = internalQuery({
+  args: { roomId: v.id("audioRooms") },
+  handler: async (ctx, { roomId }) => {
+    const { user, room } = await load(ctx, roomId);
+    if (room.hostId !== user._id) throw new ConvexError({ code: "FORBIDDEN", message: "Only the host can end this room." });
     return { roomName: `purpose-room-${roomId}` };
   },
 });
