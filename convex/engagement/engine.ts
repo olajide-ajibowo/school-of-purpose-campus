@@ -186,16 +186,47 @@ export const adminCheck = internalQuery({
 });
 
 // Sends every email in the series to the admin who presses the button, filled in with their own details.
+// Until the school's domain is verified, Resend only accepts mail from its own test address.
+const PREVIEW_FALLBACK_FROM = "School of Purpose <onboarding@resend.dev>";
+async function sendPreview(to: string, j: { subject: string; html: string; text: string }) {
+  try {
+    await sendEmail({ from: defaultSender(), to, subject: j.subject, html: j.html, text: j.text, raw: true });
+  } catch (e) {
+    if (!/not verified/i.test(String(e))) throw e;
+    await sendEmail({ from: PREVIEW_FALLBACK_FROM, to, subject: j.subject, html: j.html, text: j.text, raw: true });
+  }
+}
+
 export const sendPreviews = action({
-  args: { step: v.optional(v.string()) },
-  handler: async (ctx, { step }): Promise<number> => {
+  args: { step: v.optional(v.string()), to: v.optional(v.string()) },
+  handler: async (ctx, { step, to }): Promise<number> => {
     if (!process.env.RESEND_API_KEY) throw new ConvexError({ code: "NOT_IMPLEMENTED", message: "Email sending is not set up." });
     const userId: Id<"users"> = await ctx.runQuery(internal.engagement.engine.adminCheck, {});
     const { email, jobs } = await ctx.runQuery(internal.engagement.engine.previewJobs, { userId, step });
     let n = 0;
-    for (const j of jobs) { await sendEmail({ from: defaultSender(), to: email, subject: j.subject, html: j.html, text: j.text, raw: true }); n++; }
+    for (const j of jobs) { await sendPreview(to?.trim() || email, j); n++; }
     return n;
   },
+});
+
+// Same previews, run from the backend jobs workflow for a named owner and address.
+export const sendPreviewsAs = internalAction({
+  args: { ownerEmail: v.string(), to: v.string() },
+  handler: async (ctx, { ownerEmail, to }): Promise<string> => {
+    const userId: Id<"users"> | null = await ctx.runQuery(internal.engagement.engine.userByEmail, { email: ownerEmail });
+    if (!userId) return "no such user";
+    const { jobs } = await ctx.runQuery(internal.engagement.engine.previewJobs, { userId });
+    const out: string[] = [];
+    for (const j of jobs) {
+      try { await sendPreview(to, j); out.push(`sent: ${j.subject}`); } catch (e) { out.push(`FAILED ${j.subject}: ${String(e).slice(0, 200)}`); }
+    }
+    return out.join(" | ");
+  },
+});
+
+export const userByEmail = internalQuery({
+  args: { email: v.string() },
+  handler: async (ctx, { email }) => (await ctx.db.query("users").withIndex("email", (q) => q.eq("email", email)).first())?._id ?? null,
 });
 
 // Exposed for the Monday Letter sender.
