@@ -35,7 +35,7 @@ function GoLive({ tribes, isStaff, onClose }: { tribes: { _id: Id<"tribes">; nam
   return (
     <motion.div initial={{ opacity: 0, y: -8, height: 0 }} animate={{ opacity: 1, y: 0, height: "auto" }} exit={{ opacity: 0, y: -8, height: 0 }}
       className="overflow-hidden">
-      <div className="relative mt-3 rounded-3xl bg-[#12061f] p-5 text-white sm:p-6">
+      <div className="relative mt-5 rounded-3xl border border-white/10 bg-white/[0.06] p-5 text-white sm:p-6">
         <button type="button" onClick={onClose} aria-label="Close" className="absolute right-4 top-4 cursor-pointer rounded-full p-1.5 text-white/60 hover:bg-white/10 hover:text-white"><X className="size-4" /></button>
         <p className="text-sm font-medium text-[#5ee39a]">Go live</p>
         <form onSubmit={(e) => { e.preventDefault(); void go(topic); }} className="mt-2 flex items-center gap-2 border-b border-white/15 pb-2 focus-within:border-[#5ee39a]">
@@ -85,47 +85,62 @@ export default function RoomsStrip() {
   const { live, upcoming, canHost } = data;
   if (!live.length && !upcoming.length && !canHost) return null;
 
+  const next = upcoming[0];
   return (
-    <section aria-label="Live rooms" className="space-y-1">
-      <div className="flex gap-3 overflow-x-auto pb-2 [scrollbar-width:none]">
+    <section aria-label="Purpose Rooms" className="relative isolate overflow-hidden rounded-[2rem] bg-[#140822] p-5 text-white shadow-[0_24px_60px_-30px_rgb(60_15_90/0.9)] sm:p-7">
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <motion.div className="absolute -right-24 -top-32 size-[26rem] rounded-full bg-[#7b3fb8] opacity-50 blur-[100px]" animate={{ scale: [1, 1.15, 1] }} transition={{ duration: 10, repeat: Infinity }} />
+        <div className="absolute -bottom-32 -left-20 size-[20rem] rounded-full bg-[#2fbf6b] opacity-20 blur-[100px]" />
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-4">
+          <div aria-hidden className="flex h-12 items-end gap-[3px]">
+            {Array.from({ length: 7 }, (_, i) => (
+              <motion.span key={i} className="w-1.5 rounded-full bg-gradient-to-t from-[#7b3fb8] to-[#5ee39a]"
+                animate={{ height: [10, 18 + ((i * 11) % 28), 10] }} transition={{ duration: 0.9 + i * 0.13, repeat: Infinity, ease: "easeInOut" }} />
+            ))}
+          </div>
+          <div>
+            <h2 className="font-serif text-2xl font-semibold sm:text-3xl">Purpose Rooms</h2>
+            <p className="text-sm text-white/65">
+              {live.length ? `${live.length} live now. Drop in and listen.` : next ? `Next: ${next.title}, ${when(next.startsAt)}` : "Live voice conversations with the campus."}
+            </p>
+          </div>
+        </div>
         {canHost && (
           <button type="button" onClick={() => setOpen((o) => !o)}
-            className="group flex w-24 shrink-0 cursor-pointer flex-col items-center gap-2 pt-1 text-center">
-            <span className="relative flex size-[4.5rem] items-center justify-center rounded-full border-2 border-dashed border-primary/50 bg-primary/5 text-primary transition group-hover:border-primary group-hover:bg-primary/10">
-              <Radio className="size-7" />
-            </span>
-            <span className="text-xs font-semibold">Go live</span>
+            className="flex cursor-pointer items-center gap-2 rounded-full bg-[#5ee39a] px-5 py-3 text-sm font-bold text-[#12061f] shadow-[0_10px_30px_-10px_rgb(94_227_154/0.8)] transition hover:brightness-110">
+            <Radio className="size-4" /> {open ? "Close" : "Go live"}
           </button>
         )}
-        {live.map((r) => (
-          <Link key={r._id} to={`/rooms/${r._id}`} className="group relative flex w-60 shrink-0 flex-col justify-between overflow-hidden rounded-3xl bg-[linear-gradient(150deg,#1b0930,#4a1d6e_60%,#7a2a7e)] p-4 text-white shadow-[0_14px_30px_-16px_rgb(74_29_110/0.8)] transition hover:-translate-y-0.5">
-            <span aria-hidden className="absolute -right-10 -top-10 size-36 rounded-full bg-[#5ee39a]/25 blur-2xl transition group-hover:bg-[#5ee39a]/40" />
-            <span className="flex items-center gap-2">
-              <span className="relative flex size-2.5"><span className="absolute inline-flex size-full animate-ping rounded-full bg-[#ff4d6d] opacity-75" /><span className="relative inline-flex size-2.5 rounded-full bg-[#ff4d6d]" /></span>
-              <span className="text-[11px] font-bold tracking-wider text-white/90">LIVE{r.tribeName ? ` · ${r.tribeName.toUpperCase()}` : ""}</span>
-            </span>
-            <p className="mt-3 line-clamp-2 font-serif text-lg font-semibold leading-snug">{r.title}</p>
-            <span className="mt-4 flex items-center gap-2">
-              <span className="relative flex size-8 items-center justify-center rounded-full bg-white/15 text-xs font-bold ring-2 ring-[#5ee39a]">
-                {initials(r.hostName)}
-                <span aria-hidden className="absolute inset-0 animate-ping rounded-full ring-2 ring-[#5ee39a]/60 [animation-duration:2s]" />
-              </span>
-              <span className="truncate text-xs text-white/75">{r.hostName}</span>
-              <span className="ml-auto rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#2a0f40]">Join</span>
-            </span>
-          </Link>
-        ))}
-        {upcoming.slice(0, 6).map((r) => (
-          <Link key={r._id} to={`/rooms/${r._id}`} className="flex w-44 shrink-0 flex-col justify-between rounded-3xl border bg-card p-4 transition hover:border-primary/40">
-            <span className="flex items-center gap-1.5 text-[11px] font-semibold text-primary"><CalendarClock className="size-3.5" /> {when(r.startsAt)}</span>
-            <p className="mt-2 line-clamp-3 text-sm font-semibold leading-snug">{r.title}</p>
-            <span className="mt-3 truncate text-xs text-muted-foreground">{r.hostName}</span>
-          </Link>
-        ))}
-        {!live.length && !upcoming.length && canHost && !open && (
-          <p className="self-center px-2 text-sm text-muted-foreground">No live rooms yet. Tap <strong>Go live</strong> to start a voice conversation.</p>
-        )}
       </div>
+
+      {(live.length > 0 || upcoming.length > 0) && (
+        <div className="-mx-1 mt-5 flex gap-3 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
+          {live.map((r) => (
+            <Link key={r._id} to={`/rooms/${r._id}`} className="group relative flex w-64 shrink-0 flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-white/[0.07] p-4 backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/[0.11]">
+              <span className="flex items-center gap-2">
+                <span className="relative flex size-2.5"><span className="absolute inline-flex size-full animate-ping rounded-full bg-[#ff4d6d] opacity-75" /><span className="relative inline-flex size-2.5 rounded-full bg-[#ff4d6d]" /></span>
+                <span className="text-[11px] font-bold tracking-wider">LIVE{r.tribeName ? ` · ${r.tribeName.toUpperCase()}` : ""}</span>
+              </span>
+              <p className="mt-3 line-clamp-2 font-serif text-xl font-semibold leading-snug">{r.title}</p>
+              <span className="mt-4 flex items-center gap-2">
+                <span className="relative flex size-9 items-center justify-center rounded-full bg-gradient-to-br from-[#7b3fb8] to-[#3d1460] text-xs font-bold ring-2 ring-[#5ee39a]">{initials(r.hostName)}</span>
+                <span className="truncate text-xs text-white/70">{r.hostName}</span>
+                <span className="ml-auto rounded-full bg-white px-3.5 py-1.5 text-xs font-bold text-[#2a0f40] transition group-hover:bg-[#5ee39a]">Join</span>
+              </span>
+            </Link>
+          ))}
+          {upcoming.slice(0, 6).map((r) => (
+            <Link key={r._id} to={`/rooms/${r._id}`} className="flex w-48 shrink-0 flex-col justify-between rounded-3xl border border-dashed border-white/15 p-4 transition hover:border-white/30 hover:bg-white/[0.04]">
+              <span className="flex items-center gap-1.5 text-[11px] font-semibold text-[#5ee39a]"><CalendarClock className="size-3.5" /> {when(r.startsAt)}</span>
+              <p className="mt-2 line-clamp-3 text-sm font-semibold leading-snug">{r.title}</p>
+              <span className="mt-3 truncate text-xs text-white/50">{r.hostName}</span>
+            </Link>
+          ))}
+        </div>
+      )}
       <AnimatePresence>{open && <GoLive tribes={data.hostTribes} isStaff={data.isStaff} onClose={() => setOpen(false)} />}</AnimatePresence>
     </section>
   );

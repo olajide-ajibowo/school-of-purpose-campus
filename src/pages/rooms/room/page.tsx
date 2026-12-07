@@ -35,14 +35,14 @@ function Speaker({ p, host, onClick, menu }: { p: Participant; host: boolean; on
               transition={{ duration: 1.4, repeat: Infinity, delay: i * 0.7, ease: "easeOut" }} />
           ))}
         </AnimatePresence>
-        <span className={cn("relative flex size-20 items-center justify-center rounded-full text-xl font-bold text-white shadow-lg ring-2 transition sm:size-24 sm:text-2xl",
+        <span className={cn("relative flex size-24 items-center justify-center rounded-full text-2xl font-bold text-white shadow-[0_10px_40px_-10px_rgb(123_63_184/0.8)] ring-2 transition sm:size-28 sm:text-3xl",
           speaking ? "ring-[#5ee39a] ring-offset-4 ring-offset-[#1a0b2b]" : "ring-white/15")} style={{ background: `linear-gradient(145deg, ${hue(name)}, #1d0b2e)` }}>
           {initials(name)}
         </span>
         {!p.isMicrophoneEnabled && <span className="absolute bottom-0 right-0 flex size-7 items-center justify-center rounded-full bg-[#2a1640] text-white/70 ring-2 ring-[#1a0b2b]"><MicOff className="size-3.5" /></span>}
         {host && <span className="absolute -top-1 left-1/2 -translate-x-1/2 rounded-full bg-[#5ee39a] px-2 py-0.5 text-[10px] font-bold text-[#12061f]">HOST</span>}
       </button>
-      <span className="max-w-24 truncate text-sm font-medium text-white">{name.split(" ")[0]}</span>
+      <span className="max-w-28 truncate text-base font-semibold text-white">{name.split(" ")[0]}</span>
       {menu}
     </div>
   );
@@ -62,6 +62,21 @@ function Listener({ p, onClick, menu }: { p: Participant; onClick?: () => void; 
 }
 
 type Burst = { id: number; emoji: string; x: number };
+
+// A soft sound wave that moves while anyone on stage is talking.
+function Wave() {
+  const people = useParticipants();
+  const talking = people.some((p) => p.isSpeaking);
+  return (
+    <div aria-hidden className="mx-auto flex h-10 items-center gap-1">
+      {Array.from({ length: 28 }, (_, i) => (
+        <motion.span key={i} className="w-1 rounded-full bg-gradient-to-t from-[#7b3fb8] to-[#5ee39a]"
+          animate={{ height: talking ? [6, 10 + ((i * 7) % 26), 6] : 4, opacity: talking ? 1 : 0.35 }}
+          transition={{ duration: 0.6 + (i % 5) * 0.12, repeat: Infinity, ease: "easeInOut" }} />
+      ))}
+    </div>
+  );
+}
 
 function Stage({ info, onLeave }: { info: Info; onLeave: () => void }) {
   const people = useParticipants();
@@ -115,14 +130,16 @@ function Stage({ info, onLeave }: { info: Info; onLeave: () => void }) {
         </AnimatePresence>
       </div>
 
-      <div className="grid grid-cols-3 justify-items-center gap-x-4 gap-y-8 px-2 py-6 sm:grid-cols-4">
+      <div className="flex flex-wrap justify-center gap-x-8 gap-y-10 px-2 py-8">
         {onStage.map((p) => <Speaker key={p.identity} p={p} host={p.identity === info.hostId} onClick={info.canModerate ? () => setPicked(picked === p.identity ? null : p.identity) : undefined} menu={menu(p, true)} />)}
       </div>
 
+      <Wave />
+
       {audience.length > 0 && (
-        <div className="mt-2 border-t border-white/10 pt-5">
-          <p className="mb-4 flex items-center gap-2 text-xs font-semibold tracking-wider text-white/50"><Headphones className="size-3.5" /> LISTENING · {audience.length}</p>
-          <div className="grid grid-cols-5 justify-items-center gap-4 sm:grid-cols-8">
+        <div className="mt-8 rounded-3xl bg-white/[0.04] p-5">
+          <p className="mb-4 flex items-center justify-center gap-2 text-xs font-semibold tracking-wider text-white/50"><Headphones className="size-3.5" /> LISTENING · {audience.length}</p>
+          <div className="flex flex-wrap justify-center gap-5">
             {audience.map((p) => <Listener key={p.identity} p={p} onClick={info.canModerate ? () => setPicked(picked === p.identity ? null : p.identity) : undefined} menu={menu(p, false)} />)}
           </div>
         </div>
@@ -142,11 +159,12 @@ function Stage({ info, onLeave }: { info: Info; onLeave: () => void }) {
       )}
 
       {/* Control dock */}
-      <div className="sticky bottom-20 z-40 mt-8 md:bottom-4">
-        <div className="flex items-center gap-2 rounded-full border border-white/10 bg-[#120720]/90 p-2 shadow-2xl backdrop-blur-xl">
+      <div className="h-28" />
+      <div className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(env(safe-area-inset-bottom),0.75rem)] pt-3">
+        <div className="mx-auto flex max-w-2xl items-center gap-2 rounded-full border border-white/10 bg-[#0d0517]/85 p-2 shadow-[0_-10px_40px_rgb(0_0_0/0.4)] backdrop-blur-xl">
           <button type="button" onClick={onLeave} className="flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-2.5 text-sm font-medium text-white/80 hover:bg-white/10"><LogOut className="size-4" /><span className="hidden sm:inline">Leave quietly</span></button>
-          <div className="flex flex-1 justify-center gap-0.5 overflow-x-auto">
-            {REACTIONS.map((r) => <button key={r} type="button" onClick={() => react(r)} aria-label={`React ${r}`} className="cursor-pointer rounded-full p-1.5 text-xl transition hover:scale-125 hover:bg-white/10 active:scale-95">{r}</button>)}
+          <div className="flex flex-1 justify-center gap-0.5 overflow-hidden">
+            {REACTIONS.map((r) => <button key={r} type="button" onClick={() => react(r)} aria-label={`React ${r}`} className="cursor-pointer rounded-full p-1 text-lg sm:p-1.5 sm:text-xl transition hover:scale-125 hover:bg-white/10 active:scale-95">{r}</button>)}
           </div>
           {info.canSpeak ? (
             <button type="button" onClick={() => void localParticipant.setMicrophoneEnabled(!isMicrophoneEnabled).catch(() => toast.error("Allow microphone access to speak"))} aria-label={isMicrophoneEnabled ? "Mute" : "Unmute"}
@@ -196,37 +214,38 @@ function Room() {
   if (info === undefined) return <div className="min-h-[70vh] animate-pulse bg-[#1a0b2b]" />;
 
   return (
-    <div className="relative isolate min-h-[calc(100vh-4rem)] overflow-hidden bg-[#1a0b2b] text-white">
+    <div className="fixed inset-0 z-[60] isolate overflow-y-auto overflow-x-hidden bg-[#140822] text-white">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <motion.div className="absolute -left-40 -top-40 size-[36rem] rounded-full bg-[#6b2fa3] opacity-40 blur-[120px]" animate={{ scale: [1, 1.15, 1] }} transition={{ duration: 12, repeat: Infinity }} />
+        <motion.div className="absolute left-1/2 top-[-12rem] size-[46rem] -translate-x-1/2 rounded-full bg-[#7b3fb8] opacity-45 blur-[130px]" animate={{ scale: [1, 1.12, 1] }} transition={{ duration: 12, repeat: Infinity }} />
+        <div className="absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.06)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
         <motion.div className="absolute -bottom-40 -right-40 size-[30rem] rounded-full bg-[#2fbf6b] opacity-20 blur-[120px]" animate={{ x: [0, -60, 0] }} transition={{ duration: 16, repeat: Infinity }} />
       </div>
 
-      <div className="mx-auto max-w-3xl px-4 pb-32 pt-6">
+      <div className="mx-auto flex min-h-full max-w-3xl flex-col px-4 pb-10 pt-5">
         <div className="flex items-center justify-between">
-          <Link to="/square" className="flex items-center gap-1.5 rounded-full px-2 py-1 text-sm text-white/60 hover:bg-white/10 hover:text-white"><ArrowLeft className="size-4" /> Square</Link>
-          <button type="button" onClick={() => void share()} className="flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-sm text-white/70 hover:bg-white/10 hover:text-white"><Share2 className="size-4" /> Invite</button>
+          <Link to="/square" aria-label="Back to the Square" className="flex size-10 items-center justify-center rounded-full bg-white/10 text-white/80 hover:bg-white/15 hover:text-white"><ArrowLeft className="size-5" /></Link>
+          <button type="button" onClick={() => void share()} className="flex cursor-pointer items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-medium text-white hover:bg-white/15"><Share2 className="size-4" /> Invite</button>
         </div>
 
-        <header className="mt-6 space-y-2">
-          <p className="flex flex-wrap items-center gap-2 text-xs font-bold tracking-wider">
+        <header className="mt-8 space-y-3 text-center">
+          <p className="flex flex-wrap items-center justify-center gap-2 text-xs font-bold tracking-wider">
             {info.status === "live"
               ? <span className="flex items-center gap-1.5 rounded-full bg-[#ff4d6d] px-2.5 py-1"><span className="size-1.5 animate-pulse rounded-full bg-white" /> LIVE</span>
               : <span className="rounded-full bg-white/10 px-2.5 py-1 text-white/80">{info.status === "ended" ? "ENDED" : new Date(info.startsAt).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).toUpperCase()}</span>}
             {info.tribeName && <span className="text-white/50">{info.tribeName.toUpperCase()} TRIBE</span>}
           </p>
-          <h1 className="text-balance font-serif text-3xl font-semibold leading-tight sm:text-5xl">{info.title}</h1>
+          <h1 className="mx-auto max-w-2xl text-balance font-serif text-4xl font-semibold leading-[1.05] sm:text-6xl">{info.title}</h1>
           <p className="text-sm text-white/55">with {info.hostName}</p>
         </header>
 
-        <div className="mt-8">
+        <div className="mt-10 flex flex-1 flex-col">
           {info.status === "live" && ticket ? (
             <LiveKitRoom serverUrl={ticket.serverUrl} token={ticket.token} connect audio={false} video={false} onDisconnected={() => setTicket(null)}
               onError={() => toast.error("Lost connection. Tap Join to come back in.")}>
               <Stage info={info} onLeave={() => setTicket(null)} />
             </LiveKitRoom>
           ) : info.status === "live" ? (
-            <div className="flex flex-col items-center gap-6 py-16 text-center">
+            <div className="flex flex-1 flex-col items-center justify-center gap-7 py-10 text-center">
               <div className="relative flex size-28 items-center justify-center">
                 {[0, 1, 2].map((i) => <motion.span key={i} className="absolute inset-0 rounded-full border border-[#5ee39a]/60" animate={{ scale: [1, 1.9], opacity: [0.6, 0] }} transition={{ duration: 2.4, repeat: Infinity, delay: i * 0.8 }} />)}
                 <span className="flex size-28 items-center justify-center rounded-full bg-gradient-to-br from-[#7b3fb8] to-[#3d1460] shadow-[0_0_60px_rgb(123_63_184/0.6)]"><Radio className="size-10" /></span>
