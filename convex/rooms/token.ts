@@ -2,7 +2,7 @@
 
 // LiveKit side of Purpose Rooms: join passes, bringing people on stage, removing someone.
 import { ConvexError, v } from "convex/values";
-import { AccessToken, RoomServiceClient } from "livekit-server-sdk";
+import { AccessToken, RoomServiceClient, TrackSource } from "livekit-server-sdk";
 import { action, internalAction } from "../_generated/server";
 import { internal } from "../_generated/api";
 
@@ -21,7 +21,7 @@ export const join = action({
     const cfg = liveKitConfig();
     const a = await ctx.runQuery(internal.rooms.rooms.accessForToken, { roomId });
     const at = new AccessToken(cfg.apiKey, cfg.apiSecret, { identity: a.userId, name: a.name, ttl: "4h" });
-    at.addGrant({ room: a.roomName, roomJoin: true, canSubscribe: true, canPublish: a.canSpeak, canPublishSources: ["microphone" as never], canPublishData: true, roomAdmin: a.canModerate });
+    at.addGrant({ room: a.roomName, roomJoin: true, canSubscribe: true, canPublish: a.canSpeak, canPublishSources: [TrackSource.MICROPHONE], canPublishData: true, roomAdmin: a.canModerate });
     await ctx.runMutation(internal.rooms.rooms.recordJoin, { roomId, userId: a.userId as never });
     return { serverUrl: cfg.wsUrl, token: await at.toJwt() };
   },
