@@ -73,6 +73,7 @@ export default function Index() {
             <div className="flex shrink-0 items-center gap-1 sm:gap-2">
               <div className="hidden sm:block"><ThemeToggle /></div>
               <Link to="/about" className="px-2 text-sm opacity-80 hover:opacity-100">About</Link>
+              <Link to="/dope" className="px-2 text-sm opacity-80 hover:opacity-100">DOPE</Link>
               <Link to="/admissions" className="hidden px-2 text-sm opacity-80 hover:opacity-100 sm:block">Explore Programmes</Link>
               <Authenticated>
                 <Button asChild variant="secondary" size="sm">

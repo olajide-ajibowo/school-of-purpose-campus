@@ -68,6 +68,7 @@ export function SiteFooter() {
           <p className="font-semibold text-foreground">School</p>
           <ul className="space-y-1">
             <li><Link className="hover:underline" to="/about">About</Link></li>
+            <li><Link className="hover:underline" to="/dope">DOPE gallery</Link></li>
             <li><Link className="hover:underline" to="/help">Help Centre and FAQ</Link></li>
             <li><Link className="hover:underline" to="/contact">Contact us</Link></li>
             <li><Link className="hover:underline" to="/verify">Verify a certificate</Link></li>

@@ -57,6 +57,7 @@ const MessagesPage = lazyPage(loadMessages);
 const BowoPage = lazyPage(loadBowo);
 const BowoProfilePage = lazyPage(() => import("./pages/bowo/profile/page.tsx"));
 const TeachingsPage = lazyPage(() => import("./pages/bowo/teachings/page.tsx"));
+const DopePage = lazyPage(() => import("./pages/dope/page.tsx"));
 const AboutPage = lazyPage(() => import("./pages/about/page.tsx"));
 const HelpPage = lazyPage(() => import("./pages/help/page.tsx"));
 const PoliciesPage = lazyPage(() => import("./pages/policies/page.tsx"));
@@ -78,6 +79,8 @@ export default function App() {
             <Route path="/auth/callback" element={<AuthCallback />} />
             <Route path="/signin" element={<SignInPage />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/dope" element={<DopePage />} />
+            <Route path="/gallery" element={<Navigate to="/dope" replace />} />
             <Route element={<PublicLayout />}>
               <Route path="/about" element={<AboutPage />} />
               <Route path="/help" element={<HelpPage />} />
