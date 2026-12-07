@@ -1,0 +1,41 @@
+name: Import a photo gallery
+on:
+  workflow_dispatch:
+    inputs:
+      gallery:
+        description: "File name in content/gallery (without .json)"
+        default: "dope-2026"
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick webp jq >/dev/null
+      - name: Download and size the photos
+        run: |
+          set -e
+          G="${{ inputs.gallery }}"; SRC="content/gallery/$G.json"; OUT="public/gallery/$G"; mkdir -p "$OUT" /tmp/raw
+          BASE="https://images.pixieset.com/$(echo 614248801)"
+          for row in $(jq -r '.photos[] | "\(.id),\(.hash)"' "$SRC"); do
+            id="${row%%,*}"; hash="${row##*,}"; got=""
+            for size in xxlarge xlarge large; do
+              if curl -sfL -A "Mozilla/5.0" -o "/tmp/raw/$id.jpg" "$BASE/$hash-$size.jpg" && [ -s "/tmp/raw/$id.jpg" ]; then got=$size; break; fi
+            done
+            [ -n "$got" ] || { echo "could not download $id"; exit 1; }
+            dims=$(identify -format "%wx%h" "/tmp/raw/$id.jpg"); echo "$id: $got $dims"
+            convert "/tmp/raw/$id.jpg" -auto-orient -resize "1800x1800>" -strip -quality 82 "/tmp/raw/$id-l.jpg"
+            convert "/tmp/raw/$id.jpg" -auto-orient -resize "720x720>" -strip -quality 78 "/tmp/raw/$id-s.jpg"
+            cwebp -quiet -q 80 "/tmp/raw/$id-l.jpg" -o "$OUT/$id.webp"
+            cwebp -quiet -q 74 "/tmp/raw/$id-s.jpg" -o "$OUT/$id-sm.webp"
+            echo "{\"id\":\"$id\",\"w\":$(identify -format %w "$OUT/$id.webp"),\"h\":$(identify -format %h "$OUT/$id.webp")}" >> /tmp/sizes.jsonl
+          done
+          jq -s 'map({(.id): {w, h}}) | add' /tmp/sizes.jsonl > "$OUT/sizes.json"
+          du -sh "$OUT"
+      - name: Commit
+        run: |
+          git config user.name "gallery-bot"; git config user.email "gallery@local"
+          git add public/gallery
+          git commit -m "Gallery: ${{ inputs.gallery }} photos" || exit 0
+          git pull --rebase -q && git push -q

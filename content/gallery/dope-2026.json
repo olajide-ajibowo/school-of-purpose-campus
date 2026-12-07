@@ -1,0 +1,30 @@
+{
+  "slug": "dope-2026",
+  "title": "DOPE 2026",
+  "name": "Discovery of Purpose Conference",
+  "date": "2026-01-31",
+  "photographer": "Olaoluwa Adamu",
+  "cover": "p70",
+  "photos": [
+    { "id": "p70",  "hash": "5211c51ee7f3b6552ad74e41fe45193e", "chapter": "The Word",   "alt": "Olajide Ajibowo preaching from the podium to the DOPE audience" },
+    { "id": "p13",  "hash": "db168a96c30d31b873794b776d576069", "chapter": "Arrival",    "alt": "A guest registering at the Discovery of Purpose Conference welcome desk" },
+    { "id": "p101", "hash": "f77f2f37ba896de63d93dafe8f57ab5d", "chapter": "Worship",    "alt": "A worship leader singing with her eyes closed" },
+    { "id": "p27",  "hash": "f96c4a7bf785e6d81beff3e23d9cbb52", "chapter": "Worship",    "alt": "Young people praying with raised hands" },
+    { "id": "p25",  "hash": "9d4a95c811ecd7ad732af54ef3fb2893", "chapter": "Worship",    "alt": "Hands clasped in prayer" },
+    { "id": "p97",  "hash": "77fd90a5abdd261642397aa273057415", "chapter": "The Word",   "alt": "Olajide Ajibowo pointing out to the room as he speaks" },
+    { "id": "p54",  "hash": "c1cbb87f827f2d4fbca867b9b0097323", "chapter": "The Word",   "alt": "Teaching the audience in front of the gold curtains" },
+    { "id": "p55",  "hash": "6641789fd1cec1dbba48adc4c9d5d2fa", "chapter": "The Word",   "alt": "Reaching out to a guest in the front row" },
+    { "id": "p92",  "hash": "57bc2c7d748a632aaf2f1016e848571f", "chapter": "The Word",   "alt": "A raised hand in a moment of declaration" },
+    { "id": "p47",  "hash": "a11edeab4fdd2da3b9cc299e983e5c1d", "chapter": "The Word",   "alt": "Black and white: speaking to a listening room" },
+    { "id": "p50",  "hash": "080292522f78a7caead3e48a3f4a4009", "chapter": "The Word",   "alt": "Speaking with a guest in front of the audience" },
+    { "id": "p88",  "hash": "0a5e4ac05d73e4c10916646997b71ada", "chapter": "The Room",   "alt": "A speaker on the purple-lit stage with the audience watching" },
+    { "id": "p89",  "hash": "e37b7025bc2d5a3896438367facc7b62", "chapter": "The Room",   "alt": "The audience listening to a speaker" },
+    { "id": "p102", "hash": "bb343ef51a6411bcdeaaa20b3dc8e898", "chapter": "Ministry",   "alt": "Ministering to a young man on stage" },
+    { "id": "p110", "hash": "99ca0544898a8baaf769afbebb9c91ca", "chapter": "Ministry",   "alt": "Praying over young people" },
+    { "id": "p108", "hash": "491b2550cb3ef508da6968ecfd5ea5ac", "chapter": "Ministry",   "alt": "A joyful moment of ministry" },
+    { "id": "p107", "hash": "03c5f2aebe88b62f0ffb7aa1b29efe04", "chapter": "Ministry",   "alt": "The whole room standing in prayer" },
+    { "id": "p113", "hash": "5ba6fcd887dda4938a1248685b877395", "chapter": "Ministry",   "alt": "The congregation on their feet in worship" },
+    { "id": "p118", "hash": "41c30b6c98e4a07bc4c79b8b9307064b", "chapter": "Family",     "alt": "A group photo in front of the conference backdrop" },
+    { "id": "p115", "hash": "cd67c8bb2a4674f812d4e5bb67567500", "chapter": "Family",     "alt": "Guests celebrating together at the backdrop" }
+  ]
+}
