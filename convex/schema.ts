@@ -896,6 +896,40 @@ export default defineSchema({
     .searchIndex("search_body", { searchField: "body", filterFields: ["hidden"] }),
 
   // Tribes: groups of people with similar purpose, calling and assignment.
+  // Purpose Rooms: live audio rooms (Clubhouse-style) run on LiveKit. Staff host campus rooms; tribe elders host tribe rooms.
+  audioRooms: defineTable({
+    title: v.string(),
+    description: v.optional(v.string()),
+    hostId: v.id("users"),
+    hostName: v.string(),
+    // Set for a room only that tribe's members (and staff) can enter.
+    tribeId: v.optional(v.id("tribes")),
+    status: v.union(v.literal("scheduled"), v.literal("live"), v.literal("ended")),
+    startsAt: v.string(),
+    startedAt: v.optional(v.string()),
+    endedAt: v.optional(v.string()),
+    // Besides the host, who may speak. Everyone else listens.
+    speakerIds: v.array(v.id("users")),
+    createdAt: v.string(),
+  })
+    .index("by_status_and_startsAt", ["status", "startsAt"]),
+
+  audioRoomHands: defineTable({
+    roomId: v.id("audioRooms"),
+    userId: v.id("users"),
+    name: v.string(),
+    raisedAt: v.string(),
+  })
+    .index("by_room", ["roomId"])
+    .index("by_room_and_user", ["roomId", "userId"]),
+
+  // Who joined which room, for safety and attendance.
+  audioRoomJoins: defineTable({
+    roomId: v.id("audioRooms"),
+    userId: v.id("users"),
+    joinedAt: v.string(),
+  }).index("by_room", ["roomId"]),
+
   tribes: defineTable({
     name: v.string(),
     sphere: v.string(),

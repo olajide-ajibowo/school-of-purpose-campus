@@ -126,6 +126,8 @@ import type * as review_contentFixes from "../review/contentFixes.js";
 import type * as review_curriculumExport from "../review/curriculumExport.js";
 import type * as review_lessonVideos from "../review/lessonVideos.js";
 import type * as tour from "../tour.js";
+import type * as rooms_rooms from "../rooms/rooms.js";
+import type * as rooms_token from "../rooms/token.js";
 import type * as account_deletion from "../account/deletion.js";
 import type * as review_moveHerculesFiles from "../review/moveHerculesFiles.js";
 import type * as review_siteAudit from "../review/siteAudit.js";
@@ -263,6 +265,8 @@ declare const fullApi: ApiFromModules<{
   "review/curriculumExport": typeof review_curriculumExport;
   "review/lessonVideos": typeof review_lessonVideos;
   tour: typeof tour;
+  "rooms/rooms": typeof rooms_rooms;
+  "rooms/token": typeof rooms_token;
   "account/deletion": typeof account_deletion;
   "review/moveHerculesFiles": typeof review_moveHerculesFiles;
   "review/siteAudit": typeof review_siteAudit;
