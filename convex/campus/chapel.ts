@@ -17,7 +17,8 @@ export const list = query({
       devotions.map(async (d) => ({
         ...d,
         isRead: readIds.has(d._id),
-        audioUrl: d.audioId ? await ctx.storage.getUrl(d.audioId) : null,
+        // Bible Study audio is served by the website itself (/bible-audio/...), not from file storage.
+        audioUrl: d.audioId && d.kind !== "bible" ? await ctx.storage.getUrl(d.audioId) : null,
       })),
     );
   },
@@ -69,12 +70,8 @@ export const remove = mutation({
   },
 });
 
-// Used by the "Chapel audio" workflow to publish Bowo Bible Project episodes.
-export const audioUploadUrl = internalMutation({
-  args: {},
-  handler: async (ctx) => await ctx.storage.generateUploadUrl(),
-});
-
+// Used by the "Chapel audio" workflow to post Bowo Bible Project episodes. Only the text is kept here;
+// the MP3s go to the "bible-audio" branch and are served by the website.
 export const audioExists = internalQuery({
   args: { title: v.string() },
   handler: async (ctx, args) => {
@@ -82,7 +79,7 @@ export const audioExists = internalQuery({
       .query("devotions")
       .withIndex("by_title", (q) => q.eq("title", args.title))
       .first();
-    return row?.audioId !== undefined;
+    return row?.kind === "bible";
   },
 });
 
@@ -93,7 +90,6 @@ export const addAudio = internalMutation({
     body: v.string(),
     book: v.string(),
     seq: v.number(),
-    audioId: v.id("_storage"),
   },
   handler: async (ctx, args) => {
     const existing = await ctx.db
@@ -101,7 +97,6 @@ export const addAudio = internalMutation({
       .withIndex("by_title", (q) => q.eq("title", args.title))
       .first();
     if (existing) {
-      if (existing.audioId && existing.audioId !== args.audioId) await ctx.storage.delete(existing.audioId);
       await ctx.db.patch("devotions", existing._id, { ...args, kind: "bible" });
       return existing._id;
     }

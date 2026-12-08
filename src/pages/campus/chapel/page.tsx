@@ -27,6 +27,13 @@ const POSTABLE = KINDS.filter((k) => k.value !== "bible");
 const BOOK_ORDER = ["Genesis","Exodus","Leviticus","Numbers","Deuteronomy","Joshua","Judges","Ruth","1 Samuel","2 Samuel","1 Kings","2 Kings","1 Chronicles","2 Chronicles","Ezra","Nehemiah","Esther","Job","Psalms","Proverbs","Ecclesiastes","Song of Solomon","Isaiah","Jeremiah","Lamentations","Ezekiel","Daniel","Hosea","Joel","Amos","Obadiah","Jonah","Micah","Nahum","Habakkuk","Zephaniah","Haggai","Zechariah","Malachi","Matthew","Mark","Luke","John","Acts","Romans","1 Corinthians","2 Corinthians","Galatians","Ephesians","Philippians","Colossians","1 Thessalonians","2 Thessalonians","1 Timothy","2 Timothy","Titus","Philemon","Hebrews","James","1 Peter","2 Peter","1 John","2 John","3 John","Jude","Revelation"];
 const bookRank = (b?: string) => { const i = BOOK_ORDER.indexOf(b ?? ""); return i < 0 ? 999 : i; };
 
+// Bible Study audio sits on the school's own web hosting (the "bible-audio" branch), not in the
+// backend's file storage, which is small on the free plan. File names look like genesis-01.mp3.
+function audioSrc(d: { kind?: Kind; book?: string; seq?: number; audioUrl: string | null }): string | null {
+  if (d.kind === "bible" && d.book && d.seq) return `/bible-audio/${d.book.toLowerCase().replace(/ /g, "-")}-${String(d.seq).padStart(2, "0")}.mp3`;
+  return d.audioUrl;
+}
+
 function errorMessage(e: unknown): string {
   return e instanceof ConvexError ? (e.data as { message: string }).message : "Something went wrong";
 }
@@ -107,6 +114,7 @@ export default function ChapelPage() {
   const activeBook = book && books.includes(book) ? book : books[0];
   const listed = tab === "bible" ? shown.filter((d) => d.book === activeBook) : shown;
   const current = listed.find((d) => d._id === openId) ?? listed[0];
+  const currentAudio = current ? audioSrc(current) : null;
   const others = listed.filter((d) => d._id !== current?._id);
 
   return (
@@ -158,10 +166,10 @@ export default function ChapelPage() {
               <p className="mx-auto mt-5 max-w-xl font-serif text-lg italic text-amber-200 sm:text-xl">{current.scripture}</p>
             </header>
             <div className="bg-card px-6 py-8 sm:px-12">
-              {current.audioUrl && (
+              {currentAudio && (
                 <div className="mx-auto mb-6 max-w-prose rounded-2xl border bg-muted/40 p-4">
                   <p className="mb-2 text-sm font-medium">Listen to this study</p>
-                  <audio key={current._id} controls preload="none" src={current.audioUrl} className="w-full" />
+                  <audio key={current._id} controls preload="none" src={currentAudio} className="w-full" />
                 </div>
               )}
               <div className="mx-auto max-w-prose whitespace-pre-wrap font-serif text-[17px] leading-8 text-foreground/90">{current.body}</div>

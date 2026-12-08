@@ -60,8 +60,12 @@ jobs:
           cd dist
           git init -q -b site
           git add -A
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          # Bible Study audio lives on its own branch and is added to the site as /bible-audio/.
+          git fetch -q --depth 1 origin bible-audio:refs/remotes/origin/bible-audio
+          git read-tree --prefix=bible-audio/ origin/bible-audio
           git -c user.name="deploy" -c user.email="deploy@users.noreply.github.com" commit -qm "Site build ${GITHUB_SHA::7}"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site
+          git push -f origin site
 
       - name: Tell the web host to update
         if: vars.HOST_DEPLOY_WEBHOOK != ''
