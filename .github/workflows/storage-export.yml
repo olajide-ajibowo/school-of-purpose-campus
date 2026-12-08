@@ -35,5 +35,17 @@ jobs:
               tot[key]+=sz; cnt[key]+=1
           print("TOTAL MB", round(sum(sizes.values())/1e6,1), "files", len(sizes))
           for k,v in tot.most_common(25): print(f"{v/1e6:9.1f} MB {cnt[k]:5d} files  {k}")
-          print("sample meta", list(meta.values())[0])
+          raw=collections.Counter()
+          for f in glob.glob('*/documents.jsonl'):
+              txt=open(f).read()
+              for sid in sizes:
+                  if not ref[sid] and sid in txt: raw[(sid,f.split('/')[0])]+=1
+          nested=collections.Counter(); nsz=collections.Counter()
+          for (sid,t),_ in raw.items(): nested[t]+=1; nsz[t]+=sizes[sid]
+          print("NESTED refs:", [(t,nested[t],round(nsz[t]/1e6,1)) for t in nested])
+          found={sid for sid,_ in raw}
+          ct=collections.Counter(); cs=collections.Counter()
+          for sid,sz in sizes.items():
+              if not ref[sid] and sid not in found: ct[meta[sid].get('contentType')]+=1; cs[meta[sid].get('contentType')]+=sz
+          print("TRULY ORPHAN by type:", [(k,ct[k],round(cs[k]/1e6,1)) for k in ct])
           PY
