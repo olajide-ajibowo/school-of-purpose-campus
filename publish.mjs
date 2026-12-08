@@ -1,4 +1,5 @@
-// Uploads each episode in manifest.json to Convex storage and posts it to the Chapel (Bible Study tab).
+// Posts each episode in manifest.json to the Chapel (Bible Study tab). Only the text goes to the backend:
+// small copies of the MP3s are put on the "bible-audio" branch by small.sh and served by the website.
 // Run from the app folder (needs the convex CLI and CONVEX_DEPLOY_KEY): node publish.mjs <audio dir>
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -13,10 +14,7 @@ for (const it of items) {
     console.log("already in the Chapel:", it.title);
     continue;
   }
-  const url = JSON.parse(run("campus/chapel:audioUploadUrl", {}));
-  const res = execFileSync("curl", ["-sSf", "-X", "POST", "-H", "Content-Type: audio/mpeg", "--data-binary", `@${join(dir, it.file)}`, url], { encoding: "utf8" });
-  const { storageId } = JSON.parse(res);
-  run("campus/chapel:addAudio", { title: it.title, scripture: it.scripture, body: it.body, book: it.book, seq: it.seq, audioId: storageId });
+  run("campus/chapel:addAudio", { title: it.title, scripture: it.scripture, body: it.body, book: it.book, seq: it.seq });
   console.log("posted:", it.title);
   added++;
 }

@@ -5,6 +5,9 @@ on:
     branches: [chapel-audio]
   workflow_dispatch:
 concurrency: chapel-audio
+permissions:
+  contents: write
+  actions: write
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -26,5 +29,10 @@ jobs:
           node-version: 22
       - working-directory: app
         run: pnpm install --frozen-lockfile
+      - name: Put small copies on the website
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+        run: bash audio/small.sh audio
       - working-directory: app
         run: node ../audio/publish.mjs ../audio
