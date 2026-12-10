@@ -8,6 +8,7 @@
  * @module
  */
 
+import type * as maintenance_storage from "../maintenance/storage.js";
 import type * as authOptions from "../authOptions.js";
 import type * as auth from "../auth.js";
 import type * as migration from "../migration.js";
@@ -151,6 +152,7 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  "maintenance/storage": typeof maintenance_storage;
   authOptions: typeof authOptions;
   "auth": typeof auth;
   "migration": typeof migration;

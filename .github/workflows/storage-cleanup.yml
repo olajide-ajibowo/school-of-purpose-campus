@@ -1,0 +1,49 @@
+name: Clean up unused storage files
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "true = only report, false = delete"
+        default: "true"
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    env:
+      CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: npx convex export --include-file-storage --path /tmp/snap.zip
+      - name: Work out unused files
+        run: |
+          mkdir /tmp/s && cd /tmp/s && unzip -q ../snap.zip
+          python3 - <<'PY'
+          import json,glob
+          sizes={}
+          for l in open('_storage/documents.jsonl'):
+              d=json.loads(l); sizes[d['_id']]=d.get('size',0)
+          used=set()
+          for f in glob.glob('*/documents.jsonl'):
+              t=f.split('/')[0]
+              if t.startswith('_') or t=='uploadVersions': continue
+              txt=open(f).read()
+              for sid in sizes:
+                  if sid in txt: used.add(sid)
+          drop=[s for s in sizes if s not in used]
+          keep=sum(sizes[s] for s in used)
+          print(f"files {len(sizes)}, in use {len(used)} ({keep/1e6:.1f} MB), unused {len(drop)} ({sum(sizes[s] for s in drop)/1e6:.1f} MB)")
+          json.dump(drop,open('/tmp/drop.json','w'))
+          PY
+      - name: Delete
+        if: ${{ inputs.dry_run == 'false' }}
+        run: |
+          python3 -c "
+          import json,subprocess
+          ids=json.load(open('/tmp/drop.json'))
+          for i in range(0,len(ids),50):
+              subprocess.run(['npx','convex','run','maintenance/storage:deleteFiles',json.dumps({'ids':ids[i:i+50]})],check=True)
+          print('deleted',len(ids))
+          "
