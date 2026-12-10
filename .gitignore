@@ -1,0 +1,7 @@
+render/*.onnx
+render/*.bin
+render/model/
+render/cache_*/
+render/*.npy
+out/
+render/__pycache__/
