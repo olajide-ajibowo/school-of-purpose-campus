@@ -1,5 +1,5 @@
 import { ConvexError, v } from "convex/values";
-import { internalQuery, mutation, query } from "../_generated/server";
+import { internalMutation, internalQuery, mutation, query } from "../_generated/server";
 import type { MutationCtx } from "../_generated/server";
 import type { Id } from "../_generated/dataModel.d.ts";
 import { requireAdmin, requireStaff } from "../lib/auth.ts";
@@ -143,5 +143,22 @@ export const retrieve = internalQuery({
       .slice(0, 4)
       .map((h) => ({ title: h.sourceTitle, section: h.section, text: h.text }));
     return { titles: sources.map((s) => s.title), excerpts };
+  },
+});
+
+// Replaces (by title) a whole text source in one go, for material loaded by staff jobs.
+export const replaceSourceInternal = internalMutation({
+  args: { title: v.string(), author: v.optional(v.string()), kind: kindV, text: v.string() },
+  handler: async (ctx, args): Promise<string> => {
+    const old = (await ctx.db.query("knowledgeSources").take(200)).find((s) => s.title === args.title);
+    if (old) {
+      while ((await deleteChunkBatch(ctx, old._id)) > 0) { /* clear */ }
+      await ctx.db.delete("knowledgeSources", old._id);
+    }
+    const chunks = splitIntoChunks(args.text);
+    const id = await ctx.db.insert("knowledgeSources", { title: args.title, author: args.author, kind: args.kind, status: "indexed", chunkCount: chunks.length, updatedAt: new Date().toISOString() });
+    let n = 0;
+    for (const c of chunks) await ctx.db.insert("knowledgeChunks", { sourceId: id, sourceTitle: args.title, section: c.section, order: n++, text: c.text });
+    return `${args.title}: ${chunks.length} excerpts`;
   },
 });
