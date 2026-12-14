@@ -107,3 +107,20 @@ export const addInterviewSlots = internalMutation({
     return `${added} interview times added to ${cohort.name}`;
   },
 });
+
+// Sets an open cohort's capacity so the site shows exactly `seats` seats left.
+export const setSeatsLeft = internalMutation({
+  args: { seats: v.number(), onlyIfNow: v.optional(v.number()) },
+  handler: async (ctx, { seats, onlyIfNow }): Promise<string> => {
+    const cohorts = await ctx.db.query("cohorts").withIndex("by_isOpen", (q) => q.eq("isOpen", true)).take(50);
+    const out: string[] = [];
+    for (const c of cohorts) {
+      const taken = (await ctx.db.query("enrolments").withIndex("by_cohort", (q) => q.eq("cohortId", c._id)).take(c.capacity + 500)).length;
+      const now = Math.max(0, c.capacity - taken);
+      if (onlyIfNow !== undefined && now !== onlyIfNow) { out.push(`${c.name}: ${now} left (unchanged)`); continue; }
+      await ctx.db.patch("cohorts", c._id, { capacity: taken + seats });
+      out.push(`${c.name}: ${now} -> ${seats} left`);
+    }
+    return out.join(" | ");
+  },
+});
