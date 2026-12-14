@@ -1,4 +1,4 @@
-const CACHE_NAME = "app-assets-v4";
+const CACHE_NAME = "app-assets-v5";
 const OFFLINE_URL = "/offline.html";
 // The SPA serves the same HTML (the app shell) for every route. The last shell
 // loaded online is saved under this key so the app can open offline.
