@@ -1,0 +1,10 @@
+name: Check URLs
+on:
+  workflow_dispatch:
+    inputs:
+      urls: { required: true }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: for u in ${{ inputs.urls }}; do curl -sI "$u" | grep -iE "^HTTP|content-type|content-length" | tr '\n' ' '; echo " $u"; done
