@@ -31,7 +31,7 @@ const imageFormat = (dataUrl: string) => (dataUrl.startsWith("data:image/jpeg") 
 
 // A one-page A4 admission letter with the school's signature and stamp.
 export function buildAdmissionLetter(d: LetterData): ArrayBuffer {
-  const pdf = new jsPDF({ unit: "mm", format: "a4" });
+  const pdf = new jsPDF({ unit: "mm", format: "a4", compress: true });
   const w = pdf.internal.pageSize.getWidth();
   const h = pdf.internal.pageSize.getHeight();
   const textW = w - MARGIN * 2;
@@ -39,7 +39,7 @@ export function buildAdmissionLetter(d: LetterData): ArrayBuffer {
   // Letterhead
   pdf.setFillColor(...PURPLE).rect(0, 0, w, 6, "F");
   pdf.setFillColor(...GREEN).rect(0, 6, w, 1.5, "F");
-  if (d.logo) pdf.addImage(d.logo, imageFormat(d.logo), MARGIN, 12, 19.5, 22);
+  if (d.logo) pdf.addImage(d.logo, imageFormat(d.logo), MARGIN, 12, 19.5, 22, "logo", "SLOW");
   pdf.setFont("times", "bold").setFontSize(20).setTextColor(...PURPLE);
   pdf.text("The School of Purpose", MARGIN + 25, 23);
   pdf.setFont("helvetica", "normal").setFontSize(9).setTextColor(110);
@@ -100,8 +100,8 @@ export function buildAdmissionLetter(d: LetterData): ArrayBuffer {
   y += 4;
   pdf.text("Yours faithfully,", MARGIN, y);
   const signTop = y + 3;
-  if (d.signature) pdf.addImage(d.signature, imageFormat(d.signature), MARGIN, signTop, 48, 20);
-  if (d.stamp) pdf.addImage(d.stamp, imageFormat(d.stamp), MARGIN + 62, signTop - 6, 36, 36);
+  if (d.signature) pdf.addImage(d.signature, imageFormat(d.signature), MARGIN, signTop, 48, 20, "signature", "SLOW");
+  if (d.stamp) pdf.addImage(d.stamp, imageFormat(d.stamp), MARGIN + 62, signTop - 6, 36, 36, "stamp", "SLOW");
   y = signTop + 24;
   pdf.setDrawColor(150).setLineWidth(0.2).line(MARGIN, y, MARGIN + 60, y);
   pdf.setFont("helvetica", "bold").setFontSize(11).setTextColor(30);
