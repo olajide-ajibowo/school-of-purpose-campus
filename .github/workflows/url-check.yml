@@ -7,4 +7,4 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - run: for u in ${{ inputs.urls }}; do curl -sI "$u" | grep -iE "^HTTP|content-type|content-length" | tr '\n' ' '; echo " $u"; done
+      - run: for u in ${{ inputs.urls }}; do curl -sIL -m 20 -A "Mozilla/5.0" -o /dev/null -w "%{http_code} %{content_type} %{size_download}" "$u"; curl -sL -m 30 -A "Mozilla/5.0" -o /tmp/f -w " got=%{size_download}" "$u"; echo " $u"; done
