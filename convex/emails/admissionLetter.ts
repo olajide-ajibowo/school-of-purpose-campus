@@ -99,3 +99,13 @@ export const rebuildAll = internalAction({
     return done;
   },
 });
+
+// Sends every letter whose email never went out. Pass dryRun to only list them.
+export const resendUnsent = internalAction({
+  args: { dryRun: v.optional(v.boolean()) },
+  handler: async (ctx, { dryRun }): Promise<string> => {
+    const list = await ctx.runQuery(internal.academics.letters.unsent, {});
+    if (!dryRun) for (const l of list) await ctx.runAction(internal.emails.admissionLetter.issue, { letterId: l.id });
+    return `${dryRun ? "would send" : "sent"} ${list.length}: ${list.map((l) => `${l.name} (${l.kind})`).join(", ")}`;
+  },
+});

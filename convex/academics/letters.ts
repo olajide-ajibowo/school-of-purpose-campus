@@ -40,3 +40,12 @@ export const allIds = internalQuery({
   args: {},
   handler: async (ctx) => (await ctx.db.query("admissionLetters").take(500)).map((l) => l._id),
 });
+
+// Letters that never reached the student (email failed or was never sent).
+export const unsent = internalQuery({
+  args: {},
+  handler: async (ctx) =>
+    (await ctx.db.query("admissionLetters").take(500))
+      .filter((l) => !l.emailedAt)
+      .map((l) => ({ id: l._id, name: l.fullName, kind: l.kind ?? "provisional" })),
+});
