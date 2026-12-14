@@ -12,6 +12,7 @@ import { Progress } from "@/components/ui/progress.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { useAction } from "@/hooks/use-action.ts";
 import GradeBreakdown from "./_components/grade-breakdown.tsx";
+import GradingPolicy from "./_components/grading-policy.tsx";
 import { fmtDate } from "@/lib/dates.ts";
 
 type Enrolments = FunctionReturnType<typeof api.academics.enrolment.myEnrolments>;
@@ -115,6 +116,7 @@ export default function ResultsPage() {
       <section className="space-y-3">
         <h2 className="text-xl font-semibold">My grades</h2>
         <GradeBreakdown />
+        <GradingPolicy />
       </section>
 
       <section className="space-y-3">
