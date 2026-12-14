@@ -57,6 +57,37 @@ jobs:
       - name: Publish the built site to the "site" branch
         run: |
           cp public/.htaccess dist/.htaccess 2>/dev/null || true
+          # Keep the previous builds' page files for 14 days, so a browser still holding an
+          # older page can load it instead of showing a blank screen after a release.
+          if git fetch -q --depth 1 origin site:refs/remotes/origin/site 2>/dev/null; then
+            mkdir -p /tmp/oldsite && (git archive origin/site assets | tar -x -C /tmp/oldsite || true)
+            git show origin/site:assets-dates.txt > /tmp/oldsite/assets-dates.txt 2>/dev/null || rm -f /tmp/oldsite/assets-dates.txt
+            python3 - <<'PY'
+          import os, shutil, time
+          now = int(time.time()); keep = 14 * 86400
+          dates = {}
+          try:
+              for line in open('/tmp/oldsite/assets-dates.txt'):
+                  name, ts = line.split()
+                  dates[name] = int(ts)
+          except FileNotFoundError:
+              pass
+          out = {}
+          for name in os.listdir('dist/assets'):
+              out[name] = now
+          old = '/tmp/oldsite/assets'
+          if os.path.isdir(old):
+              for name in os.listdir(old):
+                  if name in out: continue
+                  ts = dates.get(name, now)
+                  if now - ts < keep:
+                      shutil.copy(os.path.join(old, name), os.path.join('dist/assets', name))
+                      out[name] = ts
+          with open('dist/assets-dates.txt', 'w') as f:
+              for name, ts in sorted(out.items()):
+                  f.write(f"{name} {ts}\n")
+          PY
+          fi
           cd dist
           git init -q -b site
           git add -A
