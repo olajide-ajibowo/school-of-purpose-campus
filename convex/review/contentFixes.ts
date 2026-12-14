@@ -177,3 +177,10 @@ export const upsertLinkResource = internalMutation({
     return "added";
   },
 });
+
+// Lists what BOWO's knowledge base holds.
+export const knowledgeSummary = internalQuery({
+  args: {},
+  handler: async (ctx): Promise<string> =>
+    (await ctx.db.query("knowledgeSources").take(200)).map((s) => `${s.kind} | ${s.title} | ${s.status} | ${s.chunkCount} excerpts`).join("\n") || "empty",
+});
