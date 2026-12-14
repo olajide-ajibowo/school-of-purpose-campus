@@ -1,6 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useQuery } from "convex/react";
-import { api } from "@/convex/_generated/api.js";
 import { cn } from "@/lib/utils.ts";
 
 // The website guide video. Each language is its own narrated video; the picker swaps between them.
@@ -11,6 +9,14 @@ const LANGS: { code: string; label: string; heading: string; sub: string }[] = [
   { code: "fr", label: "Français", heading: "Découvrez le campus", sub: "Un guide rapide : s'inscrire et se repérer." },
   { code: "es", label: "Español", heading: "Conoce el campus", sub: "Una guía rápida: cómo inscribirte y moverte por el campus." },
 ];
+
+// The videos are served from the website itself, not from Convex storage.
+const STATIC_VIDEOS = ["en", "fr", "es"].map((lang) => ({
+  lang,
+  url: `/media/tour/${lang}.mp4`,
+  poster: `/media/tour/${lang}.jpg` as string | null,
+}));
+const useVideos = () => STATIC_VIDEOS;
 
 function preferred(available: string[]) {
   try {
@@ -26,7 +32,7 @@ function preferred(available: string[]) {
 }
 
 export default function TourVideo({ className, compact = false, showHeading = true }: { className?: string; compact?: boolean; showHeading?: boolean }) {
-  const videos = useQuery(api.tour.videos, {});
+  const videos = useVideos();
   const available = useMemo(() => videos?.map((v) => v.lang) ?? [], [videos]);
   const [lang, setLang] = useState<string | null>(null);
   const ref = useRef<HTMLVideoElement>(null);
@@ -90,7 +96,7 @@ export default function TourVideo({ className, compact = false, showHeading = tr
 
 // Home page band: only shown once the videos exist.
 export function TourSection() {
-  const videos = useQuery(api.tour.videos, {});
+  const videos = useVideos();
   if (!videos || videos.length === 0) return null;
   return (
     <section id="guide" className="relative isolate scroll-mt-4 overflow-hidden bg-background py-16 sm:py-20">
