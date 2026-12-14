@@ -7,4 +7,9 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - run: for u in ${{ inputs.urls }}; do curl -sL -m 30 -A "Mozilla/5.0" -o /tmp/f -w "%{http_code} %{size_download} %{time_total}s" "$u"; echo " $u"; done
+      - run: |
+          for u in ${{ inputs.urls }}; do
+            echo "== $u"
+            curl -sS --http2 -m 30 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131" -H "Accept-Encoding: gzip, deflate, br" -D - -o /tmp/f "$u" | head -25
+            echo "bytes $(wc -c < /tmp/f)"
+          done
