@@ -124,3 +124,42 @@ export const setSeatsLeft = internalMutation({
     return out.join(" | ");
   },
 });
+
+// Lists a cohort's scheduled classes (title, start, lecturer).
+export const listClasses = internalQuery({
+  args: { cohortName: v.string() },
+  handler: async (ctx, { cohortName }): Promise<string> => {
+    const cohort = (await ctx.db.query("cohorts").take(200)).find((c) => c.name.toLowerCase() === cohortName.toLowerCase());
+    if (!cohort) return "no cohort";
+    const rows = (await ctx.db.query("sessions").take(2000)).filter((s) => s.cohortId === cohort._id);
+    return rows.map((s) => `${s.startsAt} | ${s.title} | ${s.lecturerName}`).sort().join("\n") || "none";
+  },
+});
+
+// Replaces one cohort's classes with the given timetable. Only this cohort's classes are touched.
+export const setTimetable = internalMutation({
+  args: {
+    cohortName: v.string(),
+    removeTitles: v.array(v.string()),
+    classes: v.array(v.object({ title: v.string(), lecturerName: v.string(), startsAt: v.string(), durationMin: v.number(), notes: v.optional(v.string()) })),
+  },
+  handler: async (ctx, { cohortName, removeTitles, classes }): Promise<string> => {
+    const cohort = (await ctx.db.query("cohorts").take(200)).find((c) => c.name.toLowerCase() === cohortName.toLowerCase());
+    if (!cohort) throw new Error(`No cohort ${cohortName}`);
+    const mine = (await ctx.db.query("sessions").take(2000)).filter((s) => s.cohortId === cohort._id);
+    let removed = 0;
+    for (const s of mine.filter((s) => removeTitles.includes(s.title))) {
+      await deleteClassData(ctx, s._id);
+      await ctx.db.delete("sessions", s._id);
+      removed++;
+    }
+    let added = 0;
+    for (const c of classes) {
+      if (mine.some((s) => s.title === c.title && s.startsAt === c.startsAt && !removeTitles.includes(s.title))) continue;
+      const id = await ctx.db.insert("sessions", { cohortId: cohort._id, ...c });
+      await scheduleClassReminder(ctx, id, c.startsAt);
+      added++;
+    }
+    return `${cohort.name}: removed ${removed}, added ${added}`;
+  },
+});
