@@ -163,3 +163,17 @@ export const setTimetable = internalMutation({
     return `${cohort.name}: removed ${removed}, added ${added}`;
   },
 });
+
+// Adds (or updates by title) a Library item that links to a file on the website.
+export const upsertLinkResource = internalMutation({
+  args: { ownerEmail: v.string(), title: v.string(), description: v.string(), category: v.string(), author: v.string(), url: v.string() },
+  handler: async (ctx, a): Promise<string> => {
+    const owner = await ctx.db.query("users").withIndex("email", (q) => q.eq("email", a.ownerEmail)).first();
+    if (!owner) throw new Error("no owner");
+    const existing = (await ctx.db.query("resources").take(1000)).find((r) => r.title === a.title);
+    const doc = { title: a.title, description: a.description, kind: "pdf" as const, category: a.category, author: a.author, url: a.url, access: "members" as const, published: true };
+    if (existing) { await ctx.db.patch("resources", existing._id, doc); return "updated"; }
+    await ctx.db.insert("resources", { ...doc, createdBy: owner._id });
+    return "added";
+  },
+});

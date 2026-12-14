@@ -6,6 +6,7 @@ import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/
 import { useProgrammeSummary } from "@/hooks/use-programme-summary.ts";
 import AdmissionsHero from "./_components/admissions-hero.tsx";
 import AdmissionSteps from "./_components/admission-steps.tsx";
+import CurriculumCard from "./_components/curriculum-card.tsx";
 import AdmissionFaq from "./_components/admission-faq.tsx";
 import CohortCard from "./_components/cohort-card.tsx";
 import PricingSection from "@/components/pricing-section.tsx";
@@ -27,6 +28,7 @@ export default function AdmissionsPage() {
     <div className="mx-auto max-w-5xl space-y-10">
       <AdmissionsHero weeks={offerings?.[0]?.counts.weeks} />
       <HandbookCard />
+      <CurriculumCard />
 
       <section className="space-y-3">
         <h2 className="text-xl font-semibold">Open cohorts</h2>
