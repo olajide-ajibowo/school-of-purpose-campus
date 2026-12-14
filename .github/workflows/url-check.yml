@@ -1,0 +1,10 @@
+name: Check URLs
+on:
+  workflow_dispatch:
+    inputs:
+      urls: { required: true }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: for u in ${{ inputs.urls }}; do curl -sL -m 30 -A "Mozilla/5.0" -o /tmp/f -w "%{http_code} %{size_download} %{time_total}s" "$u"; echo " $u"; done
