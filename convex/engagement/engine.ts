@@ -8,7 +8,7 @@ import { internal } from "../_generated/api";
 import type { Doc, Id } from "../_generated/dataModel";
 import { getViewer, requireAdmin } from "../lib/auth.ts";
 import { defaultSender, sendEmail } from "../lib/mail.ts";
-import { WELCOME_STEPS, STEP_LABELS, welcomeEmail, mondayLetterEmail, type Facts, type WelcomeStep } from "./content.ts";
+import { WELCOME_STEPS, STEP_LABELS, welcomeEmail, mondayLetterEmail, holidayEmail, christmasDayEmail, type Facts, type WelcomeStep } from "./content.ts";
 
 const DAY = 86400_000;
 const BLUEPRINT_SECTIONS = 13;
@@ -170,6 +170,9 @@ export const previewJobs = internalQuery({
     const me = await ctx.db.get("users", userId);
     if (!me?.email) throw new ConvexError({ code: "BAD_REQUEST", message: "Your account has no email address." });
     const f = await factsFor(ctx, me, await campus(ctx));
+    if (step === "christmas") {
+      return { email: me.email, jobs: [holidayEmail(f), christmasDayEmail(f)].map((b, i) => ({ subject: `[Preview ${i ? "Christmas Day" : "Holiday"}] ${b.subject}`, html: b.html, text: b.text })) };
+    }
     const steps = step ? WELCOME_STEPS.filter((s) => s === step) : [...WELCOME_STEPS];
     const jobs = steps.map((s) => { const b = welcomeEmail(s, f); return { subject: `[Preview ${STEP_LABELS[s].split(".")[0]}] ${b.subject}`, html: b.html, text: b.text }; });
     if (!step) {
@@ -211,11 +214,11 @@ export const sendPreviews = action({
 
 // Same previews, run from the backend jobs workflow for a named owner and address.
 export const sendPreviewsAs = internalAction({
-  args: { ownerEmail: v.string(), to: v.string() },
-  handler: async (ctx, { ownerEmail, to }): Promise<string> => {
+  args: { ownerEmail: v.string(), to: v.string(), step: v.optional(v.string()) },
+  handler: async (ctx, { ownerEmail, to, step }): Promise<string> => {
     const userId: Id<"users"> | null = await ctx.runQuery(internal.engagement.engine.userByEmail, { email: ownerEmail });
     if (!userId) return "no such user";
-    const { jobs } = await ctx.runQuery(internal.engagement.engine.previewJobs, { userId });
+    const { jobs } = await ctx.runQuery(internal.engagement.engine.previewJobs, { userId, step });
     const out: string[] = [];
     for (const j of jobs) {
       try { await sendPreview(to, j); out.push(`sent: ${j.subject}`); } catch (e) { out.push(`FAILED ${j.subject}: ${String(e).slice(0, 200)}`); }

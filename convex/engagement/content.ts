@@ -152,3 +152,56 @@ export function mondayLetterEmail(o: { title: string; body: string }, f: Facts):
     text: `Dear ${f.firstName},\n\n${paragraphs.join("\n\n")}\n\nOlajide Ajibowo\n\nPurpose Hour: ${ph(f)}\nhttps://schoolofpurposeglobal.com/learn`,
   };
 }
+
+// December 2026 seasonal emails. The free-books offer runs until OFFER_ENDS.
+export const OFFER_ENDS = "6 January";
+
+export function holidayEmail(f: Facts): Built {
+  const n = f.firstName;
+  return {
+    subject: `${n}, the Library is open. Every book is free this Christmas`,
+    preheader: `Every book in the campus Library is free until ${OFFER_ENDS}. Here are 12 days to unwrap your purpose.`,
+    html: page(`Every book in the campus Library is free until ${OFFER_ENDS}.`, [
+      hero({ kicker: "A Christmas gift from the School", title: "Unwrap the gift you were born with.", sub: `Every book in the campus Library is free until ${OFFER_ENDS}.` }),
+      letter([
+        `Dear ${n},`,
+        "December slows everything down. The office closes, the roads clear, and for a few days there is finally room to think.",
+        "So we are opening the Library. **Every book, free, until " + OFFER_ENDS + ".** No codes, no catch. Sign in and read.",
+        "And because a holiday can disappear in a blur of rice and visitors, here is a simple plan: twelve small steps, one a day, from Christmas to the new year. Each takes less than twenty minutes.",
+      ]),
+      label("The 12 Days of Purpose"),
+      list([
+        { title: "Days 1–3: Read", sub: "Start Everybody is Born Pregnant in the Library. Three chapters, three days." },
+        { title: "Days 4–6: Ask", sub: "Ask BOWO the questions you have never said out loud about your life." },
+        { title: "Days 7–9: Write", sub: "Open your Prophetic Blueprint and fill in Purpose, Calling and one Assignment." },
+        { title: "Days 10–12: Share", sub: "Tell your Tribe on Purpose Square one thing you discovered this year." },
+      ]),
+      button("Open the Library", "/library", `Free until ${OFFER_ENDS}.`),
+      crowd(f),
+      signature({ closing: "Merry Christmas, and see you inside,", ps: `Classes for the January cohort begin on Friday 22 January. Use the holiday to arrive ready, and bring a friend who has been asking what they're here for.` }),
+    ]),
+    text: `Dear ${n},\n\nEvery book in the campus Library is free until ${OFFER_ENDS}. No codes, no catch.\n\nThe 12 Days of Purpose:\nDays 1–3: Read Everybody is Born Pregnant.\nDays 4–6: Ask BOWO your biggest questions.\nDays 7–9: Write your Prophetic Blueprint.\nDays 10–12: Share one discovery with your Tribe.\n\nOpen the Library: https://schoolofpurposeglobal.com/library\n\nMerry Christmas,\nOlajide Ajibowo`,
+  };
+}
+
+export function christmasDayEmail(f: Facts): Built {
+  const n = f.firstName;
+  return {
+    subject: `Merry Christmas, ${n}`,
+    preheader: "He was born with a purpose. So were you.",
+    html: page("He was born with a purpose. So were you.", [
+      hero({ kicker: "25 December", title: "He was born with a purpose. So were you." }),
+      letter([
+        `Dear ${n},`,
+        "Before the manger, before the shepherds, before the star, the purpose was already spoken: *“For unto us a child is born… and the government shall be upon his shoulder.”* (Isaiah 9:6)",
+        "Jesus did not arrive and then go looking for a reason. He was born carrying one.",
+        "That is the whole message of this School. **Everybody is born pregnant**, carrying something heaven placed in them before their first breath. Christmas is the proof that God sends nobody into the world empty-handed.",
+        "So today, between the food and the family photos, take one quiet minute and ask: *what did I come carrying?*",
+        "Thank you for being part of this campus this year. It has been an honour to walk with you.",
+      ]),
+      button("Unwrap your Blueprint", "/blueprint", `Every Library book is still free until ${OFFER_ENDS}.`),
+      signature({ closing: "Merry Christmas, from my family to yours,", ps: "If someone at your table keeps asking why they're here, forward them this email. Admission to the January cohort is free." }),
+    ]),
+    text: `Dear ${n},\n\nBefore the manger, the purpose was already spoken: "For unto us a child is born… and the government shall be upon his shoulder." (Isaiah 9:6)\n\nJesus was born carrying a purpose. So were you. Everybody is born pregnant.\n\nTake one quiet minute today and ask: what did I come carrying?\n\nUnwrap your Blueprint: https://schoolofpurposeglobal.com/blueprint\n\nMerry Christmas,\nOlajide Ajibowo`,
+  };
+}
