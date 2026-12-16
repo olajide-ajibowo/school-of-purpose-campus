@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      chapel:
+        description: "true = also publish new Chapel study data"
+        default: "false"
 
 concurrency: deploy
 
@@ -96,8 +100,12 @@ jobs:
           git fetch -q --depth 1 origin bible-audio:refs/remotes/origin/bible-audio
           git read-tree --prefix=bible-audio/ origin/bible-audio
           # Chapel study data (Bible text, cross-references, commentaries) lives on its own branch too.
-          if git fetch -q --depth 1 origin chapel-data:refs/remotes/origin/chapel-data 2>/dev/null; then
-            git read-tree --prefix=chapel/ origin/chapel-data
+          # It is large, so a normal release keeps the copy already live; only a run with
+          # "[chapel]" in the commit message (or a manual run asking for it) publishes new data.
+          if [[ "${{ github.event.head_commit.message }}" == *"[chapel]"* || "${{ inputs.chapel }}" == "true" ]]; then
+            git fetch -q --depth 1 origin chapel-data:refs/remotes/origin/chapel-data && git read-tree --prefix=chapel/ origin/chapel-data
+          elif git fetch -q --depth 1 origin site:refs/remotes/origin/site 2>/dev/null && git rev-parse -q --verify origin/site:chapel >/dev/null; then
+            git read-tree --prefix=chapel/ origin/site:chapel
           fi
           git -c user.name="deploy" -c user.email="deploy@users.noreply.github.com" commit -qm "Site build ${GITHUB_SHA::7}"
           git push -f origin site

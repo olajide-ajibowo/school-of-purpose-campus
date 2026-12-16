@@ -1,0 +1,14 @@
+name: Publish Chapel data at night
+on:
+  schedule:
+    - cron: "0 1 17 12 *"   # 17 December, 2am Lagos time, when the site is quiet
+  workflow_dispatch:
+permissions:
+  actions: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run deploy.yml --repo ${{ github.repository }} --ref main -f chapel=true
+        env:
+          GH_TOKEN: ${{ github.token }}

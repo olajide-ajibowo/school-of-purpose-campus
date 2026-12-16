@@ -40,10 +40,14 @@ export function canSee(r: Doc<"resources">, staff: boolean, enrolled: boolean): 
   return access === "members" || access === "pass" || enrolled;
 }
 
+// Christmas 2026: every Campus Pass book is free for all students from 18 December to 6 January (Lagos time).
+export const OPEN_LIBRARY = { from: Date.parse("2026-12-18T00:00:00+01:00"), until: Date.parse("2027-01-07T00:00:00+01:00") };
+export const libraryOpen = (now = Date.now()) => now >= OPEN_LIBRARY.from && now < OPEN_LIBRARY.until;
+
 // Whether the item can be opened.
 export function canOpen(r: Doc<"resources">, staff: boolean, enrolled: boolean, paid: boolean): boolean {
   if (!canSee(r, staff, enrolled)) return false;
-  return staff || (r.access ?? "members") !== "pass" || paid;
+  return staff || (r.access ?? "members") !== "pass" || paid || libraryOpen();
 }
 
 async function viewerRights(ctx: QueryCtx, user: Doc<"users">) {
