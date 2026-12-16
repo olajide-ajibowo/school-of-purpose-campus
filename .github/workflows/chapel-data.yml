@@ -12,7 +12,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install pysword >/dev/null
-      - run: python3 tools/chapel/${{ inputs.script }}
+      - run: |
+          python3 tools/chapel/${{ inputs.script }} > /tmp/out.txt 2>&1 || echo "EXIT $?" >> /tmp/out.txt
+          tail -50 /tmp/out.txt
+          mkdir -p /tmp/po && cp /tmp/out.txt /tmp/po/out.txt && cd /tmp/po && git init -q -b probe-out && git add -A && git -c user.name=bot -c user.email=b@l commit -qm out
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" && git push -f -q origin probe-out
       - if: inputs.commit == 'true'
         run: |
           git config user.name chapel-bot; git config user.email chapel@local
