@@ -13,7 +13,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { useIsMobile } from "@/hooks/use-mobile.ts";
 import { type Catalogue, type Chapter, entryFor, loadCatalogue, loadChapter, parseRef, registerBooks, safeHtml } from "./_lib/data.ts";
 
-type Tr = "web" | "kjv";
+type Tr = "bsb" | "kjv";
 
 export default function ChapelStudyPage() {
   const params = useParams();
@@ -22,7 +22,7 @@ export default function ChapelStudyPage() {
   const [cat, setCat] = useState<Catalogue | null>(null);
   const [chapter, setChapter] = useState<Chapter | null>(null);
   const [failed, setFailed] = useState(false);
-  const [tr, setTr] = useState<Tr>(() => (localStorage.getItem("chapel:tr") as Tr) || "web");
+  const [tr, setTr] = useState<Tr>(() => (localStorage.getItem("chapel:tr") === "kjv" ? "kjv" : "bsb"));
 
   const osis = params.osis ?? "John";
   const chapterNo = Number(params.chapter ?? 1);
@@ -75,7 +75,7 @@ export default function ChapelStudyPage() {
             </SelectContent>
           </Select>
           <ToggleGroup type="single" value={tr} onValueChange={(v) => v && setTr(v as Tr)} className="rounded-lg bg-white/10 p-0.5">
-            <ToggleGroupItem value="web" className="px-3 text-white data-[state=on]:bg-white data-[state=on]:text-foreground">WEB</ToggleGroupItem>
+            <ToggleGroupItem value="bsb" className="px-3 text-white data-[state=on]:bg-white data-[state=on]:text-foreground">BSB</ToggleGroupItem>
             <ToggleGroupItem value="kjv" className="px-3 text-white data-[state=on]:bg-white data-[state=on]:text-foreground">KJV</ToggleGroupItem>
           </ToggleGroup>
         </div>

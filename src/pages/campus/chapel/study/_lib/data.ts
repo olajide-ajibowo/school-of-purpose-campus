@@ -5,7 +5,7 @@ export type CommentaryInfo = { id: string; name: string; author: string; year: n
 export type Catalogue = { books: BookInfo[]; translations: { id: string; name: string }[]; commentaries: CommentaryInfo[] };
 export type Chapter = {
   book: string; osis: string; chapter: number; verses: number;
-  kjv: string[]; web: string[];
+  kjv: string[]; bsb: string[];
   xref: Record<string, string[]>;
   c: Record<string, { v: number; h: string }[]>;
 };

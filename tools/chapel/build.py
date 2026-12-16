@@ -71,22 +71,48 @@ def refs(s):
 kjv = mods.get_bible_from_module(lower["kjv"])
 books = kjv.get_structure().get_books()
 allbooks = books["ot"] + books["nt"]
+
+TSK_ABBR = "Ge Ex Le Nu De Jos Jud Ru 1Sa 2Sa 1Ki 2Ki 1Ch 2Ch Ezr Ne Es Job Ps Pr Ec So Isa Jer La Eze Da Ho Joe Am Ob Jon Mic Na Hab Zep Hag Zec Mal Mt Mr Lu Joh Ac Ro 1Co 2Co Ga Eph Php Col 1Th 2Th 1Ti 2Ti Tit Phm Heb Jas 1Pe 2Pe 1Jo 2Jo 3Jo Jude Re".split()
+def tsk_refs(raw, book_index, chapter):
+    """TSK writes refs like 'Lu 2:14; Ro 5:8; 2Co 5:19-21; 1:14,18; 15' (later ones relative to the current verse)."""
+    out = []
+    for block in re.findall(r"<scripRef[^>]*>(.*?)</scripRef>", raw or "", re.S):
+        b, c = book_index, chapter
+        for part in re.split(r";", block):
+            part = part.strip()
+            m = re.match(r"^([1-3]?[A-Za-z]+)\s+(.*)$", part)
+            if m and m.group(1) in TSK_ABBR:
+                b = TSK_ABBR.index(m.group(1)); part = m.group(2)
+            for piece in part.split(","):
+                piece = piece.strip()
+                mm = re.match(r"^(\d+):(\d+)", piece)
+                if mm:
+                    c = int(mm.group(1)); v = int(mm.group(2))
+                else:
+                    mm = re.match(r"^(\d+)", piece)
+                    if not mm: continue
+                    v = int(mm.group(1))
+                if b < len(allbooks):
+                    out.append(f"{allbooks[b].osis_name}.{c}.{v}")
+    seen = set(); res = []
+    for r in out:
+        if r not in seen: seen.add(r); res.append(r)
+    return res
 catalogue_books = []
 avail = {c[0]: mods.get_bible_from_module(lower[c[0].lower()]) for c in ok if c[0].lower() in lower}
 tsk = mods.get_bible_from_module(lower["tsk"]) if "tsk" in lower else None
 
-# World English Bible, verse per line, from eBible.org (public domain).
-web = {}
+# Berean Standard Bible (public domain since 2023), from the scrollmapper bible_databases project.
+bsb = {}
 try:
-    d = urllib.request.urlopen("https://ebible.org/Scriptures/engwebp_vpl.zip", timeout=300).read()
-    z = zipfile.ZipFile(io.BytesIO(d))
-    name = [n for n in z.namelist() if n.endswith("_vpl.txt")][0]
-    for line in z.read(name).decode("utf-8-sig").splitlines():
-        m = re.match(r"^(\w+) (\d+):(\d+) (.*)$", line)
-        if m: web[(m.group(1).upper(), int(m.group(2)), int(m.group(3)))] = m.group(4).strip()
-    print("WEB verses", len(web))
+    d = json.load(urllib.request.urlopen("https://raw.githubusercontent.com/scrollmapper/bible_databases/master/formats/json/BSB.json", timeout=300))
+    for bi_, bk_ in enumerate(d["books"]):
+        for c_ in bk_["chapters"]:
+            for v_ in c_["verses"]:
+                bsb[(bi_, c_["chapter"], v_["verse"])] = v_["text"].strip()
+    print("BSB verses", len(bsb))
 except Exception as e:
-    print("WEB failed", e)
+    print("BSB failed", e)
 USFM = {}  # pysword osis name -> USFM book code used by eBible
 codes = "GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV".split()
 coverage = {c[0]: 0 for c in ok}
@@ -94,12 +120,12 @@ for bi, bk in enumerate(allbooks):
     os.makedirs(f"{OUT}/{bk.osis_name}", exist_ok=True)
     for ch in range(1, bk.num_chapters + 1):
         nv = bk.chapter_lengths[ch - 1]
-        out = {"book": bk.name, "osis": bk.osis_name, "chapter": ch, "verses": nv, "kjv": [], "web": [], "xref": {}, "c": {}}
+        out = {"book": bk.name, "osis": bk.osis_name, "chapter": ch, "verses": nv, "kjv": [], "bsb": [], "xref": {}, "c": {}}
         for v in range(1, nv + 1):
             out["kjv"].append(kjv.get(books=[bk.osis_name.lower()], chapters=[ch], verses=[v], clean=True).strip())
-            out["web"].append(web.get((codes[bi], ch, v), ""))
+            out["bsb"].append(bsb.get((bi, ch, v), ""))
             if tsk:
-                r = refs(tsk.get(books=[bk.osis_name.lower()], chapters=[ch], verses=[v], clean=False))
+                r = tsk_refs(tsk.get(books=[bk.osis_name.lower()], chapters=[ch], verses=[v], clean=False), bi, ch)
                 if r: out["xref"][v] = r[:40]
         for mid, mod in avail.items():
             entries = []
@@ -109,6 +135,7 @@ for bi, bk in enumerate(allbooks):
                 except Exception:
                     raw = ""
                 h = clean(raw)
+                if "No Commentary on these verses is yet included" in h: h = ""
                 if h and (not entries or entries[-1]["h"] != h):
                     entries.append({"v": v, "h": h})
             if entries:
@@ -120,7 +147,7 @@ for bi, bk in enumerate(allbooks):
 
 json.dump({
   "books": catalogue_books,
-  "translations": [{"id": "web", "name": "World English Bible"}, {"id": "kjv", "name": "King James Version"}],
+  "translations": [{"id": "bsb", "name": "Berean Standard Bible"}, {"id": "kjv", "name": "King James Version"}],
   "commentaries": [{"id": c[0], "name": c[1], "author": c[2], "year": c[3], "chapters": coverage[c[0]]} for c in ok if coverage.get(c[0])],
 }, open(f"{OUT}/index.json", "w"), ensure_ascii=False, indent=1)
 print("coverage", coverage)
