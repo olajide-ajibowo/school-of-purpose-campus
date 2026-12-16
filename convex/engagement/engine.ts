@@ -234,3 +234,52 @@ export const userByEmail = internalQuery({
 
 // Exposed for the Monday Letter sender.
 export { campus, factsFor, wants, modeOf };
+
+// ---- Seasonal campaigns (Christmas 2026): one email to every student, once. ----
+const SEASONAL = { holiday: holidayEmail, christmas: christmasDayEmail } as const;
+type SeasonKind = keyof typeof SEASONAL;
+const seasonKind = v.union(v.literal("holiday"), v.literal("christmas"));
+
+export const seasonalBatch = internalQuery({
+  args: { kind: seasonKind, limit: v.number() },
+  handler: async (ctx, { kind, limit }): Promise<{ jobs: Job[]; remaining: number }> => {
+    const c = await campus(ctx);
+    const everyone = (await ctx.db.query("users").take(20000)).filter((u) => (!u.role || u.role === "student") && u.email && !u.deletionRequestedAt);
+    const jobs: Job[] = [];
+    let remaining = 0;
+    for (const u of everyone) {
+      const key = `season:${kind}`;
+      if (await ctx.db.query("engagementSends").withIndex("by_user_and_key", (q) => q.eq("userId", u._id).eq("key", key)).first()) continue;
+      if (!(await wants(ctx, u._id, "engagement"))) continue;
+      remaining++;
+      if (jobs.length >= limit) continue;
+      const built = SEASONAL[kind as SeasonKind](await factsFor(ctx, u, c));
+      jobs.push({ userId: u._id, email: u.email!, key, subject: built.subject, html: built.html, text: built.text });
+    }
+    return { jobs, remaining };
+  },
+});
+
+// Sends a seasonal email to students who haven't had it, up to the free plan's daily limit,
+// and carries on the next day if more are waiting. dryRun only counts.
+export const sendSeasonal = internalAction({
+  args: { kind: seasonKind, dryRun: v.optional(v.boolean()) },
+  handler: async (ctx, { kind, dryRun }): Promise<string> => {
+    const room = dailyCap() - (await ctx.runQuery(internal.engagement.engine.sentToday, {}));
+    const { jobs, remaining } = await ctx.runQuery(internal.engagement.engine.seasonalBatch, { kind, limit: dryRun ? 0 : Math.max(0, room) });
+    if (dryRun) return `${kind}: ${remaining} students would receive it (room today: ${room})`;
+    const ok = await deliver(jobs, (j) => ctx.runMutation(internal.engagement.engine.record, { userId: j.userId, key: j.key }));
+    const left = remaining - ok;
+    if (left > 0) await ctx.scheduler.runAfter(DAY, internal.engagement.engine.sendSeasonal, { kind });
+    return `${kind}: sent ${ok}, still to send ${left}`;
+  },
+});
+
+// Schedules a seasonal email for a set time (ISO, UTC).
+export const scheduleSeasonal = internalMutation({
+  args: { kind: seasonKind, at: v.string() },
+  handler: async (ctx, { kind, at }): Promise<string> => {
+    const id: string = await ctx.scheduler.runAt(new Date(at).getTime(), internal.engagement.engine.sendSeasonal, { kind });
+    return `${kind} scheduled for ${at} (${id})`;
+  },
+});
