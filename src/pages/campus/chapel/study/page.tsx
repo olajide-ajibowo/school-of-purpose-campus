@@ -87,7 +87,7 @@ export default function ChapelStudyPage() {
             <div className="space-y-3">{Array.from({ length: 10 }, (_, i) => <Skeleton key={i} className="h-5 w-full" />)}</div>
           ) : (
             <ol className="space-y-1 font-serif text-[17px] leading-8">
-              {chapter[tr].map((text, i) => {
+              {(chapter[tr] ?? chapter.kjv).map((text, i) => {
                 const v = i + 1;
                 const on = v === verse;
                 return (
@@ -139,7 +139,7 @@ function VerseStudy({ cat, chapter, verse, tr, lensNote, canEdit, onGo }: {
   onGo: (osis: string, chapter: number, verse?: number | null) => void;
 }) {
   const ref = `${chapter.book} ${chapter.chapter}:${verse}`;
-  const text = chapter[tr][verse - 1] || chapter.kjv[verse - 1];
+  const text = chapter[tr]?.[verse - 1] || chapter.kjv[verse - 1];
   const xrefs = (chapter.xref[String(verse)] ?? []).map((r) => ({ raw: r, at: parseRef(r) })).filter((x) => x.at);
   const commentaries = (cat?.commentaries ?? [])
     .map((c) => ({ info: c, entry: entryFor(chapter.c[c.id], verse), intro: chapter.c[c.id]?.find((e) => e.v === 0) }))
