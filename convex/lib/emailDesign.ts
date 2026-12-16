@@ -161,3 +161,11 @@ export function questionNote(o: { greeting: string; lead: string[]; question: st
 <p style="margin:22px 0 0;font-family:${SANS};font-size:12px;line-height:1.7;color:#8b8295;text-align:center">The School of Purpose Global Ltd · <a href="${site()}" style="color:#6b2fa3">schoolofpurposeglobal.com</a><br><a href="${site()}/settings" style="color:#6b2fa3">Choose which emails you get</a></p>
 </td></tr></table></body></html>`;
 }
+
+// Tap-to-answer replies inside the main design. Each opens the reader's email app with the answer filled in.
+export function answerChips(o: { answers: string[]; replyTo: string; firstName: string }): string {
+  const chips = o.answers.map((a, i) => `<tr><td style="padding:0 0 10px">
+    <a href="mailto:${esc(o.replyTo)}?subject=${encodeURIComponent(`${o.firstName}: ${a}`)}" style="display:block;background:${i === 0 ? "#4b1d7a" : "#f6f1fa"};border-radius:12px;padding:16px 18px;font-family:${SANS};font-size:15px;font-weight:bold;color:${i === 0 ? "#ffffff" : PLUM};text-decoration:none">${esc(a)}<span style="float:right;color:${i === 0 ? "#9ff0bf" : "#2f9e6b"}">→</span></a></td></tr>`).join("");
+  return `<tr><td style="padding:4px 44px 4px"><table width="100%" cellpadding="0" cellspacing="0">${chips}</table>
+    <p style="margin:6px 0 0;font-family:${SANS};font-size:13px;color:#8b8295;text-align:center">Tap one and press send. It comes straight to me.</p></td></tr>`;
+}
