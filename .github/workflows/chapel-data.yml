@@ -1,0 +1,19 @@
+name: Chapel data tools
+on:
+  workflow_dispatch:
+    inputs:
+      script: { description: "Python script under tools/chapel to run", required: true }
+      commit: { description: "true = commit public/chapel changes", default: "false" }
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pysword >/dev/null
+      - run: python3 tools/chapel/${{ inputs.script }}
+      - if: inputs.commit == 'true'
+        run: |
+          git config user.name chapel-bot; git config user.email chapel@local
+          git add public/chapel && git commit -qm "Chapel data: ${{ inputs.script }}" && git pull --rebase -q && git push -q || echo nothing
