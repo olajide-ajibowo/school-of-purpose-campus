@@ -127,3 +127,37 @@ export function plainNote(paragraphs: string[]): string {
 export function lagosTime(iso: string): string {
   return new Date(Date.parse(iso) + 3600_000).toLocaleString("en-GB", { weekday: "long", hour: "numeric", minute: "2-digit", hour12: true, timeZone: "UTC" }).replace(":00", "").replace(" am", "am").replace(" pm", "pm") + " Lagos time";
 }
+
+// A personal note from Olajide: one big question and tap-to-answer replies.
+// Each answer opens the reader's email app with the subject already filled in.
+export function questionNote(o: { greeting: string; lead: string[]; question: string; answers: string[]; replyTo: string; preheader: string; firstName: string }): string {
+  const chips = o.answers.map((a) => `<tr><td style="padding:0 0 10px">
+    <a href="mailto:${esc(o.replyTo)}?subject=${encodeURIComponent(`${o.firstName}: ${a}`)}" style="display:block;border:2px solid #d9cce6;border-radius:12px;padding:14px 16px;font-family:${SANS};font-size:15px;font-weight:bold;color:${PLUM};text-decoration:none">${esc(a)} <span style="float:right;color:#2f9e6b">→</span></a></td></tr>`).join("");
+  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;background:#efeaf4">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(o.preheader)}${"&nbsp;&zwnj;".repeat(40)}</div>
+<table width="100%" cellpadding="0" cellspacing="0" style="background:#efeaf4;padding:28px 10px 36px"><tr><td align="center">
+<table width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background:#ffffff;border-radius:22px;overflow:hidden;border-top:6px solid #3fd17c">
+<tr><td style="padding:34px 40px 0">
+  <table cellpadding="0" cellspacing="0"><tr>
+    <td><div style="width:52px;height:52px;border-radius:50%;background:#4b1d7a;color:#fff;font-family:${SERIF};font-size:19px;line-height:52px;text-align:center">OA</div></td>
+    <td style="padding-left:14px;font-family:${SANS}"><p style="margin:0;font-family:${SERIF};font-size:19px;color:${PLUM}">Olajide Ajibowo</p><p style="margin:0;font-size:13px;color:#7a7085">A personal note</p></td>
+  </tr></table>
+</td></tr>
+<tr><td style="padding:26px 40px 0;font-family:${SANS};font-size:16px;line-height:1.7;color:${INK}">
+  <p style="margin:0 0 12px">${esc(o.greeting)}</p>
+  ${o.lead.map((p) => `<p style="margin:0 0 12px">${esc(p)}</p>`).join("")}
+</td></tr>
+<tr><td style="padding:14px 40px 6px"><table width="100%" cellpadding="0" cellspacing="0" style="background:#f6f1fa;border-radius:16px"><tr><td style="padding:26px 24px">
+  <p style="margin:0;font-family:${SERIF};font-size:30px;line-height:1.2;color:${PLUM}">${esc(o.question)}</p>
+  <p style="margin:10px 0 18px;font-family:${SANS};font-size:14px;color:#6f6480">Tap the one that fits. It comes straight to me.</p>
+  <table width="100%" cellpadding="0" cellspacing="0">${chips}</table>
+</td></tr></table></td></tr>
+<tr><td style="padding:18px 40px 36px;font-family:${SANS};font-size:15px;line-height:1.7;color:#5e5468">
+  <p style="margin:0">Or just hit reply and tell me in your own words. Even one line helps.</p>
+  <p style="margin:18px 0 0;font-family:${SERIF};font-size:20px;color:${PLUM}">Olajide</p>
+</td></tr>
+</table>
+<p style="margin:22px 0 0;font-family:${SANS};font-size:12px;line-height:1.7;color:#8b8295;text-align:center">The School of Purpose Global Ltd · <a href="${site()}" style="color:#6b2fa3">schoolofpurposeglobal.com</a><br><a href="${site()}/settings" style="color:#6b2fa3">Choose which emails you get</a></p>
+</td></tr></table></body></html>`;
+}

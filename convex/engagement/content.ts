@@ -1,6 +1,6 @@
 // What the engagement emails say. Each builder takes one person's real details and returns a
 // finished email. No database access here, so the wording is easy to read and change.
-import { button, eventCard, hero, label, lagosTime, letter, list, page, plainNote, proof, signature, timeline } from "../lib/emailDesign.ts";
+import { button, eventCard, hero, label, lagosTime, letter, list, page, proof, questionNote, signature, timeline } from "../lib/emailDesign.ts";
 
 export type Facts = {
   firstName: string;
@@ -128,7 +128,15 @@ export function welcomeEmail(step: WelcomeStep, f: Facts): Built {
       return {
         subject: `${n}, a quick question from me`,
         preheader: "Is anything getting in the way?",
-        html: plainNote([`Hi ${n},`, "It's been two weeks since you joined, and I noticed you haven't had much chance to settle in yet. That's completely fine. Life is busy.", "Can I ask: is anything getting in the way? Something confusing on the campus, a question about the programme, or just a hard season?", "Just hit reply and tell me. Even one line helps, and it comes straight to me."]),
+        html: questionNote({
+          firstName: n,
+          preheader: "Is anything getting in the way?",
+          greeting: `Hi ${n},`,
+          lead: ["It's been two weeks since you joined, and I noticed you haven't had much chance to settle in yet. That's completely fine. Life is busy."],
+          question: "Is anything getting in the way?",
+          answers: ["Something on the campus is confusing", "I have a question about the programme", "It's a hard season right now", "I'm fine, just busy"],
+          replyTo: "hello@schoolofpurposeglobal.com",
+        }),
         text: `Hi ${n},\n\nIt's been two weeks since you joined. Is anything getting in the way? Just reply and tell me. Even one line helps.\n\nOlajide`,
       };
   }
