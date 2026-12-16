@@ -1,0 +1,552 @@
+{
+ "books": [
+  {
+   "osis": "Gen",
+   "name": "Genesis",
+   "chapters": 50,
+   "testament": "ot"
+  },
+  {
+   "osis": "Exod",
+   "name": "Exodus",
+   "chapters": 40,
+   "testament": "ot"
+  },
+  {
+   "osis": "Lev",
+   "name": "Leviticus",
+   "chapters": 27,
+   "testament": "ot"
+  },
+  {
+   "osis": "Num",
+   "name": "Numbers",
+   "chapters": 36,
+   "testament": "ot"
+  },
+  {
+   "osis": "Deut",
+   "name": "Deuteronomy",
+   "chapters": 34,
+   "testament": "ot"
+  },
+  {
+   "osis": "Josh",
+   "name": "Joshua",
+   "chapters": 24,
+   "testament": "ot"
+  },
+  {
+   "osis": "Judg",
+   "name": "Judges",
+   "chapters": 21,
+   "testament": "ot"
+  },
+  {
+   "osis": "Ruth",
+   "name": "Ruth",
+   "chapters": 4,
+   "testament": "ot"
+  },
+  {
+   "osis": "1Sam",
+   "name": "I Samuel",
+   "chapters": 31,
+   "testament": "ot"
+  },
+  {
+   "osis": "2Sam",
+   "name": "II Samuel",
+   "chapters": 24,
+   "testament": "ot"
+  },
+  {
+   "osis": "1Kgs",
+   "name": "I Kings",
+   "chapters": 22,
+   "testament": "ot"
+  },
+  {
+   "osis": "2Kgs",
+   "name": "II Kings",
+   "chapters": 25,
+   "testament": "ot"
+  },
+  {
+   "osis": "1Chr",
+   "name": "I Chronicles",
+   "chapters": 29,
+   "testament": "ot"
+  },
+  {
+   "osis": "2Chr",
+   "name": "II Chronicles",
+   "chapters": 36,
+   "testament": "ot"
+  },
+  {
+   "osis": "Ezra",
+   "name": "Ezra",
+   "chapters": 10,
+   "testament": "ot"
+  },
+  {
+   "osis": "Neh",
+   "name": "Nehemiah",
+   "chapters": 13,
+   "testament": "ot"
+  },
+  {
+   "osis": "Esth",
+   "name": "Esther",
+   "chapters": 10,
+   "testament": "ot"
+  },
+  {
+   "osis": "Job",
+   "name": "Job",
+   "chapters": 42,
+   "testament": "ot"
+  },
+  {
+   "osis": "Ps",
+   "name": "Psalms",
+   "chapters": 150,
+   "testament": "ot"
+  },
+  {
+   "osis": "Prov",
+   "name": "Proverbs",
+   "chapters": 31,
+   "testament": "ot"
+  },
+  {
+   "osis": "Eccl",
+   "name": "Ecclesiastes",
+   "chapters": 12,
+   "testament": "ot"
+  },
+  {
+   "osis": "Song",
+   "name": "Song of Solomon",
+   "chapters": 8,
+   "testament": "ot"
+  },
+  {
+   "osis": "Isa",
+   "name": "Isaiah",
+   "chapters": 66,
+   "testament": "ot"
+  },
+  {
+   "osis": "Jer",
+   "name": "Jeremiah",
+   "chapters": 52,
+   "testament": "ot"
+  },
+  {
+   "osis": "Lam",
+   "name": "Lamentations",
+   "chapters": 5,
+   "testament": "ot"
+  },
+  {
+   "osis": "Ezek",
+   "name": "Ezekiel",
+   "chapters": 48,
+   "testament": "ot"
+  },
+  {
+   "osis": "Dan",
+   "name": "Daniel",
+   "chapters": 12,
+   "testament": "ot"
+  },
+  {
+   "osis": "Hos",
+   "name": "Hosea",
+   "chapters": 14,
+   "testament": "ot"
+  },
+  {
+   "osis": "Joel",
+   "name": "Joel",
+   "chapters": 3,
+   "testament": "ot"
+  },
+  {
+   "osis": "Amos",
+   "name": "Amos",
+   "chapters": 9,
+   "testament": "ot"
+  },
+  {
+   "osis": "Obad",
+   "name": "Obadiah",
+   "chapters": 1,
+   "testament": "ot"
+  },
+  {
+   "osis": "Jonah",
+   "name": "Jonah",
+   "chapters": 4,
+   "testament": "ot"
+  },
+  {
+   "osis": "Mic",
+   "name": "Micah",
+   "chapters": 7,
+   "testament": "ot"
+  },
+  {
+   "osis": "Nah",
+   "name": "Nahum",
+   "chapters": 3,
+   "testament": "ot"
+  },
+  {
+   "osis": "Hab",
+   "name": "Habakkuk",
+   "chapters": 3,
+   "testament": "ot"
+  },
+  {
+   "osis": "Zeph",
+   "name": "Zephaniah",
+   "chapters": 3,
+   "testament": "ot"
+  },
+  {
+   "osis": "Hag",
+   "name": "Haggai",
+   "chapters": 2,
+   "testament": "ot"
+  },
+  {
+   "osis": "Zech",
+   "name": "Zechariah",
+   "chapters": 14,
+   "testament": "ot"
+  },
+  {
+   "osis": "Mal",
+   "name": "Malachi",
+   "chapters": 4,
+   "testament": "ot"
+  },
+  {
+   "osis": "Matt",
+   "name": "Matthew",
+   "chapters": 28,
+   "testament": "nt"
+  },
+  {
+   "osis": "Mark",
+   "name": "Mark",
+   "chapters": 16,
+   "testament": "nt"
+  },
+  {
+   "osis": "Luke",
+   "name": "Luke",
+   "chapters": 24,
+   "testament": "nt"
+  },
+  {
+   "osis": "John",
+   "name": "John",
+   "chapters": 21,
+   "testament": "nt"
+  },
+  {
+   "osis": "Acts",
+   "name": "Acts",
+   "chapters": 28,
+   "testament": "nt"
+  },
+  {
+   "osis": "Rom",
+   "name": "Romans",
+   "chapters": 16,
+   "testament": "nt"
+  },
+  {
+   "osis": "1Cor",
+   "name": "I Corinthians",
+   "chapters": 16,
+   "testament": "nt"
+  },
+  {
+   "osis": "2Cor",
+   "name": "II Corinthians",
+   "chapters": 13,
+   "testament": "nt"
+  },
+  {
+   "osis": "Gal",
+   "name": "Galatians",
+   "chapters": 6,
+   "testament": "nt"
+  },
+  {
+   "osis": "Eph",
+   "name": "Ephesians",
+   "chapters": 6,
+   "testament": "nt"
+  },
+  {
+   "osis": "Phil",
+   "name": "Philippians",
+   "chapters": 4,
+   "testament": "nt"
+  },
+  {
+   "osis": "Col",
+   "name": "Colossians",
+   "chapters": 4,
+   "testament": "nt"
+  },
+  {
+   "osis": "1Thess",
+   "name": "I Thessalonians",
+   "chapters": 5,
+   "testament": "nt"
+  },
+  {
+   "osis": "2Thess",
+   "name": "II Thessalonians",
+   "chapters": 3,
+   "testament": "nt"
+  },
+  {
+   "osis": "1Tim",
+   "name": "I Timothy",
+   "chapters": 6,
+   "testament": "nt"
+  },
+  {
+   "osis": "2Tim",
+   "name": "II Timothy",
+   "chapters": 4,
+   "testament": "nt"
+  },
+  {
+   "osis": "Titus",
+   "name": "Titus",
+   "chapters": 3,
+   "testament": "nt"
+  },
+  {
+   "osis": "Phlm",
+   "name": "Philemon",
+   "chapters": 1,
+   "testament": "nt"
+  },
+  {
+   "osis": "Heb",
+   "name": "Hebrews",
+   "chapters": 13,
+   "testament": "nt"
+  },
+  {
+   "osis": "Jas",
+   "name": "James",
+   "chapters": 5,
+   "testament": "nt"
+  },
+  {
+   "osis": "1Pet",
+   "name": "I Peter",
+   "chapters": 5,
+   "testament": "nt"
+  },
+  {
+   "osis": "2Pet",
+   "name": "II Peter",
+   "chapters": 3,
+   "testament": "nt"
+  },
+  {
+   "osis": "1John",
+   "name": "I John",
+   "chapters": 5,
+   "testament": "nt"
+  },
+  {
+   "osis": "2John",
+   "name": "II John",
+   "chapters": 1,
+   "testament": "nt"
+  },
+  {
+   "osis": "3John",
+   "name": "III John",
+   "chapters": 1,
+   "testament": "nt"
+  },
+  {
+   "osis": "Jude",
+   "name": "Jude",
+   "chapters": 1,
+   "testament": "nt"
+  },
+  {
+   "osis": "Rev",
+   "name": "Revelation of John",
+   "chapters": 22,
+   "testament": "nt"
+  }
+ ],
+ "translations": [
+  {
+   "id": "bsb",
+   "name": "Berean Standard Bible"
+  },
+  {
+   "id": "kjv",
+   "name": "King James Version"
+  }
+ ],
+ "commentaries": [
+  {
+   "id": "MHC",
+   "name": "Matthew Henry's Complete Commentary",
+   "author": "Matthew Henry",
+   "year": 1706,
+   "chapters": 1189
+  },
+  {
+   "id": "MHCC",
+   "name": "Matthew Henry's Concise Commentary",
+   "author": "Matthew Henry",
+   "year": 1706,
+   "chapters": 1187
+  },
+  {
+   "id": "Barnes",
+   "name": "Barnes' Notes on the Bible",
+   "author": "Albert Barnes",
+   "year": 1834,
+   "chapters": 260
+  },
+  {
+   "id": "Clarke",
+   "name": "Adam Clarke's Commentary",
+   "author": "Adam Clarke",
+   "year": 1831,
+   "chapters": 1189
+  },
+  {
+   "id": "JFB",
+   "name": "Jamieson, Fausset and Brown",
+   "author": "Robert Jamieson, A. R. Fausset, David Brown",
+   "year": 1871,
+   "chapters": 1178
+  },
+  {
+   "id": "KD",
+   "name": "Keil and Delitzsch (Old Testament)",
+   "author": "C. F. Keil and F. Delitzsch",
+   "year": 1866,
+   "chapters": 929
+  },
+  {
+   "id": "CalvinCommentaries",
+   "name": "Calvin's Commentaries",
+   "author": "John Calvin",
+   "year": 1555,
+   "chapters": 801
+  },
+  {
+   "id": "Wesley",
+   "name": "John Wesley's Notes",
+   "author": "John Wesley",
+   "year": 1765,
+   "chapters": 1180
+  },
+  {
+   "id": "TDavid",
+   "name": "The Treasury of David (Psalms)",
+   "author": "C. H. Spurgeon",
+   "year": 1885,
+   "chapters": 150
+  },
+  {
+   "id": "Catena",
+   "name": "Catena Aurea (Gospels)",
+   "author": "Thomas Aquinas, from the Church Fathers",
+   "year": 1264,
+   "chapters": 89
+  },
+  {
+   "id": "Burkitt",
+   "name": "Burkitt's Expository Notes",
+   "author": "William Burkitt",
+   "year": 1700,
+   "chapters": 260
+  },
+  {
+   "id": "PNT",
+   "name": "The People's New Testament",
+   "author": "B. W. Johnson",
+   "year": 1891,
+   "chapters": 259
+  },
+  {
+   "id": "TFG",
+   "name": "The Fourfold Gospel",
+   "author": "J. W. McGarvey and P. Y. Pendleton",
+   "year": 1914,
+   "chapters": 119
+  },
+  {
+   "id": "Lightfoot",
+   "name": "Lightfoot's Commentary",
+   "author": "John Lightfoot",
+   "year": 1658,
+   "chapters": 87
+  },
+  {
+   "id": "Luther",
+   "name": "Luther's Commentary",
+   "author": "Martin Luther",
+   "year": 1535,
+   "chapters": 724
+  },
+  {
+   "id": "Scofield",
+   "name": "Scofield Reference Notes (1917)",
+   "author": "C. I. Scofield",
+   "year": 1917,
+   "chapters": 942
+  },
+  {
+   "id": "Geneva",
+   "name": "Geneva Bible Notes (1599)",
+   "author": "The Geneva translators",
+   "year": 1599,
+   "chapters": 1161
+  },
+  {
+   "id": "Family",
+   "name": "Family Bible Notes",
+   "author": "American Tract Society",
+   "year": 1851,
+   "chapters": 256
+  },
+  {
+   "id": "Abbott",
+   "name": "Abbott's Illustrated New Testament",
+   "author": "John S. C. Abbott and Jacob Abbott",
+   "year": 1878,
+   "chapters": 260
+  },
+  {
+   "id": "DTN",
+   "name": "Darby Translation Notes",
+   "author": "J. N. Darby",
+   "year": 1890,
+   "chapters": 1140
+  }
+ ]
+}
