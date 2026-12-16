@@ -1,0 +1,21 @@
+name: Build Chapel study data
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pysword >/dev/null
+      - run: python3 tools/chapel/build.py
+      - name: Publish to the chapel-data branch
+        run: |
+          cd /tmp/out
+          du -sh data; ls data | wc -l
+          git init -q -b chapel-data
+          git add -A
+          git -c user.name=chapel-bot -c user.email=chapel@local commit -qm "Chapel study data"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git push -f -q origin chapel-data
