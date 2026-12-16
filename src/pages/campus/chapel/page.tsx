@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useMutation, useQuery } from "convex/react";
 import { ConvexError } from "convex/values";
-import { ArrowLeft, Check, Flame, Lock, Plus, X } from "lucide-react";
+import { ArrowLeft, BookOpenText, Check, ChevronRight, Flame, Lock, Plus, X } from "lucide-react";
 import { toast } from "sonner";
 import type { Id } from "@/convex/_generated/dataModel.d.ts";
 import { api } from "@/convex/_generated/api.js";
@@ -147,6 +147,15 @@ export default function ChapelPage() {
           ))}
         </div>
       )}
+
+      <Link to="/campus/chapel/study/John/1" className="group flex items-center gap-4 rounded-3xl border bg-card p-5 shadow-sm transition-colors hover:border-primary">
+        <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-amber-100 text-amber-700 dark:bg-amber-500/20"><BookOpenText className="size-6" /></span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-serif text-lg font-semibold">Study the Bible, verse by verse</span>
+          <span className="block text-sm text-muted-foreground">The Purpose Lens, cross-references and 20 classic commentaries on every verse.</span>
+        </span>
+        <ChevronRight className="size-5 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+      </Link>
 
       {devotions === undefined ? (
         <Skeleton className="h-96 w-full rounded-3xl" />

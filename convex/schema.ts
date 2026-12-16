@@ -777,6 +777,16 @@ export default defineSchema({
     .searchIndex("search_body", { searchField: "body" })
     .index("by_title", ["title"]),
 
+  // Olajide's "Purpose Lens" notes on Bible verses, shown first in the Chapel's verse study.
+  purposeNotes: defineTable({
+    osis: v.string(),
+    chapter: v.number(),
+    verse: v.number(),
+    body: v.string(),
+    authorId: v.id("users"),
+    updatedAt: v.string(),
+  }).index("by_osis_and_chapter", ["osis", "chapter"]),
+
   devotionNotes: defineTable({
     userId: v.id("users"),
     devotionId: v.id("devotions"),

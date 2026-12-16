@@ -95,6 +95,10 @@ jobs:
           # Bible Study audio lives on its own branch and is added to the site as /bible-audio/.
           git fetch -q --depth 1 origin bible-audio:refs/remotes/origin/bible-audio
           git read-tree --prefix=bible-audio/ origin/bible-audio
+          # Chapel study data (Bible text, cross-references, commentaries) lives on its own branch too.
+          if git fetch -q --depth 1 origin chapel-data:refs/remotes/origin/chapel-data 2>/dev/null; then
+            git read-tree --prefix=chapel/ origin/chapel-data
+          fi
           git -c user.name="deploy" -c user.email="deploy@users.noreply.github.com" commit -qm "Site build ${GITHUB_SHA::7}"
           git push -f origin site
 
