@@ -3,8 +3,10 @@ import { ROLES, type Role } from "../_lib/roles.ts";
 
 // Back rows are small and far away, front rows large and close.
 const ROWS = [9, 11, 13, 13, 15];
+export const seatLabel = (id: Role["id"]) => `Row ${"ABCDE"[EMPTY[id][0]]}, Seat ${EMPTY[id][1] + 1}`;
+
 // Where each empty seat sits: [row, seat index]
-const EMPTY: Record<Role["id"], [number, number]> = { community: [2, 3], media: [3, 9], chapel: [4, 6] };
+export const EMPTY: Record<Role["id"], [number, number]> = { community: [2, 3], media: [3, 9], chapel: [4, 6] };
 
 function Seat({ className, size }: { className?: string; size?: string }) {
   return (

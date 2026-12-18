@@ -3,7 +3,7 @@ import { ArrowRight, Clock } from "lucide-react";
 import { cn } from "@/lib/utils.ts";
 import { ROLES, type Role } from "./_lib/roles.ts";
 import ApplicationFlow from "./_components/application-flow.tsx";
-import SeatHall from "./_components/seat-hall.tsx";
+import SeatHall, { seatLabel } from "./_components/seat-hall.tsx";
 
 export default function VacanciesPage() {
   const [picked, setPicked] = useState<Role | null>(null);
@@ -24,27 +24,43 @@ export default function VacanciesPage() {
             Your gift has<br />a seat here.
           </h1>
           <p className="mx-auto mt-6 max-w-md text-lg text-sidebar-foreground/75">
-            Three seats on campus are still empty. Tap one that glows to see if it's yours.
+            Three seats on campus are still empty. Find the one with your name on it.
           </p>
 
           <div className="mt-14 sm:mt-20">
             <SeatHall selected={picked?.id ?? null} onPick={pick} />
           </div>
 
-          <div className="mt-8 flex flex-wrap justify-center gap-2">
-            {ROLES.map((r) => (
-              <button
-                key={r.id}
-                type="button"
-                onClick={() => pick(r)}
-                className={cn(
-                  "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm transition-colors",
-                  picked?.id === r.id ? "border-accent bg-accent text-accent-foreground" : "border-sidebar-foreground/25 hover:border-accent",
-                )}
-              >
-                <r.icon className="size-4" />{r.short}
-              </button>
-            ))}
+          <p className="mt-12 text-sm font-medium text-accent">3 open seats</p>
+          <div className="mx-auto mt-4 grid max-w-4xl gap-3 sm:grid-cols-3">
+            {ROLES.map((r) => {
+              const on = picked?.id === r.id;
+              return (
+                <button
+                  key={r.id}
+                  type="button"
+                  onClick={() => pick(r)}
+                  aria-pressed={on}
+                  className={cn(
+                    "group relative flex overflow-hidden rounded-2xl text-left transition-all hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/50",
+                    on ? "bg-accent text-accent-foreground shadow-[0_0_40px_-8px_var(--accent)]" : "bg-sidebar-foreground/[0.07] hover:bg-sidebar-foreground/[0.12]",
+                  )}
+                >
+                  <span className={cn("grid w-16 shrink-0 place-items-center border-r-2 border-dashed", on ? "border-accent-foreground/25" : "border-sidebar-foreground/20")}>
+                    <r.icon className={cn("size-6", on ? "" : "text-accent")} />
+                  </span>
+                  <span className="flex min-w-0 flex-1 flex-col gap-1 p-4">
+                    <span className={cn("text-xs", on ? "text-accent-foreground/70" : "text-sidebar-foreground/60")}>{seatLabel(r.id)}</span>
+                    <span className="font-serif text-lg font-semibold leading-tight">{r.title}</span>
+                    <span className={cn("mt-1 inline-flex items-center gap-1 text-sm font-medium", on ? "" : "text-accent")}>
+                      {on ? "Selected" : "See this role"}<ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </span>
+                  <span aria-hidden className="absolute -left-2 top-1/2 size-4 -translate-y-1/2 rounded-full bg-sidebar" />
+                  <span aria-hidden className="absolute -right-2 top-1/2 size-4 -translate-y-1/2 rounded-full bg-sidebar" />
+                </button>
+              );
+            })}
           </div>
 
           <div ref={panel} className="scroll-mb-6">
