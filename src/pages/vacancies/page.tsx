@@ -40,9 +40,8 @@ export default function VacanciesPage() {
       <section className="relative isolate overflow-hidden bg-sidebar text-sidebar-foreground">
         <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-[radial-gradient(ellipse_at_bottom,var(--accent)_0%,transparent_65%)] opacity-25" />
         <div className="mx-auto flex min-h-[78svh] max-w-5xl flex-col justify-center px-4 py-20">
-          <p className="text-sm tracking-wide text-sidebar-foreground/60">Isaiah 6:8</p>
-          <h1 className="mt-5 font-serif text-[clamp(3rem,10vw,7.5rem)] font-semibold leading-[0.95] tracking-tight">
-            Whom shall<br />I send?
+          <h1 className=" font-serif text-[clamp(3rem,10vw,7.5rem)] font-semibold leading-[0.95] tracking-tight">
+            Your gift has<br />a seat here.
           </h1>
           <p className="mt-8 max-w-lg text-lg text-sidebar-foreground/80 sm:text-xl">
             Three places on campus are waiting for someone to answer. Skilled, Spirit-led, serving from wherever you are.
@@ -51,7 +50,7 @@ export default function VacanciesPage() {
           <div className="mt-10 min-h-20">
             {answered ? (
               <p className="animate-in fade-in slide-in-from-bottom-3 font-serif text-4xl italic text-accent duration-700 sm:text-5xl">
-                Here am I. Send me.
+                Take my seat.
               </p>
             ) : (
               <button
@@ -59,7 +58,7 @@ export default function VacanciesPage() {
                 onClick={answer}
                 className="group inline-flex items-center gap-3 rounded-full border-2 border-accent px-7 py-4 font-serif text-xl italic text-accent transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/40"
               >
-                Here am I. Send me.
+                Take my seat.
                 <ArrowDown className="size-5 transition-transform group-hover:translate-y-1" />
               </button>
             )}
