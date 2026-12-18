@@ -4,7 +4,8 @@ import { useLocation } from "react-router-dom";
 const SITE_URL = "https://schoolofpurposeglobal.com";
 const SITE_NAME = "School of Purpose";
 
-type Meta = { title: string; description: string };
+// shareTitle and image are only used for link previews (WhatsApp, Facebook, X). See tools/page-previews.mjs.
+type Meta = { title: string; description: string; shareTitle?: string; image?: string };
 
 const DEFAULT_META: Meta = {
   title: "School of Purpose | Discover why you were born",
@@ -36,8 +37,10 @@ const ROUTE_META: Record<string, Meta> = {
   },
   "/vacancies": {
     title: "Vacancies",
+    shareTitle: "Your gift has a seat here.",
     description:
-      "Volunteer roles at the School of Purpose: community, social media and chapel. Apply online in about ten minutes.",
+      "Three volunteer seats are open at the School of Purpose: Community, Social Media and Chapel. Find the one with your name on it.",
+    image: "/og/vacancies.jpg",
   },
   "/policies": {
     title: "Policies",
