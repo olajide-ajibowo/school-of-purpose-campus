@@ -11,6 +11,7 @@ export type Q =
 export type Role = {
   id: "community" | "media" | "chapel";
   title: string;
+  short: string;
   tagline: string;
   icon: LucideIcon;
   hours: string;
@@ -23,6 +24,7 @@ export const ROLES: Role[] = [
   {
     id: "community",
     title: "Student Success & Community Manager",
+    short: "Community",
     tagline: "Be the heartbeat of the campus.",
     icon: HeartHandshake,
     hours: "About 5–7 hours a week, remote",
@@ -44,6 +46,7 @@ export const ROLES: Role[] = [
   {
     id: "media",
     title: "Social Media & Marketing Lead",
+    short: "Social media",
     tagline: "Tell the School's story to the world.",
     icon: Megaphone,
     hours: "About 5–7 hours a week, remote",
@@ -66,6 +69,7 @@ export const ROLES: Role[] = [
   {
     id: "chapel",
     title: "Chapel & Devotional Lead",
+    short: "Chapel",
     tagline: "Keep the altar of the campus burning.",
     icon: Flame,
     hours: "About 4–6 hours a week, remote",
