@@ -23,7 +23,7 @@ export const ROLES: Role[] = [
   {
     id: "community",
     title: "Student Success & Community Manager",
-    tagline: "You are the heartbeat of the campus.",
+    tagline: "Be the heartbeat of the campus.",
     icon: HeartHandshake,
     hours: "About 5–7 hours a week, remote",
     brief: "You make sure nobody walks the journey alone.",
@@ -44,7 +44,7 @@ export const ROLES: Role[] = [
   {
     id: "media",
     title: "Social Media & Marketing Lead",
-    tagline: "You tell the School's story to the world.",
+    tagline: "Tell the School's story to the world.",
     icon: Megaphone,
     hours: "About 5–7 hours a week, remote",
     brief: "You help the right people find their way to purpose.",
@@ -66,7 +66,7 @@ export const ROLES: Role[] = [
   {
     id: "chapel",
     title: "Chapel & Devotional Lead",
-    tagline: "You keep the altar of the campus burning.",
+    tagline: "Keep the altar of the campus burning.",
     icon: Flame,
     hours: "About 4–6 hours a week, remote",
     brief: "You guard the spiritual life of every space on campus.",
