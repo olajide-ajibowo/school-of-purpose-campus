@@ -32,16 +32,16 @@ export const testEmail = internalAction({
 // Reads Resend's own records for recent emails whose subject contains `match`
 // and counts them by delivery status (delivered, bounced, etc.). Read-only.
 export const deliveryReport = internalAction({
-  args: { match: v.string() },
-  handler: async (_ctx, { match }) => {
+  args: { match: v.string(), to: v.optional(v.string()) },
+  handler: async (_ctx, { match, to }) => {
     const key = process.env.RESEND_API_KEY;
     if (!key) throw new Error("RESEND_API_KEY is not set");
     const res = await fetch("https://api.resend.com/emails?limit=100", {
       headers: { Authorization: `Bearer ${key}` },
     });
     if (!res.ok) return `Resend error ${res.status}: ${(await res.text()).slice(0, 200)}`;
-    const body = (await res.json()) as { data: { subject: string; last_event?: string; created_at: string }[] };
-    const hits = body.data.filter((e) => e.subject.includes(match));
+    const body = (await res.json()) as { data: { subject: string; to: string[]; last_event?: string; created_at: string }[] };
+    const hits = body.data.filter((e) => e.subject.includes(match) && (!to || e.to.some((t) => t.toLowerCase() === to.toLowerCase())));
     const counts: Record<string, number> = {};
     for (const e of hits) counts[e.last_event ?? "unknown"] = (counts[e.last_event ?? "unknown"] ?? 0) + 1;
     return `${hits.length} emails matched: ${JSON.stringify(counts)}`;
