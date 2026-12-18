@@ -1,3 +1,4 @@
+import { ChevronDown } from "lucide-react";
 import { Suspense } from "react";
 import { Link, Outlet } from "react-router-dom";
 import PageFallback from "@/components/page-fallback.tsx";
@@ -75,14 +76,17 @@ export function SiteFooter() {
             <li><Link className="hover:underline" to="/verify">Verify a certificate</Link></li>
           </ul>
         </div>
-        <div className="space-y-2">
-          <p className="font-semibold text-foreground">Policies</p>
-          <ul className="space-y-1">
+        <details className="group space-y-2">
+          <summary className="flex w-fit cursor-pointer list-none items-center gap-1.5 font-semibold text-foreground hover:underline [&::-webkit-details-marker]:hidden">
+            Policies
+            <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden />
+          </summary>
+          <ul className="space-y-1 pt-1">
             {POLICY_LIST.map((p) => (
               <li key={p.slug}><Link className="hover:underline" to={`/policies/${p.slug}`}>{p.title}</Link></li>
             ))}
           </ul>
-        </div>
+        </details>
       </div>
       <p className="mt-8 px-4 text-center">&copy; {new Date().getFullYear()} The School of Purpose Global Ltd<FooterRc />. All rights reserved.</p>
     </footer>
