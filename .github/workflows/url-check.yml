@@ -10,7 +10,7 @@ jobs:
       - run: |
           for u in ${{ inputs.urls }}; do
             echo "== $u"
-            curl -sS --http2 -m 30 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131" -H "Accept-Encoding: gzip, deflate, br" -D - -o /tmp/f "$u" | head -25
+            curl -sS --compressed --http2 -m 30 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131" -H "Accept-Encoding: gzip, deflate, br" -D - -o /tmp/f "$u" | head -25
             grep -o "og:title\" content=\"[^\"]*" /tmp/f || true
             echo "bytes $(wc -c < /tmp/f)"
           done
