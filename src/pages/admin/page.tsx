@@ -16,6 +16,7 @@ import BlueprintsTab from "./_components/blueprints-tab.tsx";
 import ModerationTab from "./_components/moderation-tab.tsx";
 import ExamsTab from "./_components/exams-tab.tsx";
 import EnquiriesTab from "./_components/enquiries-tab.tsx";
+import VolunteersTab from "./_components/volunteers-tab.tsx";
 import ReferralsTab from "./_components/referrals-tab.tsx";
 import KnowledgeTab from "./_components/knowledge-tab.tsx";
 import UsersTab from "./_components/users-tab.tsx";
@@ -41,6 +42,7 @@ function sectionBody(id: SectionId, isAdmin: boolean, open: (id: SectionId) => v
     case "cohorts": return <CohortsTab />;
     case "users": return <UsersTab />;
     case "enquiries": return <EnquiriesTab />;
+    case "volunteers": return <VolunteersTab />;
     case "programmes": return <ProgrammesTab />;
     case "curriculum": return <CurriculumTab />;
     case "uploads": return <UploadsTab />;

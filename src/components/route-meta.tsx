@@ -34,6 +34,11 @@ const ROUTE_META: Record<string, Meta> = {
     description:
       "Confirm the authenticity of a School of Purpose certificate by entering its verification code.",
   },
+  "/vacancies": {
+    title: "Vacancies",
+    description:
+      "Volunteer roles at the School of Purpose: community, social media and chapel. Apply online in about ten minutes.",
+  },
   "/policies": {
     title: "Policies",
     description:

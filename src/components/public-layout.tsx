@@ -71,6 +71,7 @@ export function SiteFooter() {
             <li><Link className="hover:underline" to="/dope">DOPE gallery</Link></li>
             <li><Link className="hover:underline" to="/help">Help Centre and FAQ</Link></li>
             <li><Link className="hover:underline" to="/contact">Contact us</Link></li>
+            <li><Link className="hover:underline" to="/vacancies">Vacancies</Link></li>
             <li><Link className="hover:underline" to="/verify">Verify a certificate</Link></li>
           </ul>
         </div>

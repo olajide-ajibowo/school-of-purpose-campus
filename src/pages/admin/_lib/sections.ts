@@ -1,4 +1,4 @@
-import { Mail,
+import { HandHeart, Mail,
   BarChart3,
   BookOpen,
   CircleHelp,
@@ -26,7 +26,7 @@ import { Mail,
 } from "lucide-react";
 
 export type SectionId =
-  | "insights" | "admissions" | "cohorts" | "users" | "enquiries"
+  | "insights" | "admissions" | "cohorts" | "users" | "enquiries" | "volunteers"
   | "programmes" | "curriculum" | "uploads" | "sessions" | "knowledge"
   | "grading" | "exams" | "outcomes" | "blueprints" | "progress"
   | "moderation" | "tribes" | "announcements" | "engagement" | "referrals" | "school" | "pricing" | "website" | "guide";
@@ -57,6 +57,7 @@ export const SECTION_GROUPS: SectionGroup[] = [
       { id: "cohorts", label: "Cohorts", description: "Create intakes, open admissions and manage each roster.", icon: UsersRound, adminOnly: true },
       { id: "users", label: "Users", description: "Everyone on the campus and the role they hold.", icon: Users, adminOnly: true },
       { id: "enquiries", label: "Enquiries", description: "Messages sent from the contact form.", icon: Inbox, adminOnly: true },
+      { id: "volunteers", label: "Volunteers", description: "Applications from the Vacancies page.", icon: HandHeart, adminOnly: true },
     ],
   },
   {

@@ -10,6 +10,7 @@
 
 import type * as chapel_lens from "../chapel/lens.js";
 import type * as maintenance_storage from "../maintenance/storage.js";
+import type * as vacancies from "../vacancies.js";
 import type * as authOptions from "../authOptions.js";
 import type * as auth from "../auth.js";
 import type * as migration from "../migration.js";
@@ -155,6 +156,7 @@ import type {
 declare const fullApi: ApiFromModules<{
   "chapel/lens": typeof chapel_lens;
   "maintenance/storage": typeof maintenance_storage;
+  vacancies: typeof vacancies;
   authOptions: typeof authOptions;
   "auth": typeof auth;
   "migration": typeof migration;

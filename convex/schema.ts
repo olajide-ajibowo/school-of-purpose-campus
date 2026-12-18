@@ -1153,6 +1153,20 @@ export default defineSchema({
     nudgeJobId: v.id("_scheduled_functions"),
   }).index("by_user", ["userId"]),
 
+  // Volunteer applications from the public Vacancies page.
+  volunteerApplications: defineTable({
+    role: v.string(),
+    name: v.string(),
+    email: v.string(),
+    whatsapp: v.string(),
+    connection: v.string(),
+    answers: v.record(v.string(), v.string()),
+    voiceId: v.optional(v.id("_storage")),
+    status: v.union(v.literal("new"), v.literal("shortlisted"), v.literal("declined")),
+  })
+    .index("by_email", ["email"])
+    .index("by_status", ["status"]),
+
   contactMessages: defineTable({
     name: v.string(),
     email: v.string(),

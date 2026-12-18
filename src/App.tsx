@@ -62,6 +62,7 @@ const DopePage = lazyPage(() => import("./pages/dope/page.tsx"));
 const AboutPage = lazyPage(() => import("./pages/about/page.tsx"));
 const HelpPage = lazyPage(() => import("./pages/help/page.tsx"));
 const PoliciesPage = lazyPage(() => import("./pages/policies/page.tsx"));
+const VacanciesPage = lazyPage(() => import("./pages/vacancies/page.tsx"));
 const PolicyPage = lazyPage(() => import("./pages/policies/policy-page.tsx"));
 const PaymentsPage = lazyPage(() => import("./pages/payments/page.tsx"));
 const PaymentCallbackPage = lazyPage(() => import("./pages/payments/callback/page.tsx"));
@@ -86,6 +87,7 @@ export default function App() {
               <Route path="/about" element={<AboutPage />} />
               <Route path="/help" element={<HelpPage />} />
               <Route path="/policies" element={<PoliciesPage />} />
+              <Route path="/vacancies" element={<VacanciesPage />} />
               <Route path="/policies/:slug" element={<PolicyPage />} />
             </Route>
             <Route path="/verify" element={<VerifyPage />} />
