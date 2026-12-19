@@ -21,6 +21,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { SignInButton } from "@/components/ui/signin.tsx";
 import ThemeToggle from "@/components/theme-toggle.tsx";
 import Testimonials from "./_components/testimonials.tsx";
+import FeatureDeck from "./_components/feature-deck.tsx";
 import BowoOrb from "@/pages/bowo/_components/bowo-orb.tsx";
 import { useSiteContent } from "@/lib/site-content.ts";
 import AdmissionPopup from "@/components/admission-popup.tsx";
@@ -117,32 +118,13 @@ export default function Index() {
 
       <section id="university" className="relative isolate scroll-mt-4 overflow-hidden bg-background py-16 sm:py-20">
         <MotionBackdrop dense={false} className="opacity-60" />
-        <div className="mx-auto max-w-6xl space-y-10 px-4">
-          <div className="max-w-2xl space-y-3">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 lg:grid-cols-[1fr_1.1fr]">
+          <div className="max-w-xl space-y-3">
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-primary">The School</p>
             <h2 className="text-balance text-3xl font-semibold sm:text-4xl">{t("home.schoolHeading")}</h2>
             <p className="whitespace-pre-line text-muted-foreground">{t("home.schoolBody")}</p>
           </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {features.map(({ icon: Icon, title, text, to }, i) => (
-              <Link key={title} to={to} className="block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-              <motion.div
-                whileHover={{ y: -6 }}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.06, duration: 0.5, ease: "easeOut" }}
-                className="h-full rounded-2xl border border-foreground/10 bg-card/60 p-6 shadow-[0_1px_2px_rgb(0_0_0/0.05),0_8px_24px_-10px_rgb(0_0_0/0.2)] backdrop-blur-xl"
-              >
-                <div className="mb-4 flex size-11 items-center justify-center rounded-xl bg-secondary text-primary">
-                  <Icon className="size-5" />
-                </div>
-                <h3 className="mb-1 text-lg font-semibold">{title}</h3>
-                <p className="text-sm text-muted-foreground">{text}</p>
-              </motion.div>
-              </Link>
-            ))}
-          </div>
+          <FeatureDeck features={features} />
         </div>
       </section>
 
