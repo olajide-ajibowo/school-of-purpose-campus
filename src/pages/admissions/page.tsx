@@ -9,7 +9,6 @@ import AdmissionSteps from "./_components/admission-steps.tsx";
 import CurriculumCard from "./_components/curriculum-card.tsx";
 import AdmissionFaq from "./_components/admission-faq.tsx";
 import CohortCard from "./_components/cohort-card.tsx";
-import PricingSection from "@/components/pricing-section.tsx";
 import HandbookCard from "@/components/handbook-card.tsx";
 import TourVideo from "@/components/tour-video.tsx";
 
@@ -31,7 +30,10 @@ export default function AdmissionsPage() {
       <CurriculumCard />
 
       <section className="space-y-3">
-        <h2 className="text-xl font-semibold">Open cohorts</h2>
+        <div>
+          <h2 className="text-xl font-semibold">Open cohorts</h2>
+          <p className="text-sm text-muted-foreground">Live classes run on Fridays and Saturdays, 7 to 9pm WAT.</p>
+        </div>
         {open === undefined ? (
           <div className="grid gap-4 md:grid-cols-2">
             {Array.from({ length: 2 }).map((_, i) => <Skeleton key={i} className="h-96 w-full rounded-3xl" />)}
@@ -66,14 +68,6 @@ export default function AdmissionsPage() {
       <AdmissionSteps />
 
       <TourVideo compact />
-
-      <section className="space-y-4">
-        <div>
-          <h2 className="text-xl font-semibold">Ways to study</h2>
-          <p className="text-sm text-muted-foreground">Start free, get a Campus Pass, or pay once for a single programme.</p>
-        </div>
-        <PricingSection className="pt-3" />
-      </section>
 
       <AdmissionFaq summary={summary} />
     </div>

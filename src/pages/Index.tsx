@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
 import { Authenticated, Unauthenticated } from "convex/react";
 import {
+  ArrowRight,
   BadgeCheck,
   BookOpenText,
   GraduationCap,
@@ -17,13 +18,10 @@ import Brand from "@/components/brand.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { SignInButton } from "@/components/ui/signin.tsx";
 import ThemeToggle from "@/components/theme-toggle.tsx";
-import JourneyAscent from "./_components/journey-ascent.tsx";
 import Testimonials from "./_components/testimonials.tsx";
-import PricingSection from "@/components/pricing-section.tsx";
+import BowoOrb from "@/pages/bowo/_components/bowo-orb.tsx";
 import { useSiteContent } from "@/lib/site-content.ts";
 import AdmissionPopup from "@/components/admission-popup.tsx";
-import { TourSection } from "@/components/tour-video.tsx";
-import BowoInvite from "@/components/bowo-invite.tsx";
 
 
 const FEATURE_ICONS: LucideIcon[] = [Video, BookOpenText, PenLine, Users, GraduationCap, BadgeCheck];
@@ -50,7 +48,6 @@ function HeroActions({ primary, secondary }: { primary: string; secondary: strin
 export default function Index() {
   const t = useSiteContent();
   const features = FEATURE_ICONS.map((icon, i) => ({ icon, to: FEATURE_LINKS[i], title: t(`home.feature${i + 1}Title`), text: t(`home.feature${i + 1}Text`) }));
-  const levels = [1, 2, 3, 4].map((n) => ({ n: `0${n}`, name: t(`home.level${n}Name`), tagline: t(`home.level${n}Tagline`), text: t(`home.level${n}Text`) }));
   const banner = t("home.banner").trim();
   const bannerLink = t("home.bannerLink").trim();
   return (
@@ -105,10 +102,6 @@ export default function Index() {
         </div>
       </section>
 
-      <BowoInvite />
-
-      <JourneyAscent stages={levels} />
-
       <section id="university" className="relative isolate scroll-mt-4 overflow-hidden bg-background py-16 sm:py-20">
         <MotionBackdrop dense={false} className="opacity-60" />
         <div className="mx-auto max-w-6xl space-y-10 px-4">
@@ -140,19 +133,18 @@ export default function Index() {
         </div>
       </section>
 
-      <TourSection />
+      <section aria-label="BOWO AI" className="bg-background px-4 pb-16">
+        <Link to="/bowo" className="group mx-auto flex max-w-6xl flex-col items-start gap-4 rounded-3xl bg-sidebar p-6 text-sidebar-foreground transition-shadow hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40 sm:flex-row sm:items-center sm:p-8">
+          <span className="shrink-0"><BowoOrb size="md" /></span>
+          <div className="flex-1">
+            <p className="font-serif text-2xl font-semibold">Not sure where to start? Ask BOWO.</p>
+            <p className="mt-1 text-sidebar-foreground/75">Our AI purpose companion listens, asks the right questions, and helps you see what you were born to do. Any time, even at 2am.</p>
+          </div>
+          <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-accent px-5 py-3 font-medium text-accent-foreground">Talk to BOWO<ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></span>
+        </Link>
+      </section>
 
       <Testimonials />
-
-      <section id="pricing" className="relative isolate scroll-mt-4 overflow-hidden bg-background py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl space-y-10 px-4">
-          <div className="mx-auto max-w-2xl space-y-3 text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-primary">Pricing</p>
-            <h2 className="text-balance text-3xl font-semibold sm:text-4xl">{t("home.pricingHeading")}</h2>
-          </div>
-          <PricingSection certificateNote={false} />
-        </div>
-      </section>
 
       <section className="relative isolate overflow-hidden bg-background py-16">
         <MotionBackdrop className="opacity-70" />

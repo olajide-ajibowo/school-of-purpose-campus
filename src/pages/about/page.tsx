@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import { BookOpenText, Compass, Eye, Rocket, Sprout, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button.tsx";
+import BowoInvite from "@/components/bowo-invite.tsx";
 import { useProgrammeSummary } from "@/hooks/use-programme-summary.ts";
 import { useSiteContent } from "@/lib/site-content.ts";
 
@@ -107,6 +108,8 @@ export default function AboutPage() {
             ))}
           </div>
         </section>
+
+        <div className="overflow-hidden rounded-3xl"><BowoInvite /></div>
 
         {/* Founder */}
         <motion.section {...reveal} className="grid items-center gap-8 md:grid-cols-[18rem_1fr] md:gap-12">
