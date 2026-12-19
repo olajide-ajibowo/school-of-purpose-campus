@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { Authenticated, Unauthenticated } from "convex/react";
 import {
   ArrowRight,
+  Menu,
   BadgeCheck,
   BookOpenText,
   GraduationCap,
@@ -16,6 +17,7 @@ import SkipLink from "@/components/skip-link.tsx";
 import MotionBackdrop from "@/components/motion-backdrop.tsx";
 import Brand from "@/components/brand.tsx";
 import { Button } from "@/components/ui/button.tsx";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu.tsx";
 import { SignInButton } from "@/components/ui/signin.tsx";
 import ThemeToggle from "@/components/theme-toggle.tsx";
 import Testimonials from "./_components/testimonials.tsx";
@@ -69,9 +71,20 @@ export default function Index() {
             <Brand compact />
             <div className="flex shrink-0 items-center gap-1 sm:gap-2">
               <div className="hidden sm:block"><ThemeToggle /></div>
-              <Link to="/about" className="px-2 text-sm opacity-80 hover:opacity-100">About</Link>
-              <Link to="/dope" className="px-2 text-sm opacity-80 hover:opacity-100">DOPE</Link>
+              <Link to="/about" className="hidden px-2 text-sm opacity-80 hover:opacity-100 sm:block">About</Link>
+              <Link to="/dope" className="hidden px-2 text-sm opacity-80 hover:opacity-100 sm:block">DOPE</Link>
               <Link to="/admissions" className="hidden px-2 text-sm opacity-80 hover:opacity-100 sm:block">Explore Programmes</Link>
+              <DropdownMenu>
+                <DropdownMenuTrigger className="grid size-9 place-items-center rounded-full outline-none hover:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-ring sm:hidden" aria-label="Menu">
+                  <Menu className="size-5" />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-52">
+                  <DropdownMenuItem asChild><Link to="/admissions">Explore Programmes</Link></DropdownMenuItem>
+                  <DropdownMenuItem asChild><Link to="/about">About</Link></DropdownMenuItem>
+                  <DropdownMenuItem asChild><Link to="/dope">DOPE gallery</Link></DropdownMenuItem>
+                  <DropdownMenuItem asChild><Link to="/vacancies">Vacancies</Link></DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
               <Authenticated>
                 <Button asChild variant="secondary" size="sm">
                   <Link to="/campus">Enter campus</Link>
