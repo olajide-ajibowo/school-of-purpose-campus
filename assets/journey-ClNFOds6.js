@@ -1,0 +1,1 @@
+import{t as e}from"./format-lU-hw-q_.js";var t=()=>e(new Date,`yyyy-MM-dd`),n={draft:`Not submitted`,submitted:`With your lecturer`,changes_requested:`Changes requested`,reviewed:`Reviewed, defence next`,defence_scheduled:`Defence scheduled`,commissioned:`Commissioned`};export{t as n,n as t};

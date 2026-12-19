@@ -1,0 +1,1 @@
+var e={submitted:`Submitted - waiting for a lecturer to open it`,under_review:`Under review by a lecturer`,feedback_received:`Feedback received`};export{e as t};
