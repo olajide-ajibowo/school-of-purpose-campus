@@ -1,12 +1,12 @@
 import { useQuery } from "convex/react";
 import { CalendarRange } from "lucide-react";
+import { format, parseISO } from "date-fns";
 import { api } from "@/convex/_generated/api.js";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty.tsx";
 import { useProgrammeSummary } from "@/hooks/use-programme-summary.ts";
 import AdmissionsHero from "./_components/admissions-hero.tsx";
 import AdmissionSteps from "./_components/admission-steps.tsx";
-import CurriculumCard from "./_components/curriculum-card.tsx";
 import AdmissionFaq from "./_components/admission-faq.tsx";
 import CohortCard from "./_components/cohort-card.tsx";
 import HandbookCard from "@/components/handbook-card.tsx";
@@ -21,22 +21,20 @@ export default function AdmissionsPage() {
   const summary = useProgrammeSummary();
   const joinedIds = new Set(mine?.map((m) => m.enrolment.cohortId));
   const dueIds = new Set(dues?.map((d) => d.cohortId));
+  const first = open?.[0];
   const offeringFor = new Map(offerings?.map((o) => [o._id, o]));
 
   return (
-    <div className="mx-auto max-w-5xl space-y-10">
-      <AdmissionsHero weeks={offerings?.[0]?.counts.weeks} />
-      <HandbookCard />
-      <CurriculumCard />
+    <div className="mx-auto max-w-6xl space-y-10">
+      <AdmissionsHero
+        weeks={first?.cohort.durationWeeks ?? offerings?.[0]?.counts.weeks}
+        startLabel={first ? format(parseISO(first.cohort.startDate), "MMMM yyyy") : undefined}
+      />
 
-      <section className="space-y-3">
-        <div>
-          <h2 className="text-xl font-semibold">Open cohorts</h2>
-          <p className="text-sm text-muted-foreground">Live classes run on Fridays and Saturdays, 7 to 9pm WAT.</p>
-        </div>
+      <section aria-label="Open cohorts" className="relative z-10 mx-auto max-w-5xl space-y-6 px-0 sm:px-6">
         {open === undefined ? (
-          <div className="grid gap-4 md:grid-cols-2">
-            {Array.from({ length: 2 }).map((_, i) => <Skeleton key={i} className="h-96 w-full rounded-3xl" />)}
+          <div>
+            {Array.from({ length: 1 }).map((_, i) => <Skeleton key={i} className="h-72 w-full rounded-3xl" />)}
           </div>
         ) : open.length === 0 ? (
           <Empty className="rounded-3xl border border-dashed">
@@ -47,7 +45,7 @@ export default function AdmissionsPage() {
             </EmptyHeader>
           </Empty>
         ) : (
-          <div className={open.length > 1 ? "grid gap-4 md:grid-cols-2" : "mx-auto max-w-xl"}>
+          <div className="space-y-6">
             {open.map(({ cohort, programme, seatsLeft }, i) => (
               <CohortCard
                 key={cohort._id}
@@ -65,11 +63,14 @@ export default function AdmissionsPage() {
         )}
       </section>
 
-      <AdmissionSteps />
+      <div className="mx-auto max-w-5xl space-y-10 sm:px-6">
+        <AdmissionSteps />
+        <HandbookCard />
 
-      <TourVideo compact />
+        <TourVideo compact />
 
-      <AdmissionFaq summary={summary} />
+        <AdmissionFaq summary={summary} />
+      </div>
     </div>
   );
 }
