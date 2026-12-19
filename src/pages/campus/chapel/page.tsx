@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useMutation, useQuery } from "convex/react";
 import { ConvexError } from "convex/values";
-import { ArrowLeft, BookOpenText, Check, ChevronRight, Flame, Lock, Plus, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpenText, Check, Flame, Headphones, Lock, Plus, X } from "lucide-react";
 import { toast } from "sonner";
 import type { Id } from "@/convex/_generated/dataModel.d.ts";
 import { api } from "@/convex/_generated/api.js";
@@ -15,8 +15,8 @@ import { useViewer } from "@/hooks/use-viewer.ts";
 import { cn } from "@/lib/utils.ts";
 
 type Kind = "devotional" | "prayer" | "teaching" | "bible";
-const KINDS: { value: Kind; label: string }[] = [
-  { value: "bible", label: "Bible Study" },
+const KINDS: { value: Kind; label: string; icon?: typeof Headphones }[] = [
+  { value: "bible", label: "Audio Bible Study", icon: Headphones },
   { value: "devotional", label: "Devotionals" },
   { value: "prayer", label: "Prayer points" },
   { value: "teaching", label: "Teachings" },
@@ -125,6 +125,35 @@ export default function ChapelPage() {
       </div>
       {posting && <NewDevotion onDone={() => setPosting(false)} />}
 
+      <Link
+        to="/campus/chapel/study/John/3/16"
+        className="group relative block overflow-hidden rounded-3xl border border-amber-200/70 bg-[linear-gradient(135deg,#fdf8ec,#f6ead0)] p-6 text-stone-900 shadow-sm transition-shadow hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/40 sm:p-8 dark:border-amber-500/20 dark:bg-[linear-gradient(135deg,#2a2216,#1f1a12)] dark:text-amber-50"
+      >
+        <BookOpenText aria-hidden className="pointer-events-none absolute -right-6 -top-6 size-40 text-amber-700/10" />
+        <div className="relative grid gap-6 md:grid-cols-[1fr_1.1fr] md:items-center">
+          <div>
+            <p className="inline-flex items-center gap-2 rounded-full bg-amber-700/10 px-3 py-1 text-xs font-medium text-amber-800 dark:text-amber-300"><BookOpenText className="size-3.5" />Read and study</p>
+            <h2 className="mt-3 font-serif text-3xl font-semibold leading-tight">The Study Bible</h2>
+            <p className="mt-2 text-stone-600 dark:text-amber-50/70">Open any book, chapter and verse. See what it means for your purpose, where else it appears, and what 20 classic commentators said about it.</p>
+            <span className="mt-5 inline-flex items-center gap-2 rounded-full bg-sidebar px-5 py-3 text-sm font-medium text-sidebar-foreground">Open the Study Bible<ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></span>
+          </div>
+          <div className="rounded-2xl bg-white/70 p-5 shadow-sm ring-1 ring-amber-900/5 dark:bg-black/20">
+            <p className="font-serif text-sm font-semibold text-amber-800 dark:text-amber-300">John 3:16</p>
+            <p className="mt-1 font-serif text-lg leading-snug">For God so loved the world, that he gave his only begotten Son…</p>
+            <div className="mt-4 flex flex-wrap gap-1.5 text-xs">
+              {["Purpose Lens", "6 cross-references", "20 commentaries"].map((c) => (
+                <span key={c} className="rounded-full border border-amber-900/10 bg-amber-50 px-2.5 py-1 text-amber-900 dark:border-amber-200/10 dark:bg-amber-200/10 dark:text-amber-100">{c}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </Link>
+
+      <div className="flex items-center gap-3 pt-2">
+        <Headphones className="size-5 text-primary" aria-hidden />
+        <h2 className="font-serif text-xl font-semibold">Listen, pray and reflect</h2>
+      </div>
+
       <div className="flex flex-wrap gap-2" role="tablist" aria-label="Chapel sections">
         {KINDS.map((k) => (
           <button
@@ -135,7 +164,7 @@ export default function ChapelPage() {
             onClick={() => { setTab(k.value); setOpenId(null); }}
             className={cn("cursor-pointer rounded-full px-4 py-2 text-sm font-medium transition-colors", tab === k.value ? "bg-sidebar text-sidebar-foreground" : "text-muted-foreground hover:bg-muted")}
           >
-            {k.label}
+            <span className="inline-flex items-center gap-1.5">{k.icon && <k.icon className="size-4" />}{k.label}</span>
           </button>
         ))}
       </div>
@@ -147,15 +176,6 @@ export default function ChapelPage() {
           ))}
         </div>
       )}
-
-      <Link to="/campus/chapel/study/John/1" className="group flex items-center gap-4 rounded-3xl border bg-card p-5 shadow-sm transition-colors hover:border-primary">
-        <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-amber-100 text-amber-700 dark:bg-amber-500/20"><BookOpenText className="size-6" /></span>
-        <span className="min-w-0 flex-1">
-          <span className="block font-serif text-lg font-semibold">Study the Bible, verse by verse</span>
-          <span className="block text-sm text-muted-foreground">The Purpose Lens, cross-references and 20 classic commentaries on every verse.</span>
-        </span>
-        <ChevronRight className="size-5 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
-      </Link>
 
       {devotions === undefined ? (
         <Skeleton className="h-96 w-full rounded-3xl" />
