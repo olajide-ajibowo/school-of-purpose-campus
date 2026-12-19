@@ -31,7 +31,7 @@ export default function AdmissionsPage() {
         startLabel={first ? format(parseISO(first.cohort.startDate), "MMMM yyyy") : undefined}
       />
 
-      <section aria-label="Open cohorts" className="relative z-30 mx-auto max-w-5xl space-y-6 px-0 sm:-mt-28 sm:px-6">
+      <section aria-label="Open cohorts" className="relative z-10 mx-auto max-w-5xl space-y-6 px-0 sm:px-6">
         {open === undefined ? (
           <div>
             {Array.from({ length: 1 }).map((_, i) => <Skeleton key={i} className="h-72 w-full rounded-3xl" />)}
