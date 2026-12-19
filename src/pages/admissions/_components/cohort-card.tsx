@@ -102,29 +102,32 @@ function useCountdown(startDate: string) {
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
+// The open seats as one clean row of mint chairs, with the count beside them.
 function Seats({ capacity, seatsLeft }: { capacity: number; seatsLeft: number }) {
   const reduce = useReducedMotion();
-  const total = Math.min(capacity, 60);
-  const open = Math.min(seatsLeft, total);
+  const shown = Math.min(seatsLeft, 20);
   return (
-    <div className="mt-6">
-      <div className="flex flex-wrap gap-[7px]" aria-hidden="true">
-        {Array.from({ length: total }).map((_, i) => {
-          const isOpen = i >= total - open;
-          return (
+    <div className="mt-6 rounded-2xl bg-muted/60 p-4 dark:bg-white/5">
+      <div className="flex items-baseline justify-between gap-3">
+        <p className="text-sm font-semibold">
+          <span className="font-serif text-2xl text-primary">{seatsLeft}</span> {seatsLeft === 1 ? "seat" : "seats"} open
+        </p>
+        {capacity > 0 && <p className="text-xs text-muted-foreground">of {capacity} in this cohort</p>}
+      </div>
+      {shown > 0 && (
+        <div className="mt-3 flex flex-wrap gap-[6px]" aria-hidden="true">
+          {Array.from({ length: shown }).map((_, i) => (
             <motion.span
               key={i}
-              initial={reduce ? false : { opacity: 0, scale: 0.6 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.3 + i * 0.015, duration: 0.25 }}
-              className={`h-[22px] w-[26px] rounded-[7px_7px_4px_4px] ${isOpen ? "bg-[#7be0a8] ring-2 ring-[#7be0a8]/35 ring-offset-1 ring-offset-card" : "bg-muted dark:bg-white/10"}`}
+              initial={reduce ? false : { opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4 + i * 0.04, duration: 0.3 }}
+              className="h-[22px] w-[24px] rounded-[7px_7px_4px_4px] bg-[#7be0a8] ring-2 ring-[#7be0a8]/30"
             />
-          );
-        })}
-      </div>
-      <p className="mt-3 text-sm text-muted-foreground">
-        <b className="font-semibold text-foreground">{plural(seatsLeft, "seat")}</b> {seatsLeft > 0 ? "still open" : "left"}
-      </p>
+          ))}
+          {seatsLeft > shown && <span className="self-center pl-1 text-xs font-semibold text-muted-foreground">+{seatsLeft - shown}</span>}
+        </div>
+      )}
     </div>
   );
 }
