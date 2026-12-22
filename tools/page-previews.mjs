@@ -33,6 +33,8 @@ for (const m of block.matchAll(/"(\/[a-z0-9/-]+)":\s*\{([\s\S]*?)\n  \}/g)) {
   html = set(html, /(<meta property="og:url" content=")[^"]*(")/, SITE + path);
   html = set(html, /(<meta property="og:image" content=")[^"]*(")/, image);
   html = set(html, /(<meta name="twitter:image" content=")[^"]*(")/, image);
+  // Each page's own heading and summary, readable before the app loads (the home page text is only for "/").
+  html = html.replace(/<!--seo-start-->[\s\S]*?<!--seo-end-->/, `<!--seo-start--><main style="max-width:720px;margin:48px auto;padding:0 20px;font-family:Arial,sans-serif;color:#2a1740"><h1>${esc(title)} | School of Purpose Global</h1><p>${esc(description)}</p><p><a href="/">School of Purpose Global home</a></p></main><!--seo-end-->`);
   const out = `dist${path}.html`;
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, html);
