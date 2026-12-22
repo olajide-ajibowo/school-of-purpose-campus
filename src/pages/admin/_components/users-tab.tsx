@@ -3,6 +3,7 @@ import { api } from "@/convex/_generated/api.js";
 import type { Doc } from "@/convex/_generated/dataModel.d.ts";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select.tsx";
+import { Switch } from "@/components/ui/switch.tsx";
 import { useAction } from "@/hooks/use-action.ts";
 import { useViewer } from "@/hooks/use-viewer.ts";
 
@@ -21,6 +22,18 @@ function RoleSelect({ user }: { user: Doc<"users"> }) {
   );
 }
 
+function ChapelLeaderSwitch({ user }: { user: Doc<"users"> }) {
+  const setChapelLeader = useMutation(api.users.setChapelLeader);
+  const { run } = useAction(async (on: boolean) => setChapelLeader({ userId: user._id, on }), "Chapel Leader access updated");
+  if (user.role === "admin" || user.role === "owner") return null;
+  return (
+    <label className="flex items-center gap-2 text-xs text-muted-foreground">
+      <Switch checked={user.chapelLeader === true} onCheckedChange={(on) => run(on)} aria-label={`Chapel Leader access for ${user.name ?? "user"}`} />
+      Chapel Leader
+    </label>
+  );
+}
+
 export default function UsersTab() {
   const { isAdmin } = useViewer();
   const users = useQuery(api.users.listUsers, isAdmin ? {} : "skip");
@@ -34,7 +47,10 @@ export default function UsersTab() {
             <p className="font-medium">{u.name ?? "Unnamed"}</p>
             <p className="text-xs text-muted-foreground">{u.email}</p>
           </div>
-          <RoleSelect user={u} />
+          <div className="flex flex-wrap items-center justify-end gap-3">
+            <ChapelLeaderSwitch user={u} />
+            <RoleSelect user={u} />
+          </div>
         </div>
       ))}
     </div>

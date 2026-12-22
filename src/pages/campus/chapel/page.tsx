@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useMutation, useQuery } from "convex/react";
 import { ConvexError } from "convex/values";
-import { ArrowLeft, ArrowRight, BookOpenText, Check, Flame, Headphones, Lock, Plus, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpenText, Check, Eye, Flame, Headphones, Lock, Pencil, Plus, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 import type { Id } from "@/convex/_generated/dataModel.d.ts";
 import { api } from "@/convex/_generated/api.js";
@@ -38,18 +38,23 @@ function errorMessage(e: unknown): string {
   return e instanceof ConvexError ? (e.data as { message: string }).message : "Something went wrong";
 }
 
-function NewDevotion({ onDone }: { onDone: () => void }) {
+type Editing = { _id: Id<"devotions">; title: string; scripture: string; body: string; kind?: Kind };
+
+function NewDevotion({ onDone, editing }: { onDone: () => void; editing?: Editing }) {
   const create = useMutation(api.campus.chapel.create);
-  const [title, setTitle] = useState("");
-  const [scripture, setScripture] = useState("");
-  const [body, setBody] = useState("");
-  const [kind, setKind] = useState<Exclude<Kind, "bible">>("devotional");
+  const update = useMutation(api.campus.chapel.update);
+  const [title, setTitle] = useState(editing?.title ?? "");
+  const [scripture, setScripture] = useState(editing?.scripture ?? "");
+  const [body, setBody] = useState(editing?.body ?? "");
+  const [kind, setKind] = useState<Exclude<Kind, "bible">>(editing && editing.kind && editing.kind !== "bible" ? editing.kind : "devotional");
   const submit = async () => {
     if (!title.trim() || !scripture.trim() || !body.trim()) return toast.error("Fill in the title, scripture and message");
     try {
-      await create({ title: title.trim(), scripture: scripture.trim(), body: body.trim(), kind });
+      const fields = { title: title.trim(), scripture: scripture.trim(), body: body.trim(), kind };
+      if (editing) await update({ devotionId: editing._id, ...fields });
+      else await create(fields);
       setTitle(""); setScripture(""); setBody("");
-      toast.success("Posted to the Chapel");
+      toast.success(editing ? "Changes saved" : "Posted to the Chapel");
       onDone();
     } catch (e) {
       toast.error(errorMessage(e));
@@ -58,7 +63,7 @@ function NewDevotion({ onDone }: { onDone: () => void }) {
   return (
     <div className="space-y-2 rounded-3xl border bg-card p-5 shadow-sm">
       <div className="flex items-center justify-between">
-        <h2 className="font-serif text-lg font-semibold">Post to the Chapel</h2>
+        <h2 className="font-serif text-lg font-semibold">{editing ? "Edit this post" : "Post to the Chapel"}</h2>
         <Button size="icon" variant="ghost" aria-label="Close" onClick={onDone}><X className="size-4" /></Button>
       </div>
       <Select value={kind} onValueChange={(k) => setKind(k as Exclude<Kind, "bible">)}>
@@ -68,7 +73,32 @@ function NewDevotion({ onDone }: { onDone: () => void }) {
       <Input placeholder="Title" value={title} onChange={(e) => setTitle(e.target.value)} aria-label="Title" />
       <Input placeholder="Scripture, e.g. Psalm 23:1-3" value={scripture} onChange={(e) => setScripture(e.target.value)} aria-label="Scripture" />
       <Textarea placeholder="The message" value={body} onChange={(e) => setBody(e.target.value)} className="min-h-32" aria-label="Message" />
-      <Button onClick={submit}>Post</Button>
+      <Button onClick={submit}>{editing ? "Save changes" : "Post"}</Button>
+    </div>
+  );
+}
+
+// Read count, edit and remove, for admins and Chapel Leaders. Bible Study episodes only show the count.
+function ManageBar({ post, onEdit }: { post: Editing; onEdit: () => void }) {
+  const count = useQuery(api.campus.chapel.readCount, { devotionId: post._id });
+  const remove = useMutation(api.campus.chapel.remove);
+  const [confirming, setConfirming] = useState(false);
+  return (
+    <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-dashed bg-muted/40 px-4 py-3 text-sm">
+      <span className="inline-flex items-center gap-1.5 text-muted-foreground"><Eye className="size-4" />{count === undefined ? "…" : `${count} ${count === 1 ? "student has" : "students have"} read this`}</span>
+      {post.kind !== "bible" && (
+        <span className="ml-auto flex flex-wrap gap-2">
+          <Button size="sm" variant="ghost" onClick={onEdit}><Pencil className="size-4" /> Edit</Button>
+          {confirming ? (
+            <>
+              <Button size="sm" variant="destructive" onClick={() => void remove({ devotionId: post._id }).then(() => toast.success("Post removed")).catch((e) => toast.error(errorMessage(e)))}>Yes, remove it</Button>
+              <Button size="sm" variant="ghost" onClick={() => setConfirming(false)}>Keep it</Button>
+            </>
+          ) : (
+            <Button size="sm" variant="ghost" onClick={() => setConfirming(true)}><Trash2 className="size-4" /> Remove</Button>
+          )}
+        </span>
+      )}
     </div>
   );
 }
@@ -101,8 +131,9 @@ export default function ChapelPage() {
   const notes = useQuery(api.campus.devotion.myNotes, {});
   const devotions = useQuery(api.campus.chapel.list, {});
   const markRead = useMutation(api.campus.chapel.markRead);
-  const { isAdmin } = useViewer();
+  const { canEditChapel } = useViewer();
   const [tab, setTab] = useState<Kind>("bible");
+  const [editing, setEditing] = useState<Editing | null>(null);
   const [openId, setOpenId] = useState<Id<"devotions"> | null>(null);
   const [posting, setPosting] = useState(false);
 
@@ -121,9 +152,10 @@ export default function ChapelPage() {
     <div className="mx-auto max-w-4xl space-y-6">
       <div className="flex flex-wrap items-center gap-3">
         <Link to="/campus" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="size-4" /> Campus</Link>
-        {isAdmin && !posting && <Button size="sm" variant="secondary" className="ml-auto rounded-full" onClick={() => setPosting(true)}><Plus className="size-4" /> Post to the Chapel</Button>}
+        {canEditChapel && !posting && !editing && <Button size="sm" variant="secondary" className="ml-auto rounded-full" onClick={() => setPosting(true)}><Plus className="size-4" /> Post to the Chapel</Button>}
       </div>
       {posting && <NewDevotion onDone={() => setPosting(false)} />}
+      {editing && <NewDevotion key={editing._id} editing={editing} onDone={() => setEditing(null)} />}
 
       <Link
         to="/campus/chapel/study/John/3/16"
@@ -211,6 +243,8 @@ export default function ChapelPage() {
               </div>
             </div>
           </article>
+
+          {canEditChapel && <ManageBar key={current._id} post={current} onEdit={() => { setPosting(false); setEditing(current); window.scrollTo({ top: 0, behavior: "smooth" }); }} />}
 
           {notes !== undefined && <Journal key={`${current._id}-${notes[current._id] ?? ""}`} devotionId={current._id} initial={notes[current._id] ?? ""} />}
 
