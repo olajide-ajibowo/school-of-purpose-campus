@@ -1163,6 +1163,12 @@ export default defineSchema({
     answers: v.record(v.string(), v.string()),
     voiceId: v.optional(v.id("_storage")),
     status: v.union(v.literal("new"), v.literal("shortlisted"), v.literal("declined")),
+    // When the "you've been shortlisted" email went out, or why it failed.
+    shortlistEmailedAt: v.optional(v.number()),
+    shortlistEmailError: v.optional(v.string()),
+    // The same for the polite "not this time" email when an application is declined.
+    declineEmailedAt: v.optional(v.number()),
+    declineEmailError: v.optional(v.string()),
   })
     .index("by_email", ["email"])
     .index("by_status", ["status"]),

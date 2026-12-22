@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useMutation, useQuery } from "convex/react";
 import { format } from "date-fns";
-import { HandHeart, Mail, MessageCircle } from "lucide-react";
+import { HandHeart, Mail, MailCheck, MessageCircle } from "lucide-react";
+import { toast } from "sonner";
 import { api } from "@/convex/_generated/api.js";
 import { Badge } from "@/components/ui/badge.tsx";
 import { Button } from "@/components/ui/button.tsx";
@@ -14,6 +15,7 @@ const roleName = (id: string) => ROLES.find((r) => r.id === id)?.title ?? id;
 export default function VolunteersTab() {
   const rows = useQuery(api.vacancies.list, {});
   const setStatus = useMutation(api.vacancies.setStatus);
+  const resend = useMutation(api.vacancies.resendStatusEmail);
   const [filter, setFilter] = useState("all");
   const [open, setOpen] = useState<string | null>(null);
   if (rows === undefined) return <Skeleton className="h-20" />;
@@ -52,7 +54,21 @@ export default function VolunteersTab() {
               </dl>
             ) : null}
             <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-3">
-              <span className="text-xs text-muted-foreground">{format(new Date(a._creationTime), "d MMM yyyy, h:mm a")}</span>
+              <div className="flex flex-col gap-1">
+                <span className="text-xs text-muted-foreground">{format(new Date(a._creationTime), "d MMM yyyy, h:mm a")}</span>
+                {a.status !== "new" && (() => {
+                  const label = a.status === "shortlisted" ? "Shortlist email" : "Decline email";
+                  const at = a.status === "shortlisted" ? a.shortlistEmailedAt : a.declineEmailedAt;
+                  const failed = a.status === "shortlisted" ? a.shortlistEmailError : a.declineEmailError;
+                  return at ? (
+                    <span className="inline-flex items-center gap-1 text-xs text-primary"><MailCheck className="size-3.5" />{label} sent {format(new Date(at), "d MMM, h:mm a")}</span>
+                  ) : (
+                    <span className="text-xs text-muted-foreground">{label} {failed ? "failed" : "not sent yet"}.{" "}
+                      <button type="button" className="text-primary underline" onClick={() => resend({ id: a._id }).then(() => toast.success(`Sending the email to ${a.name}`)).catch(() => toast.error("Could not send the email"))}>Send it now</button>
+                    </span>
+                  );
+                })()}
+              </div>
               <div className="flex flex-wrap gap-2">
                 <Button size="sm" variant="ghost" onClick={() => setOpen(open === a._id ? null : a._id)}>{open === a._id ? "Hide answers" : "Read answers"}</Button>
                 <Button size="sm" variant="secondary" onClick={() => setStatus({ id: a._id, status: a.status === "shortlisted" ? "new" : "shortlisted" })}>{a.status === "shortlisted" ? "Unshortlist" : "Shortlist"}</Button>
