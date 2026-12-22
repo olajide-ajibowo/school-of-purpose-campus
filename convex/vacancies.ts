@@ -1,6 +1,7 @@
 import { ConvexError, v } from "convex/values";
 import { internalAction, internalMutation, internalQuery, mutation, query } from "./_generated/server";
 import { internal } from "./_generated/api";
+import type { Id } from "./_generated/dataModel";
 import { requireAdmin } from "./lib/auth.ts";
 import { defaultReplyTo, defaultSender, sendEmail } from "./lib/mail";
 
@@ -180,5 +181,27 @@ export const saveStatusEmail = internalMutation({
         : emailedAt ? { declineEmailedAt: emailedAt, declineEmailError: undefined } : { declineEmailError: error };
     await ctx.db.patch("volunteerApplications", id, patch);
     return null;
+  },
+});
+
+export const pendingStatusEmails = internalQuery({
+  args: {},
+  handler: async (ctx) => {
+    const out: { id: Id<"volunteerApplications">; name: string; kind: "shortlisted" | "declined" }[] = [];
+    for (const kind of ["shortlisted", "declined"] as const) {
+      const rows = await ctx.db.query("volunteerApplications").withIndex("by_status", (q) => q.eq("status", kind)).take(500);
+      for (const r of rows) if (!(kind === "shortlisted" ? r.shortlistEmailedAt : r.declineEmailedAt)) out.push({ id: r._id, name: r.name, kind });
+    }
+    return out;
+  },
+});
+
+// Emails everyone already shortlisted or declined who hasn't had their email yet. Pass dryRun to only list them.
+export const sendPendingStatusEmails = internalAction({
+  args: { dryRun: v.optional(v.boolean()) },
+  handler: async (ctx, { dryRun }): Promise<string> => {
+    const list = await ctx.runQuery(internal.vacancies.pendingStatusEmails, {});
+    if (!dryRun) for (const p of list) await ctx.runAction(internal.vacancies.sendStatusEmail, { id: p.id, kind: p.kind });
+    return `${dryRun ? "would send" : "sent"} ${list.length}: ${list.map((p) => `${p.name} (${p.kind})`).join(", ")}`;
   },
 });
