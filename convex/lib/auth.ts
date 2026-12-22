@@ -55,6 +55,21 @@ export async function requireAdmin(
   return user;
 }
 
+// Admins, owners and Chapel Leaders may manage Chapel posts.
+export function canEditChapel(user: Doc<"users"> | null): boolean {
+  return !!user && (isAdminRole(user.role) || user.chapelLeader === true);
+}
+
+export async function requireChapelEditor(
+  ctx: QueryCtx | MutationCtx,
+): Promise<Doc<"users">> {
+  const user = await requireViewer(ctx);
+  if (!canEditChapel(user)) {
+    throw new ConvexError({ code: "FORBIDDEN", message: "Chapel Leader access required" });
+  }
+  return user;
+}
+
 export async function requireStaff(
   ctx: QueryCtx | MutationCtx,
 ): Promise<Doc<"users">> {

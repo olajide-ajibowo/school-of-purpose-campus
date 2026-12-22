@@ -85,6 +85,9 @@ export default defineSchema({
     name: v.optional(v.string()),
     email: v.optional(v.string()),
     role: v.optional(roleValidator),
+    // Chapel Leader: may post, edit and remove Chapel devotionals, prayers and teachings, and see
+    // how many have read them. Nothing else beyond a normal account.
+    chapelLeader: v.optional(v.boolean()),
     // Onboarding. Everything except the terms acceptance is optional.
     displayName: v.optional(v.string()),
     avatarStorageId: v.optional(v.id("_storage")),
@@ -835,7 +838,8 @@ export default defineSchema({
     devotionId: v.id("devotions"),
   })
     .index("by_user", ["userId"])
-    .index("by_user_and_devotion", ["userId", "devotionId"]),
+    .index("by_user_and_devotion", ["userId", "devotionId"])
+    .index("by_devotion", ["devotionId"]),
 
   hostels: defineTable({
     name: v.string(),

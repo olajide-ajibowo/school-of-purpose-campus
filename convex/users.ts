@@ -63,6 +63,18 @@ export const setRole = mutation({
   },
 });
 
+// Turns Chapel Leader access on or off for one person. Admins and owners only.
+export const setChapelLeader = mutation({
+  args: { userId: v.id("users"), on: v.boolean() },
+  handler: async (ctx, args) => {
+    await requireAdmin(ctx);
+    const target = await ctx.db.get("users", args.userId);
+    if (!target) throw new ConvexError({ code: "NOT_FOUND", message: "User not found" });
+    await ctx.db.patch("users", args.userId, { chapelLeader: args.on });
+    return null;
+  },
+});
+
 // Current user plus a ready-to-show avatar link.
 export const myProfile = query({
   args: {},

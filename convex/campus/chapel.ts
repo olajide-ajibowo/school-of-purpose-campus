@@ -1,7 +1,9 @@
 import { v } from "convex/values";
 import { internalMutation, internalQuery, mutation, query } from "../_generated/server";
-import { requireAdmin, requireViewer } from "../lib/auth.ts";
+import { ConvexError } from "convex/values";
+import { requireChapelEditor, requireViewer } from "../lib/auth.ts";
 import { recordActivity } from "../lib/push.ts";
+import type { Id } from "../_generated/dataModel";
 
 export const list = query({
   args: {},
@@ -53,7 +55,7 @@ export const create = mutation({
     kind: v.union(v.literal("devotional"), v.literal("prayer"), v.literal("teaching")),
   },
   handler: async (ctx, args) => {
-    await requireAdmin(ctx);
+    await requireChapelEditor(ctx);
     return await ctx.db.insert("devotions", {
       ...args,
       publishedAt: new Date().toISOString(),
@@ -61,12 +63,51 @@ export const create = mutation({
   },
 });
 
+// Audio Bible Study episodes come from the audio workflow and can't be edited or removed here.
+async function editablePost(ctx: Parameters<typeof requireChapelEditor>[0], devotionId: Id<"devotions">) {
+  await requireChapelEditor(ctx);
+  const post = await ctx.db.get("devotions", devotionId);
+  if (!post) throw new ConvexError({ code: "NOT_FOUND", message: "This post no longer exists" });
+  if (post.kind === "bible") throw new ConvexError({ code: "FORBIDDEN", message: "Audio Bible Study episodes can't be changed here" });
+  return post;
+}
+
+export const update = mutation({
+  args: {
+    devotionId: v.id("devotions"),
+    title: v.string(),
+    scripture: v.string(),
+    body: v.string(),
+    kind: v.union(v.literal("devotional"), v.literal("prayer"), v.literal("teaching")),
+  },
+  handler: async (ctx, { devotionId, ...fields }) => {
+    await editablePost(ctx, devotionId);
+    if (!fields.title.trim() || !fields.scripture.trim() || !fields.body.trim()) {
+      throw new ConvexError({ code: "BAD_REQUEST", message: "Fill in the title, scripture and message" });
+    }
+    await ctx.db.patch("devotions", devotionId, fields);
+    return null;
+  },
+});
+
 export const remove = mutation({
   args: { devotionId: v.id("devotions") },
   handler: async (ctx, args) => {
-    await requireAdmin(ctx);
+    await editablePost(ctx, args.devotionId);
     await ctx.db.delete("devotions", args.devotionId);
+    for (const r of await ctx.db.query("devotionReads").withIndex("by_devotion", (q) => q.eq("devotionId", args.devotionId)).take(5000)) {
+      await ctx.db.delete("devotionReads", r._id);
+    }
     return null;
+  },
+});
+
+// How many students have marked a post as read. Only for those who manage the Chapel.
+export const readCount = query({
+  args: { devotionId: v.id("devotions") },
+  handler: async (ctx, args) => {
+    await requireChapelEditor(ctx);
+    return (await ctx.db.query("devotionReads").withIndex("by_devotion", (q) => q.eq("devotionId", args.devotionId)).take(10000)).length;
   },
 });
 

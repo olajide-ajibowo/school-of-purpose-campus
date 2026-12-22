@@ -9,5 +9,7 @@ export function useViewer() {
     isLoading: viewer === undefined,
     isAdmin: role === "admin" || role === "owner",
     isStaff: role === "admin" || role === "owner" || role === "lecturer",
+    // Admins, owners and Chapel Leaders may post, edit and remove Chapel posts.
+    canEditChapel: role === "admin" || role === "owner" || viewer?.chapelLeader === true,
   };
 }
