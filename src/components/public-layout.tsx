@@ -58,7 +58,7 @@ export function SiteFooter() {
     <footer className="border-t bg-muted/60 py-10 text-sm text-muted-foreground">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-2">
-          <p className="font-serif text-base font-semibold text-foreground">School of Purpose</p>
+          <p className="font-serif text-base font-semibold text-foreground">School of Purpose Global</p>
           <p>Purpose education through a guided virtual learning environment.</p>
         </div>
         <div className="space-y-2">
@@ -69,6 +69,8 @@ export function SiteFooter() {
           <p className="font-semibold text-foreground">School</p>
           <ul className="space-y-1">
             <li><Link className="hover:underline" to="/about">About</Link></li>
+            <li><Link className="hover:underline" to="/purpose-programme">The Purpose Programme</Link></li>
+            <li><Link className="hover:underline" to="/discover-your-purpose">How to discover your purpose</Link></li>
             <li><Link className="hover:underline" to="/dope">DOPE gallery</Link></li>
             <li><Link className="hover:underline" to="/help">Help Centre and FAQ</Link></li>
             <li><Link className="hover:underline" to="/contact">Contact us</Link></li>

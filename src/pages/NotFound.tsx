@@ -6,7 +6,7 @@ export default function NotFound() {
   const location = useLocation();
 
   useEffect(() => {
-    document.title = "Page not found | School of Purpose";
+    document.title = "Page not found | School of Purpose Global";
     console.error(
       "404 Error: User attempted to access non-existent route:",
       location.pathname,

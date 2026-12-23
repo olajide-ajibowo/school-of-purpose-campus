@@ -7,6 +7,13 @@ import { Input } from "@/components/ui/input.tsx";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion.tsx";
 import { ARTICLES } from "./_lib/articles.ts";
 import TourVideo from "@/components/tour-video.tsx";
+import JsonLd from "@/components/json-ld.tsx";
+
+const FAQ_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: ARTICLES.map((a) => ({ "@type": "Question", name: a.question, acceptedAnswer: { "@type": "Answer", text: a.answer } })),
+};
 
 export default function HelpPage() {
   const [q, setQ] = useState("");
@@ -18,6 +25,7 @@ export default function HelpPage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6 px-4 py-12">
+      <JsonLd id="faq" data={FAQ_SCHEMA} />
       <h1 className="text-4xl font-semibold">Help Centre and FAQ</h1>
       <TourVideo compact />
       <Authenticated>
