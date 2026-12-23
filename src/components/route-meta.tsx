@@ -2,13 +2,13 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 const SITE_URL = "https://schoolofpurposeglobal.com";
-const SITE_NAME = "School of Purpose";
+const SITE_NAME = "School of Purpose Global";
 
 // shareTitle and image are only used for link previews (WhatsApp, Facebook, X). See tools/page-previews.mjs.
 type Meta = { title: string; description: string; shareTitle?: string; image?: string };
 
 const DEFAULT_META: Meta = {
-  title: "School of Purpose | Discover why you were born",
+  title: "School of Purpose Global | Discover why you were born",
   description:
     "Not sure where your life is going? Discover your purpose in 13 weeks: free live online classes, real mentors and a written plan for your life. Open to everyone. Join the next cohort.",
 };
@@ -41,6 +41,26 @@ const ROUTE_META: Record<string, Meta> = {
     description:
       "Three volunteer seats are open at the School of Purpose: Community, Social Media and Chapel. Find the one with your name on it.",
     image: "/og/vacancies.jpg",
+  },
+  "/purpose-programme": {
+    title: "Purpose Programme: Free Online Purpose Course",
+    shareTitle: "The Purpose Programme: free, live, online",
+    description:
+      "A free online programme to discover your purpose: live Zoom classes on Fridays and Saturdays, real mentors, four phases and a written Purpose Blueprint. Open to everyone.",
+  },
+  "/discover-your-purpose": {
+    title: "How to Discover Your Purpose in 5 Steps",
+    shareTitle: "How to discover your purpose",
+    description:
+      "Not sure where your life is going? Five simple steps, with questions to ask yourself, to discover your purpose and write it down as a plan for your life.",
+  },
+  "/admissions": {
+    title: "Admissions",
+    description: "Apply to School of Purpose Global and start your purpose discovery journey. The Purpose Programme is free and open to everyone.",
+  },
+  "/dope": {
+    title: "DOPE: Discovery of Purpose Conference",
+    description: "Photos from DOPE, the annual Discovery of Purpose Conference of School of Purpose Global.",
   },
   "/policies": {
     title: "Policies",
@@ -92,10 +112,6 @@ const ROUTE_META: Record<string, Meta> = {
   "/campus/games": {
     title: "Game Centre",
     description: "Play games and unwind with other students at the School of Purpose Game Centre.",
-  },
-  "/admissions": {
-    title: "Admissions",
-    description: "Apply to School of Purpose and start your purpose discovery journey.",
   },
   "/learn": {
     title: "Learn",

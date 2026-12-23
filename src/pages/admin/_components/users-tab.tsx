@@ -3,34 +3,42 @@ import { api } from "@/convex/_generated/api.js";
 import type { Doc } from "@/convex/_generated/dataModel.d.ts";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select.tsx";
-import { Switch } from "@/components/ui/switch.tsx";
 import { useAction } from "@/hooks/use-action.ts";
 import { useViewer } from "@/hooks/use-viewer.ts";
 
-const ROLES: Doc<"users">["role"][] = ["student", "lecturer", "admin", "owner"];
+type Role = NonNullable<Doc<"users">["role"]>;
+type Choice = Role | "chapelLeader";
+
+// "Chapel Leader" is a student who can also post, edit and remove Chapel posts.
+const CHOICES: { value: Choice; label: string }[] = [
+  { value: "student", label: "Student" },
+  { value: "chapelLeader", label: "Chapel Leader" },
+  { value: "lecturer", label: "Lecturer" },
+  { value: "admin", label: "Admin" },
+  { value: "owner", label: "Owner" },
+];
+
+function currentChoice(user: Doc<"users">): Choice {
+  const role = user.role ?? "student";
+  return role === "student" && user.chapelLeader === true ? "chapelLeader" : role;
+}
 
 function RoleSelect({ user }: { user: Doc<"users"> }) {
   const setRole = useMutation(api.users.setRole);
-  const { run } = useAction(async (role: NonNullable<Doc<"users">["role"]>) => setRole({ userId: user._id, role }), "Role updated");
+  const setChapelLeader = useMutation(api.users.setChapelLeader);
+  const { run } = useAction(async (choice: Choice) => {
+    const role: Role = choice === "chapelLeader" ? "student" : choice;
+    if ((user.role ?? "student") !== role) await setRole({ userId: user._id, role });
+    const leader = choice === "chapelLeader";
+    if ((user.chapelLeader === true) !== leader) await setChapelLeader({ userId: user._id, on: leader });
+  }, "Role updated");
   return (
-    <Select value={user.role ?? "student"} onValueChange={(v) => run(v as NonNullable<Doc<"users">["role"]>)}>
-      <SelectTrigger className="w-32" aria-label={`Role for ${user.name ?? "user"}`}><SelectValue /></SelectTrigger>
+    <Select value={currentChoice(user)} onValueChange={(v) => run(v as Choice)}>
+      <SelectTrigger className="w-36" aria-label={`Role for ${user.name ?? "user"}`}><SelectValue /></SelectTrigger>
       <SelectContent>
-        {ROLES.map((r) => r && <SelectItem key={r} value={r}>{r}</SelectItem>)}
+        {CHOICES.map((c) => <SelectItem key={c.value} value={c.value}>{c.label}</SelectItem>)}
       </SelectContent>
     </Select>
-  );
-}
-
-function ChapelLeaderSwitch({ user }: { user: Doc<"users"> }) {
-  const setChapelLeader = useMutation(api.users.setChapelLeader);
-  const { run } = useAction(async (on: boolean) => setChapelLeader({ userId: user._id, on }), "Chapel Leader access updated");
-  if (user.role === "admin" || user.role === "owner") return null;
-  return (
-    <label className="flex items-center gap-2 text-xs text-muted-foreground">
-      <Switch checked={user.chapelLeader === true} onCheckedChange={(on) => run(on)} aria-label={`Chapel Leader access for ${user.name ?? "user"}`} />
-      Chapel Leader
-    </label>
   );
 }
 
@@ -48,7 +56,6 @@ export default function UsersTab() {
             <p className="text-xs text-muted-foreground">{u.email}</p>
           </div>
           <div className="flex flex-wrap items-center justify-end gap-3">
-            <ChapelLeaderSwitch user={u} />
             <RoleSelect user={u} />
           </div>
         </div>

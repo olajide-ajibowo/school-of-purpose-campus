@@ -64,6 +64,8 @@ const HelpPage = lazyPage(() => import("./pages/help/page.tsx"));
 const PoliciesPage = lazyPage(() => import("./pages/policies/page.tsx"));
 const VacanciesPage = lazyPage(() => import("./pages/vacancies/page.tsx"));
 const PolicyPage = lazyPage(() => import("./pages/policies/policy-page.tsx"));
+const PurposeProgrammePage = lazyPage(() => import("./pages/guides/purpose-programme.tsx"));
+const DiscoverPurposePage = lazyPage(() => import("./pages/guides/discover-your-purpose.tsx"));
 const PaymentsPage = lazyPage(() => import("./pages/payments/page.tsx"));
 const PaymentCallbackPage = lazyPage(() => import("./pages/payments/callback/page.tsx"));
 
@@ -88,6 +90,8 @@ export default function App() {
               <Route path="/help" element={<HelpPage />} />
               <Route path="/policies" element={<PoliciesPage />} />
               <Route path="/vacancies" element={<VacanciesPage />} />
+              <Route path="/purpose-programme" element={<PurposeProgrammePage />} />
+              <Route path="/discover-your-purpose" element={<DiscoverPurposePage />} />
               <Route path="/policies/:slug" element={<PolicyPage />} />
             </Route>
             <Route path="/verify" element={<VerifyPage />} />
