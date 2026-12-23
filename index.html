@@ -103,9 +103,16 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <link href="/src/index.css" rel="stylesheet" />
+    <style>
+      .sop-splash{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#f4faf6}
+      .sop-splash img{width:72px;height:72px;border-radius:18px;animation:sop-pulse 1.4s ease-in-out infinite}
+      @media (prefers-color-scheme: dark){.sop-splash{background:#160d22}}
+      @keyframes sop-pulse{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1)}}
+      @media (prefers-reduced-motion: reduce){.sop-splash img{animation:none}}
+    </style>
   </head>
   <body>
-    <div id="root"><!--seo-start--><main style="max-width:720px;margin:48px auto;padding:0 20px;font-family:Arial,sans-serif;color:#2a1740">
+    <div id="root"><!--seo-start--><div class="sop-splash" aria-hidden="true"><img src="/logo.png" alt="" width="72" height="72" /></div><main style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">
       <h1>School of Purpose Global: Purpose Discovery Starts Here</h1>
       <p>World's First Virtual Purpose University.</p>
       <p>You were born for something, and School of Purpose Global exists to help you find it, shape it and live it. Learn from real lecturers in free online classes, grow with a community walking the same road, and leave with your Prophetic Blueprint: a clear, written account of who you are and what you are called to do.</p>
