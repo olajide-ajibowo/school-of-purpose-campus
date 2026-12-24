@@ -94,8 +94,8 @@ function WeekStrip({ classes, nextId }: { classes: Cls[]; nextId?: string }) {
       <div className="flex items-center gap-3">
         <h2 id="week-h" className="font-sans text-sm font-semibold text-muted-foreground">Week of {days[0].toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: TZ })}</h2>
         <span className="ml-auto flex gap-1.5">
-          <button type="button" onClick={() => setOffset((o) => o - 1)} className="flex size-9 cursor-pointer items-center justify-center rounded-full bg-secondary/70 hover:bg-secondary" aria-label="Previous week"><ChevronLeft className="size-4" /></button>
-          <button type="button" onClick={() => setOffset((o) => o + 1)} className="flex size-9 cursor-pointer items-center justify-center rounded-full bg-secondary/70 hover:bg-secondary" aria-label="Next week"><ChevronRight className="size-4" /></button>
+          <button type="button" onClick={() => setOffset((o) => o - 1)} className="flex size-9 cursor-pointer items-center justify-center rounded-full bg-[#F6F2FA] hover:bg-[#EDE3F7] dark:bg-muted" aria-label="Previous week"><ChevronLeft className="size-4" /></button>
+          <button type="button" onClick={() => setOffset((o) => o + 1)} className="flex size-9 cursor-pointer items-center justify-center rounded-full bg-[#F6F2FA] hover:bg-[#EDE3F7] dark:bg-muted" aria-label="Next week"><ChevronRight className="size-4" /></button>
         </span>
       </div>
       <ol className="mt-4 grid grid-cols-7 gap-1.5 sm:gap-2.5">
@@ -103,7 +103,7 @@ function WeekStrip({ classes, nextId }: { classes: Cls[]; nextId?: string }) {
           const list = byDay(d);
           const first = list[0];
           const isNext = list.some((c) => c._id === nextId);
-          const cls = isNext ? "bg-[#5B2A86] text-white" : first ? "bg-[#DFF5E7] text-[#123D26]" : "bg-secondary/50";
+          const cls = isNext ? "bg-[#5B2A86] text-white" : first ? "bg-[#DFF5E7] text-[#123D26]" : "bg-[#F6F2FA] dark:bg-muted";
           const inner = (
             <>
               <span className={cn("text-[11px] sm:text-[13px]", first ? "opacity-85" : "text-muted-foreground")}>
@@ -161,7 +161,7 @@ function Shelf() {
                   : { t: "New", c: "bg-[#FFF1D6] text-[#4D3405]" };
             return (
               <Link key={s._id} to={`/classes/${s._id}`} className="group flex overflow-hidden rounded-[1.625rem] bg-card ring-1 ring-inset ring-border sm:flex-col sm:rounded-[2rem]">
-                <span className={cn("relative flex w-[7.5rem] shrink-0 items-center justify-center sm:h-[10.5rem] sm:w-auto", SHELF[i % SHELF.length])}>
+                <span className={cn("relative flex w-[7.5rem] shrink-0 items-center justify-center sm:h-[10.5rem] sm:w-auto", SHELF[i % SHELF.length], !s.hasRecording && "opacity-55 saturate-50")}>
                   <span className="flex size-10 items-center justify-center rounded-full bg-white transition-transform group-hover:scale-105 sm:size-[3.625rem]"><Play className="size-4 text-[#5B2A86] sm:size-5" fill="currentColor" aria-hidden="true" /></span>
                   <span className="absolute bottom-3 right-3.5 hidden rounded-full bg-[#17121C]/55 px-2.5 py-1 text-xs font-semibold text-white sm:block">{Math.round(s.durationMin / 60 * 10) / 10 >= 1 ? `${Math.round(s.durationMin / 6) / 10} h` : `${s.durationMin} min`}</span>
                   {w && !w.done && w.pos > 30 && <span className="absolute inset-x-0 bottom-0 h-1 bg-white/40"><span className="block h-full bg-white" style={{ width: `${Math.min(100, (w.pos / (s.durationMin * 60)) * 100)}%` }} /></span>}
@@ -246,6 +246,14 @@ export default function ClassesPage() {
               <span className="mt-auto line-clamp-2 pt-3 text-[13px] opacity-80 sm:text-sm">{s.title}</span>
             </Link>
           ))}
+
+          {!isRep && (
+            <a href="#past" className={cn(tile, "col-span-2 min-h-[11.25rem] bg-[#EDE3F7] text-[#2E1147]", later.length === 1 && "lg:col-span-3", later.length === 0 && "lg:col-span-4")}>
+              <span className="text-sm font-semibold opacity-80">Missed a class?</span>
+              <span className="bento-display mt-2 text-[1.375rem] font-bold leading-tight sm:mt-3 sm:text-[2rem]">Watch the recording any time.</span>
+              <span className="mt-auto pt-4 text-sm opacity-80 sm:text-[15px]">Recordings show below once your lecturer adds them.</span>
+            </a>
+          )}
 
           {isRep && (
             <section className={cn(tile, "col-span-2 bg-[#FFF1D6] text-[#4D3405]", later.length === 1 && "lg:col-span-3", later.length === 0 && "lg:col-span-4")}>
