@@ -121,6 +121,43 @@ export async function isEligible(
   return lessonCount > 0;
 }
 
+// The four steps to a certificate, for the Graduation Square checklist. Read-only; isEligible stays the rule.
+export const steps = query({
+  args: { programmeId: v.id("programmes") },
+  handler: async (ctx, args) => {
+    const user = await getViewer(ctx);
+    if (!user) return null;
+    const courses = await liveCourses(ctx, args.programmeId);
+    const progress = await ctx.db.query("lessonProgress").withIndex("by_user", (q) => q.eq("userId", user._id)).take(1000);
+    const done = new Set(progress.map((p) => p.lessonId));
+    const subs = await ctx.db.query("submissions").withIndex("by_user", (q) => q.eq("userId", user._id)).take(1000);
+    const passed = new Set(subs.filter((s) => s.passed).map((s) => s.assessmentId));
+    let lessonsDone = 0, lessonsTotal = 0, assessDone = 0, assessTotal = 0, finalOpen = 0, finalPassed = 0;
+    for (const course of courses) {
+      const lessons = await liveLessons(ctx, course._id);
+      lessonsTotal += lessons.length;
+      lessonsDone += lessons.filter((l) => done.has(l._id)).length;
+      const assessments = await ctx.db.query("assessments").withIndex("by_course", (q) => q.eq("courseId", course._id)).take(50);
+      assessTotal += assessments.length;
+      assessDone += assessments.filter((a) => passed.has(a._id)).length;
+      const exams = await ctx.db.query("exams").withIndex("by_course", (q) => q.eq("courseId", course._id)).take(100);
+      for (const exam of exams.filter((e) => e.published && isFinalExam(e))) {
+        finalOpen += 1;
+        const attempts = await ctx.db.query("examAttempts").withIndex("by_user_and_exam", (q) => q.eq("userId", user._id).eq("examId", exam._id)).take(20);
+        if (attempts.some((a) => a.passed === true)) finalPassed += 1;
+      }
+    }
+    const needsDefence = courses.some((c) => c.code === "4.4");
+    const capstone = needsDefence ? await ctx.db.query("capstones").withIndex("by_user", (q) => q.eq("userId", user._id)).first() : null;
+    return {
+      lessons: { done: lessonsDone, total: lessonsTotal },
+      assessments: { done: assessDone, total: assessTotal },
+      finalExam: { open: finalOpen > 0, passed: finalOpen > 0 && finalPassed >= finalOpen },
+      defence: { needed: needsDefence, done: capstone?.status === "commissioned", status: capstone?.status ?? null },
+    };
+  },
+});
+
 export const claim = mutation({
   args: { programmeId: v.id("programmes") },
   handler: async (ctx, args) => {

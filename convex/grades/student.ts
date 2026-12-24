@@ -82,10 +82,20 @@ export const myGrades = query({
     const enrolments = await ctx.db.query("enrolments").withIndex("by_user", (q) => q.eq("userId", user._id)).take(20);
     const active = enrolments.filter((e) => e.status === "active" || e.status === "completed");
     const courses: CourseGrade[] = [];
+    // A student in two cohorts of one programme has each course counted once, across both cohorts.
+    const cohortsByProgramme = new Map<string, { programmeId: (typeof active)[number]["programmeId"]; cohortIds: (typeof active)[number]["cohortId"][] }>();
     for (const e of active) {
+      const row = cohortsByProgramme.get(e.programmeId) ?? { programmeId: e.programmeId, cohortIds: [] };
+      row.cohortIds.push(e.cohortId);
+      cohortsByProgramme.set(e.programmeId, row);
+    }
+    const seen = new Set<string>();
+    for (const e of cohortsByProgramme.values()) {
       const list = await liveCourses(ctx, e.programmeId);
       for (const c of list) {
-        const reg = await registerPercents(ctx, user._id, [e.cohortId], c._id);
+        if (seen.has(c._id)) continue;
+        seen.add(c._id);
+        const reg = await registerPercents(ctx, user._id, e.cohortIds, c._id);
         const parts: Partial<Record<Component, number>> = {};
         const exams = await examPercent(ctx, user._id, c._id);
         const assessments = await assessmentPercent(ctx, user._id, c._id);
