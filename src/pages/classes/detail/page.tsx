@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { readWatch, saveWatch } from "../_lib/watch.ts";
 import { Link, useParams } from "react-router-dom";
 import { useMutation, useQuery } from "convex/react";
 import { ArrowLeft, Clock, Film, Link2, Trash2, Video } from "lucide-react";
@@ -38,11 +39,19 @@ function Recordings({ session, isStaff }: { session: Doc<"sessions">; isStaff: b
     <section className={`${CARD} space-y-4`}>
       <h2 className="flex items-center gap-2 font-serif text-xl font-semibold"><Film className="size-5 text-primary" aria-hidden="true" /> Recording</h2>
       {session.recordingUrl && (
-        <Button asChild size="lg" className="rounded-full"><a href={session.recordingUrl} target="_blank" rel="noreferrer"><Video className="size-4" /> Watch the recording</a></Button>
+        <Button asChild size="lg" className="rounded-full"><a href={session.recordingUrl} target="_blank" rel="noreferrer" onClick={() => saveWatch(session._id, { pos: 0, done: true })}><Video className="size-4" /> Watch the recording</a></Button>
       )}
       {list?.map((r) => (
         <div key={r._id} className="space-y-2">
-          {r.url ? <video controls preload="metadata" src={r.url} className="aspect-video w-full rounded-xl bg-black" /> : <p className="text-sm text-muted-foreground">This recording is no longer available.</p>}
+          {r.url ? <video
+            controls
+            preload="metadata"
+            src={r.url}
+            className="aspect-video w-full rounded-xl bg-black"
+            onLoadedMetadata={(e) => { const w = readWatch(session._id); if (w && !w.done && w.pos > 5) e.currentTarget.currentTime = w.pos; }}
+            onTimeUpdate={(e) => { const v = e.currentTarget; if (Math.floor(v.currentTime) % 5 === 0) saveWatch(session._id, { pos: v.currentTime, done: v.duration > 0 && v.currentTime > v.duration - 30 }); }}
+            onEnded={() => saveWatch(session._id, { pos: 0, done: true })}
+          /> : <p className="text-sm text-muted-foreground">This recording is no longer available.</p>}
           <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
             <span>Recorded {fmtDateTime(r.recordedAt)} · {Math.max(1, Math.round(r.durationSec / 60))} min</span>
             {isStaff && <Button size="sm" variant="ghost" onClick={() => void remove({ recordingId: r._id })}><Trash2 className="size-3.5" /> Delete</Button>}
