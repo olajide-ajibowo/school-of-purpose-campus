@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "convex/react";
-import { Check, ChevronLeft, ChevronRight, ClipboardCheck, Play } from "lucide-react";
+import { Check, ChevronRight, ClipboardCheck, Play } from "lucide-react";
 import { api } from "@/convex/_generated/api.js";
 import { meetingProvider } from "@/convex/live/meetingLink.ts";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
@@ -14,8 +14,6 @@ const fmt = (iso: string, o: Intl.DateTimeFormatOptions) => new Date(iso).toLoca
 const dayNum = (iso: string) => fmt(iso, { day: "numeric" });
 const shortWhen = (iso: string) => `${fmt(iso, { weekday: "short" })}, ${fmt(iso, { month: "long" })}, ${fmt(iso, { hour: "numeric", minute: "2-digit", hour12: true }).replace(":00", "").toUpperCase()}`;
 const time = (iso: string) => fmt(iso, { hour: "numeric", minute: "2-digit", hour12: true }).toUpperCase();
-// A Lagos calendar date as YYYY-MM-DD.
-const lagosKey = (d: Date) => d.toLocaleDateString("en-CA", { timeZone: TZ });
 
 const TONES = [
   "bg-[#DFF5E7] text-[#123D26]",
@@ -39,104 +37,23 @@ function useClock(ms: number) {
   return now;
 }
 
-function Countdown({ startsAt, live, compact }: { startsAt: string; live: boolean; compact?: boolean }) {
+// One quiet line in the next-class tile: time left, or Live now once it starts.
+function StartsIn({ startsAt, live }: { startsAt: string; live: boolean }) {
   const now = useClock(1000);
-  const left = Math.max(0, new Date(startsAt).getTime() - now);
-  const parts = [
-    { n: Math.floor(left / 86_400_000), l: compact ? "days" : "days" },
-    { n: Math.floor(left / 3_600_000) % 24, l: "hours" },
-    { n: Math.floor(left / 60_000) % 60, l: compact ? "min" : "minutes" },
-    { n: Math.floor(left / 1000) % 60, l: compact ? "sec" : "seconds" },
-  ];
   if (live) {
-    return compact ? (
-      <span className="mt-5 flex items-center justify-center gap-2 rounded-2xl bg-red-600 py-3 font-semibold text-white"><span className="size-2 animate-pulse rounded-full bg-white" /> Live now</span>
-    ) : (
-      <section className={`${tile} hidden bg-red-600 text-white lg:flex`}>
-        <span className="text-sm font-semibold opacity-90">Happening now</span>
-        <span className="bento-display mt-4 flex items-center gap-3 text-5xl font-extrabold"><span className="size-4 animate-pulse rounded-full bg-white" /> Live now</span>
-        <span className="mt-auto pt-4 text-sm opacity-90">Tap Join class to go in.</span>
-      </section>
-    );
+    return <span className="mt-3 inline-flex w-fit items-center gap-2 rounded-full bg-red-600 px-3.5 py-1.5 text-sm font-semibold text-white"><span className="size-2 animate-pulse rounded-full bg-white" /> Live now</span>;
   }
-  if (compact) {
-    return (
-      <span className="mt-5 flex justify-around rounded-2xl bg-white/12 p-3 text-center" role="timer" aria-label="Time until the class starts">
-        {parts.map((p) => <span key={p.l}><span className="bento-display block text-[1.625rem] font-extrabold">{String(p.n).padStart(2, "0")}</span><span className="text-[11px] opacity-85">{p.l}</span></span>)}
-      </span>
-    );
-  }
+  const left = Math.max(0, new Date(startsAt).getTime() - now);
+  const d = Math.floor(left / 86_400_000);
+  const h = Math.floor(left / 3_600_000) % 24;
+  const m = Math.floor(left / 60_000) % 60;
+  const sec = Math.floor(left / 1000) % 60;
+  const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
+  const text = d > 0 ? `${plural(d, "day")}, ${plural(h, "hour")}` : h > 0 ? `${plural(h, "hour")}, ${plural(m, "minute")}` : `${m} min ${String(sec).padStart(2, "0")} s`;
   return (
-    <section className={`${tile} hidden bg-[#DFF5E7] text-[#123D26] lg:flex`}>
-      <span className="text-sm font-semibold opacity-80">Starts in</span>
-      <span className="mt-4 grid grid-cols-2 gap-x-2.5 gap-y-4" role="timer" aria-label="Time until the class starts">
-        {parts.map((p) => <span key={p.l}><span className="bento-display block text-[2.875rem] font-extrabold leading-none">{String(p.n).padStart(2, "0")}</span><span className="text-[13px] opacity-80">{p.l}</span></span>)}
-      </span>
-      <span className="mt-auto pt-4 text-sm opacity-80">When it's time, this turns red and says Live now.</span>
-    </section>
-  );
-}
-
-// Seven days, Monday first, with each class on its day. Starts on the week of the next class.
-function WeekStrip({ classes, nextId }: { classes: Cls[]; nextId?: string }) {
-  const anchorKey = lagosKey(classes[0] ? new Date(classes[0].startsAt) : new Date());
-  const [offset, setOffset] = useState(0);
-  const days = useMemo(() => {
-    const noon = new Date(`${anchorKey}T12:00:00+01:00`);
-    const dow = (noon.getUTCDay() + 6) % 7;
-    const monday = new Date(noon.getTime() - dow * 86_400_000 + offset * 7 * 86_400_000);
-    return Array.from({ length: 7 }, (_, i) => new Date(monday.getTime() + i * 86_400_000));
-  }, [anchorKey, offset]);
-  const byDay = (d: Date) => classes.filter((c) => lagosKey(new Date(c.startsAt)) === lagosKey(d));
-  const today = lagosKey(new Date());
-  return (
-    <section className={`${tile} col-span-2 bg-card ring-1 ring-inset ring-border lg:col-span-4`} aria-labelledby="week-h">
-      <div className="flex items-center gap-3">
-        <h2 id="week-h" className="font-sans text-sm font-semibold text-muted-foreground">Week of {days[0].toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: TZ })}</h2>
-        <span className="ml-auto flex gap-1.5">
-          <button type="button" onClick={() => setOffset((o) => o - 1)} className="flex size-9 cursor-pointer items-center justify-center rounded-full bg-[#F6F2FA] hover:bg-[#EDE3F7] dark:bg-muted" aria-label="Previous week"><ChevronLeft className="size-4" /></button>
-          <button type="button" onClick={() => setOffset((o) => o + 1)} className="flex size-9 cursor-pointer items-center justify-center rounded-full bg-[#F6F2FA] hover:bg-[#EDE3F7] dark:bg-muted" aria-label="Next week"><ChevronRight className="size-4" /></button>
-        </span>
-      </div>
-      <ol className="mt-4 grid grid-cols-7 gap-1.5 sm:gap-2.5">
-        {days.map((d) => {
-          const list = byDay(d);
-          const first = list[0];
-          const isNext = list.some((c) => c._id === nextId);
-          const cls = isNext ? "bg-[#5B2A86] text-white" : first ? "bg-[#DFF5E7] text-[#123D26]" : "bg-[#F6F2FA] dark:bg-muted";
-          const inner = (
-            <>
-              <span className={cn("text-[11px] sm:text-[13px]", first ? "opacity-85" : "text-muted-foreground")}>
-                <span className="sm:hidden">{d.toLocaleDateString("en-GB", { weekday: "narrow", timeZone: TZ })}</span>
-                <span className="hidden sm:inline">{d.toLocaleDateString("en-GB", { weekday: "short", timeZone: TZ })}</span>
-              </span>
-              <span className={cn("bento-display block text-[17px] font-bold sm:text-[26px]", lagosKey(d) === today && !first && "text-primary underline decoration-2 underline-offset-4")}>{d.toLocaleDateString("en-GB", { day: "numeric", timeZone: TZ })}</span>
-              {first && <span className="mx-auto mt-1 block size-1.5 rounded-full bg-current sm:hidden" aria-hidden="true" />}
-              {list.map((c) => (
-                <span key={c._id} className="mt-2 hidden sm:block">
-                  <span className="block text-xs font-semibold">{time(c.startsAt)}</span>
-                  <span className="line-clamp-2 block text-xs leading-snug opacity-85">{c.title.replace(/^Module \d+:\s*/, "")}</span>
-                </span>
-              ))}
-            </>
-          );
-          return (
-            <li key={d.toISOString()} className="min-w-0">
-              {first ? (
-                <Link to={`/classes/${first._id}`} className={cn("block h-full rounded-2xl px-1 py-2 text-center sm:min-h-[7.5rem] sm:rounded-[1.25rem] sm:p-3.5 sm:text-left", cls)}>{inner}</Link>
-              ) : (
-                <span className={cn("block h-full rounded-2xl px-1 py-2 text-center sm:min-h-[7.5rem] sm:rounded-[1.25rem] sm:p-3.5 sm:text-left", cls)}>{inner}</span>
-              )}
-            </li>
-          );
-        })}
-      </ol>
-      {classes.length > 0 && (
-        <p className="mt-3 text-[13px] text-muted-foreground sm:hidden">
-          {days.flatMap((d) => byDay(d)).map((c) => `${fmt(c.startsAt, { weekday: "short" })} ${time(c.startsAt)}: ${c.title.replace(/^Module \d+:\s*/, "")}`).join(". ") || "No classes this week."}
-        </p>
-      )}
-    </section>
+    <span role="timer" className="mt-3 inline-flex w-fit items-center gap-2 rounded-full bg-[#8BE3AB]/20 px-3.5 py-1.5 text-[13px] font-semibold text-[#BFF0D0] sm:text-sm">
+      <span className="size-[7px] rounded-full bg-[#8BE3AB]" aria-hidden="true" /> Starts in {text}
+    </span>
   );
 }
 
@@ -208,7 +125,7 @@ export default function ClassesPage() {
 
       {schedule === undefined ? <Skeleton className="h-80 rounded-[2rem]" /> : next ? (
         <div className="grid grid-cols-2 gap-3 sm:gap-[1.125rem] lg:grid-cols-4">
-          <section aria-labelledby="next-class" className={`${tile} col-span-2 min-h-[20rem] bg-[#5B2A86] text-white lg:col-span-3`}>
+          <section aria-labelledby="next-class" className={`${tile} col-span-2 min-h-[20rem] bg-[#5B2A86] text-white lg:col-span-4`}>
             <svg viewBox="0 0 400 400" aria-hidden="true" className="pointer-events-none absolute -right-20 -top-28 size-[26rem]">
               <circle cx="200" cy="200" r="190" fill="none" stroke="#FFFFFF" strokeOpacity=".07" strokeWidth="40" />
               <circle cx="200" cy="200" r="120" fill="none" stroke="#8BE3AB" strokeOpacity=".3" strokeWidth="30" />
@@ -218,13 +135,13 @@ export default function ClassesPage() {
               <span className="bento-display text-[5rem] font-extrabold leading-[.85] sm:text-[7.5rem]">{dayNum(next.startsAt)}</span>
               <span className="pb-1">
                 <span className="bento-display block text-lg font-bold sm:text-2xl">{fmt(next.startsAt, { weekday: "long" })}, {fmt(next.startsAt, { month: "long" })}</span>
-                <span className="text-[13px] opacity-80 sm:text-base">{time(next.startsAt)} Lagos time, {next.durationMin} minutes</span>
+                <span className="block text-[13px] opacity-80 sm:text-base">{time(next.startsAt)} Lagos time, {next.durationMin} minutes</span>
+                <StartsIn startsAt={next.startsAt} live={live} />
               </span>
             </span>
             <h2 id="next-class" className="bento-display relative mt-4 max-w-2xl text-2xl font-bold leading-[1.12] sm:mt-5 sm:text-[2.125rem]">{next.title}</h2>
             <span className="relative mt-1.5 text-sm opacity-80 sm:text-base">with {next.lecturerName}</span>
             {next.notes && <span className="relative mt-2 max-w-prose text-sm opacity-75">{next.notes}</span>}
-            <span className="lg:hidden"><Countdown startsAt={next.startsAt} live={live} compact /></span>
             <span className="relative mt-auto flex flex-col gap-2 pt-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3 sm:pt-7">
               {state === "open"
                 ? <JoinButton sessionId={next._id} meetingUrl={next.meetingUrl} open className="h-[3.25rem] rounded-full bg-white px-6 text-base text-[#5B2A86] hover:bg-white/90" />
@@ -234,9 +151,6 @@ export default function ClassesPage() {
             </span>
             {next.meetingUrl && state !== "open" && <span className="relative mt-3 text-xs opacity-70">The class runs on {meetingProvider(next.meetingUrl)}.</span>}
           </section>
-          <Countdown startsAt={next.startsAt} live={live} />
-
-          <WeekStrip classes={upcoming} nextId={next._id} />
 
           {later.map((s, i) => (
             <Link key={s._id} to={`/classes/${s._id}`} className={cn(tile, "min-h-[11.25rem]", TONES[i % TONES.length])}>
