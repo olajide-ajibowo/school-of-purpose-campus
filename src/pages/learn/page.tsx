@@ -31,7 +31,9 @@ function toYou(text: string) {
     .replace(/^The student writes /, "You will write ")
     .replace(/^The student /, "You ")
     .replace(/\bthe student's\b/g, "your")
-    .replace(/\btheir own\b/g, "your own");
+    .replace(/\btheir own\b/g, "your own")
+    .replace(/, and has /, ", and have ")
+    .replace(/\bthe blueprint sheet\b/g, "your blueprint sheet");
 }
 
 export default function LearnPage() {
@@ -56,10 +58,15 @@ export default function LearnPage() {
       </Empty>
     );
   }
-  return <div className="mx-auto w-full min-w-0 max-w-6xl space-y-16">{ids.map((id, i) => <Programme key={id} programmeId={id} first={i === 0} />)}</div>;
+  return (
+    <div className="mx-auto w-full min-w-0 max-w-6xl space-y-16">
+      <h1 className="sr-only">Learn</h1>
+      {ids.map((id) => <Programme key={id} programmeId={id} />)}
+    </div>
+  );
 }
 
-function Programme({ programmeId, first }: { programmeId: Id<"programmes">; first: boolean }) {
+function Programme({ programmeId }: { programmeId: Id<"programmes"> }) {
   const data = useQuery(api.academics.catalog.getProgramme, { programmeId });
   const progress = useQuery(api.academics.catalog.myCourseProgress, { programmeId }) as Prog | undefined;
   const next = useQuery(api.dashboard.continueLearning, {});
@@ -87,9 +94,9 @@ function Programme({ programmeId, first }: { programmeId: Id<"programmes">; firs
   return (
     <section className="space-y-5 sm:space-y-7">
       <div className="flex flex-wrap items-end gap-x-6 gap-y-2">
-        <h1 className="bento-display mr-auto text-[2.375rem] font-extrabold leading-[1.02] sm:text-6xl sm:leading-none">
-          {first && <>Learn.<br /></>}<span className={first ? "text-[#7E748A] dark:text-muted-foreground" : ""}>{/^the /i.test(data.programme.title) ? "" : "The "}{data.programme.title}.</span>
-        </h1>
+        <h2 className="bento-display mr-auto text-[2.375rem] font-extrabold leading-[1.02] sm:text-6xl sm:leading-none">
+          Learn.<br /><span className="text-[#7E748A] dark:text-muted-foreground">{/^the /i.test(data.programme.title) ? "" : "The "}{data.programme.title}.</span>
+        </h2>
         <p className="max-w-sm text-sm text-muted-foreground sm:text-base">{data.programme.description}</p>
       </div>
 
