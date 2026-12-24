@@ -13,24 +13,21 @@ export default function InterviewCard() {
   if (!next) return null;
   const link = next.location && isLink(next.location) ? next.location : null;
   return (
-    <section className="flex flex-col gap-4 rounded-2xl border border-primary/30 bg-gradient-to-r from-primary/10 to-card p-5 shadow-sm sm:flex-row sm:items-center">
-      <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground"><CalendarClock className="size-5" /></span>
-      <div className="min-w-0 flex-1 space-y-0.5">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Admission interview</p>
-        <p className="font-serif text-lg font-semibold">{format(new Date(next.startsAt), "EEEE d MMMM, h:mm a")}</p>
-        <p className="text-sm text-muted-foreground">
-          {next.durationMinutes} minutes · {next.cohortName}
-          {!link && (next.location ? ` · ${next.location}` : " · The school will share the meeting link here")}
-        </p>
-      </div>
-      <div className="flex flex-wrap gap-2">
+    <section className="flex h-full flex-col gap-3 rounded-3xl border border-primary/20 bg-primary/5 p-6 shadow-sm">
+      <p className="flex items-center gap-2 text-sm font-semibold text-muted-foreground"><CalendarClock className="size-4 text-primary" aria-hidden="true" /> Admission interview</p>
+      <p className="font-serif text-2xl font-semibold text-primary">{format(new Date(next.startsAt), "EEEE d MMMM")}</p>
+      <p className="text-sm text-muted-foreground">
+        {format(new Date(next.startsAt), "h:mm a")} for {next.durationMinutes} minutes, {next.cohortName}.
+        {!link && (next.location ? ` ${next.location}` : " The school will share the meeting link here.")}
+      </p>
+      <div className="mt-auto flex flex-wrap gap-2 pt-1">
         {link && (
-          <Button asChild>
+          <Button asChild className="rounded-full">
             <a href={link} target="_blank" rel="noreferrer"><Video className="size-4" /> Join interview</a>
           </Button>
         )}
-        <Button asChild variant="ghost">
-          <Link to={`/admissions/apply/${next.cohortId}`}>Details</Link>
+        <Button asChild variant="ghost" className="-ml-3 text-primary">
+          <Link to={`/admissions/apply/${next.cohortId}`}>View details</Link>
         </Button>
       </div>
     </section>
