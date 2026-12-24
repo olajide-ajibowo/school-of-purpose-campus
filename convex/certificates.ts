@@ -1,3 +1,4 @@
+import { unitTally } from "./lib/lessonCount.ts";
 import { ConvexError, v } from "convex/values";
 import { mutation, query } from "./_generated/server";
 import type { MutationCtx, QueryCtx } from "./_generated/server";
@@ -135,8 +136,10 @@ export const steps = query({
     let lessonsDone = 0, lessonsTotal = 0, assessDone = 0, assessTotal = 0, finalOpen = 0, finalPassed = 0;
     for (const course of courses) {
       const lessons = await liveLessons(ctx, course._id);
-      lessonsTotal += lessons.length;
-      lessonsDone += lessons.filter((l) => done.has(l._id)).length;
+      // Count lessons the same way as everywhere else: parts of one lesson count once.
+      const t = unitTally(lessons, done);
+      lessonsTotal += t.total;
+      lessonsDone += t.done;
       const assessments = await ctx.db.query("assessments").withIndex("by_course", (q) => q.eq("courseId", course._id)).take(50);
       assessTotal += assessments.length;
       assessDone += assessments.filter((a) => passed.has(a._id)).length;
