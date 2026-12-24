@@ -5,7 +5,7 @@ import { useMemo } from "react";
 import { ConvexError } from "convex/values";
 import { format } from "date-fns";
 import { toast } from "sonner";
-import { ArrowRight, ArrowUpRight, ClipboardCheck, MessageSquareQuote, PlayCircle, Sparkles, Video } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ClipboardCheck, MessageSquareQuote, Play, Sparkles, Video } from "lucide-react";
 import { api } from "@/convex/_generated/api.js";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
@@ -39,7 +39,7 @@ function Hero() {
     : todo
       ? { kicker: "Waiting for you", title: todo.title, sub: todo.courseTitle, cta: "Finish it", to: `/learn/${todo.courseId}`, icon: ClipboardCheck }
       : next
-        ? { kicker: `Up next in ${levelName(next.level)}`, title: next.lessonTitle, sub: next.courseTitle, cta: "Continue", to: `/learn/${next.courseId}`, icon: PlayCircle }
+        ? { kicker: `Up next in ${levelName(next.level)}`, title: next.lessonTitle, sub: next.courseTitle, cta: "Continue", to: `/learn/${next.courseId}`, icon: Play }
         : null;
   const loading = next === undefined || schedule === undefined || pending === undefined;
   if (loading) return <Skeleton className="col-span-2 min-h-[19rem] rounded-[2rem] lg:row-span-2" />;
@@ -62,7 +62,7 @@ function Hero() {
         <span className="bento-display relative mt-3 max-w-md text-[2rem] font-bold leading-[1.05] sm:text-[2.75rem]">{step ? step.title : "Begin your journey"}</span>
         <span className="relative mt-3 max-w-md text-[15px] text-white/80 sm:text-[17px]">{step ? step.sub : "Your journey starts at the Admissions Gate. Join a cohort to begin."}</span>
         <span className="relative mt-auto flex flex-wrap items-center gap-4 pt-7">
-          <span className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 font-semibold text-[#5B2A86] sm:h-[3.375rem]"><Icon className="size-4" fill="currentColor" aria-hidden="true" /> {step ? step.cta : "Go to Admissions"}</span>
+          <span className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 font-semibold text-[#5B2A86] sm:h-[3.375rem]"><Icon className="size-4" fill={Icon === Play ? "currentColor" : "none"} aria-hidden="true" /> {step ? step.cta : "Go to Admissions"}</span>
           {pace && pace.total > 0 && <span className="text-sm text-white/85">{pace.done} of {pace.total} lessons</span>}
         </span>
       </Link>
