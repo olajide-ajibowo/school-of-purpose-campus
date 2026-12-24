@@ -25,7 +25,7 @@ type Prog = Record<string, { done: number; total: number }>;
 // Course outcomes are written about "the student"; speak to the student instead.
 // Only the opening words change.
 function toYou(text: string) {
-  return text
+  const out = text
     .replace(/^The student can /, "You will ")
     .replace(/^The student has /, "You will have ")
     .replace(/^The student writes /, "You will write ")
@@ -34,6 +34,7 @@ function toYou(text: string) {
     .replace(/\btheir own\b/g, "your own")
     .replace(/, and has /, ", and have ")
     .replace(/\bthe blueprint sheet\b/g, "your blueprint sheet");
+  return out.startsWith("You ") ? out.replace(/\btheir\b/g, "your") : out;
 }
 
 export default function LearnPage() {
