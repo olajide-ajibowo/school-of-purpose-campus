@@ -162,3 +162,9 @@
 .dark .brand-surface .text-primary {
   color: oklch(0.86 0.14 150);
 }
+
+/* Big, tight headings on the student dashboard tiles. */
+.bento-display {
+  font-family: "Inter Tight", var(--font-sans);
+  letter-spacing: -0.03em;
+}

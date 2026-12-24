@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQuery } from "convex/react";
 import { ConvexError } from "convex/values";
-import { Megaphone, Plus, Trash2, X } from "lucide-react";
+import { Plus, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 import { api } from "@/convex/_generated/api.js";
 import { Button } from "@/components/ui/button.tsx";
@@ -71,23 +71,23 @@ export default function NoticeBoard() {
   return (
     <section
       aria-labelledby="notice-board"
-      className="h-full rounded-3xl border bg-card p-6 shadow-sm"
+      className="h-full rounded-[1.625rem] bg-card p-5 ring-1 ring-inset ring-border sm:rounded-[2rem] sm:p-7"
     >
       <div className="mb-4 flex items-center gap-2">
-        <h2 id="notice-board" className="flex items-center gap-2 font-sans text-sm font-semibold text-muted-foreground"><Megaphone className="size-4 text-primary" aria-hidden="true" /> Notice board</h2>
+        <h2 id="notice-board" className="flex items-center gap-2 font-sans text-sm font-semibold text-muted-foreground">From the School</h2>
         {isStaff && !adding && <Button size="sm" variant="ghost" className="ml-auto rounded-full text-primary" onClick={() => setAdding(true)}><Plus className="size-4" /> Pin something</Button>}
       </div>
       {adding && <div className="mb-4"><StaffForms onDone={() => setAdding(false)} /></div>}
       {empty ? (
         <p className="rounded-2xl bg-secondary/60 p-4 text-sm text-muted-foreground">Nothing pinned yet. Check back soon.</p>
       ) : (
-        <div className="grid gap-3">
+        <div className="grid gap-3.5">
           {notes.map((n) => (
-            <article key={n.id} className="relative rounded-2xl bg-secondary/70 px-4 py-3.5">
-              <p className="text-xs font-bold uppercase tracking-wide text-emerald-700 dark:text-accent">{n.label}</p>
-              <h3 className="mt-0.5 font-sans text-base font-semibold">{n.title}</h3>
+            <article key={n.id} className="relative pr-6">
+              {n.label !== "From the school" && <p className="text-xs font-semibold text-[#C2387F]">{n.label}</p>}
+              <h3 className="font-sans text-[17px] font-semibold">{n.title}</h3>
               <p className="mt-0.5 line-clamp-5 whitespace-pre-wrap text-sm text-muted-foreground">{n.body}</p>
-              {n.removable && <button type="button" onClick={n.removable} className="absolute right-3 top-3 cursor-pointer text-muted-foreground hover:text-red-600" aria-label="Take down notice"><Trash2 className="size-3.5" /></button>}
+              {n.removable && <button type="button" onClick={n.removable} className="absolute right-0 top-1 cursor-pointer text-muted-foreground hover:text-red-600" aria-label="Take down notice"><Trash2 className="size-3.5" /></button>}
             </article>
           ))}
           {polls.map((p) => {

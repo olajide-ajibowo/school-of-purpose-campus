@@ -1,24 +1,14 @@
 import { Link } from "react-router-dom";
 import { useQuery } from "convex/react";
-import { ChevronRight, Compass, Flame, ListChecks } from "lucide-react";
 import { api } from "@/convex/_generated/api.js";
-import { Progress } from "@/components/ui/progress.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { localToday } from "@/pages/blueprint/_lib/journey.ts";
-import Panel from "./panel.tsx";
 
-function Row({ icon: Icon, title, detail, value, to }: { icon: typeof Flame; title: string; detail: string; value?: number; to: string }) {
+function Block({ value, label, to }: { value: string; label: string; to: string }) {
   return (
-    <Link to={to} className="group flex items-center gap-3 rounded-xl p-2 -mx-2 hover:bg-muted/60">
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-secondary text-secondary-foreground">
-        <Icon className="size-4" aria-hidden="true" />
-      </span>
-      <span className="min-w-0 flex-1 space-y-1">
-        <span className="block text-sm font-medium">{title}</span>
-        <span className="block truncate text-xs text-muted-foreground">{detail}</span>
-        {value !== undefined && <Progress value={value} className="h-1.5" />}
-      </span>
-      <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+    <Link to={to} className="min-w-0 rounded-2xl bg-secondary/70 p-3 hover:bg-secondary sm:rounded-[1.25rem] sm:p-4">
+      <span className="bento-display block truncate text-[1.375rem] font-extrabold sm:text-[1.875rem]">{value}</span>
+      <span className="block truncate text-xs text-muted-foreground sm:text-sm">{label}</span>
     </Link>
   );
 }
@@ -28,7 +18,7 @@ export default function JourneyCard() {
   const t = useQuery(api.journey.tracker.mineTracker, {});
   const r = useQuery(api.journey.routine.mine, { today: localToday() });
   const e = useQuery(api.blueprintExperience.experience.mine, {});
-  if (t === undefined || r === undefined || e === undefined) return <Skeleton className="h-48 w-full rounded-2xl" />;
+  if (t === undefined || r === undefined || e === undefined) return <Skeleton className="col-span-2 h-44 w-full rounded-[2rem]" />;
 
   const total = t?.items.length ?? 13;
   const drafted = t?.items.filter((i) => i.status !== "not_started").length ?? 0;
@@ -40,12 +30,13 @@ export default function JourneyCard() {
       : `${r.streak} streak · ${r.doneCount} of ${r.total} check-ins`;
 
   return (
-    <Panel title="My journey" icon={Compass}>
-      <div className="space-y-1">
-        <Row icon={ListChecks} title="Blueprint Tracker" detail={`${drafted} of ${total} drafted · ${finalised} finalised`} value={Math.round((drafted / total) * 100)} to="/blueprint" />
-        <Row icon={Flame} title="Routine tracker" detail={routineDetail} value={r?.started ? Math.round((r.doneCount / r.total) * 100) : undefined} to="/blueprint?tab=routine" />
-        <Row icon={Compass} title="Blueprint Experience" detail={e ? `${Object.keys(e.answers).length} answers saved` : "A guided reflection. Not started"} to="/campus/games" />
+    <section className="relative col-span-2 flex flex-col rounded-[1.625rem] bg-card p-5 ring-1 ring-inset ring-border sm:rounded-[2rem] sm:p-7">
+      <h2 className="font-sans text-sm font-semibold text-muted-foreground">My journey</h2>
+      <div className="mt-3 grid grid-cols-3 gap-2 sm:mt-4 sm:gap-3.5">
+        <Block value={`${drafted}/${total}`} label={finalised ? `Blueprint, ${finalised} finalised` : "Blueprint drafted"} to="/blueprint" />
+        <Block value={r?.started ? (r.due && !r.due.done ? r.due.label : `${r.streak}`) : "Soon"} label={r?.started ? (r.due && !r.due.done ? "Routine: check in" : "Routine streak") : routineDetail} to="/blueprint?tab=routine" />
+        <Block value={e ? `${Object.keys(e.answers).length}` : "Start"} label={e ? "Experience answers" : "Blueprint Experience"} to="/campus/games" />
       </div>
-    </Panel>
+    </section>
   );
 }
