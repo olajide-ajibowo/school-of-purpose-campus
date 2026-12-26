@@ -72,10 +72,10 @@ const PHASE_RING: Record<number, { ring: string; key: string }> = {
 
 function Step({ n, title, note, state, children }: { n: number; title: string; note?: string; state: "done" | "now" | "later"; children?: React.ReactNode }) {
   return (
-    <li className="relative flex gap-4 pb-6 last:pb-0 sm:gap-[1.125rem] [&:not(:last-child)]:before:absolute [&:not(:last-child)]:before:bottom-0.5 [&:not(:last-child)]:before:left-[0.9rem] [&:not(:last-child)]:before:top-9 [&:not(:last-child)]:before:w-0.5 [&:not(:last-child)]:before:bg-[#E4DAF0] sm:[&:not(:last-child)]:before:left-[1.0625rem]">
+    <li style={{ "--d": `${(n - 1) * 140}ms` } as React.CSSProperties} className="step-in relative flex gap-4 pb-6 last:pb-0 sm:gap-[1.125rem] [&:not(:last-child)]:before:absolute [&:not(:last-child)]:before:bottom-0.5 [&:not(:last-child)]:before:left-[0.9rem] [&:not(:last-child)]:before:top-9 [&:not(:last-child)]:before:w-0.5 [&:not(:last-child)]:before:bg-[#E4DAF0] sm:[&:not(:last-child)]:before:left-[1.0625rem]">
       <span className={cn(
         "relative z-[1] flex size-[1.875rem] shrink-0 items-center justify-center rounded-full text-[13px] font-bold sm:size-9 sm:text-sm",
-        state === "done" ? "bg-[#2C7A4E] text-white" : state === "now" ? "bg-[#5B2A86] text-white shadow-[0_0_0_6px_rgba(91,42,134,.14)]" : "bg-white text-[#9A90A3] shadow-[inset_0_0_0_2px_#E4DAF0]",
+        state === "done" ? "bg-[#2C7A4E] text-white" : state === "now" ? "step-pulse bg-[#5B2A86] text-white shadow-[0_0_0_6px_rgba(91,42,134,.14)]" : "bg-white text-[#9A90A3] shadow-[inset_0_0_0_2px_#E4DAF0]",
       )}>
         {state === "done" ? <Check className="size-4" aria-label="Done" /> : n}
       </span>
@@ -140,7 +140,7 @@ function CertificateRoad({ row, name }: { row: ProgrammeRow; name: string }) {
         <ol>
           <Step n={1} title="Finish every lesson" state={stateOf(0, states[0])}>
             <span className="mt-2 flex items-center gap-3 sm:mt-2.5">
-              <span className="h-2 flex-1 overflow-hidden rounded-full bg-[#E4DAF0]"><span className="block h-full rounded-full bg-[#5B2A86]" style={{ width: `${pct}%` }} /></span>
+              <span className="h-2 flex-1 overflow-hidden rounded-full bg-[#E4DAF0]"><span className="step-fill block h-full rounded-full bg-[#5B2A86]" style={{ width: `${pct}%` }} /></span>
               <span className="text-[13px] font-semibold tabular-nums text-[#5B2A86] sm:text-sm">{lessons.done} of {lessons.total}</span>
             </span>
           </Step>
