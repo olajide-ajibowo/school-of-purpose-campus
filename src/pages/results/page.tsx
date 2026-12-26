@@ -103,8 +103,8 @@ function CertPreview({ name, programme }: { name: string; programme: string }) {
   const data: CertificateData = { code: "SOP-PREVIEW", studentName: name, programmeTitle: programme, issuedAt: new Date().toISOString(), kind: null, cohortName: null };
   const art: CertificateArt = { signatureUrl: null, stampUrl: null, signatoryName: "Olajide Ajibowo", signatoryTitle: "Founder", rcNumber: "" };
   return (
-    <div ref={box} className="w-full overflow-hidden" style={{ height: CERT_H * scale }} aria-label={`Preview of your certificate with the name ${name}`} role="img">
-      {scale > 0 && <div className="origin-top-left" style={{ transform: `scale(${scale})`, width: CERT_W, height: CERT_H, filter: 'blur(2.5px)' }}><Certificate data={data} art={art} sample /></div>}
+    <div ref={box} className="relative w-full min-w-0 overflow-hidden" style={{ height: CERT_H * scale }} aria-label={`Preview of your certificate with the name ${name}`} role="img">
+      {scale > 0 && <div className="absolute left-0 top-0 origin-top-left" style={{ transform: `scale(${scale})`, width: CERT_W, height: CERT_H }}><Certificate data={data} art={art} sample /></div>}
     </div>
   );
 }
@@ -122,13 +122,13 @@ function CertificateRoad({ row, name }: { row: ProgrammeRow; name: string }) {
   const all = firstOpen === -1;
   const pct = lessons.total ? Math.max(2, Math.round((lessons.done / lessons.total) * 100)) : 0;
   return (
-    <section className="grid items-center gap-8 overflow-hidden rounded-[1.75rem] bg-[radial-gradient(120%_140%_at_0%_0%,#EFE4FA_0%,#F6F1FB_45%,#E6F6EC_100%)] px-[1.125rem] py-6 text-[#17121C] sm:rounded-[2.5rem] sm:p-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-14 lg:pl-16 lg:pr-14">
+    <section className="grid items-center gap-8 overflow-hidden rounded-[1.75rem] bg-[radial-gradient(120%_140%_at_0%_0%,#EFE4FA_0%,#F6F1FB_45%,#E6F6EC_100%)] px-[1.125rem] py-6 text-[#17121C] sm:rounded-[2.5rem] sm:p-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16 lg:py-14 lg:pl-16 lg:pr-14">
       <div className="relative">
         <div aria-hidden="true" className="absolute inset-0 hidden translate-x-3.5 translate-y-[1.125rem] rotate-[2.2deg] rounded-[0.875rem] bg-white/55 sm:block" />
         <div className="relative overflow-hidden rounded-[0.625rem] shadow-[0_30px_60px_-24px_rgba(46,17,71,.35),0_2px_6px_rgba(46,17,71,.06)] sm:rounded-[0.875rem]">
           <CertPreview name={name} programme={row.title} />
           {!all && (
-            <div className="absolute inset-0 flex items-end justify-center rounded-[0.625rem] bg-[linear-gradient(180deg,rgba(255,255,255,0)_62%,rgba(255,255,255,.9)_88%)] pb-3 sm:rounded-[0.875rem] sm:pb-[1.375rem]">
+            <div className="absolute inset-0 flex items-end justify-center rounded-[0.625rem] bg-[linear-gradient(180deg,rgba(255,255,255,0)_72%,rgba(255,255,255,.75)_100%)] pb-3 sm:rounded-[0.875rem] sm:pb-[1.375rem]">
               <span className="inline-flex items-center gap-2 rounded-full bg-[#2E1147] px-3 py-1.5 text-[11px] font-semibold text-white sm:px-4 sm:py-2 sm:text-[13px]"><Lock className="size-3.5" aria-hidden="true" /> Yours when all four steps are done</span>
             </div>
           )}
