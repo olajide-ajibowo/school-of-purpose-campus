@@ -103,7 +103,7 @@ function CertPreview({ name, programme }: { name: string; programme: string }) {
   const data: CertificateData = { code: "SOP-PREVIEW", studentName: name, programmeTitle: programme, issuedAt: new Date().toISOString(), kind: null, cohortName: null };
   const art: CertificateArt = { signatureUrl: null, stampUrl: null, signatoryName: "Olajide Ajibowo", signatoryTitle: "Founder", rcNumber: "" };
   return (
-    <div ref={box} className="relative w-full min-w-0 overflow-hidden" style={{ height: CERT_H * scale }} aria-label={`Preview of your certificate with the name ${name}`} role="img">
+    <div ref={box} className="relative w-full min-w-0 overflow-hidden" style={{ height: CERT_H * scale, filter: "blur(1px)" }} aria-label={`Preview of your certificate with the name ${name}`} role="img">
       {scale > 0 && <div className="absolute left-0 top-0 origin-top-left" style={{ transform: `scale(${scale})`, width: CERT_W, height: CERT_H }}><Certificate data={data} art={art} sample /></div>}
     </div>
   );
