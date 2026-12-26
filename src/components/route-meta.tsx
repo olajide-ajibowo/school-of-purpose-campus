@@ -183,6 +183,14 @@ function resolveMeta(pathname: string): Meta {
   if (path.startsWith("/classes/")) return { title: "Class Details", description: "Details, schedule and materials for a School of Purpose live class." };
   if (path.startsWith("/assessments/")) return { title: "Assessment Attempt", description: "Complete your School of Purpose assessment." };
   if (path.startsWith("/verify/")) return ROUTE_META["/verify"];
+  if (path === "/bowo") return { title: "BOWO AI", description: "Ask BOWO, the School of Purpose AI guide, your questions about purpose and the teachings." };
+  if (path === "/bowo/teachings") return { title: "BOWO Teachings", description: "The books and teachings BOWO draws from, to read for yourself." };
+  if (path === "/bowo/profile") return { title: "My Discovery Profile", description: "What BOWO has helped you notice about yourself, saved in one place." };
+  if (path.startsWith("/campus/chapel/study")) return { title: "Study Bible", description: "Read and study the Bible in the School of Purpose Chapel." };
+  if (path.startsWith("/square/tribes/")) return { title: "Tribe", description: "Your tribe in the School of Purpose Community Square." };
+  if (path.startsWith("/rooms/")) return { title: "Room", description: "A conversation room in the School of Purpose Community Square." };
+  if (path.startsWith("/certificate/")) return { title: "Certificate", description: "A School of Purpose certificate." };
+  if (path.startsWith("/admissions/apply/")) return { title: "Apply", description: "Apply to School of Purpose Global." };
   return DEFAULT_META;
 }
 
@@ -212,7 +220,7 @@ export default function RouteMeta() {
 
   useEffect(() => {
     const meta = resolveMeta(pathname);
-    const title = pathname === "/" ? meta.title : `${meta.title} | ${SITE_NAME}`;
+    const title = pathname === "/" || meta === DEFAULT_META ? meta.title : `${meta.title} | ${SITE_NAME}`;
     const url = `${SITE_URL}${pathname === "/" ? "" : pathname.replace(/\/+$/, "")}`;
     document.title = title;
     setMetaTag('meta[name="description"]', "name", "description", meta.description);
