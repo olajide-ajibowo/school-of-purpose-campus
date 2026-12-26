@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 import { useLocalPrice } from "@/lib/local-price.ts";
 import RepeatClasses from "@/components/repeat-classes.tsx";
 import type { FunctionReturnType } from "convex/server";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Certificate, { CERT_H, CERT_W, type CertificateArt, type CertificateData } from "@/components/certificate/certificate.tsx";
 import { Award, Check, Lock, Printer } from "lucide-react";
 import { PASS_MARK, WEIGHTS } from "@/convex/grades/scale.ts";
 import { useViewer } from "@/hooks/use-viewer.ts";
@@ -87,6 +88,27 @@ function Step({ n, title, note, state, children }: { n: number; title: string; n
   );
 }
 
+// The real certificate design, filled in with the student's name, scaled to fit.
+// It shows as a sample, without the signature or stamp, until the certificate is issued.
+function CertPreview({ name, programme }: { name: string; programme: string }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(0);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setScale(el.clientWidth / CERT_W));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const data: CertificateData = { code: "SOP-PREVIEW", studentName: name, programmeTitle: programme, issuedAt: new Date().toISOString(), kind: null, cohortName: null };
+  const art: CertificateArt = { signatureUrl: null, stampUrl: null, signatoryName: "Olajide Ajibowo", signatoryTitle: "Founder", rcNumber: "" };
+  return (
+    <div ref={box} className="w-full overflow-hidden" style={{ height: CERT_H * scale }} aria-label={`Preview of your certificate with the name ${name}`} role="img">
+      {scale > 0 && <div className="origin-top-left" style={{ transform: `scale(${scale})`, width: CERT_W, height: CERT_H, filter: 'blur(2.5px)' }}><Certificate data={data} art={art} sample /></div>}
+    </div>
+  );
+}
+
 function CertificateRoad({ row, name }: { row: ProgrammeRow; name: string }) {
   const st = useQuery(api.certificates.steps, { programmeId: row.programmeId });
   const lessons = st?.lessons ?? { done: row.doneLessons, total: row.totalLessons };
@@ -103,18 +125,8 @@ function CertificateRoad({ row, name }: { row: ProgrammeRow; name: string }) {
     <section className="grid items-center gap-8 overflow-hidden rounded-[1.75rem] bg-[radial-gradient(120%_140%_at_0%_0%,#EFE4FA_0%,#F6F1FB_45%,#E6F6EC_100%)] px-[1.125rem] py-6 text-[#17121C] sm:rounded-[2.5rem] sm:p-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-14 lg:pl-16 lg:pr-14">
       <div className="relative">
         <div aria-hidden="true" className="absolute inset-0 hidden translate-x-3.5 translate-y-[1.125rem] rotate-[2.2deg] rounded-[0.875rem] bg-white/55 sm:block" />
-        <div className="relative aspect-[1.414] rounded-[0.625rem] bg-white p-2.5 shadow-[0_30px_60px_-24px_rgba(46,17,71,.35),0_2px_6px_rgba(46,17,71,.06)] sm:rounded-[0.875rem] sm:p-[1.125rem]">
-          <div className="h-full rounded-md border-[1.5px] border-[#D9C8EE] p-0 sm:rounded-lg sm:p-1.5">
-            <div className="relative flex h-full flex-col items-center justify-center rounded-[5px] px-3 text-center sm:border sm:border-[#EADFF6] sm:px-8">
-              <span className="text-[9px] font-semibold text-[#5B2A86] sm:text-xs">School of Purpose Global</span>
-              <span className="mt-1.5 font-serif text-[11px] text-[#7E748A] sm:mt-3.5 sm:text-[15px]">Certificate of Completion</span>
-              <span className="mt-4 hidden text-xs text-[#9A90A3] sm:block">This certifies that</span>
-              <span className="mt-2 font-serif text-2xl font-semibold leading-tight text-[#2E1147] sm:mt-1 sm:text-[2.5rem]">{name}</span>
-              <span className="mt-1.5 h-px w-28 bg-[#D9C8EE] sm:mt-2.5 sm:w-44" />
-              <span className="mt-3 hidden max-w-[19rem] text-xs leading-relaxed text-[#7A7182] sm:block">has completed the {row.title} and defended a Prophetic Blueprint.</span>
-              <svg viewBox="0 0 80 80" aria-hidden="true" className="absolute bottom-3 right-3 size-9 sm:bottom-5 sm:right-6 sm:size-16"><circle cx="40" cy="40" r="36" fill="#DFF5E7" /><circle cx="40" cy="40" r="29" fill="none" stroke="#2C7A4E" strokeWidth="1.5" strokeDasharray="3 3" /><path d="M40 24l4.3 9.6 10.4 1-7.8 7 2.3 10.2L40 46.6l-9.2 5.2 2.3-10.2-7.8-7 10.4-1z" fill="#2C7A4E" /></svg>
-            </div>
-          </div>
+        <div className="relative overflow-hidden rounded-[0.625rem] shadow-[0_30px_60px_-24px_rgba(46,17,71,.35),0_2px_6px_rgba(46,17,71,.06)] sm:rounded-[0.875rem]">
+          <CertPreview name={name} programme={row.title} />
           {!all && (
             <div className="absolute inset-0 flex items-end justify-center rounded-[0.625rem] bg-[linear-gradient(180deg,rgba(255,255,255,0)_62%,rgba(255,255,255,.9)_88%)] pb-3 sm:rounded-[0.875rem] sm:pb-[1.375rem]">
               <span className="inline-flex items-center gap-2 rounded-full bg-[#2E1147] px-3 py-1.5 text-[11px] font-semibold text-white sm:px-4 sm:py-2 sm:text-[13px]"><Lock className="size-3.5" aria-hidden="true" /> Yours when all four steps are done</span>
