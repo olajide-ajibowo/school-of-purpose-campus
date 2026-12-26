@@ -1,0 +1,32 @@
+# Single-page app: every unknown path loads index.html so links like /dashboard work.
+# The PDF reader's helper is an .mjs file; browsers only run it when it is labelled as JavaScript.
+AddType text/javascript .mjs
+Options -MultiViews
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# One address for everyone: www goes to the main domain, so sign-ins and saved settings match.
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+# Sign-in requests go to the backend through auth-proxy.php, under the school's own address.
+RewriteRule ^api/auth/ auth-proxy.php [L,QSA]
+# Public pages have their own copy (e.g. vacancies.html) so shared links preview that page.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^([a-z0-9/-]+?)/?$ $1.html [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [L]
+
+<FilesMatch "(\.html|^sw\.js)$">
+  Header set Cache-Control "no-cache"
+</FilesMatch>
+<IfModule mod_headers.c>
+  # Bible Study audio: a week, so a corrected episode still reaches listeners.
+  <FilesMatch "\.mp3$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.(js|mjs|css|woff2|png|jpg|svg|webp)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

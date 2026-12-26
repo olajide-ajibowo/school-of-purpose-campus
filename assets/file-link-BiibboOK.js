@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-Ciaf_P-h.js";import{z as t}from"./index-DlwxsrbW.js";var n=e();function r({url:e,name:r,fileName:i,kind:a,onClick:o,...s}){let c=t();return(0,n.jsx)(`a`,{href:e,onClick:t=>{o?.(t),!(t.defaultPrevented||t.metaKey||t.ctrlKey||t.shiftKey||t.button!==0)&&(t.preventDefault(),c.open({url:e,name:r,fileName:i,kind:a}))},...s})}export{r as t};
