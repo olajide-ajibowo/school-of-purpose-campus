@@ -8,6 +8,9 @@ on:
       pages:
         description: "For scout: comma list of in:/path or out:/path"
         default: "out:/,in:/dashboard"
+      only:
+        description: "For make: chapter numbers to record (empty = all)"
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -29,6 +32,8 @@ jobs:
       - if: inputs.mode == 'scout'
         run: node content/videos/site-tour/scout.mjs "${{ inputs.pages }}"
       - if: inputs.mode == 'make'
+        env:
+          ONLY: ${{ inputs.only }}
         run: node content/videos/site-tour/pipeline.mjs
       - name: Save the output on the tour-output branch
         if: always()

@@ -1,0 +1,136 @@
+{
+  "voice": "nova",
+  "chapters": [
+    {
+      "title": "Welcome",
+      "sub": "A full walk-through of the School of Purpose virtual campus",
+      "signedIn": false,
+      "scenes": [
+        { "say": "Welcome to the School of Purpose virtual campus. In this tour, we will walk through every part of the campus, one step at a time, so you always know where to go and what to do.", "steps": [{ "go": "/" }, { "wait": 2500 }, { "hl": "Begin Your Journey", "at": 0.6 }] }
+      ]
+    },
+    {
+      "title": "1. Joining the School",
+      "sub": "Home page, admissions, your account",
+      "signedIn": false,
+      "scenes": [
+        { "say": "Everything starts at school of purpose global dot com. Scroll down to see what the School offers: live online classes, a guided programme, the Prophetic Studio, campus life, mentorship from lecturers, and a certificate anyone can verify.", "steps": [{ "go": "/" }, { "wait": 800 }, { "hl": "Begin Your Journey" }, { "scroll": 620, "at": 0.2 }, { "hl": "Live online classes", "at": 0.4 }, { "hl": "Verifiable certificate", "at": 0.8 }] },
+        { "say": "To join, open the Admissions page. Here you can download the curriculum to see exactly what you will study, and see the cohorts that are open right now. When you are ready, tap Apply now.", "steps": [{ "go": "/admissions" }, { "wait": 800 }, { "hl": "Download the curriculum", "at": 0.25 }, { "scrollTo": "Apply now", "at": 0.5 }, { "hl": "Apply now", "at": 0.75 }] },
+        { "say": "You will need an account. Continue with Google, or create an account with your email and a password. New accounts confirm their email with an eight digit code. If you ever forget your password, tap Forgot password.", "steps": [{ "go": "/signin" }, { "wait": 800 }, { "hl": "Continue with Google", "at": 0.15 }, { "hl": "Create account", "at": 0.4 }, { "hl": "Forgot password", "at": 0.8 }] }
+      ]
+    },
+    {
+      "title": "2. Your admission",
+      "sub": "Admission letter and student handbook",
+      "signedIn": true,
+      "scenes": [
+        { "say": "After you apply, the School reviews your form. When you are admitted, your admission letter arrives by email. You can open it again at any time from the Admissions page, together with the student handbook. Please read the handbook before classes begin.", "steps": [{ "go": "/admissions" }, { "wait": 800 }, { "hl": "Student handbook", "at": 0.45 }, { "hl": "Read it", "at": 0.6 }, { "scrollTo": "My admission letter", "at": 0.3 }, { "hl": "My admission letter", "at": 0.35 }] }
+      ]
+    },
+    {
+      "title": "3. Your Dashboard",
+      "sub": "Your home base, the menu, search and settings",
+      "signedIn": true,
+      "scenes": [
+        { "say": "This is your Dashboard, your home base on the campus. The big purple card always shows your next lesson. Tap Continue to pick up exactly where you stopped.", "steps": [{ "go": "/dashboard" }, { "wait": 1200 }, { "hl": "Up next in", "at": 0.35 }, { "hl": "Continue", "at": 0.7 }] },
+        { "say": "Beside it you will see your next live class, how many days you have learned this week against your goal, and your grades as they come in.", "steps": [{ "hl": "Next class", "at": 0.1 }, { "hl": "This week", "at": 0.45 }, { "hl": "Grades", "at": 0.8 }] },
+        { "say": "Scroll down to find your tribe, read news from the School, follow your journey, and ask BOWO AI a question at any time.", "steps": [{ "scroll": 380 }, { "hl": "Find your tribe", "at": 0.2 }, { "hl": "From the School", "at": 0.45 }, { "hl": "My journey", "at": 0.65 }, { "hl": "Ask BOWO AI", "at": 0.85 }] },
+        { "say": "The menu at the top takes you anywhere: Dashboard, Learn, Classes, Library and BOWO AI. Tap More for everything else, like Campus, Exams, Purpose Square, Blueprint, Results, Progress and Help.", "steps": [{ "scroll": -2000 }, { "hl": "Learn", "sel": "header", "at": 0.15 }, { "hl": "Library", "sel": "header", "at": 0.3 }, { "click": "More", "sel": "header", "at": 0.45 }, { "wait": 3500 }, { "key": "Escape" }] },
+        { "say": "To find anything fast, use Search, or press Control and K. Type a word, and you will see matching courses, books, classes and posts.", "steps": [{ "click": "Search campus" }, { "wait": 600 }, { "type": "purpose", "at": 0.45 }, { "wait": 2500 }, { "key": "Escape" }] },
+        { "say": "The bell shows your notifications. The gear opens your profile and settings. And the sun button switches the campus between light and dark.", "steps": [{ "hl": "Notifications", "aria": true, "at": 0.05 }, { "hl": "Profile and settings", "aria": true, "at": 0.35 }, { "hl": "Change appearance", "aria": true, "at": 0.7 }] }
+      ]
+    },
+    {
+      "title": "4. Learn",
+      "sub": "Phases, courses, lesson videos and notes",
+      "signedIn": true,
+      "scenes": [
+        { "say": "Learn holds your Purpose Programme. It has four phases: Awaken, Discover, Become and Deploy. Tap a phase to see its courses.", "steps": [{ "go": "/learn" }, { "wait": 1000 }, { "click": "Phase 2", "at": 0.5 }, { "wait": 1800 }, { "click": "Phase 1", "at": 0.85 }] },
+        { "say": "Start with the first course, and take one lesson at a time. Your progress on each course shows right on its card.", "steps": [{ "scrollTo": "You're here" }, { "hl": "You're here", "at": 0.3 }, { "click": "You're here", "at": 0.8 }] },
+        { "say": "Every lesson has a short video and lesson notes. The list on the left shows every lesson in the course. Press play to watch the video.", "steps": [{ "wait": 1200 }, { "hl": "Everybody Is Born Pregnant", "sel": "aside", "at": 0.35 }, { "play": true, "at": 0.7 }] },
+        { "say": "When you finish, tap Mark as complete. Your progress is saved, and the next part of the lesson opens for you.", "steps": [{ "wait": 2500 }, { "pause": true }, { "scrollTo": "Mark as complete" }, { "click": "Mark as complete", "at": 0.45 }, { "wait": 1500 }] },
+        { "say": "Now open the lesson notes. The notes appear right on the page as a PDF. Tap Full screen to read them larger, or Download to keep a copy on your phone or computer.", "steps": [{ "scrollTo": "Lesson notes", "tab": true }, { "click": "Lesson notes", "tab": true, "at": 0.15 }, { "wait": 2500 }, { "hl": "Full screen", "at": 0.6 }, { "hl": "Download", "at": 0.8 }] },
+        { "say": "If you get stuck, tap Ask BOWO about this lesson, or send your question to a lecturer. Below each lesson you will also find the readings from the books, key scriptures, and a short reflection to write.", "steps": [{ "scroll": -3000 }, { "hl": "Ask BOWO about this lesson", "at": 0.1 }, { "hl": "Ask a lecturer about this course", "at": 0.3 }, { "scrollTo": "From the books", "at": 0.55 }, { "hl": "Key scriptures", "at": 0.7 }, { "scrollTo": "Short reflection", "at": 0.85 }] }
+      ]
+    },
+    {
+      "title": "5. Lecture Hall",
+      "sub": "Live classes and recordings",
+      "signedIn": true,
+      "scenes": [
+        { "say": "The Lecture Hall is where you meet your lecturers live. At the top is your next class, with a countdown. Add it to your calendar so you never miss it, or tap Class details to see what it covers. When the class is about to start, the Join button lights up.", "steps": [{ "go": "/classes" }, { "wait": 1200 }, { "hl": "Lecture Hall", "at": 0.1 }, { "hl": "Add to my calendar", "at": 0.45 }, { "hl": "Class details", "at": 0.65 }] },
+        { "say": "Below, you can see the classes coming up. Missed a class? Watch the recording any time, from Past classes and recordings.", "steps": [{ "scrollTo": "Coming up" }, { "hl": "Coming up", "at": 0.15 }, { "hl": "Missed a class", "at": 0.5 }, { "scrollTo": "Past classes and recordings", "at": 0.75 }] }
+      ]
+    },
+    {
+      "title": "6. Exams and assessments",
+      "sub": "Class work, assignments and finals",
+      "signedIn": true,
+      "scenes": [
+        { "say": "Exams lists the class work, assignments and final exams for every course, phase by phase. Each one opens when your lecturer switches it on, so check here after each class.", "steps": [{ "go": "/assessments" }, { "wait": 1000 }, { "click": "Phase 1", "at": 0.4 }, { "wait": 1500 }, { "scroll": 400, "at": 0.65 }, { "click": "All phases", "at": 0.9 }] }
+      ]
+    },
+    {
+      "title": "7. Blueprint Studio",
+      "sub": "Writing your Prophetic Blueprint",
+      "signedIn": true,
+      "scenes": [
+        { "say": "In Blueprint Studio you write your Prophetic Blueprint, a written plan for your life. It is built up section by section as you go through the programme. Use the numbers, or Previous and Next, to move between sections.", "steps": [{ "go": "/blueprint" }, { "wait": 1200 }, { "hl": "Studio", "at": 0.15 }, { "click": "2", "exact": true, "at": 0.65 }, { "wait": 1500 }, { "hl": "Next", "exact": true, "at": 0.85 }] },
+        { "say": "The Routine tab helps you build daily habits that serve your purpose. Defence is where you prepare to present your blueprint to the panel at the end of the programme. When a section is ready, tap Submit for review, and a lecturer will give you feedback.", "steps": [{ "click": "Routine", "exact": true, "at": 0.05 }, { "wait": 2500 }, { "click": "Defence", "exact": true, "at": 0.4 }, { "wait": 2000 }, { "click": "Studio", "exact": true, "at": 0.7 }, { "hl": "Submit for review", "at": 0.85 }] }
+      ]
+    },
+    {
+      "title": "8. BOWO AI",
+      "sub": "Your purpose companion, day or night",
+      "signedIn": true,
+      "scenes": [
+        { "say": "BOWO AI is your purpose companion. You can talk with it day or night. The first time, BOWO explains how your conversations are kept private, and asks for your permission. Tap Agree and continue.", "steps": [{ "go": "/bowo" }, { "wait": 1200 }, { "hl": "Before you talk with BOWO AI", "at": 0.3 }, { "click": "Agree and continue", "at": 0.85 }, { "wait": 1500 }] },
+        { "say": "Now type any question about your life and purpose, and send it. BOWO listens, asks good questions, and helps you think things through, using the School's teachings and the Bible.", "steps": [{ "wait": 800 }, { "ask": "How do I know what my purpose is?", "at": 0.15 }, { "wait": 9000 }] },
+        { "say": "As you talk, BOWO keeps a Discovery Profile of what you are learning about yourself. You can read it, export it, or delete it whenever you like.", "steps": [{ "go": "/bowo/profile" }, { "wait": 1000 }, { "hl": "My Discovery Profile", "at": 0.2 }, { "hl": "Export", "exact": true, "at": 0.6 }, { "hl": "Delete all", "at": 0.8 }] }
+      ]
+    },
+    {
+      "title": "9. Library",
+      "sub": "Books, notes and resources",
+      "signedIn": true,
+      "scenes": [
+        { "say": "The Library holds the School's books, notes, articles, videos and audio. Search by title, author or keyword, or tap a type, like Book or PDF.", "steps": [{ "go": "/library" }, { "wait": 1000 }, { "click": "Search title, author", "placeholder": true, "at": 0.4 }, { "type": "Blueprint", "at": 0.45 }, { "wait": 1500 }, { "clear": true, "at": 0.75 }, { "click": "Book", "exact": true, "at": 0.85 }] },
+        { "say": "Tap Open to read a book right here on the campus. Tap Bookmark to save it for later, and Mark finished when you are done. Saved and My reading keep track of it all for you.", "steps": [{ "click": "All", "exact": true }, { "scrollTo": "Open", "exact": true }, { "hl": "Open", "exact": true, "at": 0.15 }, { "hl": "Bookmark", "at": 0.4 }, { "hl": "Mark finished", "at": 0.6 }, { "scroll": -2000, "at": 0.75 }, { "hl": "My reading", "at": 0.85 }] }
+      ]
+    },
+    {
+      "title": "10. Campus life",
+      "sub": "Campus Square, Chapel, Purpose Square and the Game Centre",
+      "signedIn": true,
+      "scenes": [
+        { "say": "Campus brings every part of student life together: the Chapel, Purpose Square, the Game Centre, Graduation Square and more. Tap any tile to go there.", "steps": [{ "go": "/campus" }, { "wait": 1200 }, { "hl": "Campus Square", "at": 0.1 }, { "hl": "Chapel", "at": 0.45 }, { "hl": "Purpose Square", "at": 0.6 }, { "hl": "Game Centre", "at": 0.8 }] },
+        { "say": "In the Chapel, you can listen to the Audio Bible Study, read devotionals, pray with the prayer points, and enjoy teachings. Tap Amen when you have read a devotion, and keep your own private reflection.", "steps": [{ "go": "/campus/chapel" }, { "wait": 1200 }, { "scrollTo": "Audio Bible Study" }, { "hl": "Audio Bible Study", "at": 0.15 }, { "hl": "Devotionals", "at": 0.3 }, { "hl": "Prayer points", "at": 0.45 }, { "hl": "Teachings", "exact": true, "at": 0.55 }, { "scrollTo": "My private reflection", "at": 0.8 }] },
+        { "say": "Open the Study Bible to read any book and chapter. Switch between the B S B and King James versions, and tap a verse to study it more deeply.", "steps": [{ "go": "/campus/chapel/study" }, { "wait": 1500 }, { "hl": "John", "exact": true, "at": 0.25 }, { "click": "KJV", "exact": true, "at": 0.5 }, { "wait": 1500 }, { "click": "BSB", "exact": true, "at": 0.7 }, { "hlVerse": 1, "at": 0.85 }] },
+        { "say": "Purpose Square is the student community. Share a win, ask for prayer, encourage someone, or ask a question. Join a live Purpose Room, and find your tribe: the people who share your Prophetic Blueprint.", "steps": [{ "go": "/square" }, { "blur": "article" }, { "wait": 1000 }, { "hl": "What's on your heart today", "placeholder": true, "at": 0.15 }, { "hl": "Share a win", "at": 0.25 }, { "hl": "Ask for prayer", "at": 0.35 }, { "hl": "Purpose Rooms", "at": 0.6 }, { "click": "Tribes", "exact": true, "at": 0.82 }, { "wait": 1500 }] },
+        { "say": "And when you want a break, visit the Game Centre. Play Bible quizzes, Purpose Quest and more, or drive through Purpose City, built from your own blueprint.", "steps": [{ "go": "/campus/games" }, { "wait": 1200 }, { "hl": "Bible Quiz Arena", "at": 0.25 }, { "hl": "Purpose Quest", "at": 0.4 }, { "hl": "Purpose City", "at": 0.7 }] }
+      ]
+    },
+    {
+      "title": "11. Progress and graduation",
+      "sub": "Ask a lecturer, notifications, progress, results and certificates",
+      "signedIn": true,
+      "scenes": [
+        { "say": "Ask a lecturer is where you send your questions straight to your lecturers. Tap New message, choose the course, and write your question. Their replies come back here.", "steps": [{ "go": "/messages" }, { "wait": 1000 }, { "hl": "Ask a lecturer", "at": 0.1 }, { "hl": "New message", "at": 0.4 }] },
+        { "say": "Notifications keeps every update from the School in one place, like new classes, feedback on your work, and announcements.", "steps": [{ "go": "/notifications" }, { "wait": 1000 }, { "hl": "Notifications", "sel": "main", "at": 0.15 }, { "hl": "Notification settings", "at": 0.65 }] },
+        { "say": "My Progress shows how far you have come, course by course, and what to do next.", "steps": [{ "go": "/progress" }, { "wait": 1000 }, { "hl": "Continue your course", "at": 0.2 }, { "scrollTo": "Your journey", "at": 0.55 }] },
+        { "say": "Graduation Square is where the journey is crowned. It shows your four steps to your certificate: finish every lesson, pass every assessment, pass the final exam, and defend your Prophetic Blueprint. Your grades for each phase appear here too.", "steps": [{ "go": "/results" }, { "wait": 2500 }, { "hl": "Four steps to your certificate", "at": 0.25 }, { "scrollTo": "Your grades", "at": 0.7 }, { "hl": "How you're graded", "at": 0.85 }] },
+        { "say": "When you complete the programme, you can claim your certificate. Anyone, like an employer, can check that it is genuine on the Verify page, using the code printed on it.", "steps": [{ "go": "/verify" }, { "wait": 1000 }, { "hl": "SOP-XXXXXXXX", "placeholder": true, "at": 0.55 }, { "hl": "Verify", "exact": true, "at": 0.8 }] }
+      ]
+    },
+    {
+      "title": "12. Settings and help",
+      "sub": "Your profile, payments and the Help Centre",
+      "signedIn": true,
+      "scenes": [
+        { "say": "In Profile and settings, add your photo and a few words about yourself, choose light or dark mode, and turn on reminders so the campus can remind you about classes. You will also find your payments and receipts here.", "steps": [{ "go": "/settings" }, { "wait": 1000 }, { "hl": "Change photo", "at": 0.1 }, { "scrollTo": "Appearance", "at": 0.35 }, { "hl": "Dark", "exact": true, "at": 0.45 }, { "scrollTo": "Turn on reminders", "at": 0.6 }, { "hl": "Turn on reminders", "at": 0.65 }, { "hl": "My payments and receipts", "at": 0.85 }] },
+        { "say": "If you ever get stuck, open the Help Centre. Search the answers, replay the quick tour, or contact the School. You can always email hello at school of purpose global dot com.", "steps": [{ "go": "/help" }, { "wait": 1000 }, { "hl": "Search help articles", "placeholder": true, "at": 0.15 }, { "hl": "Replay the tour", "at": 0.35 }, { "scrollTo": "Contact the School", "at": 0.6 }, { "hl": "hello@schoolofpurposeglobal.com", "at": 0.8 }] },
+        { "say": "That is the whole campus. Remember: start each day on your Dashboard, take one lesson at a time, and join every live class. We are so glad you are here. Welcome to the School of Purpose.", "steps": [{ "go": "/dashboard" }, { "wait": 1500 }, { "hl": "Continue", "at": 0.5 }] }
+      ]
+    }
+  ]
+}
