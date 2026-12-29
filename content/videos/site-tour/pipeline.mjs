@@ -56,7 +56,7 @@ const OVERLAY = `(() => {
     const r = document.createElement('div'); r.id = 'tour-ring'; document.body.appendChild(r);
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
-  setInterval(add, 500);
+  new MutationObserver(() => { if (!document.getElementById('tour-cur')) add(); }).observe(document.documentElement, { childList: true });
 })();`;
 
 const browser = await puppeteer.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox", "--autoplay-policy=no-user-gesture-required", "--hide-scrollbars"] });
@@ -64,9 +64,15 @@ const browser = await puppeteer.launch({ executablePath: "/usr/bin/google-chrome
 async function newPage(signedIn) {
   const ctx = await browser.createBrowserContext();
   const page = await ctx.newPage();
-  await page.setViewport({ width: 1280, height: 720, deviceScaleFactor: 1.5 });
+  await page.setViewport({ width: 1280, height: 720, deviceScaleFactor: 1 });
   await page.emulateTimezone("Africa/Lagos");
   await page.evaluateOnNewDocument(OVERLAY);
+  if (!signedIn) {
+    await page.goto(SITE + "/", { waitUntil: "networkidle2", timeout: 45000 }).catch(() => {});
+    await sleep(3000);
+    await page.evaluate(() => { const b = [...document.querySelectorAll("button")].find((e) => /maybe later/i.test(e.innerText)); b?.click(); });
+    await sleep(800);
+  }
   if (signedIn) {
     const t = JSON.parse(convex("review/tourDemo:session", {}));
     await page.goto(SITE + "/robots.txt");
@@ -171,7 +177,7 @@ for (const s of scenes) {
   const t0 = Date.now();
   for (const st of steps) {
     if (st.at != null) { const due = st.at * s.len * 1000 - (Date.now() - t0); if (due > 0) await sleep(due); }
-    await step(page, st);
+    const ts = Date.now(); await step(page, st); const dt = Date.now() - ts; if (dt > 4000) log("  slow step", dt + "ms", JSON.stringify(st).slice(0, 80));
   }
   const left = total - (Date.now() - t0);
   if (left > 0) await sleep(left);
