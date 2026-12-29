@@ -99,6 +99,8 @@ jobs:
           # Bible Study audio lives on its own branch and is added to the site as /bible-audio/.
           git fetch -q --depth 1 origin bible-audio:refs/remotes/origin/bible-audio
           git read-tree --prefix=bible-audio/ origin/bible-audio
+          # Lesson videos and notes PDFs live on their own branch and are added to the site as /lesson-media/.
+          if git fetch -q --depth 1 origin lesson-media:refs/remotes/origin/lesson-media 2>/dev/null; then git read-tree --prefix=lesson-media/ origin/lesson-media; fi
           # Chapel study data (Bible text, cross-references, commentaries) lives on its own branch too.
           # It is large, so a normal release keeps the copy already live; only a run with
           # "[chapel]" in the commit message (or a manual run asking for it) publishes new data.
