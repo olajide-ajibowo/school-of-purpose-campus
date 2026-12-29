@@ -73,6 +73,8 @@ export default function CoursePage() {
     ? units.map((u) => ({ key: u._id, code: u.code, title: u.title, items: lessons.filter((l) => l.unitId === u._id) }))
     : [{ key: "all", code: null, title: null, items: lessons }];
   const activeGroup = groups.find((g) => active && g.items.includes(active));
+  // The notes part of the same lesson, so the video can point straight to its PDF.
+  const notesPart = activeGroup?.items.find((l) => l.kind === "reading" && l.mediaUrl && !locked.has(l._id) && !paywalled.has(l._id));
   const unitIndex = activeUnit ? units.indexOf(activeUnit) : -1;
   // Count whole lessons (all parts finished) so the header matches the outline.
   const total = units.length ? groups.length : lessons.length;
@@ -175,7 +177,7 @@ export default function CoursePage() {
               Finish the earlier lessons first to open this one.
             </div>
           ) : active ? (
-            <LessonView key={active._id} lesson={active} done={done.has(active._id)} compact={Boolean(activeUnit)} onNext={next ? () => select(next._id) : undefined} nextLabel={next ? stepLabel(next, active, groups) : undefined} />
+            <LessonView key={active._id} lesson={active} done={done.has(active._id)} compact={Boolean(activeUnit)} onNext={next ? () => select(next._id) : undefined} nextLabel={next ? stepLabel(next, active, groups) : undefined} onOpenNotes={notesPart ? () => select(notesPart._id) : undefined} />
           ) : (
             <p className="text-muted-foreground">No lessons yet.</p>
           )}
