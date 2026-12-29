@@ -40,6 +40,7 @@ for (const s of scenes) {
 
 // ---------- 2. Browser with the guiding cursor ----------
 const OVERLAY = `(() => {
+  const g = Storage.prototype.getItem; Storage.prototype.getItem = function (k) { return String(k).startsWith('sop-admission-popup-') ? String(Date.now()) : g.call(this, k); };
   const css = \`#tour-cur{position:fixed;left:0;top:0;width:30px;height:30px;z-index:2147483647;pointer-events:none;transition:transform .85s cubic-bezier(.45,.05,.25,1);filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
   #tour-ring{position:fixed;z-index:2147483646;pointer-events:none;border:3px solid #F2B705;border-radius:14px;box-shadow:0 0 0 6px rgba(242,183,5,.22);opacity:0;transition:all .45s ease}
   .tour-rip{position:fixed;z-index:2147483646;pointer-events:none;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:rgba(91,42,134,.45);animation:tourrip .6s ease-out forwards}
