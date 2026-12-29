@@ -1,0 +1,38 @@
+name: Website tour video
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "scout = screenshots of pages; make = record the tour"
+        default: "scout"
+      pages:
+        description: "For scout: comma list of in:/path or out:/path"
+        default: "out:/,in:/dashboard"
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core >/dev/null
+      - run: |
+          mkdir /tmp/vdeps && cd /tmp/vdeps && npm init -y >/dev/null && npm i puppeteer-core >/dev/null
+          ln -s /tmp/vdeps/node_modules $GITHUB_WORKSPACE/content/videos/site-tour/node_modules
+      - if: inputs.mode == 'scout'
+        run: node content/videos/site-tour/scout.mjs "${{ inputs.pages }}"
+      - if: inputs.mode == 'make'
+        run: node content/videos/site-tour/pipeline.mjs
+      - name: Save the output on the tour-output branch
+        if: always()
+        run: |
+          mkdir -p /tmp/scout /tmp/tourout && cd /tmp && rm -rf pub && mkdir pub && cp -r scout tourout pub/ && cd pub && git init -q -b tour-output && git add -A
+          git -c user.name=tour -c user.email=tour@local commit -qm "tour output" --allow-empty
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" tour-output
