@@ -1,0 +1,198 @@
+{
+ "url": "https://schoolofpurposeglobal.com/dashboard",
+ "title": "Dashboard | School of Purpose Global",
+ "h": [
+  "Search the campus",
+  "Good morning, Ada.Let's keep going.",
+  "From the School",
+  "Admission",
+  "Admission",
+  "My journey"
+ ],
+ "clickable": [
+  {
+   "tag": "A",
+   "text": "Skip to main content",
+   "href": "#main-content",
+   "y": -1,
+   "x": -1,
+   "w": 32
+  },
+  {
+   "tag": "A",
+   "text": "School of Purpose\nVIRTUAL CAMPUS",
+   "href": "/",
+   "y": 14,
+   "x": 16,
+   "w": 195
+  },
+  {
+   "tag": "A",
+   "text": "Dashboard",
+   "href": "/dashboard",
+   "y": 14,
+   "x": 223,
+   "w": 114
+  },
+  {
+   "tag": "A",
+   "text": "Learn",
+   "href": "/learn",
+   "y": 14,
+   "x": 341,
+   "w": 81
+  },
+  {
+   "tag": "A",
+   "text": "Classes",
+   "href": "/classes",
+   "y": 14,
+   "x": 426,
+   "w": 94
+  },
+  {
+   "tag": "A",
+   "text": "Library",
+   "href": "/library",
+   "y": 14,
+   "x": 524,
+   "w": 90
+  },
+  {
+   "tag": "A",
+   "text": "BOWO AI",
+   "href": "/bowo",
+   "y": 14,
+   "x": 617,
+   "w": 107
+  },
+  {
+   "tag": "BUTTON",
+   "text": "More",
+   "href": null,
+   "y": 14,
+   "x": 728,
+   "w": 79
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Change appearance",
+   "href": null,
+   "y": 14,
+   "x": 818,
+   "w": 36
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Search campus\nCtrl K",
+   "href": null,
+   "y": 14,
+   "x": 862,
+   "w": 208
+  },
+  {
+   "tag": "A",
+   "text": "Notifications",
+   "href": "/notifications",
+   "y": 14,
+   "x": 1078,
+   "w": 36
+  },
+  {
+   "tag": "A",
+   "text": "Profile and settings",
+   "href": "/settings",
+   "y": 14,
+   "x": 1122,
+   "w": 36
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Sign Out",
+   "href": null,
+   "y": 16,
+   "x": 1166,
+   "w": 98
+  },
+  {
+   "tag": "A",
+   "text": "Up next in Awaken\n1.1.1 Everybody Is Born Pregnant\nBorn Preg",
+   "href": "/learn/jx7ddn3qgzp2pm31v2259aeytd8h7gxe",
+   "y": 245,
+   "x": 80,
+   "w": 551
+  },
+  {
+   "tag": "A",
+   "text": "Next class\n22\nFri, Jan, 6:00 PM\nModule 1: Orientation, Welco",
+   "href": "/classes/kd7cc4e2tyr5k0gjyqhr0jxdn58m30d9",
+   "y": 245,
+   "x": 649,
+   "w": 267
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Goal\n5 days",
+   "href": null,
+   "y": 273,
+   "x": 1070,
+   "w": 102
+  },
+  {
+   "tag": "A",
+   "text": "Grades\n-\nof 4.00\n0 of 18 courses graded",
+   "href": "/results",
+   "y": 484,
+   "x": 649,
+   "w": 267
+  },
+  {
+   "tag": "A",
+   "text": "Tribes\nFind your tribe.\nMeet the people who share your Proph",
+   "href": "/square?tab=tribes",
+   "y": 704,
+   "x": 80,
+   "w": 551
+  },
+  {
+   "tag": "A",
+   "text": "0/13\nBlueprint drafted",
+   "href": "/blueprint",
+   "y": 987,
+   "x": 108,
+   "w": 156
+  },
+  {
+   "tag": "A",
+   "text": "Soon\nBegins in course 3.3",
+   "href": "/blueprint?tab=routine",
+   "y": 987,
+   "x": 278,
+   "w": 156
+  },
+  {
+   "tag": "A",
+   "text": "Start\nBlueprint Experience",
+   "href": "/campus/games",
+   "y": 987,
+   "x": 447,
+   "w": 156
+  },
+  {
+   "tag": "A",
+   "text": "Ask BOWO AI\nQuestions that help you find your purpose.",
+   "href": "/bowo",
+   "y": 923,
+   "x": 649,
+   "w": 551
+  },
+  {
+   "tag": "A",
+   "text": "Video tour\nFinding the website hard to use? Watch the step-b",
+   "href": "/help#campus-tour",
+   "y": 1130,
+   "x": 80,
+   "w": 551
+  }
+ ]
+}

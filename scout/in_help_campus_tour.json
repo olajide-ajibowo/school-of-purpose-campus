@@ -1,0 +1,570 @@
+{
+ "url": "https://schoolofpurposeglobal.com/help#campus-tour",
+ "title": "Help Centre | School of Purpose Global",
+ "h": [
+  "Help Centre and FAQ",
+  "Full video tour of the campus",
+  "See how the campus works",
+  "Getting Started",
+  "What is School of Purpose Global?",
+  "How do I create an account or sign in?",
+  "How do I verify my email or reset my password?",
+  "Can I apply if I am under 18?",
+  "Is the School free? What does the certificate cost?",
+  "Do I have to be a Christian to join?",
+  "How do I check a certificate is genuine?",
+  "How do I enrol in a programme?",
+  "Learning",
+  "How do I open lessons and continue where I stopped?",
+  "How is my progress tracked?",
+  "How do live classes work?",
+  "How do I submit assignments and see feedback?",
+  "Purpose Blueprint",
+  "What is the Purpose Blueprint?",
+  "What happens after I submit?",
+  "Library",
+  "How do I find and open books and notes?",
+  "Why can I not open a resource?",
+  "Can I bookmark resources?",
+  "Community",
+  "How do I join a discussion?",
+  "Payments and Donations",
+  "Can I pay fees or donate online?",
+  "Games and Campus",
+  "What can I do in Campus Square and the games?",
+  "Are scores saved?",
+  "Account and Privacy",
+  "How do I change my details or delete my account?",
+  "How is my personal data handled?"
+ ],
+ "clickable": [
+  {
+   "tag": "A",
+   "text": "Skip to main content",
+   "href": "#main-content",
+   "y": -1,
+   "x": -1,
+   "w": 32
+  },
+  {
+   "tag": "A",
+   "text": "School of Purpose\nVIRTUAL CAMPUS",
+   "href": "/",
+   "y": 95,
+   "x": 80,
+   "w": 195
+  },
+  {
+   "tag": "A",
+   "text": "Explore Programmes",
+   "href": "/admissions",
+   "y": 95,
+   "x": 528,
+   "w": 155
+  },
+  {
+   "tag": "A",
+   "text": "About",
+   "href": "/about",
+   "y": 95,
+   "x": 686,
+   "w": 63
+  },
+  {
+   "tag": "A",
+   "text": "Help",
+   "href": "/help",
+   "y": 95,
+   "x": 754,
+   "w": 54
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Change appearance",
+   "href": null,
+   "y": 95,
+   "x": 1060,
+   "w": 36
+  },
+  {
+   "tag": "A",
+   "text": "My campus",
+   "href": "/dashboard",
+   "y": 97,
+   "x": 1104,
+   "w": 96
+  },
+  {
+   "tag": "BUTTON",
+   "text": "0:00\nWelcome",
+   "href": null,
+   "y": 680,
+   "x": 293,
+   "w": 344
+  },
+  {
+   "tag": "BUTTON",
+   "text": "0:15\n1. Joining the School",
+   "href": null,
+   "y": 680,
+   "x": 643,
+   "w": 344
+  },
+  {
+   "tag": "BUTTON",
+   "text": "1:03\n2. Your admission",
+   "href": null,
+   "y": 722,
+   "x": 293,
+   "w": 344
+  },
+  {
+   "tag": "BUTTON",
+   "text": "1:21\n3. Your Dashboard",
+   "href": null,
+   "y": 722,
+   "x": 643,
+   "w": 344
+  },
+  {
+   "tag": "BUTTON",
+   "text": "2:29\n4. Learn",
+   "href": null,
+   "y": 764,
+   "x": 293,
+   "w": 344
+  },
+  {
+   "tag": "BUTTON",
+   "text": "3:36\n5. Lecture Hall",
+   "href": null,
+   "y": 764,
+   "x": 643,
+   "w": 344
+  },
+  {
+   "tag": "BUTTON",
+   "text": "4:04\n6. Exams and assessments",
+   "href": null,
+   "y": 806,
+   "x": 293,
+   "w": 344
+  },
+  {
+   "tag": "BUTTON",
+   "text": "4:20\n7. Blueprint Studio",
+   "href": null,
+   "y": 806,
+   "x": 643,
+   "w": 344
+  },
+  {
+   "tag": "BUTTON",
+   "text": "4:52\n8. BOWO AI",
+   "href": null,
+   "y": 848,
+   "x": 293,
+   "w": 344
+  },
+  {
+   "tag": "BUTTON",
+   "text": "5:33\n9. Library",
+   "href": null,
+   "y": 848,
+   "x": 643,
+   "w": 344
+  },
+  {
+   "tag": "BUTTON",
+   "text": "5:58\n10. Campus life",
+   "href": null,
+   "y": 890,
+   "x": 293,
+   "w": 344
+  },
+  {
+   "tag": "BUTTON",
+   "text": "7:02\n11. Progress and graduation",
+   "href": null,
+   "y": 890,
+   "x": 643,
+   "w": 344
+  },
+  {
+   "tag": "BUTTON",
+   "text": "7:58\n12. Settings and help",
+   "href": null,
+   "y": 932,
+   "x": 293,
+   "w": 344
+  },
+  {
+   "tag": "BUTTON",
+   "text": "English",
+   "href": null,
+   "y": 1081,
+   "x": 272,
+   "w": 75
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Français",
+   "href": null,
+   "y": 1081,
+   "x": 355,
+   "w": 82
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Español",
+   "href": null,
+   "y": 1081,
+   "x": 446,
+   "w": 80
+  },
+  {
+   "tag": "A",
+   "text": "Replay the tour",
+   "href": "/dashboard?tour=1",
+   "y": 1603,
+   "x": 870,
+   "w": 121
+  },
+  {
+   "tag": "INPUT",
+   "text": "Search help articles",
+   "href": null,
+   "y": 1692,
+   "x": 272,
+   "w": 736
+  },
+  {
+   "tag": "BUTTON",
+   "text": "What is School of Purpose Global?",
+   "href": null,
+   "y": 1789,
+   "x": 289,
+   "w": 702
+  },
+  {
+   "tag": "BUTTON",
+   "text": "How do I create an account or sign in?",
+   "href": null,
+   "y": 1842,
+   "x": 289,
+   "w": 702
+  },
+  {
+   "tag": "BUTTON",
+   "text": "How do I verify my email or reset my password?",
+   "href": null,
+   "y": 1895,
+   "x": 289,
+   "w": 702
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Can I apply if I am under 18?",
+   "href": null,
+   "y": 1948,
+   "x": 289,
+   "w": 702
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Is the School free? What does the certificate cost?",
+   "href": null,
+   "y": 2001,
+   "x": 289,
+   "w": 702
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Do I have to be a Christian to join?",
+   "href": null,
+   "y": 2054,
+   "x": 289,
+   "w": 702
+  },
+  {
+   "tag": "BUTTON",
+   "text": "How do I check a certificate is genuine?",
+   "href": null,
+   "y": 2107,
+   "x": 289,
+   "w": 702
+  },
+  {
+   "tag": "BUTTON",
+   "text": "How do I enrol in a programme?",
+   "href": null,
+   "y": 2160,
+   "x": 289,
+   "w": 702
+  },
+  {
+   "tag": "BUTTON",
+   "text": "How do I open lessons and continue where I stopped?",
+   "href": null,
+   "y": 2274,
+   "x": 289,
+   "w": 702
+  },
+  {
+   "tag": "BUTTON",
+   "text": "How is my progress tracked?",
+   "href": null,
+   "y": 2327,
+   "x": 289,
+   "w": 702
+  },
+  {
+   "tag": "BUTTON",
+   "text": "How do live classes work?",
+   "href": null,
+   "y": 2380,
+   "x": 289,
+   "w": 702
+  },
+  {
+   "tag": "BUTTON",
+   "text": "How do I submit assignments and see feedback?",
+   "href": null,
+   "y": 2433,
+   "x": 289,
+   "w": 702
+  },
+  {
+   "tag": "BUTTON",
+   "text": "What is the Purpose Blueprint?",
+   "href": null,
+   "y": 2547,
+   "x": 289,
+   "w": 702
+  },
+  {
+   "tag": "BUTTON",
+   "text": "What happens after I submit?",
+   "href": null,
+   "y": 2600,
+   "x": 289,
+   "w": 702
+  },
+  {
+   "tag": "BUTTON",
+   "text": "How do I find and open books and notes?",
+   "href": null,
+   "y": 2714,
+   "x": 289,
+   "w": 702
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Why can I not open a resource?",
+   "href": null,
+   "y": 2767,
+   "x": 289,
+   "w": 702
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Can I bookmark resources?",
+   "href": null,
+   "y": 2820,
+   "x": 289,
+   "w": 702
+  },
+  {
+   "tag": "BUTTON",
+   "text": "How do I join a discussion?",
+   "href": null,
+   "y": 2934,
+   "x": 289,
+   "w": 702
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Can I pay fees or donate online?",
+   "href": null,
+   "y": 3048,
+   "x": 289,
+   "w": 702
+  },
+  {
+   "tag": "BUTTON",
+   "text": "What can I do in Campus Square and the games?",
+   "href": null,
+   "y": 3162,
+   "x": 289,
+   "w": 702
+  },
+  {
+   "tag": "BUTTON",
+   "text": "Are scores saved?",
+   "href": null,
+   "y": 3215,
+   "x": 289,
+   "w": 702
+  },
+  {
+   "tag": "BUTTON",
+   "text": "How do I change my details or delete my account?",
+   "href": null,
+   "y": 3329,
+   "x": 289,
+   "w": 702
+  },
+  {
+   "tag": "BUTTON",
+   "text": "How is my personal data handled?",
+   "href": null,
+   "y": 3382,
+   "x": 289,
+   "w": 702
+  },
+  {
+   "tag": "A",
+   "text": "Contact the School",
+   "href": "/contact",
+   "y": 3477,
+   "x": 360,
+   "w": 122
+  },
+  {
+   "tag": "A",
+   "text": "hello@schoolofpurposeglobal.com",
+   "href": "mailto:hello@schoolofpurposeglobal.com",
+   "y": 3630,
+   "x": 394,
+   "w": 218
+  },
+  {
+   "tag": "A",
+   "text": "+2348139358527",
+   "href": "https://wa.me/2348139358527",
+   "y": 3658,
+   "x": 394,
+   "w": 110
+  },
+  {
+   "tag": "A",
+   "text": "+2348139358527",
+   "href": "tel:+2348139358527",
+   "y": 3686,
+   "x": 394,
+   "w": 110
+  },
+  {
+   "tag": "A",
+   "text": "About",
+   "href": "/about",
+   "y": 3631,
+   "x": 656,
+   "w": 39
+  },
+  {
+   "tag": "A",
+   "text": "The Purpose Programme",
+   "href": "/purpose-programme",
+   "y": 3655,
+   "x": 656,
+   "w": 154
+  },
+  {
+   "tag": "A",
+   "text": "How to discover your purpose",
+   "href": "/discover-your-purpose",
+   "y": 3679,
+   "x": 656,
+   "w": 189
+  },
+  {
+   "tag": "A",
+   "text": "DOPE gallery",
+   "href": "/dope",
+   "y": 3703,
+   "x": 656,
+   "w": 82
+  },
+  {
+   "tag": "A",
+   "text": "Help Centre and FAQ",
+   "href": "/help",
+   "y": 3727,
+   "x": 656,
+   "w": 134
+  },
+  {
+   "tag": "A",
+   "text": "Contact us",
+   "href": "/contact",
+   "y": 3751,
+   "x": 656,
+   "w": 69
+  },
+  {
+   "tag": "A",
+   "text": "Vacancies",
+   "href": "/vacancies",
+   "y": 3775,
+   "x": 656,
+   "w": 64
+  },
+  {
+   "tag": "A",
+   "text": "Verify a certificate",
+   "href": "/verify",
+   "y": 3799,
+   "x": 656,
+   "w": 116
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "href": "/policies/privacy",
+   "y": 3635,
+   "x": 944,
+   "w": 86
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "href": "/policies/terms",
+   "y": 3659,
+   "x": 944,
+   "w": 82
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "href": "/policies/payments",
+   "y": 3683,
+   "x": 944,
+   "w": 183
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "href": "/policies/acceptable-use",
+   "y": 3727,
+   "x": 944,
+   "w": 203
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "href": "/policies/digital-resources",
+   "y": 3771,
+   "x": 944,
+   "w": 201
+  },
+  {
+   "tag": "A",
+   "text": "",
+   "href": "/policies/donations",
+   "y": 3815,
+   "x": 944,
+   "w": 104
+  }
+ ]
+}
