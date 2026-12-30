@@ -38,6 +38,7 @@ for (const s of scenes) {
   log("narration", s.id, s.len.toFixed(1) + "s");
 }
 
+convex("review/tourDemo:setup", {});
 // ---------- 2. Browser with the guiding cursor ----------
 const OVERLAY = `(() => {
   const g = Storage.prototype.getItem; Storage.prototype.getItem = function (k) { return String(k).startsWith('sop-admission-popup-') ? String(Date.now()) : g.call(this, k); };
@@ -104,6 +105,7 @@ async function locate(page, st) {
       const clickable = cands.filter((e) => e.matches("a,button,[role=tab],[role=button],summary"));
       if (clickable.length && (st.click || st.hover)) cands = clickable;
     }
+    if (!cands.filter(vis).length) cands = [...root.querySelectorAll("input,textarea,[aria-label],[title]")].filter((e) => norm(e.placeholder || e.getAttribute("aria-label") || e.getAttribute("title")).includes(want));
     cands = cands.filter(vis).sort((a, b) => a.getBoundingClientRect().width * a.getBoundingClientRect().height - b.getBoundingClientRect().width * b.getBoundingClientRect().height);
     const el = cands[0];
     if (!el) return null;
@@ -127,7 +129,13 @@ async function ring(page, b, on = true) {
 
 async function step(page, st) {
   try {
-    if (st.go) { await page.goto(SITE + st.go, { waitUntil: "networkidle2", timeout: 45000 }).catch(() => {}); await sleep(600); return; }
+    if (st.go) {
+      await page.goto(SITE + st.go, { waitUntil: "networkidle2", timeout: 45000 }).catch(() => {});
+      // The web host sometimes shows a short "Checking your browser" page first; wait for the real page.
+      for (let i = 0; i < 30; i++) { const chk = await page.evaluate(() => /checking your browser/i.test(document.body?.innerText ?? "")).catch(() => true); if (!chk) break; await sleep(1000); }
+      await page.waitForNetworkIdle({ idleTime: 500, timeout: 15000 }).catch(() => {});
+      await sleep(600); return;
+    }
     if (st.wait) { await sleep(st.wait); return; }
     if (st.key) { await page.keyboard.press(st.key); await sleep(400); return; }
     if (st.scroll) { await page.evaluate((d) => window.scrollBy({ top: d, behavior: "smooth" }), st.scroll); await sleep(1100); return; }
@@ -145,14 +153,14 @@ async function step(page, st) {
       const b = await box(page); await moveTo(page, b); await ring(page, b); await sleep(1500); await ring(page, b, false); return;
     }
     if (st.ask) {
-      const sel = "textarea, input[type=text]";
+      const sel = "textarea, input:not([type]), input[type=text], [contenteditable=true]";
       const b = await page.evaluate((sel) => { const e = [...document.querySelectorAll(sel)].filter((e) => e.getBoundingClientRect().width > 100).pop(); if (!e) return null; e.scrollIntoView({ block: "center" }); window.__tourEl = e; const r = e.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; }, sel);
       if (!b) { log("  no chat box"); return; }
       const p = await moveTo(page, b); await page.mouse.click(p.x, p.y); await page.keyboard.type(st.ask, { delay: 70 }); await sleep(500); await page.keyboard.press("Enter"); return;
     }
     const found = await locate(page, st);
     if (!found) { log("  not found:", JSON.stringify(st)); return; }
-    await sleep(500);
+    await sleep(950);
     const b = await box(page);
     const p = await moveTo(page, b);
     if (st.click) {

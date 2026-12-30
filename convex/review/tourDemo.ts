@@ -6,7 +6,19 @@ import { v } from "convex/values";
 import { internalAction, internalMutation, internalQuery } from "../_generated/server.js";
 import { internal } from "../_generated/api.js";
 import type { Id } from "../_generated/dataModel.js";
+import type { MutationCtx } from "../_generated/server.js";
 
+// Clears what Ada did while filming (lesson progress, BOWO chats, BOWO consent), so each recording starts fresh.
+async function clearActivity(ctx: MutationCtx, userId: Id<"users">) {
+  let n = 0;
+  for (const p of await ctx.db.query("lessonProgress").withIndex("by_user", (q) => q.eq("userId", userId)).collect()) { await ctx.db.delete("lessonProgress", p._id); n++; }
+  for (const c of await ctx.db.query("bowoConversations").withIndex("by_user_and_updatedAt", (q) => q.eq("userId", userId)).collect()) {
+    for (const m of await ctx.db.query("bowoMessages").withIndex("by_conversation", (q) => q.eq("conversationId", c._id)).collect()) { await ctx.db.delete("bowoMessages", m._id); n++; }
+    await ctx.db.delete("bowoConversations", c._id); n++;
+  }
+  await ctx.db.patch("users", userId, { bowoConsentAt: undefined });
+  return n;
+}
 export const DEMO_EMAIL = "tour-demo@schoolofpurposeglobal.com";
 
 export const find = internalQuery({
@@ -42,6 +54,7 @@ export const setup = internalMutation({
     if (!enr.some((e) => e.cohortId === cohort._id)) {
       await ctx.db.insert("enrolments", { userId, cohortId: cohort._id, programmeId: cohort.programmeId, status: "active" });
     }
+    await clearActivity(ctx, userId);
     return { userId, cohort: cohort.name };
   },
 });
@@ -66,7 +79,7 @@ export const remove = internalMutation({
   handler: async (ctx) => {
     const user = await ctx.db.query("users").withIndex("email", (q) => q.eq("email", DEMO_EMAIL)).first();
     if (!user) return { removed: 0 };
-    let n = 0;
+    let n = await clearActivity(ctx, user._id);
     for (const e of await ctx.db.query("enrolments").withIndex("by_user", (q) => q.eq("userId", user._id)).collect()) { await ctx.db.delete("enrolments", e._id); n++; }
     for (const a of (await ctx.db.query("admissionApplications").take(5000)).filter((a) => a.userId === user._id)) { await ctx.db.delete("admissionApplications", a._id); n++; }
     for (const s of (await ctx.db.query("authSessions").take(10000)).filter((s) => s.userId === user._id)) { await ctx.db.delete("authSessions", s._id); n++; }
