@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button.tsx";
 import { Input } from "@/components/ui/input.tsx";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion.tsx";
 import { ARTICLES } from "./_lib/articles.ts";
-import TourVideo from "@/components/tour-video.tsx";
 import CampusTourVideo from "@/components/campus-tour-video.tsx";
 import JsonLd from "@/components/json-ld.tsx";
 
@@ -29,7 +28,6 @@ export default function HelpPage() {
       <JsonLd id="faq" data={FAQ_SCHEMA} />
       <h1 className="text-4xl font-semibold">Help Centre and FAQ</h1>
       <CampusTourVideo />
-      <TourVideo compact />
       <Authenticated>
         <div className="flex flex-col gap-3 rounded-2xl border bg-card p-4 sm:flex-row sm:items-center">
           <Compass className="size-6 shrink-0 text-primary" aria-hidden="true" />
