@@ -5,7 +5,7 @@ import { useMemo } from "react";
 import { ConvexError } from "convex/values";
 import { format } from "date-fns";
 import { toast } from "sonner";
-import { ArrowRight, ArrowUpRight, ClipboardCheck, MessageSquareQuote, Play, Sparkles, Video } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ClipboardCheck, MessageSquareQuote, Play, PlayCircle, Sparkles, Video } from "lucide-react";
 import { api } from "@/convex/_generated/api.js";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
@@ -242,6 +242,20 @@ function BowoCard() {
   );
 }
 
+// Points students who find the campus hard to use to the full video tour in the Help Centre.
+function VideoTourCard() {
+  return (
+    <Link to="/help#campus-tour" className={`${tile} col-span-2 min-h-0 flex-row items-center gap-4 bg-[#FFF1D6] text-[#4D3405] sm:gap-5`}>
+      <span className="flex size-[3.125rem] shrink-0 items-center justify-center rounded-2xl bg-[#4D3405] sm:size-[3.875rem] sm:rounded-[1.25rem]"><PlayCircle className="size-6 text-[#FFD27A] sm:size-7" aria-hidden="true" /></span>
+      <span className="min-w-0 flex-1">
+        <span className="bento-display block text-[1.3125rem] font-bold sm:text-[1.75rem]">Video tour</span>
+        <span className="block text-[13px] opacity-80 sm:text-[15px]">Finding the website hard to use? Watch the step-by-step video tour.</span>
+      </span>
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#4D3405] text-white sm:size-12"><ArrowUpRight className="size-5" aria-hidden="true" /></span>
+    </Link>
+  );
+}
+
 export default function DashboardPage() {
   const { viewer, isStaff } = useViewer();
   const first = (viewer?.displayName ?? viewer?.name)?.split(" ")[0] ?? "friend";
@@ -264,6 +278,7 @@ export default function DashboardPage() {
         <div className="col-span-2 min-w-0"><NoticeBoard /></div>
         <JourneyCard />
         <BowoCard />
+        <VideoTourCard />
         <Feedback />
       </div>
       {isStaff && <StaffLine />}
