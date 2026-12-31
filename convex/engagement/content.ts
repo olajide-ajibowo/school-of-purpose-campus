@@ -210,3 +210,25 @@ export function christmasDayEmail(f: Facts): Built {
     text: `Dear ${n},\n\nBefore the manger, the purpose was already spoken: "For unto us a child is born… and the government shall be upon his shoulder." (Isaiah 9:6)\n\nJesus was born carrying a purpose. So were you. Everybody is born pregnant.\n\nTake one quiet minute today and ask: what did I come carrying?\n\nUnwrap your Blueprint: https://schoolofpurposeglobal.com/blueprint\n\nMerry Christmas,\nOlajide Ajibowo`,
   };
 }
+
+export function newYearEmail(f: Facts): Built {
+  const n = f.firstName;
+  return {
+    subject: `Happy New Year, ${n}`,
+    preheader: "A new year, and a new thing God is doing in you.",
+    html: page("A new year, and a new thing God is doing in you.", [
+      hero({ kicker: "1 January 2027", title: "Happy New Year.", sub: "A new year, and a new thing God is doing in you." }),
+      letter([
+        `Dear ${n},`,
+        "Happy New Year from all of us at the School of Purpose.",
+        "As the year turns, one promise keeps coming back to me: *“Behold, I will do a new thing; now it shall spring forth; shall ye not know it?”* (Isaiah 43:19)",
+        "God does not start a new year with nothing. He starts it with what He already placed in you. **Everybody is born pregnant**, and this year can be the year what you carry finally comes to birth.",
+        "So before the resolutions and the busy weeks, take one quiet minute and ask: *what am I here to do this year?* Then write it down in your Prophetic Blueprint, so you can see it and walk in it.",
+        "Thank you for being part of this campus. It has been an honour to walk with you, and I can't wait to see what this year brings.",
+      ]),
+      button("Write my Blueprint", "/blueprint", `Every Library book is still free until ${OFFER_ENDS}.`),
+      signature({ closing: "Happy New Year, from my family to yours,", ps: "If someone you love is starting this year asking why they're here, forward them this email." }),
+    ]),
+    text: `Dear ${n},\n\nHappy New Year from all of us at the School of Purpose.\n\n"Behold, I will do a new thing; now it shall spring forth; shall ye not know it?" (Isaiah 43:19)\n\nGod starts the new year with what He already placed in you. Everybody is born pregnant, and this year can be the year what you carry comes to birth.\n\nTake one quiet minute and ask: what am I here to do this year? Then write it in your Prophetic Blueprint.\n\nWrite my Blueprint: https://schoolofpurposeglobal.com/blueprint\n\nEvery Library book is still free until ${OFFER_ENDS}.\n\nHappy New Year,\nOlajide Ajibowo`,
+  };
+}

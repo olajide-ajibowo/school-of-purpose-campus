@@ -8,7 +8,7 @@ import { internal } from "../_generated/api";
 import type { Doc, Id } from "../_generated/dataModel";
 import { getViewer, requireAdmin } from "../lib/auth.ts";
 import { defaultSender, sendEmail } from "../lib/mail.ts";
-import { WELCOME_STEPS, STEP_LABELS, welcomeEmail, mondayLetterEmail, holidayEmail, christmasDayEmail, type Facts, type WelcomeStep } from "./content.ts";
+import { WELCOME_STEPS, STEP_LABELS, welcomeEmail, mondayLetterEmail, holidayEmail, christmasDayEmail, newYearEmail, type Facts, type WelcomeStep } from "./content.ts";
 
 const DAY = 86400_000;
 const BLUEPRINT_SECTIONS = 13;
@@ -170,6 +170,10 @@ export const previewJobs = internalQuery({
     const me = await ctx.db.get("users", userId);
     if (!me?.email) throw new ConvexError({ code: "BAD_REQUEST", message: "Your account has no email address." });
     const f = await factsFor(ctx, me, await campus(ctx));
+    if (step === "newyear") {
+      const b = newYearEmail(f);
+      return { email: me.email, jobs: [{ subject: `[Preview New Year] ${b.subject}`, html: b.html, text: b.text }] };
+    }
     if (step === "christmas") {
       return { email: me.email, jobs: [holidayEmail(f), christmasDayEmail(f)].map((b, i) => ({ subject: `[Preview ${i ? "Christmas Day" : "Holiday"}] ${b.subject}`, html: b.html, text: b.text })) };
     }
@@ -236,15 +240,15 @@ export const userByEmail = internalQuery({
 export { campus, factsFor, wants, modeOf };
 
 // ---- Seasonal campaigns (Christmas 2026): one email to every student, once. ----
-const SEASONAL = { holiday: holidayEmail, christmas: christmasDayEmail } as const;
+const SEASONAL = { holiday: holidayEmail, christmas: christmasDayEmail, newyear: newYearEmail } as const;
 type SeasonKind = keyof typeof SEASONAL;
-const seasonKind = v.union(v.literal("holiday"), v.literal("christmas"));
+const seasonKind = v.union(v.literal("holiday"), v.literal("christmas"), v.literal("newyear"));
 
 export const seasonalBatch = internalQuery({
   args: { kind: seasonKind, limit: v.number() },
   handler: async (ctx, { kind, limit }): Promise<{ jobs: Job[]; remaining: number }> => {
     const c = await campus(ctx);
-    const everyone = (await ctx.db.query("users").take(20000)).filter((u) => (!u.role || u.role === "student") && u.email && !u.deletionRequestedAt);
+    const everyone = (await ctx.db.query("users").take(20000)).filter((u) => (kind === "newyear" || !u.role || u.role === "student") && u.email && u.email !== "tour-demo@schoolofpurposeglobal.com" && !u.deletionRequestedAt);
     const jobs: Job[] = [];
     let remaining = 0;
     for (const u of everyone) {
