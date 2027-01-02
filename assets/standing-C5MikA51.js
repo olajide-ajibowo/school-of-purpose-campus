@@ -1,0 +1,1 @@
+import{t as e}from"./eye-BgoDZfC3.js";import{Ft as t,ot as n}from"./index-D1ufbhto.js";var r={on_track:{label:`On track`,icon:t,badge:`bg-accent/30 text-accent-foreground dark:text-foreground`},watch:{label:`Keep an eye`,icon:e,badge:`bg-chart-4/30 text-foreground`},behind:{label:`Falling behind`,icon:n,badge:`bg-destructive/15 text-destructive`}};export{r as t};

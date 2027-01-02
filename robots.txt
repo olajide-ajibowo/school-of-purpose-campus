@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Disallow: /auth/
+Disallow: /api/
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /messages
+Disallow: /welcome
+Disallow: /settings
+Disallow: /notifications
+Disallow: /payments
+Disallow: /admissions/apply/
+
+Sitemap: https://schoolofpurposeglobal.com/sitemap.xml

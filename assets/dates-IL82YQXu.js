@@ -1,0 +1,1 @@
+var e=`Africa/Lagos`,t=t=>new Date(t).toLocaleDateString(`en-GB`,{day:`numeric`,month:`short`,year:`numeric`,timeZone:e}),n=t=>new Date(t).toLocaleString(`en-GB`,{day:`numeric`,month:`short`,year:`numeric`,hour:`numeric`,minute:`2-digit`,hour12:!0,timeZone:e});export{n,t};
