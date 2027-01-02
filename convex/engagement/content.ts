@@ -10,6 +10,7 @@ export type Facts = {
   purposeHour: { title: string; startsAt: string; host: string } | null;
   blueprintWritten: number;
   blueprintTotal: number;
+  registered?: boolean;
 };
 
 export type Built = { subject: string; preheader: string; html: string; text: string };
@@ -230,5 +231,40 @@ export function newYearEmail(f: Facts): Built {
       signature({ closing: "Happy New Year, from my family to yours,", ps: "If someone you love is starting this year asking why they're here, forward them this email." }),
     ]),
     text: `Dear ${n},\n\nHappy New Year from all of us at the School of Purpose.\n\n"Behold, I will do a new thing; now it shall spring forth; shall ye not know it?" (Isaiah 43:19)\n\nGod starts the new year with what He already placed in you. Everybody is born pregnant, and this year can be the year what you carry comes to birth.\n\nTake one quiet minute and ask: what am I here to do this year? Then write it in your Prophetic Blueprint.\n\nWrite my Blueprint: https://schoolofpurposeglobal.com/blueprint\n\nEvery Library book is still free until ${OFFER_ENDS}.\n\nHappy New Year,\nOlajide Ajibowo`,
+  };
+}
+
+export function classPrepEmail(f: Facts): Built {
+  const n = f.firstName;
+  const reg = f.registered !== false;
+  const items = reg
+    ? [
+        { title: "1. Watch the campus video tour", sub: "About 9 minutes. It walks you through every part of the website, so you know where everything is." },
+        { title: "2. Start your first lesson", sub: "Open Learn and begin with 1.1.1, Everybody Is Born Pregnant. Each lesson has a video and lesson notes you can read or download." },
+        { title: "3. Check your class date and time", sub: "Open Classes to see when your first class is, and put it in your calendar so you don't miss it." },
+      ]
+    : [
+        { title: "1. Register for class", sub: "You have a campus account, but you have not registered for a class yet. Open Admissions and register so your place is kept." },
+        { title: "2. Watch the campus video tour", sub: "About 9 minutes. It walks you through every part of the website, so you know where everything is." },
+        { title: "3. Put class times in your calendar", sub: "Live classes run on Fridays and Saturdays, 7 to 9pm WAT." },
+      ];
+  const intro = reg
+    ? ["Classes are coming, and I want you to walk into your first one ready, not rushing.", "Here are the top 3 things to do before classes start. Each one takes only a few minutes."]
+    : ["Classes are coming, and I don't want you to miss out.", "You have not registered for a class yet. Here are the top 3 things to do before classes start, and the first one is to register."];
+  const cta = reg ? button("Watch the video tour", "/help#campus-tour", "Tap a chapter to jump straight to the part you need.") : button("Register for class", "/admissions");
+  const extra = reg ? [] : [`<tr><td style="padding:0 44px 6px;text-align:center;font-family:Helvetica,Arial,sans-serif;font-size:14px"><a href="https://schoolofpurposeglobal.com/help#campus-tour" style="color:#4a1a7a;font-weight:600">Watch the video tour</a></td></tr>`];
+  return {
+    subject: reg ? `${n}, are you getting set for classes?` : `${n}, have you registered for class?`,
+    preheader: "Here are the top 3 things you need before classes start.",
+    html: page("Here are the top 3 things you need before classes start.", [
+      hero({ kicker: "Getting set for classes", title: "Are you getting set for classes?", sub: "Here are the top 3 things you need before classes start." }),
+      letter([`Dear ${n},`, ...intro]),
+      label("Your top 3 before classes"),
+      list(items),
+      cta,
+      ...extra,
+      signature({ closing: "See you in class,", ps: "Stuck on anything? Email us at hello@schoolofpurposeglobal.com, or send us a WhatsApp message on +2348139358527." }),
+    ]),
+    text: `Dear ${n},\n\n${intro.join("\n\n")}\n\nYour top 3 before classes:\n\n${items.map((i) => `${i.title}\n${i.sub}`).join("\n\n")}\n\n${reg ? "Watch the video tour: https://schoolofpurposeglobal.com/help#campus-tour\nStart your first lesson: https://schoolofpurposeglobal.com/learn\nSee your classes: https://schoolofpurposeglobal.com/classes" : "Register for class: https://schoolofpurposeglobal.com/admissions\nWatch the video tour: https://schoolofpurposeglobal.com/help#campus-tour"}\n\nSee you in class,\nOlajide Ajibowo`,
   };
 }
